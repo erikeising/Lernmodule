@@ -6,29 +6,38 @@
 <title>Sprachlernmodule</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="home">
 <div class="wrap">
-  <div class="eyebrow">Lernmodule · Übersicht</div>
-  <h1>Sprachlernmodule</h1>
-  <p style="max-width:520px;color:#4a4638;">Interaktive Übungen für Englisch und Französisch, sortiert nach Jahrgangsstufe. Fach wählen, dann die passende Jahrgangsstufe.</p>
-
+  <header class="pagehead"><div class="eyebrow">Lernmodule</div><h1>Sprachlernmodule</h1>
+  <ol class="steps"><li><b>1</b> Fach wählen</li><li><b>2</b> Klasse wählen</li><li><b>3</b> Modul starten</li></ol></header>
   <div class="subjects">
-    <a class="subject-card en" href="englisch/index.html">
+    <section class="subject-card en">
       <div class="lang-label">Englisch</div>
-      <h2>English</h2>
-      <p>Module JGS 7–12</p>
-      <div class="chip-row">
-        <span class="chip">JGS 7</span><span class="chip">JGS 9</span><span class="chip">JGS 11</span><span class="chip">…</span>
+      <h2><a href="englisch/index.html">English</a></h2>
+      <p class="pick">Klasse direkt wählen:</p>
+      <div class="chips">
+        <a class="chip" href="englisch/jgs7/index.html" aria-label="Klasse 7">7</a>
+        <a class="chip soon" href="englisch/jgs8/index.html" aria-label="Klasse 8">8</a>
+        <a class="chip" href="englisch/jgs9/index.html" aria-label="Klasse 9">9</a>
+        <a class="chip" href="englisch/jgs10/index.html" aria-label="Klasse 10">10</a>
+        <a class="chip" href="englisch/jgs11/index.html" aria-label="Klasse 11">11</a>
+        <a class="chip" href="englisch/jgs12/index.html" aria-label="Klasse 12">12</a>
+        <a class="chip wide" href="englisch/wpf/index.html">WPF</a>
       </div>
-    </a>
-    <a class="subject-card fr" href="franzoesisch/index.html">
+    </section>
+    <section class="subject-card fr">
       <div class="lang-label">Französisch</div>
-      <h2>Français</h2>
-      <p>Module JGS 7–12</p>
-      <div class="chip-row">
-        <span class="chip">JGS 7</span><span class="chip">JGS 9</span><span class="chip">JGS 11</span><span class="chip">…</span>
+      <h2><a href="franzoesisch/index.html">Français</a></h2>
+      <p class="pick">Klasse direkt wählen:</p>
+      <div class="chips">
+        <a class="chip" href="franzoesisch/jgs7/index.html" aria-label="Klasse 7">7</a>
+        <a class="chip" href="franzoesisch/jgs8/index.html" aria-label="Klasse 8">8</a>
+        <a class="chip" href="franzoesisch/jgs9/index.html" aria-label="Klasse 9">9</a>
+        <a class="chip" href="franzoesisch/jgs10/index.html" aria-label="Klasse 10">10</a>
+        <a class="chip soon" href="franzoesisch/jgs11/index.html" aria-label="Klasse 11">11</a>
+        <a class="chip soon" href="franzoesisch/jgs12/index.html" aria-label="Klasse 12">12</a>
       </div>
-    </a>
+    </section>
   </div>
 </div>
 </body>
