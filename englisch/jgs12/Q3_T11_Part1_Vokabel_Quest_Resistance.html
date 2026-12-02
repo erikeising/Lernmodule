@@ -1984,7 +1984,11 @@ function testParts1(words){
     let part={type:p.type, n:p.n, items:[], extras:[]};
     if(p.type==="def") part.items=defItems(words, used, p.n);
     else if(p.type==="defw"){ part.items=defwItems(words, used, p.n); part.items.forEach(x=>shown.push(x[0])); }
-    else if(p.type==="open") part.items=plainItems(words.filter(w=>openOK(w) && shown.indexOf(w)<0), used, p.n);
+    else if(p.type==="open"){ part.items=plainItems(words.filter(w=>openOK(w) && shown.indexOf(w)<0), used, p.n);
+      /* kleiner Bezirk: mit offenen Sätzen FRÜHERER Bezirke auffüllen (Wiederholung) */
+      if(part.items.length<p.n){ const di=DISTRICTS.findIndex(d=>d.words.length===words.length && d.words.every(w=>words.indexOf(w)>=0));
+        const earlier=di>0?[].concat(...DISTRICTS.slice(0,di).filter(d=>d.src==="MAIN").map(d=>d.words)):[];
+        plainItems(earlier.filter(w=>openOK(w) && shown.indexOf(w)<0 && part.items.indexOf(w)<0), used.concat(part.items), p.n-part.items.length).forEach(w=>part.items.push(w)); } }
     else if(p.type==="phrase") part.items=phraseItems(words, shown, used, p.n);
     else if(p.type==="use") part.items=[];
     else if(p.type==="gap"){ const s=pickSet(words.filter(w=>clozeOK(w) && used.indexOf(w)<0), p.n, [], p.extras||0, used); part.items=s.items; part.extras=s.extras; }
@@ -2020,7 +2024,7 @@ function scoreItem(type, w, v, ph){
   const nearRes=()=>{ const x=res(S_.near, T.nearTest); if(!S_.near) x.msg=T.nearTest+b; return x; };
   if(type==="open"){
     if(String(v||"").trim() && accepts(v, (w.ola||[]).concat(LANG.variants?[].concat(...(w.ola||[]).map(LANG.variants)):[]))) return {p:1, kind:"ok", msg:T.alsoListWord?T.alsoListWord+b:""};
-    let g=gradeCtx(v,w); if(g==="spell" && inflDiff(v, ctxAnswers(w))) g="form";
+    let g=gradeCtx(v,w); if(g==="spell" && (inflDiff(v, ctxAnswers(w)) || (w.forms && accepts(v, w.forms)))) g="form";
     if(g==="ok") return res(1);
     if(g==="accent") return res(S_.accent, T.whyAccent);
     if(g==="form") return res(S_.form, T.whyForm);
@@ -2031,7 +2035,7 @@ function scoreItem(type, w, v, ph){
     const V_=String(v||"").trim(); if(!V_) return res(0);
     const A=ph.a.concat(LANG.variants?[].concat(...ph.a.map(LANG.variants)):[]);
     if(accepts(V_, A)) return res(1);
-    if(accepts(V_, zsAnswers(w).concat([headword(w)], cores(w))) || inflDiff(V_, A)) return res(S_.form, T.whyForm);
+    if(accepts(V_, zsAnswers(w).concat([headword(w)], cores(w), w.forms||[])) || inflDiff(V_, A)) return res(S_.form, T.whyForm);
     if(nearMiss(V_, A)) return res(S_.letter, T.whySpell);
     if(stemHit(V_, [headword(w)].concat(cores(w)))) return res(S_.form, T.whyForm);
     if(accepts(V_, w.near||[]) || stemHit(V_, w.near)) return nearRes();
