@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Lab Theme 2 – Welcome to Wales!</title>
+<style>:root{
+  --teal:#167a7f;--tealdk:#0e5458;--tealbg:#e3f2f2;--teal2:#cfe7e7;
+  --ink:#1d2330;--muted:#5f6b7a;--line:#d5dcdc;--bg:#f3f6f6;
+  --ok:#0b57a4;--okbg:#e3eefa;--oktx:#0b3d6e;
+  --ko:#d35f0b;--kobg:#fdebdf;--kotx:#a4410a;
+  --warn:#e8b100;--warnbg:#fff5d1;--warntx:#5c4300;
+  --ic-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230b57a4'/%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-ko:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23d35f0b'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ic-mid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23fff' stroke='%23b38700' stroke-width='2'/%3E%3Cpath d='M12 2a10 10 0 0 1 0 20z' fill='%23e8b100'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+input[type=text]{font:inherit}
+/* Kopf */
+.hero{background:linear-gradient(135deg,var(--teal),var(--tealdk));color:#fff;border-radius:16px;padding:18px 18px 16px;margin:0 0 14px}
+.hero .src{font-size:13.5px;opacity:.9;letter-spacing:.02em}
+.hero h1{margin:4px 0 4px;font-size:27px;line-height:1.2}
+.hero p{margin:0;font-size:16px;opacity:.95}
+h2{font-size:19px;margin:20px 0 8px}
+/* Wortset-Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--teal2);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15.5px;min-height:40px}
+.chip small{font-weight:400;color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[aria-pressed=true] small{color:#dff2f2}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+/* Schritte */
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0}
+.step .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--tealdk);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.step .body{flex:1;min-width:0}
+.step .body h3{margin:0 0 6px;font-size:17px}
+.step .body h3 span{font-weight:400;color:var(--muted);font-size:14.5px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.tile{position:relative;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 12px 10px;min-height:86px}
+.tile:hover:not(:disabled){border-color:var(--teal);box-shadow:0 2px 8px rgba(14,84,88,.12)}
+.tile b{display:block;font-size:17px}
+.tile .ic{font-size:22px;line-height:1;display:block;margin-bottom:4px}
+.tile span.d{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.tile .tag{position:absolute;top:8px;right:8px;font-size:11.5px;font-weight:700;background:var(--tealbg);color:var(--tealdk);border-radius:6px;padding:1px 6px}
+.tile:disabled{background:#f4f6f6;cursor:not-allowed;opacity:.7}
+.tile:disabled span.d{font-style:italic}
+/* Tipps, Lehrkraft */
+.tips{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:18px 0 12px}
+.tips ul{margin:6px 0;padding-left:20px}
+.tips li{margin:3px 0}
+details.teach{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 12px;font-size:15px}
+details.teach summary{cursor:pointer;font-weight:700;min-height:28px}
+.teach h4{margin:14px 0 4px;font-size:15.5px}
+.teach ul{margin:4px 0 8px;padding-left:20px}
+.teach table{border-collapse:collapse;font-size:14px;margin:6px 0;width:100%}
+.teach td,.teach th{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+footer{max-width:860px;margin:0 auto;padding:4px 14px 30px;color:var(--muted);font-size:13.5px}
+/* Aktivitätsseite */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.back{border:2px solid var(--teal2);background:#fff;border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+.bar .tt{flex:1;min-width:0}
+.bar .tt b{display:block;font-size:19px;line-height:1.2}
+.bar .tt span{font-size:14px;color:var(--muted)}
+.prog{height:8px;background:var(--teal2);border-radius:99px;overflow:hidden;margin:0 0 12px}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:15px}
+.opts label{color:var(--muted)}
+.seg{display:inline-flex;border:2px solid var(--teal2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:5px 11px;font-size:14.5px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:600}
+.card{background:var(--teal);color:#fff;border-radius:16px;padding:20px 18px;text-align:center;margin:0 0 12px}
+.card .q{font-size:26px;font-weight:700;line-height:1.3;word-wrap:break-word}
+.card .sub{font-size:14.5px;opacity:.9;margin-top:4px}
+.card .pic{font-size:72px;line-height:1.1}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--teal);background:var(--teal);color:#fff;border-radius:12px;padding:9px 16px;font-weight:700;min-height:46px}
+.btn.alt{background:#fff;color:var(--tealdk)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--tealdk);text-decoration:underline;font-weight:600;padding:6px 4px;min-height:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.big{flex:1 1 160px}
+input.g{width:100%;font-size:19px;padding:10px 44px 10px 12px;border:2px solid #9fb0b0;border-radius:12px;background-color:#fff;background-repeat:no-repeat;background-position:right 10px center;background-size:24px}
+input.g:focus{outline:3px solid var(--teal2);border-color:var(--teal)}
+input.g.ok{border-color:var(--ok);background-color:var(--okbg);background-image:var(--ic-ok)!important}
+input.g.ko{border-color:var(--ko);border-style:dashed;background-color:var(--kobg);background-image:var(--ic-ko)!important}
+input.g.mid{border-color:var(--warn);background-color:var(--warnbg);background-image:var(--ic-mid)!important}
+input.gi{display:inline-block;width:9.5em;max-width:100%;font-size:17px;padding:4px 30px 4px 8px;border-width:2px;border-radius:8px;background-size:18px;background-position:right 6px center;vertical-align:baseline}
+.fb{border-radius:12px;padding:10px 12px 10px 44px;margin:10px 0 0;position:relative;font-size:16px;text-align:left}
+.fb::before{content:"";position:absolute;left:12px;top:11px;width:22px;height:22px;background-size:22px}
+.fb.g{background:var(--okbg);color:var(--oktx);border:2px solid var(--ok)}
+.fb.g::before{background-image:var(--ic-ok)}
+.fb.r{background:var(--kobg);color:var(--kotx);border:2px dashed var(--ko)}
+.fb.r::before{background-image:var(--ic-ko)}
+.fb.y{background:var(--warnbg);color:var(--warntx);border:2px solid var(--warn)}
+.fb.y::before{background-image:var(--ic-mid)}
+.sol{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;text-align:left;color:var(--ink)}
+.sol .w{font-size:20px;font-weight:700}
+.sol .lab{font-size:13px;color:var(--muted);font-style:italic;margin-left:4px}
+.sol .m{color:var(--muted)}
+.sol .ex{margin-top:4px}
+.sol mark{background:var(--tealbg);color:var(--tealdk);font-weight:700;padding:0 2px;border-radius:3px}
+.sol .rep{font-size:13px;color:var(--muted)}
+.speak{border:1.5px solid var(--teal2);background:#fff;border-radius:8px;padding:2px 8px;font-size:14px;margin-left:6px;vertical-align:2px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:0 0 6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--tealdk);background:#fff}
+.dot.h{background:linear-gradient(90deg,var(--tealdk) 50%,#fff 50%)}
+.dot.f{background:var(--tealdk)}
+.dot.cur{outline:2px solid var(--warn);outline-offset:1px}
+.cnt{text-align:center;font-size:14.5px;color:var(--muted);margin:0 0 8px}
+/* Auswahl */
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.choice{position:relative;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 40px 10px 12px;text-align:left;font-size:17px;min-height:50px}
+.choice:hover:not(:disabled){border-color:var(--teal)}
+.choice.ok{border-color:var(--ok);background-color:var(--okbg);color:var(--oktx)}
+.choice.ko{border-color:var(--ko);border-style:dashed;background-color:var(--kobg);color:var(--kotx)}
+.choice.ok::after,.choice.ko::after{content:"";position:absolute;right:10px;top:50%;margin-top:-11px;width:22px;height:22px;background-size:22px}
+.choice.ok::after{background-image:var(--ic-ok)}
+.choice.ko::after{background-image:var(--ic-ko)}
+.choice:disabled{cursor:default}
+/* Match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{position:relative;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;text-align:left;font-size:15.5px;min-height:52px;line-height:1.3}
+.mt.sel{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);background:var(--tealbg)}
+.mt.ok{border-color:var(--ok);background:var(--okbg);color:var(--oktx);padding-right:34px}
+.mt.ok::after{content:"";position:absolute;right:8px;top:50%;margin-top:-10px;width:20px;height:20px;background:var(--ic-ok) center/20px no-repeat}
+.mt.ko{border-color:var(--ko);border-style:dashed;background:var(--kobg)}
+.mt:disabled{cursor:default}
+/* Lückensätze */
+.box{display:flex;flex-wrap:wrap;gap:6px;border:2px dashed #9fb0b0;border-radius:12px;padding:8px 10px;margin:0 0 10px;background:#fff}
+.box span{background:var(--tealbg);color:var(--tealdk);border-radius:8px;padding:2px 10px;font-weight:600}
+.item{position:relative;border:2px solid var(--line);border-radius:12px;padding:10px 40px 10px 12px;margin:0 0 8px;background:#fff;font-size:17px;line-height:2}
+.item .n{font-weight:800;color:var(--tealdk);margin-right:4px}
+.item.ok{border-color:var(--ok)}
+.item.ko{border-color:var(--ko);border-style:dashed}
+.item.mid{border-color:var(--warn)}
+.item.ok::after,.item.ko::after,.item.mid::after{content:"";position:absolute;right:10px;top:12px;width:22px;height:22px;background-size:22px}
+.item.ok::after{background-image:var(--ic-ok)}
+.item.ko::after{background-image:var(--ic-ko)}
+.item.mid::after{background-image:var(--ic-mid)}
+.item .note{display:block;font-size:14.5px;line-height:1.4;margin-top:2px}
+.item .note.y{color:var(--warntx)}.item .note.r{color:var(--kotx)}.item .note.g{color:var(--oktx)}
+.item .de{font-weight:600}
+.tpart{font-size:17px;margin:16px 0 6px;color:var(--tealdk)}
+.score{font-size:30px;font-weight:800;text-align:center;margin:4px 0}
+.list{margin:6px 0 0;padding-left:20px}
+.rule{background:var(--tealbg);color:var(--tealdk);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:15px;text-align:left}
+.empty{color:var(--muted);font-style:italic}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:10px 10px 8px}
+  .hero{padding:14px 14px 12px}
+  .hero h1{font-size:22px}
+  .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tile{min-height:78px;padding:10px 9px 8px}
+  .tile b{font-size:16px}
+  .tile span.d{font-size:13px}
+  .step .num{flex-basis:32px;height:32px;font-size:16px}
+  .card{padding:16px 12px}
+  .card .q{font-size:23px}
+  .card .pic{font-size:60px}
+  .mt{font-size:14.5px;padding:8px}
+  .bar .tt b{font-size:17px}
+  .choices{grid-template-columns:1fr}
+}
+</style></head>
+<body><div id="app"></div>
+<footer>Own exercises for Camden Town 7 (Westermann), Theme 2 “Welcome to Wales!”, word list pp. 227–231. Nothing is saved when you close the page.</footer>
+<script>
+/* Abgleich-Bibliothek v3 (Skill mfs-html-lernmodule-selfcheck §3) */
+function norm(s){
+  return String(s==null?"":s).normalize("NFC")
+    .replace(/[’‘´`ʼ]/g,"'")
+    .replace(/[«»“”"]/g," ")
+    .toLowerCase()
+    .replace(/\s*'\s*/g,"'")
+    .replace(/\s*\/\s*/g,"/")
+    .replace(/\s+[-–—]\s+/g," ")
+    .replace(/[.!?¡¿;:,…]/g," ")   // ¡ ¿ (ES) wie andere Satzzeichen
+    .replace(/\s+/g," ").trim();
+}
+
+// Platzhalter, die in einer SuS-Antwort fehlen dürfen (FR/ES/EN/DE)
+const _PH = /^(qn|qc|algn|algo|alguien|sb|sth|s\.o\.|s\.th\.|someone|something|jdn|jdm|jds|jmd|jmdn|jmdm|etw)(\/(qn|qc|algn|algo|alguien|sb|sth|jdn|jdm|jds|jmd|jmdn|jmdm|etw))*$/;
+function _stripPH(s){
+  const t = (" "+s+" ")
+    .replace(/ quelque chose /g," ").replace(/ quelqu'un /g," ")
+    .replace(/ algo /g," ").replace(/ alguien /g," ")
+    .replace(/ something /g," ").replace(/ someone /g," ")
+    .trim().split(" ").filter(w=>!_PH.test(w));
+  return t.join(" ");
+}
+
+// Klammern direkt am Wort = Wortbestandteil: "(Schuss)waffe", "zu(aller)erst", "seul(e)", "forward(s)", "Sicherheit(s-)"
+const _LET = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+function _expandGlued(s){
+  let out=[s];
+  for(let g=0; g<6; g++){
+    let changed=false; const next=[];
+    out.forEach(t=>{
+      const re=/(\S?)\(([^()]*)\)(\S?)/g; let m, hit=null;
+      while((m=re.exec(t))){ if(_LET.test(m[1])||_LET.test(m[3])){ hit=m; break; } re.lastIndex=m.index+1; }
+      if(hit){ const inner=hit[2].replace(/-$/,""), pre=t.slice(0,hit.index)+hit[1], post=hit[3]+t.slice(hit.index+hit[0].length);
+        next.push(pre+inner+post, pre+post); changed=true; }
+      else next.push(t);
+    });
+    out=next; if(!changed) break;
+  }
+  return out;
+}
+
+// Klammern mit Leerzeichen davor = optionaler Teil: "rendre qc (à qn)" → ["rendre qc à qn", "rendre qc"]
+function _expandParens(s, depth){
+  depth = depth||0;
+  const m = s.match(/\(([^()]*)\)/);
+  if(!m || depth>4) return [s.replace(/[()]/g," ")];
+  const pre = s.slice(0,m.index), post = s.slice(m.index+m[0].length);
+  return _expandParens(pre+" "+m[1]+" "+post, depth+1)
+    .concat(_expandParens(pre+" "+post, depth+1));
+}
+
+const _ART = ["le","la","l'","les","un","une","el","la","los","las","un","una","the","a","an","der","die","das","den","dem","ein","eine"];
+
+// löst Schrägstrich-Varianten auf: "seul/seule" → ["seul","seule"]; "Streber/in" → ["Streber","Streberin"]
+function _expandSlashes(s){
+  let combos = [""];
+  s.split(" ").forEach(tok=>{
+    let alts = [tok];
+    if(tok.indexOf("/")>0){
+      const p = tok.split("/").filter(Boolean);
+      alts = [tok];
+      p.forEach((a,i)=>{
+        // „alumno/-a“ → alumna (Endvokal ersetzt), „profesor/-a“ → profesora (angehängt)
+        if(i>0 && /^-[a-zà-ÿ]{1,3}$/.test(a)){
+          const suf=a.slice(1);
+          alts.push(/[aeiou]$/.test(p[0]) && /^[aeiou]/.test(suf) ? p[0].slice(0,-1)+suf : p[0]+suf);
+        }
+        else if(i>0 && a.length<=2 && _ART.indexOf(a)<0) alts.push(p[0]+a);
+        else alts.push(a);
+      });
+    }
+    const next = [];
+    combos.forEach(c=>alts.forEach(a=>{ if(next.length<64) next.push(c? c+" "+a : a); }));
+    combos = next;
+  });
+  return combos;
+}
+
+function _dropArticle(s){
+  return s.replace(/^(der|die|das|den|dem|ein|eine|le|la|les|l'|un|une|el|los|las|the|an) /,"");
+}
+
+// de:true → deutscher Artikel darf fehlen (Standardfall bei Wortschatz-Abfragen Zielsprache→Deutsch)
+function answerKeys(ans, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  _expandGlued(String(ans==null?"":ans)).forEach(g=>{
+    _expandParens(g.replace(/(\S)-(?=\s|$)/g,"$1")).forEach(p=>{   // "Lebensmittel-" → "Lebensmittel"
+      const b = norm(p);
+      [b].concat(_expandSlashes(b), b.split("/")).forEach(e=>{
+        add(e); add(_stripPH(e));
+        if(de){ add(_dropArticle(e)); add(_dropArticle(_stripPH(e))); }
+      });
+    });
+  });
+  return out;
+}
+
+function inputKeys(inp, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  const raw = String(inp==null?"":inp), forms = [];
+  [raw].concat(_expandGlued(raw)).forEach(v=>{
+    v = v.replace(/(\S)-(?=\s|$)/g,"$1");
+    forms.push(norm(v), norm(v.replace(/[()]/g," ")));
+  });
+  forms.forEach(x=>{
+    add(x); add(_stripPH(x));
+    if(de){ add(_dropArticle(x)); add(_dropArticle(_stripPH(x))); }
+  });
+  return out;
+}
+
+function _deaccentFirst(s){
+  return s ? s.charAt(0).normalize("NFD").replace(/[̀-ͯ]/g,"") + s.slice(1) : s;
+}
+
+function accepts(input, answers, opt){
+  const de = !!(opt && opt.de);
+  const ins = inputKeys(input, de);
+  if(ins.size===0) return false;
+  const capStart = /^[A-ZÀÉÈÊÂÎÔÛÇÑÁÍÓÚÜ]/.test(String(input||"").trim());
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list){
+    for(const k of answerKeys(a, de)){
+      if(ins.has(k)) return true;
+      if(capStart){ const kk=_deaccentFirst(k); if(ins.has(kk)) return true; }
+    }
+  }
+  return false;
+}
+
+/* Bedeutungsliste aus einem Wortlisten-Eintrag: "in Verbindung bringen, hier: Kontakt haben/halten"
+   → ["in Verbindung bringen, hier: …", "in Verbindung bringen", "Kontakt haben/halten"] (jede Bedeutung einzeln richtig).
+   Kommas in Klammern trennen nicht ("ältere(r, s)"); "(auch:)", "(hier:)", "hier AE:" werden entfernt. */
+function splitMeanings(s){
+  const raw=[]; let cur="", d=0;
+  for(const ch of String(s)){
+    if(ch==="(") d++; if(ch===")") d=Math.max(0,d-1);
+    if((ch===","||ch===";") && !d){ raw.push(cur); cur=""; } else cur+=ch;
+  }
+  raw.push(cur);
+  const parts = raw.map(x=>x.replace(/^\s*(\(?(hier|auch)\)?( AE| BE)?|fig\.|ugs\.)\s*:?\)?\s*/i,"").trim()).filter(Boolean);
+  return [String(s)].concat(parts);
+}
+
+/* Fast richtig? Genau ein Zeichen Abstand (Levenshtein) ab 4 Zeichen. Nie als richtig werten, wenn
+   die Zielsprache abgefragt wird – nur als „Almost“ mit zweitem Versuch. Akzentfehler (ecole/école) fallen hierunter. */
+function _lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+  return p[n]; }
+function nearMiss(input, answers, opt){
+  const ins = inputKeys(input, opt && opt.de);
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a, opt && opt.de)) for(const i of ins)
+    if(k.length>=4 && _lev(i,k)<=1) return true;
+  return false;
+}
+
+/* Nur Akzentfehler? Erkennt fehlende oder vertauschte Akzente an Stellen, an denen die Lösung einen hat.
+   Ein zusätzlicher Akzent (révise → révisé) ist ein Formfehler, kein Akzentfehler. */
+function deacc(s){ return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe"); }
+function _baseCh(c){ return c.normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function accentOnly(input, answers){
+  const raw=norm(input); const i=deacc(input); if(!i) return false;
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a,false)){
+    if(deacc(k)!==i || k===raw) continue;
+    const A=Array.from(raw), K=Array.from(k); if(A.length!==K.length) continue;
+    if(A.every((c,j)=>c===K[j] || (_baseCh(K[j])!==K[j] && (_baseCh(K[j])===c || _baseCh(c)===_baseCh(K[j]))))) return true;
+  }
+  return false;
+}
+
+/* ===== DATEN: Camden Town 7, Theme 2 "Welcome to Wales!" – Word Lab =====
+   Herkunft: Wortliste TB S. 227 (Intro 1–4, Part A A1–A2), S. 228–229 (Part A A2–A12), S. 230 (A12, Part B B1–B3),
+   S. 231 (Part B B3–B10). Mit ° markierte Annotationen (daffodil, leek, scholarship, like crazy) sind nicht aufgenommen.
+   Felder: s = Abschnitt (I Intro · A Part A · B Part B); p = Seite der Wortliste; en = Eintrag (ohne Etiketten);
+   lab = Etikett der Wortliste (no pl, irr, informal …); de = deutsche Bedeutung wie in der Wortliste;
+   ex = Beispielsatz der Wortliste; bl = die im Satz verwendete Form (Lücke); pos = Wortart (n, v, adj, adv, phr, x);
+   ans = zusätzliche akzeptierte englische Antworten; deA = zusätzliche akzeptierte deutsche Antworten;
+   grp = Konfliktgruppen (nie zwei Einträge derselben Gruppe in einem Lücken-Set oder Zuordnungsbrett);
+   desc = deutsche Seite ist eine Erklärung, keine Übersetzung (nur Flashcards); pic = Piktogramm für "Picture it".
+   Lehrwerksmarkierungen (Fettdruck usw.) werden bewusst NICHT ausgewertet: alle Einträge sind gleichrangig. */
+const VOCAB = [
+/* ---------- Intro (S. 227, Abschnitte 1–4) ---------- */
+{s:"I",p:227,en:"impression",de:"Eindruck",ex:"Tom was very friendly. He made a good impression.",bl:"impression",pos:"n"},
+{s:"I",p:227,en:"population",lab:"no pl",de:"Bevölkerung, Einwohnerzahl",ex:"The population of the UK is more than 66 million.",bl:"population",pos:"n"},
+{s:"I",p:227,en:"railway",de:"Gleise, Schienen, hier: (Eisen)bahn",ex:"I live next to the railway. I like watching the trains.",bl:"railway",pos:"n",pic:"🛤️"},
+{s:"I",p:227,en:"motorway",de:"Autobahn",ex:"If you take the motorway, you'll be in London in two hours.",bl:"motorway",pos:"n",pic:"🛣️"},
+{s:"I",p:227,en:"lake",de:"See",ex:"There are lots of boats on the lake.",bl:"lake",pos:"n"},
+{s:"I",p:227,en:"mountain",de:"Berg",ex:"Mount Everest is the highest mountain in the world.",bl:"mountain",pos:"n",pic:"🏔️"},
+{s:"I",p:227,en:"mile",de:"Meile (= 1,609 km)",ex:"One mile is about 1.6 km.",bl:"mile",pos:"n"},
+{s:"I",p:227,en:"after",de:"nachdem",ex:"After I came home from school, I watched TV.",bl:"After",pos:"x"},
+{s:"I",p:227,en:"to reach",de:"erreichen",ex:"It was late when we reached Cardiff.",bl:"reached",pos:"v"},
+{s:"I",p:227,en:"fact",de:"Wirklichkeit, Tatsache",ex:"I found a website with interesting facts about Scotland.",bl:"facts",pos:"n"},
+{s:"I",p:227,en:"moon",de:"Mond",pos:"n",pic:"🌙"},
+{s:"I",p:227,en:"weird",de:"merkwürdig, seltsam, komisch",ex:"This is a weird country – more sheep than people live here!",bl:"weird",pos:"adj"},
+{s:"I",p:227,en:"per",de:"pro",pos:"x"},
+{s:"I",p:227,en:"square",de:"Quadrat(-)",pos:"n"},
+{s:"I",p:227,en:"island",de:"Insel",pos:"n",pic:"🏝️"},
+{s:"I",p:227,en:"national",de:"national",ex:"My sister is very good at football, she plays in the national team.",bl:"national",pos:"adj"},
+{s:"I",p:227,en:"annual",de:"jährlich, Jahres-",ex:"An annual meeting happens every year.",bl:"annual",pos:"adj"},
+{s:"I",p:227,en:"judge",de:"Richter/in, hier: Mitglied einer Jury",ex:"At the festival judges choose the best performers.",bl:"judges",pos:"n"},
+{s:"I",p:227,en:"to dress",de:"sich anziehen, sich (ver)kleiden",ex:"Lara was late for school, so she had to dress very quickly.",bl:"dress",pos:"v"},
+{s:"I",p:227,en:"druid",de:"Druide (kelt. Priester)",pos:"n"},
+{s:"I",p:227,en:"poetry",lab:"no pl",de:"Dichtung, Lyrik, Gedichte",ex:"Do you like poetry? – Yes, I like all kinds of literature.",bl:"poetry",pos:"n",grp:["lit"]},
+{s:"I",p:227,en:"literature",lab:"no pl",de:"(Fach)literatur",ex:"Do you like poetry? – Yes, I like all kinds of literature.",bl:"literature",pos:"n",grp:["lit"]},
+{s:"I",p:227,en:"to design",de:"entwerfen, gestalten",ex:"I have to design a poster about Wales for homework.",bl:"design",pos:"v"},
+{s:"I",p:227,en:"area",de:"Gebiet, Region, Gegend",ex:"There's not much to do in the area where I live.",bl:"area",pos:"n",grp:["area"]},
+
+/* ---------- Part A (S. 227–230, A1–A12) ---------- */
+{s:"A",p:227,en:"decision",de:"Entscheidung, Entschluss",ex:"Nick has made a decision. He's going to learn Welsh.",bl:"decision",pos:"n"},
+{s:"A",p:227,en:"education",lab:"no pl",de:"Bildung, Ausbildung",ex:"School is part of your education.",bl:"education",pos:"n"},
+{s:"A",p:227,en:"overseas",de:"im/ins Ausland",pos:"adv"},
+{s:"A",p:227,en:"choir",de:"Chor",ex:"Do you sing in a choir?",bl:"choir",pos:"n"},
+{s:"A",p:227,en:"proud",de:"stolz",ex:"Harry won the race. His parents are very proud.",bl:"proud",pos:"adj"},
+{s:"A",p:227,en:"community",de:"Gemeinde, Gemeinschaft",pos:"n"},
+{s:"A",p:227,en:"to respect",de:"respektieren",ex:"Students and teachers should respect each other.",bl:"respect",pos:"v",grp:["respect"]},
+{s:"A",p:227,en:"boarder",de:"Internatsschüler/in",ex:"Boarders are students who live at school.",bl:"Boarders",pos:"n",grp:["board"]},
+{s:"A",p:227,en:"which",de:"der/die/das, hier: was",ex:"There was no music at the party, which was a bit strange.",bl:"which",pos:"x",grp:["rel"]},
+{s:"A",p:228,en:"step",de:"Schritt",ex:"Follow these steps if you want to become famous.",bl:"steps",pos:"n"},
+{s:"A",p:228,en:"friendship",de:"Freundschaft",ex:"Their friendship began at school and they are still friends today.",bl:"friendship",pos:"n",grp:["friends"]},
+{s:"A",p:228,en:"independent",de:"unabhängig, selbstständig",ex:"My little sister is very independent. She doesn't need much help.",bl:"independent",pos:"adj"},
+{s:"A",p:228,en:"successful",de:"erfolgreich",ex:"Leon got a great job. He is very successful now.",bl:"successful",pos:"adj"},
+{s:"A",p:228,en:"countryside",lab:"no pl",de:"Land(schaft)",ex:"The countryside is very different from the city.",bl:"countryside",pos:"n",grp:["area"]},
+{s:"A",p:228,en:"including",de:"einschließlich",pos:"x"},
+{s:"A",p:228,en:"need",de:"Bedarf, Notwendigkeit, Bedürfnis",ex:"There is no need to get angry.",bl:"need",pos:"n"},
+{s:"A",p:228,en:"to achieve one's potential",de:"sein volles Potenzial ausschöpfen",pos:"phr",ans:["achieve your potential","to achieve your potential"]},
+{s:"A",p:228,en:"head teacher",de:"Schulleiter/in, Direktor/in",pos:"n",ans:["headteacher"]},
+{s:"A",p:228,en:"to interview",de:"interviewen, befragen",ex:"She is interviewing him.",bl:"interviewing",pos:"v",grp:["interview"]},
+{s:"A",p:228,en:"applicant",de:"Bewerber/in",pos:"n"},
+{s:"A",p:228,en:"report",de:"(Zeitungs-)Bericht, (Zeitungs-)Meldung; hier: Zeugnis",ex:"You get a report at the end of every school year.",bl:"report",pos:"n"},
+{s:"A",p:228,en:"fee",de:"Gebühr, Beitrag, Entgelt",ex:"Boarding fees are between £21,300 and £33,800 a year.",bl:"fees",pos:"n",grp:["fee","entry"]},
+{s:"A",p:228,en:"a year",de:"im Jahr",pos:"phr",grp:["fee"]},
+{s:"A",p:228,en:"regular",de:"regelmäßig",pos:"adj"},
+{s:"A",p:228,en:"to do research",lab:"irr",de:"(er)forschen, recherchieren",ex:"I have to do research on Welsh traditions for my homework.",pos:"phr"},
+{s:"A",p:228,en:"essay",de:"Aufsatz",ex:"My teacher told me to write an essay about my holidays.",bl:"essay",pos:"n"},
+{s:"A",p:228,en:"IT",lab:"no pl",de:"Informationstechnologie",ex:"IT is my favourite school subject.",pos:"n",ans:["information technology"]},
+{s:"A",p:228,en:"to code",de:"kodieren, hier: programmieren",pos:"v"},
+{s:"A",p:228,en:"computer-aided design (CAD)",de:"computerunterstütztes Konstruieren (CAD)",pos:"n",ans:["CAD","computer aided design"]},
+{s:"A",p:228,en:"to print out",de:"ausdrucken",ex:"I am printing out my poster so we can put it up in the classroom.",bl:"printing out",pos:"v"},
+{s:"A",p:228,en:"3-D printer",de:"3-D-Drucker",ex:"You can use a 3-D printer to create small things out of plastic.",bl:"3-D printer",pos:"n",ans:["3D printer","3D-printer"],deA:["3D-Drucker","3D Drucker"],pic:"🖨️"},
+{s:"A",p:228,en:"to equip",de:"ausstatten, ausrüsten",pos:"v"},
+{s:"A",p:228,en:"recording studio",de:"Aufnahme-/Tonstudio",pos:"n",deA:["Aufnahmestudio"],pic:"🎙️"},
+{s:"A",p:228,en:"to work out",de:"lösen, verstehen, herausfinden",ex:"Can you work out the meaning of the word athlete?",bl:"work out",pos:"v",grp:["workout","meaning"]},
+{s:"A",p:228,en:"meaning",de:"Bedeutung",ex:"Can you work out the meaning of the word athlete?",bl:"meaning",pos:"n",grp:["meaning"]},
+{s:"A",p:228,en:"similar",de:"ähnlich",ex:"My sister and I look very similar.",bl:"similar",pos:"adj"},
+{s:"A",p:228,en:"e.g.",de:"z. B. (zum Beispiel)",pos:"x",ans:["eg"],deA:["zum Beispiel","zB"]},
+{s:"A",p:228,en:"dictionary",de:"Wörterbuch",ex:"You can use a dictionary to look up words.",bl:"dictionary",pos:"n"},
+{s:"A",p:228,en:"whether",de:"(egal) ob",ex:"I am not sure whether I should go to the party or not.",bl:"whether",pos:"x"},
+{s:"A",p:228,en:"to join",de:"verbinden, sich anschließen",ex:"Jane joined the girls' basketball team.",bl:"joined",pos:"v"},
+{s:"A",p:229,en:"to teach, taught, taught",de:"unterrichten, beibringen",ex:"My dad taught me to play the piano.",bl:"taught",pos:"v",ans:["teach","to teach"],lem:["teach"]},
+{s:"A",p:229,en:"to enjoy yourself",de:"sich amüsieren",ex:"Did you enjoy yourself on your holiday?",bl:"enjoy yourself",pos:"phr",grp:["self"]},
+{s:"A",p:229,en:"entry",de:"Eintrag, Eintritt",ex:"Entry to the castle costs £5.",bl:"Entry",pos:"n",grp:["entry"]},
+{s:"A",p:229,en:"village",de:"Dorf",ex:"I live in a small village in the countryside.",bl:"village",pos:"n",pic:"🏘️"},
+{s:"A",p:229,en:"not ... either",de:"auch nicht",ex:"Where is my book? It's not on my desk, and it's not in my bag either.",pos:"phr",ans:["not either"]},
+{s:"A",p:229,en:"boarding school",de:"Internat",ex:"Meg goes to boarding school and comes home at the weekend.",bl:"boarding school",pos:"n",grp:["board"]},
+{s:"A",p:229,en:"anything",de:"(irgend)etwas, (irgend)was",ex:"Is there anything I can do to help?",bl:"anything",pos:"x"},
+{s:"A",p:229,en:"to make friends (with sb)",lab:"irr",de:"(mit jdm) Freundschaft schließen",ex:"You will make lots of friends at your new school.",pos:"phr",grp:["friends"]},
+{s:"A",p:229,en:"next door",de:"nebenan, benachbart",ex:"I really like my neighbour. He lives right next door.",bl:"next door",pos:"adv"},
+{s:"A",p:229,en:"to switch",de:"wechseln",ex:"When we speak German in English lessons, the teacher tells us to switch to English.",bl:"switch",pos:"v"},
+{s:"A",p:229,en:"to be into sb/sth",lab:"informal, irr",de:"an jdm/etw interessiert sein",ex:"I don't like reading but I'm really into dancing.",pos:"phr",grp:["into"]},
+{s:"A",p:229,en:"to be mad about sb/sth",lab:"irr",de:"nach jdm/etw verrückt sein",ex:"I love football. I'm mad about it.",pos:"phr",grp:["into"]},
+{s:"A",p:229,en:"to go to sleep",lab:"irr",de:"(ein)schlafen",ex:"I go to sleep at around 9 pm when I have school in the morning.",bl:"go to sleep",pos:"phr"},
+{s:"A",p:229,en:"evidence",lab:"no pl",de:"Beweis(e)",ex:"Give evidence from the text.",bl:"evidence",pos:"n"},
+{s:"A",p:229,en:"to continue",de:"weitermachen, fortfahren",ex:"After dinner, they continued to watch TV.",bl:"continued",pos:"v"},
+{s:"A",p:229,en:"kilometre",de:"Kilometer",ex:"My house is 14 kilometres from my school.",bl:"kilometres",pos:"n",ans:["kilometer"]},
+{s:"A",p:229,en:"neighbourhood",de:"Nachbarschaft, (Wohn)viertel, Gegend",ex:"I think that girl lives in my neighbourhood. I see her almost every day.",bl:"neighbourhood",pos:"n",grp:["area"]},
+{s:"A",p:229,en:"himself",de:"sich, (sich) selbst",ex:"The last time I met Sam he only talked about himself.",bl:"himself",pos:"x",grp:["self"]},
+{s:"A",p:229,en:"thrilled",de:"außer sich vor Freude",ex:"I'm so thrilled that Zoe is going to visit me!",bl:"thrilled",pos:"adj",pic:"🤩"},
+{s:"A",p:229,en:"generous",de:"großzügig, freigebig",ex:"Gwynn offered to pay for Caroline's train ticket. That is very generous.",bl:"generous",pos:"adj"},
+{s:"A",p:229,en:"to give sb a hug",lab:"irr",de:"jdn umarmen",ex:"Rani was so happy after the match that he gave me a hug.",pos:"phr",pic:"🫂"},
+{s:"A",p:229,en:"awkward",de:"schwierig, unangenehm, peinlich",ex:"Nobody said a word. That was awkward.",bl:"awkward",pos:"adj"},
+{s:"A",p:229,en:"if only",de:"wenn (doch) nur",pos:"x"},
+{s:"A",p:229,en:"BFF",lab:"informal",de:"Best Friends Forever – für immer beste Freundinnen/Freunde",pos:"n",desc:true},
+{s:"A",p:229,en:"interview",de:"Interview, hier: Vorstellungsgespräch",ex:"He was very nervous during his interview.",bl:"interview",pos:"n",grp:["interview"]},
+{s:"A",p:229,en:"somebody can't wait (to do sth)",de:"jemand kann es kaum erwarten(, etw. zu tun)",ex:"I can't wait to go swimming! I'm really excited!",pos:"phr",ans:["can't wait","cannot wait","can't wait to do sth"],deA:["kann es kaum erwarten"]},
+{s:"A",p:229,en:"thought",de:"Gedanke",ex:"When you write a diary entry, you write about your thoughts and feelings.",bl:"thoughts",pos:"n"},
+{s:"A",p:229,en:"informal",de:"informell, locker, zwanglos",pos:"adj"},
+{s:"A",p:229,en:"personal",de:"persönlich, privat",ex:"I don't want to talk about it. It's personal.",bl:"personal",pos:"adj"},
+{s:"A",p:229,en:"yourself",lab:"pl yourselves",de:"dich, dir, (du/Sie) selbst",ex:"Did you make the dress yourself?",bl:"yourself",pos:"x",grp:["self"]},
+{s:"A",p:229,en:"incomplete",de:"unvollständig, unfertig",pos:"adj"},
+{s:"A",p:229,en:"exclamation",de:"Ausruf",ex:"“No way!” is an exclamation.",bl:"exclamation",pos:"n"},
+{s:"A",p:229,en:"typical (of)",de:"typisch (für)",ex:"This is so typical of Tom! He is always late!",bl:"typical",pos:"adj"},
+{s:"A",p:229,en:"to structure",de:"strukturieren",ex:"Please structure your presentation with an introduction, a main part and a conclusion.",bl:"structure",pos:"v",grp:["concl"]},
+{s:"A",p:230,en:"conclusion",de:"Abschluss, Schluss, Schlussfolgerung",ex:"Finish your essay with a conclusion.",bl:"conclusion",pos:"n",grp:["concl"]},
+
+/* ---------- Part B (S. 230–231, B1–B10) ---------- */
+{s:"B",p:230,en:"worry",de:"Sorge",pos:"n",pic:"😟"},
+{s:"B",p:230,en:"subject (line)",de:"Betreff(zeile)",pos:"n"},
+{s:"B",p:230,en:"to survive",de:"überleben",ex:"You can only survive for a few days without water.",bl:"survive",pos:"v"},
+{s:"B",p:230,en:"historic",de:"historisch",ex:"The Tower is a historic building.",bl:"historic",pos:"adj"},
+{s:"B",p:230,en:"honest",de:"ehrlich",ex:"Let's play football! – To be honest, I don't like football.",bl:"honest",pos:"adj"},
+{s:"B",p:230,en:"intimidating",de:"beängstigend, bedrohlich",pos:"adj"},
+{s:"B",p:230,en:"whose",de:"dessen, deren",ex:"I know someone whose grandfather is 100 years old.",bl:"whose",pos:"x",grp:["rel"]},
+{s:"B",p:230,en:"to wonder",de:"sich fragen, sich wundern, überrascht sein",ex:"I wonder what it's like to be famous.",bl:"wonder",pos:"v"},
+{s:"B",p:230,en:"to fit in",lab:"irr",de:"dazupassen",ex:"I like the other children at my school. I fit in there.",bl:"fit in",pos:"v"},
+{s:"B",p:230,en:"dorm",lab:"informal",de:"Schlafsaal",ex:"Five girls share a dorm. That's where they all sleep.",bl:"dorm",pos:"n",ans:["dormitory"]},
+{s:"B",p:230,en:"close",de:"nah(e), hier: eng",ex:"Greg is very close to his family.",bl:"close",pos:"adj",grp:["eng"]},
+{s:"B",p:230,en:"mixed",de:"gemischt",ex:"Amy goes to a mixed school. There are both boys and girls.",bl:"mixed",pos:"adj"},
+{s:"B",p:230,en:"to focus",de:"sich konzentrieren, fokussieren",ex:"It's important to focus in class.",bl:"focus",pos:"v"},
+{s:"B",p:230,en:"to mess about/around",de:"herumblödeln, Blödsinn machen",pos:"v"},
+{s:"B",p:230,en:"to admit",de:"zugeben",ex:"I have to admit that I like my new school.",bl:"admit",pos:"v"},
+{s:"B",p:230,en:"GCSE",de:"General Certificate of Secondary Education – Abschlussprüfung der Sekundarstufe 1",pos:"n",desc:true},
+{s:"B",p:230,en:"unbelievable",de:"unglaublich, sagenhaft",ex:"My brother got a gaming computer for his birthday. – Wow, that's unbelievable!",bl:"unbelievable",pos:"adj"},
+{s:"B",p:230,en:"compulsory",de:"vorgeschrieben, obligatorisch, hier: Pflicht-",pos:"adj"},
+{s:"B",p:230,en:"pretty",lab:"informal",de:"ziemlich",ex:"I live in a small village. It's pretty boring.",bl:"pretty",pos:"adv"},
+{s:"B",p:230,en:"tight",de:"fest, eng, hier: gedrängt",ex:"We have a very tight schedule with lessons, extracurricular activities and homework.",bl:"tight",pos:"adj",grp:["sched","eng"]},
+{s:"B",p:230,en:"schedule",de:"Zeit-/Terminplan, Programm",ex:"We have a very tight schedule with lessons, extracurricular activities and homework.",bl:"schedule",pos:"n",grp:["sched"],deA:["Zeitplan"]},
+{s:"B",p:230,en:"extracurricular",de:"außerhalb des Stundenplans, Wahl-",pos:"adj",grp:["sched"]},
+{s:"B",p:230,en:"twice",de:"zweimal",pos:"adv"},
+{s:"B",p:230,en:"once",de:"einmal",pos:"adv"},
+{s:"B",p:230,en:"guys",lab:"pl, informal",de:"Leute",ex:"Hi guys! What about a party on Friday?",bl:"guys",pos:"n"},
+{s:"B",p:230,en:"field trip",de:"Exkursion",pos:"n"},
+{s:"B",p:230,en:"hiking",lab:"no pl",de:"Wandern, Wander-",ex:"You can go hiking in the mountains in Wales.",bl:"hiking",pos:"n",pic:"🥾",grp:["sport"]},
+{s:"B",p:230,en:"to afford sth",de:"sich etw leisten, etw bieten",ex:"I can't afford it. = It's too expensive for me.",pos:"v"},
+{s:"B",p:230,en:"to envy sb (sth)",de:"jdn (um etw) beneiden",ex:"Gillian envies the day students.",bl:"envies",pos:"v",lem:["envy"]},
+{s:"B",p:230,en:"day students",lab:"pl",de:"Internatsschüler/innen, die nach dem Unterricht nach Hause gehen können",pos:"n",desc:true},
+{s:"B",p:230,en:"houseparents",lab:"pl",de:"Angestellte, die sich im Internat um die Schüler/innen eines Hauses kümmern",pos:"n",desc:true},
+{s:"B",p:230,en:"to treat",de:"behandeln",ex:"You should treat everybody with respect.",bl:"treat",pos:"v",grp:["respect"]},
+{s:"B",p:230,en:"to work out ",de:"lösen, hier: funktionieren",ex:"I'm frustrated, nothing is working out!",bl:"working out",pos:"v",grp:["workout"],ans:["to work out"]},
+{s:"B",p:230,en:"Guess what!",de:"Stell dir vor!, Rate mal!",pos:"phr"},
+{s:"B",p:230,en:"navy",de:"Marine(-), (See)flotte; marineblau",pos:"n"},
+{s:"B",p:230,en:"skirt",de:"Rock",ex:"Jasmine has bought a new skirt.",bl:"skirt",pos:"n"},
+{s:"B",p:231,en:"shirt",de:"Hemd",ex:"He's wearing a blue shirt, a dark tie, black trousers and brown shoes.",bl:"shirt",pos:"n",grp:["shirt"],pic:"👕"},
+{s:"B",p:231,en:"tie",de:"Krawatte",ex:"He's wearing a blue shirt, a dark tie, black trousers and brown shoes.",bl:"tie",pos:"n",grp:["shirt"],pic:"👔"},
+{s:"B",p:231,en:"to prefer",de:"vorziehen, bevorzugen",ex:"Sam prefers apples to oranges. He likes them better.",bl:"prefers",pos:"v",grp:["prefer"]},
+{s:"B",p:231,en:"I'd rather",de:"ich würde lieber",ex:"I like swimming but I'd rather go hiking.",pos:"phr",ans:["I would rather"],grp:["prefer"]},
+{s:"B",p:231,en:"compared to/with",de:"verglichen mit",pos:"phr"},
+{s:"B",p:231,en:"I don't mind ...",de:"... ist mir egal, ... macht mir nichts aus",ex:"I don't mind what we do in London. We can do whatever you want.",pos:"phr",ans:["I don't mind","I do not mind"]},
+{s:"B",p:231,en:"point",de:"Punkt",ex:"For every correct answer you get one point.",bl:"point",pos:"n"},
+{s:"B",p:231,en:"to be called",lab:"irr",de:"genannt werden, heißen",ex:"I'm called Sarah. What's your name?",pos:"phr"},
+{s:"B",p:231,en:"to leave out, left out, left out",de:"auslassen, weglassen",ex:"A contact clause is a relative clause where you can leave out the pronoun.",bl:"leave out",pos:"v",ans:["leave out","to leave out"]},
+{s:"B",p:231,en:"to become friends (with)",lab:"irr",de:"Freundschaft schließen (mit)",ex:"Lara and Sue became friends on their first day at school.",pos:"phr",grp:["friends"]},
+{s:"B",p:231,en:"climbing",lab:"no pl",de:"Bergsteigen, Klettern",ex:"I love climbing, it's so exciting!",bl:"climbing",pos:"n",pic:"🧗",grp:["sport"]},
+{s:"B",p:231,en:"to address",de:"adressieren, (sich) wenden an, ansprechen",ex:"The teacher addressed me and asked me what I thought.",bl:"addressed",pos:"v"},
+{s:"B",p:231,en:"to take sb/sth seriously",lab:"irr",de:"jdn/etw ernst nehmen",ex:"Why don't you take me seriously?",pos:"phr"},
+{s:"B",p:231,en:"to refer (back) to",de:"(zurück)verweisen auf, sich beziehen auf",ex:"You can refer back to your notes when you give the presentation.",bl:"refer back to",pos:"v",lem:["refer (back) to"]},
+{s:"B",p:231,en:"to improve",de:"(sich) verbessern, besser werden",ex:"Lara's French has improved since she moved to France.",bl:"improved",pos:"v"}
+];
+
+/* ===== Word partners: nur Wendungen aus Beispielsätzen/Einträgen der Wortliste. w = verknüpfter Eintrag (en).
+   Ablenker derselben Art (Verben mit Verben, Präpositionen mit Präpositionen); Ablenker so gewählt, dass keiner
+   zusätzlich korrekt ist (z. B. kein "take a decision", "get to sleep", "close with"). ===== */
+const PARTNERS = [
+{w:"impression",s:"Tom was very friendly. He ___ a good impression.",a:"made",o:["made","did","took","gave"]},
+{w:"decision",s:"Nick has ___ a decision. He's going to learn Welsh.",a:"made",o:["made","done","given","put"]},
+{w:"to do research",s:"I have to ___ research on Welsh traditions for my homework.",a:"do",o:["do","make","take","give"]},
+{w:"to make friends (with sb)",s:"You will ___ lots of friends at your new school.",a:"make",o:["make","do","take","give"]},
+{w:"to give sb a hug",s:"Rani was so happy after the match that he ___ me a hug.",a:"gave",o:["gave","made","did","took"]},
+{w:"to go to sleep",s:"I ___ to sleep at around 9 pm when I have school in the morning.",a:"go",o:["go","make","do","take"]},
+{w:"to take sb/sth seriously",s:"Why don't you ___ me seriously?",a:"take",o:["take","make","do","give"]},
+{w:"essay",s:"My teacher told me to ___ an essay about my holidays.",a:"write",o:["write","give","take","go"]},
+{w:"step",s:"___ these steps if you want to become famous.",a:"Follow",o:["Follow","Give","Put","Bring"]},
+{w:"evidence",s:"Give ___ from the text.",a:"evidence",o:["evidence","decision","meaning","choir"]},
+{w:"national",s:"She plays in the national ___.",a:"team",o:["team","report","schedule","essay"]},
+{w:"to print out",s:"I am printing ___ my poster so we can put it up in the classroom.",a:"out",o:["out","off","in","on"]},
+{w:"typical (of)",s:"This is so typical ___ Tom! He is always late!",a:"of",o:["of","to","with","about"]},
+{w:"close",s:"Greg is very close ___ his family.",a:"to",o:["to","of","at","about"]},
+{w:"to treat",s:"You should treat everybody ___ respect.",a:"with",o:["with","of","to","about"]},
+{w:"to be mad about sb/sth",s:"I love football. I'm mad ___ it.",a:"about",o:["about","of","with","to"]},
+{w:"to be into sb/sth",s:"I don't like reading but I'm really ___ dancing.",a:"into",o:["into","about","of","at"]},
+{w:"to refer (back) to",s:"You can refer back ___ your notes when you give the presentation.",a:"to",o:["to","at","of","with"]},
+{w:"to prefer",s:"Sam prefers apples ___ oranges. He likes them better.",a:"to",o:["to","than","with","of"]}
+];
+
+/* ===== Word web =====
+   src: "list" = aus der Wortliste übernommen bzw. direkt abgeleitet; "own" = eigene Formulierung (im Lehrkraftbereich ausgewiesen). */
+const EXPLAIN = [
+{w:"e.g.",x:"for example",src:"list"},
+{w:"twice",x:"two times",src:"list"},
+{w:"once",x:"one time",src:"list"},
+{w:"navy",x:"dark blue",src:"list"},
+{w:"incomplete",x:"something is missing",src:"list"},
+{w:"boarder",x:"a student who lives at school",src:"list"},
+{w:"annual",x:"happening every year",src:"list"},
+{w:"to prefer",x:"to like something better",src:"list"},
+{w:"dorm",x:"a room where many students sleep",src:"list"},
+{w:"mixed",x:"with both boys and girls",src:"list"},
+{w:"dictionary",x:"a book where you can look up words",src:"list"},
+{w:"to improve",x:"to get better",src:"list"},
+{w:"to afford sth",x:"to have enough money for something",src:"own"},
+{w:"village",x:"a very small town in the countryside",src:"own"},
+{w:"island",x:"land with water all around it",src:"own"},
+{w:"choir",x:"a group of people who sing together",src:"own"},
+{w:"head teacher",x:"the person who is the boss of a school",src:"own"},
+{w:"applicant",x:"a person who wants to get a job or a place at a school",src:"own"},
+{w:"fee",x:"money that you pay for something",src:"own"},
+{w:"weird",x:"very strange",src:"own"},
+{w:"thrilled",x:"very, very happy",src:"own"},
+{w:"neighbourhood",x:"the area around your home",src:"own"},
+{w:"next door",x:"in the house right next to yours",src:"own"},
+{w:"to survive",x:"to stay alive",src:"own"},
+{w:"honest",x:"always telling the truth",src:"own"},
+{w:"compulsory",x:"you must do it, you have no choice",src:"own"},
+{w:"generous",x:"happy to give things or money to other people",src:"own"},
+{w:"similar",x:"almost the same",src:"own"},
+{w:"hiking",x:"going for long walks in the countryside",src:"own"},
+{w:"schedule",x:"a plan with the times of things you have to do",src:"own"}
+];
+/* Gegenteile: Präfixbildung zuerst. */
+const OPPOS = [
+{w:"regular",a:["irregular"],src:"list"},
+{w:"informal",a:["formal"],src:"list"},
+{w:"incomplete",a:["complete"],src:"list"},
+{w:"honest",a:["dishonest"],src:"own"},
+{w:"successful",a:["unsuccessful"],src:"own"},
+{w:"independent",a:["dependent"],src:"own"},
+{w:"unbelievable",a:["believable"],src:"own"},
+{w:"typical (of)",a:["untypical","atypical"],src:"own"},
+{w:"personal",a:["impersonal"],src:"own"}
+];
+/* Wortfamilien: Zielwortart wird genannt. */
+const FAMILY = [
+{w:"decision",ask:"the verb",a:["decide","to decide"]},
+{w:"friendship",ask:"the person",a:["friend"]},
+{w:"successful",ask:"the noun",a:["success"]},
+{w:"impression",ask:"the verb",a:["impress","to impress"]},
+{w:"to design",ask:"the person",a:["designer"]},
+{w:"applicant",ask:"the verb",a:["apply","to apply"]},
+{w:"meaning",ask:"the verb",a:["mean","to mean"]},
+{w:"thought",ask:"the verb",a:["think","to think"]},
+{w:"neighbourhood",ask:"the person",a:["neighbour","neighbor"]},
+{w:"hiking",ask:"the verb",a:["hike","to hike"]},
+{w:"climbing",ask:"the verb",a:["climb","to climb"]},
+{w:"3-D printer",ask:"the verb",a:["print","to print"]},
+{w:"poetry",ask:"one text (noun)",a:["poem"]},
+{w:"boarder",ask:"the school",a:["boarding school"]},
+{w:"unbelievable",ask:"the verb",a:["believe","to believe"]},
+{w:"recording studio",ask:"the verb",a:["record","to record"]},
+{w:"worry",ask:"the adjective",a:["worried"]}
+];
+
+/* Lehrkraftbereich (Deutsch) – wird aus den Daten erzeugt, damit Zählungen und Listen stimmen. */
+const TEACHER = (function(){
+  const n = s => VOCAB.filter(v => v.s===s).length;
+  const own = EXPLAIN.filter(e => e.src==="own");
+  const oppOwn = OPPOS.filter(e => e.src==="own");
+  const e = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  return '<details class="teach"><summary>Für die Lehrkraft (Deutsch)</summary>'+
+  '<h4>Einsatz</h4><ul>'+
+  '<li>Selbstlernwerkzeug (Word Lab) zum Wortschatz von Theme 2: Lernen, Wiederholen, Vorbereitung auf den Vokabelteil des Vokabel- und Grammatiktests. Keine Abgabe, keine Rückmeldung an die Lehrkraft.</li>'+
+  '<li>Empfohlene Reihenfolge: 1 Recognise → 2 Recall → 3 Use → 4 Check. Wortsets: Intro ('+n("I")+'), Part A ('+n("A")+'), Part B ('+n("B")+'), ganzes Theme ('+VOCAB.length+'), „My tricky words“ (Fehler dieser Sitzung).</li>'+
+  '<li>Flashcards enthalten immer alle Wörter des gewählten Bereichs; jedes Wort muss zweimal gewusst werden. „Type it“ arbeitet in Runden (8/12/20 Wörter), die nacheinander ohne Wiederholung durch alle Wörter des Bereichs gehen; die Rückmeldung nennt den Gesamtstand („24 of 75 words practised – 51 still to go“). Eine abgebrochene Runde zählt nicht. Der Stand bleibt nur, solange der Tab offen ist. Kacheln sind ausgegraut, wenn das gewählte Set zu wenig Material hat (z. B. „Opposites“ im Intro).</li></ul>'+
+  '<h4>Datengrundlage</h4><ul>'+
+  '<li>Camden Town 7, Theme 2, Wortliste S. 227–231: Einträge, deutsche Bedeutungen und Beispielsätze wörtlich übernommen, Seitenangabe auf jeder Lösungskarte.</li>'+
+  '<li>Alle Einträge sind gleichrangig; Fettdruck und andere Markierungen der Wortliste werden nicht ausgewertet. Mit ° markierte Annotationen (daffodil, leek, scholarship, like crazy) sind nicht aufgenommen.</li>'+
+  '<li>Einträge, deren deutsche Seite eine Erklärung statt einer Übersetzung ist (BFF, GCSE, day students, houseparents), erscheinen nur in den Flashcards, nicht in Schreib- oder Testaufgaben.</li>'+
+  '<li><b>Keine Wiederholung früherer Units:</b> Die Wortliste zu Theme 1 liegt im Projekt nicht vor (Theme 1 laut Projektvorgabe nicht berücksichtigt). Ein Wiederholungs-Set und die Zeichen „↺ also in Theme 1“ fehlen deshalb.</li></ul>'+
+  '<h4>Probetest – bitte prüfen</h4><ul>'+
+  '<li>Im Projekt liegt kein Format für den Vokabeltest vor. Der Probetest verwendet ein Standardformat: A 5 × Englisch → Deutsch, B 5 × Deutsch → Englisch, C 5 Lückensätze mit Wortkasten (ein Wort zu viel, richtige Form) = 15 P. Weicht Ihr Test ab, passe ich das Format an.</li>'+
+  '<li>Wertung: falsche Form des richtigen Wortes ½ P.; ein falscher Buchstabe im Englischen ½ P. (eigene Festlegung, da kein Erwartungshorizont vorliegt); deutsche Rechtschreibfehler (ein Zeichen) zählen als richtig.</li></ul>'+
+  '<h4>Eigene Formulierungen (nicht aus dem Lehrwerk)</h4><ul>'+
+  '<li>Erklärungen in „Same meaning/Explain it“: '+own.map(x=>'<i>'+e(x.w)+'</i>: „'+e(x.x)+'“').join("; ")+'. Übernommen bzw. direkt abgeleitet aus der Wortliste: '+EXPLAIN.filter(x=>x.src==="list").map(x=>'<i>'+e(x.w)+'</i>').join(", ")+'.</li>'+
+  '<li>Gegenteile: aus der Wortliste regular ↔ irregular, informal ↔ formal, incomplete ↔ complete; eigene Auswahl: '+oppOwn.map(x=>e(x.w)+' → '+e(x.a[0])).join(", ")+'.</li>'+
+  '<li>Wortfamilien (eigene Auswahl, Zielwörter aus früheren Jahrgängen bzw. der Wortliste): '+FAMILY.map(x=>e(x.w)+' → '+e(x.a[0])).join(", ")+'.</li>'+
+  '<li>Word partners: Sätze und richtige Partner aus den Beispielsätzen der Wortliste; die Ablenker sind eigene Auswahl (so gewählt, dass keiner zusätzlich korrekt ist, z. B. kein „take a decision“).</li>'+
+  '<li>Piktogramme in „Picture it“ (Emoji, nur für bildhafte Wörter).</li></ul>'+
+  '<h4>Antwortabgleich</h4><ul>'+
+  '<li>Toleriert: Groß-/Kleinschreibung, Leerzeichen, Satzzeichen, Apostroph-Varianten, „to“ bei Verben, Platzhalter (sb, sth), optionale Klammerteile, deutscher Artikel. Jede deutsche Bedeutung einzeln richtig.</li>'+
+  '<li>Englisch mit einem falschen Buchstaben: gelb „Almost!“ und zweiter Versuch. Lückensatz mit Grundform: „Right word – check the form“. Synonyme aus der Wortliste mit gleicher Bedeutung (make friends / become friends) gelten als richtig, mit Hinweis.</li>'+
+  '<li>In „Type it“ (Englisch → Deutsch) können SuS nach einer Falsch-Wertung ihre Antwort als richtig werten, weil nicht alle deutschen Übersetzungen hinterlegt sind; im Probetest nicht.</li></ul>'+
+  '<h4>Speichern und Datenschutz</h4><ul>'+
+  '<li>Keine Namen, keine Netzwerkanfragen, keine externen Ressourcen. Nur „My tricky words“ liegt im Sitzungsspeicher des Tabs und ist nach dem Schließen weg (geeignet für geteilte Geräte).</li>'+
+  '<li>„🔊 listen“ nutzt die Sprachausgabe des Browsers und erscheint nur, wenn diese vorhanden ist; die Aussprache ist ein Zusatz.</li></ul>'+
+  '</details>';
+})();
+
+/* ===== ENGINE Word Lab (Skill mfs-html-lernmodule-selfcheck §6) ===== */
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+
+/* ---------- Daten aufbereiten ---------- */
+VOCAB.forEach((v,i) => { v.id = i; v.grp = v.grp || []; });
+const BY_EN = {}; VOCAB.forEach(v => { if(!(v.en in BY_EN)) BY_EN[v.en] = v; });
+const ENans = v => { const a=[v.en.trim()]; if(/^to /.test(v.en.trim())) a.push(v.en.trim().slice(3)); return a.concat(v.ans||[]); };
+const DEans = v => splitMeanings(v.de).concat(v.deA||[]);
+const lemmas = v => v.lem || [v.en.trim().replace(/^to /,"").replace(/\s*\([^)]*\)/g,"").replace(/ (sb\/sth|sb|sth)\b/g,"").replace(/,.*$/,"").trim()];
+const boxForm = v => lemmas(v)[0];
+const hasGap = v => !!(v.ex && v.bl && !v.desc);
+function gapRe(v){ return new RegExp("(^|[^A-Za-z0-9])("+reEsc(v.bl)+")(?![A-Za-z0-9])","i"); }
+
+const SECS = [
+  {k:"I", name:"Intro", pages:"p. 227"},
+  {k:"A", name:"Part A", pages:"pp. 227–230"},
+  {k:"B", name:"Part B", pages:"pp. 230–231"},
+  {k:"ALL", name:"Whole theme", pages:"pp. 227–231"},
+  {k:"TR", name:"My tricky words", pages:"this session"}
+];
+
+/* ---------- Sitzungsspeicher: nur "My tricky words" ---------- */
+const SKEY = "wordlab-e7-t2";
+let TR = {};
+try{ TR = JSON.parse(sessionStorage.getItem(SKEY)||"{}") || {}; }catch(e){ TR = {}; }
+try{ Object.keys(localStorage).forEach(k => { if(k.indexOf(SKEY)===0) localStorage.removeItem(k); }); }catch(e){}
+function saveTR(){ try{ sessionStorage.setItem(SKEY, JSON.stringify(TR)); }catch(e){} }
+function markWrong(v){ if(!v) return; const t = TR[v.id] || {e:0,s:0}; t.e++; t.s=0; TR[v.id]=t; saveTR(); }
+function markRight(v){ if(!v || !TR[v.id]) return; TR[v.id].s++; saveTR(); }
+/* Type it: Runden gehen nacheinander durch ALLE Wörter des Bereichs (gemischte Reihenfolge, keine Wiederholung,
+   bis alle drankamen). Stand je Bereich im Sitzungsspeicher des Tabs. */
+const CKEY = SKEY+"-cycle";
+let CYC = {};
+try{ CYC = JSON.parse(sessionStorage.getItem(CKEY)||"{}") || {}; }catch(e){ CYC = {}; }
+function saveCYC(){ try{ sessionStorage.setItem(CKEY, JSON.stringify(CYC)); }catch(e){} }
+function cycleFor(k, words){
+  const ids = words.map(v=>v.id), sig = ids.slice().sort((a,b)=>a-b).join(",");
+  let c = CYC[k];
+  if(!c || c.sig!==sig){ c = CYC[k] = {sig, order: shuffle(ids), pos:0}; saveCYC(); }
+  return c;
+}
+const isTricky = v => TR[v.id] && TR[v.id].e>0 && TR[v.id].s<2;
+
+/* ---------- Zustand ---------- */
+let SET = "I";
+let ACT = null;   // aktuelle Aktivität
+let A = {};       // Aktivitätszustand
+function setWords(k){
+  k = k || SET;
+  if(k==="ALL") return VOCAB.slice();
+  if(k==="TR") return VOCAB.filter(isTricky);
+  return VOCAB.filter(v => v.s===k);
+}
+const setName = k => SECS.find(s => s.k===(k||SET)).name;
+const inSet = (en, words) => { const v = BY_EN[en]; return v && words.indexOf(v) >= 0; };
+
+/* ---------- Aussprache (Zusatz, nur wenn vorhanden) ---------- */
+const canSpeak = typeof window.speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
+function speakBtn(text){ return canSpeak ? ' <button class="speak" data-act="speak" data-t="'+esc(text)+'" aria-label="listen">🔊 listen</button>' : ""; }
+function speak(t){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); }catch(e){} }
+const sayText = v => v.en.trim().replace(/\s*\([^)]*\)/g,"").replace(/\.\.\./g,"").replace(/\bsb\/sth\b|\bsb\b|\bsth\b/g,"").replace(/\s+/g," ").trim();
+
+/* ---------- Lösungskarte ---------- */
+function solCard(v){
+  let ex = "";
+  if(v.ex){
+    if(v.bl){ ex = esc(v.ex).replace(new RegExp("(^|[^A-Za-z0-9])("+reEsc(esc(v.bl))+")(?![A-Za-z0-9])","i"), "$1<mark>$2</mark>"); }
+    else ex = esc(v.ex);
+  }
+  return '<div class="sol"><span class="w">'+esc(v.en.trim())+'</span>'+(v.lab?'<span class="lab">('+esc(v.lab)+')</span>':'')+speakBtn(sayText(v))+
+    '<div class="m">'+esc(v.de)+'</div>'+(ex?'<div class="ex">'+ex+'</div>':'')+
+    '<div class="rep">Word list p. '+v.p+'</div></div>';
+}
+
+/* ---------- Aktivitäten: Verfügbarkeit ---------- */
+function picWords(w){ return w.filter(v => v.pic); }
+function avail(id, w){
+  const nd = w.filter(v => !v.desc);
+  switch(id){
+    case "flash": return w.length>=4 ? "" : "at least 4 words needed";
+    case "match": return nd.length>=6 ? "" : "at least 6 words needed";
+    case "pic": return picWords(w).length>=4 ? "" : "not enough words with pictures";
+    case "type": return nd.length>=4 ? "" : "at least 4 words needed";
+    case "ctx": return pickGapSet(nd.filter(hasGap), 5, true) ? "" : "not enough example sentences";
+    case "part": return PARTNERS.filter(p => inSet(p.w,w)).length>=4 ? "" : "not enough word partners";
+    case "web": return webParts(w).some(p => p.items.length>=3) ? "" : "not enough material";
+    case "test": return (nd.length>=10 && pickGapSet(nd.filter(hasGap),5,true)) ? "" : "too few words for a test";
+  }
+  return "";
+}
+const STEPS = [
+  {n:1, t:"Recognise", d:"get to know the words", acts:[
+    {id:"flash", ic:"🃏", t:"Flashcards", d:"Remember first, then turn the card."},
+    {id:"match", ic:"🔗", t:"Match-up", d:"Find the pairs: English – German."},
+    {id:"pic", ic:"🖼️", t:"Picture it", d:"Which word fits the picture?"}]},
+  {n:2, t:"Recall", d:"say and write the words", acts:[
+    {id:"type", ic:"⌨️", t:"Type it", d:"Write the word. Spelling counts.", tag:"Test Part A"}]},
+  {n:3, t:"Use", d:"use the words in sentences", acts:[
+    {id:"ctx", ic:"✏️", t:"Words in context", d:"Fill in the right word in the right form.", tag:"Test Part B"},
+    {id:"part", ic:"🤝", t:"Word partners", d:"Which words go together?"},
+    {id:"web", ic:"🕸️", t:"Word web", d:"Same meaning, opposites, word families."}]},
+  {n:4, t:"Check", d:"are you ready for the test?", acts:[
+    {id:"test", ic:"📝", t:"Practice test", d:"Like the real test: no help, one try."}]}
+];
+
+/* ================= STARTSEITE ================= */
+function home(){
+  ACT = null;
+  const w = setWords();
+  let h = '<div class="wrap"><header class="hero"><div class="src">Camden Town 7 · Theme 2 “Welcome to Wales!” · Word list pp. 227–231</div>'+
+    '<h1>Word Lab Theme 2</h1><p>Learn the words of Theme 2 and get ready for the vocabulary test.</p></header>';
+  h += '<h2>Which words?</h2><div class="chips" role="group" aria-label="Which words?">';
+  SECS.forEach(s => {
+    const n = setWords(s.k).length;
+    h += '<button class="chip" data-act="set" data-k="'+s.k+'" aria-pressed="'+(SET===s.k)+'"'+(n===0?' disabled':'')+'>'+
+      esc(s.name)+'<small>'+n+' words</small></button>';
+  });
+  h += '</div>';
+  STEPS.forEach(st => {
+    h += '<div class="step"><div class="num">'+st.n+'</div><div class="body"><h3>'+st.t+' <span>– '+st.d+'</span></h3><div class="tiles">';
+    st.acts.forEach(a => {
+      const why = avail(a.id, w);
+      h += '<button class="tile" data-act="open" data-id="'+a.id+'"'+(why?' disabled':'')+'>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+
+        '<span class="ic" aria-hidden="true">'+a.ic+'</span><b>'+a.t+'</b><span class="d">'+(why?esc(why):a.d)+'</span></button>';
+    });
+    h += '</div></div></div>';
+  });
+  h += '<div class="tips"><b>💡 How to learn words</b><ul>'+
+    '<li>First try to remember the word, then check.</li>'+
+    '<li>Practise from German into English – it helps you most.</li>'+
+    '<li>Practise a little on different days, not everything on one day.</li>'+
+    '<li>Learn words with their partners and families: <i>make a decision, success – successful</i>.</li></ul></div>';
+  h += TEACHER + '</div>';
+  $("#app").innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+/* ---------- Gemeinsamer Aktivitätskopf ---------- */
+function head(title, done, total){
+  const pct = total ? Math.round(100*done/total) : 0;
+  return '<div class="bar"><button class="back" data-act="home">← All activities</button><div class="tt"><b>'+esc(title)+'</b><span>'+esc(setName())+'</span></div></div>'+
+    '<div class="prog" aria-hidden="true"><i style="width:'+pct+'%"></i></div>';
+}
+function seg(name, cur, list){
+  return '<div class="seg" role="group">'+list.map(([k,l]) => '<button data-act="opt" data-o="'+name+'" data-v="'+k+'" aria-pressed="'+(cur===k)+'">'+l+'</button>').join("")+'</div>';
+}
+function draw(h){ $("#app").innerHTML = '<div class="wrap">'+h+'</div>'; const f = document.querySelector("input.g:not([disabled]),input.gi:not([disabled])"); if(f) f.focus(); }
+
+/* ================= Verteilte Wiederholung (Flashcards, Type it) ================= */
+function newQueue(words, size){
+  const pick = shuffle(words).slice(0, size);
+  return {items: pick.map(v => ({v, n:0, miss:false})), q: pick.map((_,i)=>i), cur:null, reviews:0};
+}
+function nextCard(Q){ Q.cur = Q.q.length ? Q.q.shift() : null; return Q.cur; }
+function reinsert(Q, i, gap){ const pos = Math.min(gap, Q.q.length); Q.q.splice(pos, 0, i); }
+function grade(Q, r){
+  const it = Q.items[Q.cur]; Q.reviews++;
+  if(r==="ok"){ it.n++; markRight(it.v); if(it.n<2) reinsert(Q, Q.cur, 5); }
+  else if(r==="hint"){ reinsert(Q, Q.cur, 3); }
+  else { it.n=0; it.miss=true; markWrong(it.v); reinsert(Q, Q.cur, 2); }
+}
+function dotsHtml(Q){
+  return '<div class="dots" aria-hidden="true">'+Q.items.map((it,i) => '<span class="dot'+(it.n>=2?' f':it.n===1?' h':'')+(i===Q.cur?' cur':'')+'"></span>').join("")+'</div>'+
+    '<div class="cnt">'+Q.items.filter(it=>it.n>=2).length+' / '+Q.items.length+(Q.round?' words of this round':' words learnt')+'</div>';
+}
+function queueEnd(Q, title){
+  const extra = Q.items.filter(it => it.miss).map(it => it.v);
+  return head(title, 1, 1)+'<div class="panel"><div class="score">🎉 '+Q.items.length+' words learnt</div>'+
+    '<p style="text-align:center">You needed '+Q.reviews+' tries.</p>'+
+    (extra.length ? '<p><b>These words needed extra rounds:</b></p><ul class="list">'+extra.map(v=>'<li>'+esc(v.en.trim())+' – '+esc(v.de)+'</li>').join("")+'</ul>' : '<p style="text-align:center">No extra rounds – great!</p>')+
+    '<div class="row" style="margin-top:12px"><button class="btn big" data-act="restart">↺ New round</button><button class="btn alt big" data-act="home">← All activities</button></div></div>';
+}
+
+/* ================= 1 FLASHCARDS ================= */
+function startFlash(){ A = {dir:A.dir||"de"}; A.Q = newQueue(setWords(), Infinity); /* immer alle Wörter des gewählten Bereichs */ nextCard(A.Q); A.turned=false; viewFlash(); }
+function viewFlash(){
+  const Q = A.Q;
+  if(Q.cur===null){ draw(queueEnd(Q, "Flashcards")); return; }
+  const v = Q.items[Q.cur].v;
+  let h = head("Flashcards", Q.items.filter(it=>it.n>=2).length, Q.items.length);
+  h += '<div class="opts"><label>Direction</label>'+seg("dir",A.dir,[["de","German → English"],["en","English → German"]])+'</div>';
+  h += dotsHtml(Q);
+  const front = (A.dir==="de" && !v.desc) ? esc(v.de) : esc(v.en.trim());
+  h += '<div class="card"><div class="q">'+front+'</div><div class="sub">'+(A.turned?'':'Say the word in your head. Then turn the card.')+'</div></div>';
+  if(!A.turned) h += '<div class="row"><button class="btn big" data-act="turn">Turn the card ↻</button></div>';
+  else h += solCard(v)+'<div class="row" style="margin-top:10px"><button class="btn alt big" data-act="fl" data-r="ko">✗ Not yet</button><button class="btn big" data-act="fl" data-r="ok">✓ I knew it</button></div>';
+  draw(h);
+}
+
+/* ================= 1 MATCH-UP ================= */
+function startMatch(){
+  const w = shuffle(setWords().filter(v => !v.desc));
+  const boards = [];
+  w.forEach(v => {
+    let b = boards.find(b => b.length<6 && !b.some(x => conflict(x,v)));
+    if(!b){ b=[]; boards.push(b); }
+    b.push(v);
+  });
+  const full = boards.filter(b => b.length>=3);
+  A = {boards: full, bi:0, sel:{}, errors:0};
+  initBoard(); viewMatch();
+}
+function conflict(a,b){ return a.grp.some(g => b.grp.indexOf(g)>=0) || a.de===b.de; }
+function initBoard(){ const b = A.boards[A.bi]; A.left = shuffle(b); A.right = shuffle(b); A.done = {}; A.sel = {}; A.flash = null; }
+function viewMatch(){
+  const b = A.boards[A.bi];
+  if(!b){ draw(head("Match-up",1,1)+'<div class="panel"><div class="score">🎉 All boards done</div><p style="text-align:center">Mistakes: '+A.errors+'</p><p>Matching only shows that you <i>recognise</i> words. Now try <b>Flashcards</b> or <b>Type it</b>.</p><div class="row"><button class="btn big" data-act="restart">↺ New boards</button><button class="btn alt big" data-act="home">← All activities</button></div></div>'); return; }
+  let h = head("Match-up · board "+(A.bi+1)+" of "+A.boards.length, A.bi, A.boards.length);
+  h += '<p style="margin:0 0 8px">Tap an English word, then its German meaning.</p><div class="mgrid"><div class="mcol">';
+  A.left.forEach(v => { const st = A.done[v.id]?" ok":(A.sel.l===v.id?" sel":"")+(A.flash&&A.flash.l===v.id?" ko":""); h += '<button class="mt'+st+'" data-act="ml" data-i="'+v.id+'"'+(A.done[v.id]?' disabled':'')+'>'+esc(v.en.trim())+'</button>'; });
+  h += '</div><div class="mcol">';
+  A.right.forEach(v => { const st = A.done[v.id]?" ok":(A.sel.r===v.id?" sel":"")+(A.flash&&A.flash.r===v.id?" ko":""); h += '<button class="mt'+st+'" data-act="mr" data-i="'+v.id+'"'+(A.done[v.id]?' disabled':'')+'>'+esc(v.de)+'</button>'; });
+  h += '</div></div>';
+  if(Object.keys(A.done).length===b.length) h += '<div class="fb g">Board complete!</div><div class="row" style="margin-top:10px"><button class="btn big" data-act="mnext">Next →</button></div>';
+  draw(h);
+}
+function matchPick(side, id){
+  A.flash = null; A.sel[side] = id;
+  if(A.sel.l!=null && A.sel.r!=null){
+    if(A.sel.l===A.sel.r){ A.done[A.sel.l]=true; markRight(VOCAB[A.sel.l]); }
+    else { A.errors++; markWrong(VOCAB[A.sel.l]); A.flash = {l:A.sel.l, r:A.sel.r}; }
+    A.sel = {};
+  }
+  viewMatch();
+}
+
+/* ================= 1 PICTURE IT ================= */
+function startPic(){ const p = picWords(setWords()); A = {pool:p, list:shuffle(p), i:0, right:0, ans:null}; makePic(); viewPic(); }
+function makePic(){ const v = A.list[A.i]; if(!v) return; A.opts = shuffle([v].concat(shuffle(A.pool.filter(x=>x!==v)).slice(0,3))); A.ans=null; }
+function viewPic(){
+  const v = A.list[A.i];
+  if(!v){ draw(head("Picture it",1,1)+'<div class="panel"><div class="score">'+A.right+' / '+A.list.length+'</div><p>Pictures help with words you can see. Now practise the words with <b>Flashcards</b>.</p><div class="row"><button class="btn big" data-act="restart">↺ Again</button><button class="btn alt big" data-act="home">← All activities</button></div></div>'); return; }
+  let h = head("Picture it", A.i, A.list.length);
+  h += '<div class="card"><div class="pic" aria-hidden="true">'+v.pic+'</div><div class="sub">Which word fits the picture?</div></div><div class="choices">';
+  A.opts.forEach((o,k) => { let c=""; if(A.ans!=null){ if(o===v) c=" ok"; else if(k===A.ans) c=" ko"; } h += '<button class="choice'+c+'" data-act="pc" data-k="'+k+'"'+(A.ans!=null?' disabled':'')+'>'+esc(o.en.trim())+'</button>'; });
+  h += '</div>';
+  if(A.ans!=null) h += solCard(v)+'<div class="row" style="margin-top:10px"><button class="btn big" data-act="pnext">Next →</button></div>';
+  draw(h);
+}
+
+/* ================= 2 TYPE IT ================= */
+let TYPEOPT = {dir:"de", size:12};   /* gewählte Richtung/Rundengröße bleiben beim Wiederöffnen erhalten */
+function startType(){
+  A = {dir:A.dir||TYPEOPT.dir, size:A.size||TYPEOPT.size}; TYPEOPT = {dir:A.dir, size:A.size};
+  const words = setWords().filter(v=>!v.desc), c = cycleFor(SET, words);
+  if(c.pos >= c.order.length){ A.cyc = c; A.Q = {items:[], q:[], cur:null, reviews:0, round:true}; A.allDone = true; viewType(); return; }
+  const ids = c.order.slice(c.pos, c.pos + A.size);
+  A.cyc = c; A.from = c.pos+1; A.to = c.pos+ids.length; A.total = c.order.length;
+  A.Q = newQueue(ids.map(i=>VOCAB[i]), ids.length); A.Q.round = true;
+  nextType();
+}
+function typeEnd(){
+  const c = A.cyc, N = c.order.length;
+  if(!A.allDone && !A.counted){ c.pos = Math.min(N, A.to); saveCYC(); A.counted = true; }
+  const left = N - c.pos, Q = A.Q;
+  let h = head("Type it", c.pos, N)+'<div class="panel">';
+  if(left>0){
+    const extra = Q.items.filter(it=>it.miss).map(it=>it.v);
+    h += '<div class="score">Round done ✓</div><p style="text-align:center;font-size:18px"><b>'+c.pos+' of '+N+'</b> words of '+esc(setName())+' practised – <b>'+left+' still to go</b>.</p>'+
+      (extra.length ? '<p><b>These words needed extra tries:</b></p><ul class="list">'+extra.map(v=>'<li>'+esc(v.en.trim())+' – '+esc(v.de)+'</li>').join("")+'</ul>' : '')+
+      '<div class="row" style="margin-top:12px"><button class="btn big" data-act="restart">Next round →</button><button class="btn alt big" data-act="home">← All activities</button></div>';
+  } else {
+    h += '<div class="score">🎉 All '+N+' words practised</div><p style="text-align:center">You have written every word of '+esc(setName())+' once correctly in a round. Practise again on another day – that is how words stay in your head.</p>'+
+      '<div class="row" style="margin-top:12px"><button class="btn big" data-act="treset">↺ Start again from the beginning</button><button class="btn alt big" data-act="home">← All activities</button></div>';
+  }
+  return h+'</div>';
+}
+function nextType(){ nextCard(A.Q); A.hint=0; A.tries=0; A.res=null; A.msg=""; A.val=""; A.cdir = A.dir==="mix" ? (Math.random()<.5?"de":"en") : A.dir; viewType(); }
+function viewType(){
+  const Q = A.Q;
+  if(Q.cur===null){ draw(typeEnd()); return; }
+  const v = Q.items[Q.cur].v, toEN = A.cdir==="de";
+  let h = head("Type it", A.cyc.pos + Q.items.filter(it=>it.n>=2).length, A.total);
+  h += '<div class="opts"><label>Direction</label>'+seg("dir",A.dir,[["de","German → English"],["en","English → German"],["mix","mixed"]])+
+    '<label>Words</label>'+seg("size",String(A.size),[["8","8"],["12","12"],["20","20"]])+'</div>';
+  h += '<div class="cnt"><b>Words '+A.from+'–'+A.to+' of '+A.total+'</b> in '+esc(setName())+'</div>';
+  h += dotsHtml(Q);
+  h += '<div class="card"><div class="q">'+esc(toEN ? v.de : v.en.trim())+'</div><div class="sub">'+(toEN?'Write the English word. You can leave out “to”.':'Write the German meaning.')+'</div></div>';
+  const cls = A.res==="ok"||A.res==="hintok"?" ok":A.res==="ko"?" ko":A.msg&&A.res==="almost"?" mid":"";
+  h += '<div class="panel"><input class="g'+cls+'" id="ti" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(A.val)+'"'+(A.res&&A.res!=="almost"?' disabled':'')+' aria-label="your answer">';
+  if(A.hint && toEN && !A.res){ const t = ENans(v)[0].replace(/^to /,""); h += '<p style="margin:8px 0 0">💡 '+(A.hint===1? 'It starts with <b>'+esc(t[0])+'</b>' : '<b>'+esc(t.replace(/[A-Za-z]/g,(c,i)=> i===0?c:"_ "))+'</b> ('+t.replace(/[^A-Za-z]/g,"").length+' letters)')+'</p>'; }
+  if(A.msg) h += '<div class="fb '+(A.res==="ok"||A.res==="hintok"?"g":A.res==="ko"?"r":"y")+'">'+A.msg+'</div>';
+  if(!A.res || A.res==="almost"){
+    h += '<div class="row" style="margin-top:10px"><button class="btn big" data-act="tcheck">Check ↵</button>'+(toEN && A.hint<2 && A.res!=="almost"?'<button class="btn alt" data-act="thint">💡 Hint</button>':'')+'</div>';
+  } else {
+    h += solCard(v);
+    if(A.res==="ko" && !toEN) h += '<button class="btn ghost" data-act="tself">My German answer means the same → count it as right</button>';
+    h += '<div class="row" style="margin-top:10px"><button class="btn big" data-act="tnext">Next →</button></div>';
+  }
+  h += '</div>';
+  draw(h);
+}
+function synonymHit(v, input){
+  const mine = splitMeanings(v.de).slice(1).map(norm);
+  return VOCAB.find(o => o!==v && !o.desc && accepts(input, ENans(o)) && splitMeanings(o.de).slice(1).map(norm).some(m => mine.indexOf(m)>=0));
+}
+function typeCheck(){
+  const Q = A.Q, v = Q.items[Q.cur].v, toEN = A.cdir==="de";
+  const val = ($("#ti")||{}).value || ""; A.val = val; if(!val.trim()) return;
+  A.tries++;
+  let ok = toEN ? accepts(val, ENans(v)) : accepts(val, DEans(v), {de:true});
+  if(ok){ A.res = A.hint ? "hintok" : "ok"; A.msg = A.hint ? "Right – with a hint. This word comes back soon." : "Right!"; }
+  else if(toEN){
+    const syn = synonymHit(v, val);
+    if(syn){ ok = true; A.res = A.hint?"hintok":"ok"; A.msg = "Right! “"+esc(syn.en.trim())+"” is also correct. This card means “"+esc(v.en.trim())+"”."; }
+    else if(A.tries===1 && nearMiss(val, ENans(v))){ A.res="almost"; A.msg="Almost! Check your spelling and try again."; viewType(); return; }
+    else { A.res="ko"; A.msg="Not yet. Look at the answer."; }
+  } else {
+    if(nearMiss(val, DEans(v), {de:true})){ ok=true; A.res=A.hint?"hintok":"ok"; A.msg="Right! Check the German spelling."; }
+    else { A.res="ko"; A.msg="Not yet. Look at the answer."; }
+  }
+  grade(Q, A.res==="ok" ? "ok" : A.res==="hintok" ? "hint" : "ko");
+  viewType();
+}
+
+/* ================= 3 WORDS IN CONTEXT ================= */
+function pickGapSet(cands, n, probe){
+  for(let t=0; t<(probe?40:120); t++){
+    const pool = shuffle(cands), out = [], cnt = {};
+    for(const v of pool){
+      if(out.length>=n+1) break;
+      if(out.some(x => conflict(x,v) || boxForm(x)===boxForm(v))) continue;
+      const pk = (v.pos==="adj"||v.pos==="adv") ? "aa" : v.pos;
+      const lim = pk==="aa" ? 1 : 2;
+      if((cnt[pk]||0) >= lim) continue;
+      cnt[pk]=(cnt[pk]||0)+1; out.push(v);
+    }
+    if(out.length===n+1) return {items: out.slice(0,n), extra: out[n]};
+  }
+  return null;
+}
+function gapSentence(v, inputHtml){
+  const m = v.ex.match(gapRe(v));
+  return esc(v.ex.slice(0, m.index + m[1].length)) + inputHtml + esc(v.ex.slice(m.index + m[0].length));
+}
+function startCtx(){ A = {mode:A.mode||"box"}; newCtx(); }
+function newCtx(){
+  const s = pickGapSet(setWords().filter(hasGap), 5);
+  A.items = shuffle(s.items).map(v => ({v, val:"", st:null, tries:0, note:""})); A.extra = s.extra; A.checks = 0; A.over = false; viewCtx();
+}
+function viewCtx(){
+  let h = head("Words in context", A.over?1:0, 1);
+  h += '<div class="opts"><label>Help</label>'+seg("mode",A.mode,[["box","Word box"],["first","First letter only"]])+'</div>';
+  h += '<p style="margin:0 0 8px">Fill in the right word in the right form. '+(A.mode==="box"?'There is one word too many in the box.':'The first letter is given.')+'</p>';
+  if(A.mode==="box"){ const box = A.items.map(it=>boxForm(it.v)).concat([boxForm(A.extra)]).sort((a,b)=>a.localeCompare(b)); h += '<div class="box">'+box.map(b=>'<span>'+esc(b)+'</span>').join("")+'</div>'; }
+  A.items.forEach((it,i) => {
+    const fix = it.st==="ok" || A.over;
+    const cls = it.st==="ok"?" ok":it.st==="ko"?" ko":it.st==="mid"?" mid":"";
+    const ph = A.mode==="first" ? ' placeholder="'+esc(it.v.bl[0])+' …"' : "";
+    const inp = '<input class="g gi'+cls+'" type="text" data-i="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(it.val)+'"'+ph+(fix?' disabled':'')+' aria-label="gap '+(i+1)+'">';
+    h += '<div class="item'+cls+'"><span class="n">'+(i+1)+'</span> '+gapSentence(it.v, inp)+
+      (it.note?'<span class="note '+(it.st==="ok"?"g":it.st==="mid"?"y":"r")+'">'+it.note+'</span>':'')+'</div>';
+  });
+  if(!A.over) h += '<div class="row"><button class="btn big" data-act="ccheck">Check ↵</button></div>';
+  else {
+    const r = A.items.filter(it=>it.st==="ok").length;
+    h += '<div class="fb '+(r===5?"g":r>=3?"y":"r")+'">'+r+' of 5 right.</div>';
+    h += '<div class="row" style="margin-top:10px"><button class="btn big" data-act="cnew">New sentences →</button></div>';
+  }
+  draw(h);
+}
+function ctxCheck(){
+  document.querySelectorAll("input.gi").forEach(el => { A.items[+el.dataset.i].val = el.value; });
+  A.checks++;
+  A.items.forEach(it => {
+    if(it.st==="ok") return;
+    const v = it.v, val = it.val;
+    if(accepts(val, [v.bl])){ it.st="ok"; it.note = it.tries? "Right!" : ""; markRight(v); return; }
+    it.tries++;
+    if(A.checks===1 && val.trim() && accepts(val, lemmas(v))){ it.st="mid"; it.note="Right word – check the form."; return; }
+    if(A.checks===1 && val.trim() && nearMiss(val, [v.bl])){ it.st="mid"; it.note="Almost! Check your spelling."; return; }
+    if(A.checks===1){ it.st="ko"; it.note="Not yet – try again."; return; }
+    it.st="ko"; it.note="Answer: <b>"+esc(v.bl)+"</b>"; markWrong(v);
+  });
+  if(A.checks>=2 || A.items.every(it=>it.st==="ok")){
+    A.over = true;
+    A.items.forEach(it => { if(it.st!=="ok"){ it.st="ko"; it.note="Answer: <b>"+esc(it.v.bl)+"</b>"; if(A.checks===1) markWrong(it.v); } });
+  }
+  viewCtx();
+}
+
+/* ================= 3 WORD PARTNERS ================= */
+function startPart(){ const w = setWords(); A = {list: shuffle(PARTNERS.filter(p => inSet(p.w,w))), i:0, right:0, ans:null}; mkPart(); viewPart(); }
+function mkPart(){ const p = A.list[A.i]; if(p){ A.opts = shuffle(p.o); A.ans=null; } }
+function viewPart(){
+  const p = A.list[A.i];
+  if(!p){ draw(head("Word partners",1,1)+'<div class="panel"><div class="score">'+A.right+' / '+A.list.length+'</div><p>Learn words together with their partners – then you can use them.</p><div class="row"><button class="btn big" data-act="restart">↺ Again</button><button class="btn alt big" data-act="home">← All activities</button></div></div>'); return; }
+  let h = head("Word partners", A.i, A.list.length);
+  h += '<div class="card"><div class="q" style="font-size:21px">'+esc(p.s).replace("___",'<span style="border-bottom:3px solid #fff;padding:0 26px"></span>')+'</div><div class="sub">Which word goes in the gap?</div></div><div class="choices">';
+  A.opts.forEach((o,k) => { let c=""; if(A.ans!=null){ if(o===p.a) c=" ok"; else if(k===A.ans) c=" ko"; } h += '<button class="choice'+c+'" data-act="pa" data-k="'+k+'"'+(A.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'; });
+  h += '</div>';
+  if(A.ans!=null){ h += '<div class="fb '+(A.opts[A.ans]===p.a?"g":"r")+'">'+esc(p.s.replace("___", p.a))+'</div>'+solCard(BY_EN[p.w])+'<div class="row" style="margin-top:10px"><button class="btn big" data-act="panext">Next →</button></div>'; }
+  draw(h);
+}
+
+/* ================= 3 WORD WEB ================= */
+function webParts(w){
+  return [
+    {id:"same", t:"Same meaning", d:"Read the explanation and write the word.", items: EXPLAIN.filter(e => inSet(e.w,w))},
+    {id:"expl", t:"Explain it", d:"Choose the best explanation.", items: EXPLAIN.filter(e => inSet(e.w,w))},
+    {id:"opp", t:"Opposites", d:"Write the opposite.", items: OPPOS.filter(e => inSet(e.w,w))},
+    {id:"fam", t:"Word families", d:"Make a new word from the same family.", items: FAMILY.filter(e => inSet(e.w,w))}
+  ];
+}
+function startWeb(){ A = {menu:true}; viewWeb(); }
+function viewWeb(){
+  if(A.menu){
+    let h = head("Word web",0,1)+'<p style="margin:0 0 8px">Explaining words with other words also helps you when you don’t know a word.</p><div class="tiles">';
+    webParts(setWords()).forEach(p => { const ok = p.items.length>=3; h += '<button class="tile" data-act="wpart" data-p="'+p.id+'"'+(ok?'':' disabled')+'><b>'+p.t+'</b><span class="d">'+(ok?p.d+' ('+p.items.length+')':'not enough words in this set')+'</span></button>'; });
+    draw(h+'</div>'); return;
+  }
+  const it = A.list[A.i];
+  if(!it){ draw(head(A.title,1,1)+'<div class="panel"><div class="score">'+A.right+' / '+A.list.length+'</div><div class="row"><button class="btn big" data-act="wagain">↺ Again</button><button class="btn alt big" data-act="wmenu">← Word web</button></div></div>'); return; }
+  const v = BY_EN[it.w];
+  let h = head(A.title, A.i, A.list.length), q, sub;
+  if(A.part==="same"){ q = it.x; sub = "Which word from Theme 2 is it?"; }
+  else if(A.part==="expl"){ q = v.en.trim(); sub = "Choose the best explanation."; }
+  else if(A.part==="opp"){ q = v.en.trim(); sub = "Write the opposite."; }
+  else { q = v.en.trim(); sub = "Give "+it.ask+"."; }
+  h += '<div class="card"><div class="q">'+esc(q)+'</div><div class="sub">'+esc(sub)+'</div></div>';
+  if(A.part==="expl"){
+    h += '<div class="choices">';
+    A.opts.forEach((o,k) => { let c=""; if(A.res){ if(o===it.x) c=" ok"; else if(k===A.pick) c=" ko"; } h += '<button class="choice'+c+'" data-act="wx" data-k="'+k+'"'+(A.res?' disabled':'')+'>'+esc(o)+'</button>'; });
+    h += '</div>';
+  } else {
+    const cls = A.res==="ok"?" ok":A.res==="ko"?" ko":A.res==="almost"?" mid":"";
+    h += '<div class="panel"><input class="g'+cls+'" id="wi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(A.val)+'"'+(A.res&&A.res!=="almost"?' disabled':'')+' aria-label="your answer">';
+    if(A.res==="almost") h += '<div class="fb y">Almost! Check your spelling and try again.</div>';
+    if(!A.res || A.res==="almost") h += '<div class="row" style="margin-top:10px"><button class="btn big" data-act="wcheck">Check ↵</button></div>';
+    h += '</div>';
+  }
+  if(A.res && A.res!=="almost"){
+    const sol = A.part==="same"||A.part==="expl" ? "" : '<b>'+esc(webAns(it)[0])+'</b>';
+    h += '<div class="fb '+(A.res==="ok"?"g":"r")+'">'+(A.res==="ok"?"Right! ":"Not yet. ")+(sol?'Answer: '+sol:'')+'</div>';
+    if(A.part==="opp") h += '<div class="rule">💡 <b>un-, in-, im-, ir-, dis-</b> often make opposites: regular → <b>ir</b>regular, honest → <b>dis</b>honest, successful → <b>un</b>successful. Before p and m we often use <b>im-</b>. Careful: not every word works like this.</div>';
+    h += solCard(v)+'<div class="row" style="margin-top:10px"><button class="btn big" data-act="wnext">Next →</button></div>';
+  }
+  draw(h);
+}
+function webAns(it){ return A.part==="same" ? ENans(BY_EN[it.w]) : it.a; }
+function webStart(part){
+  const P = webParts(setWords()).find(p => p.id===part);
+  A = {menu:false, part, title:P.t, list:shuffle(P.items), i:0, right:0};
+  webItem(); viewWeb();
+}
+function webItem(){
+  A.res=null; A.val=""; A.tries=0; A.pick=null;
+  const it = A.list[A.i];
+  if(it && A.part==="expl"){ A.opts = shuffle([it.x].concat(shuffle(EXPLAIN.filter(e=>e!==it).map(e=>e.x)).slice(0,3))); }
+}
+function webCheck(){
+  const it = A.list[A.i], v = BY_EN[it.w]; const val = ($("#wi")||{}).value||""; A.val=val; if(!val.trim()) return;
+  A.tries++;
+  const ans = webAns(it);
+  if(accepts(val, ans)){ A.res="ok"; A.right++; markRight(v); }
+  else if(A.tries===1 && nearMiss(val, ans)){ A.res="almost"; }
+  else { A.res="ko"; markWrong(v); }
+  viewWeb();
+}
+
+/* ================= 4 PRACTICE TEST ================= */
+function startTest(){
+  const nd = setWords().filter(v=>!v.desc);
+  const gs = pickGapSet(nd.filter(hasGap), 5);
+  const used = gs.items.concat([gs.extra]);
+  const rest = shuffle(nd.filter(v => used.indexOf(v)<0));
+  const pool = rest.length>=10 ? rest : shuffle(nd);
+  A = {
+    a: pool.slice(0,5).map(v => ({v, val:""})),
+    b: pool.slice(5,10).map(v => ({v, val:""})),
+    c: shuffle(gs.items).map(v => ({v, val:""})), extra: gs.extra, done:false
+  };
+  viewTest();
+}
+function tItem(it, i, part){
+  const r = it.r;
+  const cls = r? (r.p===1?" ok":r.p===0?" ko":" mid") : "";
+  const ic = r? (r.p===1?" ok":r.p===0?" ko":" mid") : "";
+  const inp = '<input class="g gi'+ic+'" type="text" data-part="'+part+'" data-i="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(it.val)+'"'+(A.done?' disabled':'')+'>';
+  let body;
+  if(part==="a") body = '<span class="de">'+esc(it.v.en.trim())+'</span> → '+inp;
+  else if(part==="b") body = '<span class="de">'+esc(it.v.de)+'</span> → '+inp;
+  else body = gapSentence(it.v, inp);
+  const note = r ? '<span class="note '+(r.p===1?"g":r.p===0?"r":"y")+'">'+r.note+'</span>' : "";
+  return '<div class="item'+cls+'"><span class="n">'+(i+1)+'</span> '+body+note+'</div>';
+}
+function viewTest(){
+  let h = head("Practice test", A.done?1:0, 1);
+  h += '<p style="margin:0 0 4px">Like the real test: no hints, one try. 15 points.</p>';
+  h += '<div class="tpart">A · Translate into German (5 P.)</div>' + A.a.map((it,i)=>tItem(it,i,"a")).join("");
+  h += '<div class="tpart">B · Translate into English (5 P.)</div>' + A.b.map((it,i)=>tItem(it,i,"b")).join("");
+  const box = A.c.map(it=>boxForm(it.v)).concat([boxForm(A.extra)]).sort((x,y)=>x.localeCompare(y));
+  h += '<div class="tpart">C · Fill in the words from the box in the right form. One word is too many. (5 P.)</div><div class="box">'+box.map(b=>'<span>'+esc(b)+'</span>').join("")+'</div>' + A.c.map((it,i)=>tItem(it,i,"c")).join("");
+  if(!A.done) h += '<div class="row" style="margin-top:6px"><button class="btn big" data-act="tsubmit">Hand in the test</button></div>';
+  else {
+    const all = A.a.concat(A.b, A.c), pts = all.reduce((s,it)=>s+it.r.p,0);
+    const again = all.filter(it=>it.r.p<1).map(it=>it.v);
+    h += '<div class="panel"><div class="score">'+String(pts).replace(".",",")+' / 15 points</div>'+
+      (again.length? '<p><b>Practise these again</b> (also in “My tricky words”):</p><ul class="list">'+again.map(v=>'<li>'+esc(v.en.trim())+' – '+esc(v.de)+'</li>').join("")+'</ul>' : '<p style="text-align:center">Everything right – you are ready!</p>')+
+      '<div class="row" style="margin-top:10px"><button class="btn big" data-act="restart">↺ New test</button><button class="btn alt big" data-act="home">← All activities</button></div></div>';
+  }
+  draw(h);
+}
+function testSubmit(){
+  document.querySelectorAll("input.gi").forEach(el => { A[el.dataset.part][+el.dataset.i].val = el.value; });
+  A.a.forEach(it => {
+    const ans = DEans(it.v);
+    if(accepts(it.val, ans, {de:true})) it.r = {p:1, note:""};
+    else if(it.val.trim() && nearMiss(it.val, ans, {de:true})) it.r = {p:1, note:"Right – check the German spelling: "+esc(splitMeanings(it.v.de)[1]||it.v.de)};
+    else it.r = {p:0, note:"Answer: "+esc(it.v.de)};
+  });
+  A.b.forEach(it => {
+    const ans = ENans(it.v), syn = !accepts(it.val, ans) && it.val.trim() ? synonymHit(it.v, it.val) : null;
+    if(accepts(it.val, ans) || syn) it.r = {p:1, note: syn ? "“"+esc(syn.en.trim())+"” is also correct." : ""};
+    else if(it.val.trim() && nearMiss(it.val, ans)) it.r = {p:.5, note:"½ P. – one letter wrong: <b>"+esc(it.v.en.trim())+"</b>"};
+    else it.r = {p:0, note:"Answer: <b>"+esc(it.v.en.trim())+"</b>"};
+  });
+  A.c.forEach(it => {
+    const v = it.v;
+    if(accepts(it.val, [v.bl])) it.r = {p:1, note:""};
+    else if(it.val.trim() && accepts(it.val, lemmas(v))) it.r = {p:.5, note:"½ P. – right word, wrong form: <b>"+esc(v.bl)+"</b>"};
+    else if(it.val.trim() && nearMiss(it.val, [v.bl])) it.r = {p:.5, note:"½ P. – one letter wrong: <b>"+esc(v.bl)+"</b>"};
+    else it.r = {p:0, note:"Answer: <b>"+esc(v.bl)+"</b>"};
+  });
+  A.a.concat(A.b, A.c).forEach(it => { if(it.r.p<1) markWrong(it.v); else markRight(it.v); });
+  A.done = true; viewTest(); window.scrollTo(0,0);
+}
+
+/* ================= Steuerung ================= */
+const START = {flash:startFlash, match:startMatch, pic:startPic, type:startType, ctx:startCtx, part:startPart, web:startWeb, test:startTest};
+function open(id){ ACT = id; A = {}; START[id](); window.scrollTo(0,0); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if(!b || b.disabled) return;
+  const act = b.dataset.act;
+  switch(act){
+    case "set": SET = b.dataset.k; home(); break;
+    case "open": open(b.dataset.id); break;
+    case "home": home(); break;
+    case "restart": { const keep = {dir:A.dir, size:A.size, mode:A.mode}; A = keep; START[ACT](); break; }
+    case "speak": speak(b.dataset.t); break;
+    case "opt": {
+      const o = b.dataset.o, val = b.dataset.v;
+      const keep = {dir:A.dir, size:A.size, mode:A.mode}; keep[o] = o==="size" ? +val : val; A = keep; START[ACT](); break;
+    }
+    case "turn": A.turned = true; viewFlash(); break;
+    case "fl": grade(A.Q, b.dataset.r); nextCard(A.Q); A.turned=false; viewFlash(); break;
+    case "ml": matchPick("l", +b.dataset.i); break;
+    case "mr": matchPick("r", +b.dataset.i); break;
+    case "mnext": A.bi++; if(A.boards[A.bi]) initBoard(); viewMatch(); break;
+    case "pc": { const v = A.list[A.i]; A.ans = +b.dataset.k; if(A.opts[A.ans]===v){ A.right++; markRight(v); } else markWrong(v); viewPic(); break; }
+    case "pnext": A.i++; makePic(); viewPic(); break;
+    case "tcheck": typeCheck(); break;
+    case "treset": { const c = CYC[SET]; if(c){ c.order = shuffle(c.order); c.pos = 0; saveCYC(); } const keep = {dir:A.dir, size:A.size}; A = keep; startType(); break; }
+    case "thint": A.val = ($("#ti")||{}).value||""; A.hint++; viewType(); break;
+    case "tnext": nextType(); break;
+    case "tself": { const Q=A.Q, it=Q.items[Q.cur]; /* letzte Falsch-Wertung zurücknehmen */ it.n = 1; it.miss = false; if(TR[it.v.id]){ TR[it.v.id].e = Math.max(0,TR[it.v.id].e-1); saveTR(); } const i = Q.q.indexOf(Q.cur); if(i>=0) Q.q.splice(i,1); reinsert(Q, Q.cur, 5); A.res="ok"; A.msg="Counted as right."; viewType(); break; }
+    case "ccheck": ctxCheck(); break;
+    case "cnew": newCtx(); break;
+    case "pa": { const p = A.list[A.i]; A.ans = +b.dataset.k; const v = BY_EN[p.w]; if(A.opts[A.ans]===p.a){ A.right++; markRight(v); } else markWrong(v); viewPart(); break; }
+    case "panext": A.i++; mkPart(); viewPart(); break;
+    case "wpart": webStart(b.dataset.p); break;
+    case "wmenu": A = {menu:true}; viewWeb(); break;
+    case "wagain": webStart(A.part); break;
+    case "wcheck": webCheck(); break;
+    case "wx": { const it = A.list[A.i]; A.pick = +b.dataset.k; const v = BY_EN[it.w]; if(A.opts[A.pick]===it.x){ A.res="ok"; A.right++; markRight(v); } else { A.res="ko"; markWrong(v); } viewWeb(); break; }
+    case "wnext": A.i++; webItem(); viewWeb(); break;
+    case "tsubmit": testSubmit(); break;
+  }
+});
+document.addEventListener("keydown", e => {
+  if(e.key!=="Enter") return;
+  const t = e.target;
+  if(ACT==="type"){ e.preventDefault(); if(!A.res || A.res==="almost") typeCheck(); else nextType(); }
+  else if(ACT==="web" && !A.menu && A.part!=="expl"){ e.preventDefault(); if(!A.res || A.res==="almost") webCheck(); else { A.i++; webItem(); viewWeb(); } }
+  else if(ACT==="ctx" && t && t.classList && t.classList.contains("gi")){ e.preventDefault(); if(!A.over) ctxCheck(); }
+  else if(ACT==="flash" && A.Q && A.Q.cur!==null && !A.turned){ e.preventDefault(); A.turned=true; viewFlash(); }
+});
+
+window.__WL = {VOCAB, A:()=>A, open, setSet:k=>{SET=k; home();}, pickGapSet, TR:()=>TR};
+home();
+})();
+
+</script></body></html>
