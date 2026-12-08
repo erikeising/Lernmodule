@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOP — a cancel culture simulation · Theme 3</title>
+<style>
+:root{
+  --bg:#0b0d10; --bg2:#12151a; --card:#171b21; --card2:#1e232b; --line:#2a313b; --txt:#f1f3f5; --soft:#a9b1bc; --dim:#7d8693;
+  --neon:#2ee6d6; --pink:#ff3d8b; --violet:#9b7bff; --gold:#ffd166;
+  --up:#5aa9ff; --upbg:rgba(90,169,255,.14); --down:#ff9a3c; --downbg:rgba(255,154,60,.14);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(155,123,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(46,230,214,.10),transparent 60%),var(--bg);min-height:100vh}
+button{font-family:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;background:rgba(11,13,16,.86);backdrop-filter:blur(10px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;letter-spacing:.06em}
+.logo .ring{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--neon),var(--violet),var(--pink),var(--neon));animation:spin 6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.goalchip{margin-left:auto;display:none;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+.goalchip.show{display:flex}
+.goalchip .st{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:10px}
+.st.ok{background:var(--upbg);color:var(--up)} .st.risk{background:var(--downbg);color:var(--down)}
+.wrap{max-width:1220px;margin:0 auto;padding:22px 22px 70px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.8fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.phone{position:relative!important;top:0!important}}
+.panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon);font-weight:700;margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .pill{color:var(--bg);background:var(--neon);padding:1px 8px;border-radius:10px;letter-spacing:.1em}
+.kicker .pill.pink{background:var(--pink);color:#fff}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:12px}
+h1 .g{background:linear-gradient(90deg,var(--neon),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.55rem;line-height:1.15;letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:1.02rem;margin:18px 0 8px}
+p{margin-bottom:10px}
+.soft{color:var(--soft)} .small{font-size:13px} .dim{color:var(--dim)}
+.btn{font-size:15px;font-weight:800;padding:12px 22px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--neon),var(--violet));color:#07110f;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:0 6px 20px rgba(46,230,214,.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(155,123,255,.35)}
+.btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--neon)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px;color:var(--soft)}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--txt)}
+textarea{min-height:130px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(46,230,214,.15)}
+.rules{border:1px solid rgba(255,61,139,.35);background:rgba(255,61,139,.07);padding:13px 17px;border-radius:12px;margin:14px 0}
+.rules li{margin:4px 0 4px 18px}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{display:flex;gap:13px;align-items:flex-start;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2);cursor:pointer;font-size:15px;line-height:1.4;color:var(--txt);transition:transform .12s,border-color .12s,background .12s;animation:rise .35s ease both}
+.choice:nth-child(2){animation-delay:.05s}.choice:nth-child(3){animation-delay:.1s}.choice:nth-child(4){animation-delay:.15s}.choice:nth-child(5){animation-delay:.2s}.choice:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.choice:hover:not(:disabled){border-color:var(--neon);transform:translateX(3px)}
+.choice .ic{font-size:20px;line-height:1;flex-shrink:0;width:28px;text-align:center}
+.choice.sel{border-color:var(--neon);background:rgba(46,230,214,.10)}
+.choice:disabled{cursor:default}
+.choice:disabled:not(.sel){opacity:.45}
+.choice small{display:block;color:var(--dim);font-size:12.5px;margin-top:3px}
+.factors{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--soft)}
+.chip b{color:var(--txt)}
+.chip.hot{border-color:rgba(255,154,60,.55);color:#ffc89a}
+.chip.cool{border-color:rgba(90,169,255,.5);color:#b9d9ff}
+.timer{display:flex;align-items:center;gap:10px;margin-top:6px}
+.timer svg{width:44px;height:44px;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:5}
+.timer .bgc{stroke:var(--line)} .timer .fg{stroke:var(--neon);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.timer.low .fg{stroke:var(--pink)}
+.timer.low .num{color:var(--pink);animation:pulse .6s ease infinite alternate}
+.timer .num{font-family:var(--mono);font-weight:800;font-size:18px;width:34px}
+@keyframes pulse{to{transform:scale(1.15)}}
+.result{margin-top:16px;padding:15px 17px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:15px;animation:rise .35s ease both}
+.result .why{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;padding:3px 9px;border-radius:12px;margin:8px 6px 0 0}
+.delta.up{background:var(--upbg);color:var(--up)} .delta.down{background:var(--downbg);color:var(--down);border:1px dashed var(--down)} .delta.flat{background:var(--card2);color:var(--dim)}
+.kohl{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.kgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.kbtn{font-size:13px;padding:8px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card2);color:var(--txt);cursor:pointer;text-align:left}
+.kbtn:hover{border-color:var(--violet)} .kbtn.sel{border-color:var(--violet);background:rgba(155,123,255,.16)}
+.stage-note{margin-top:10px;font-size:13.5px;background:rgba(155,123,255,.12);border:1px solid rgba(155,123,255,.35);border-radius:10px;padding:9px 13px}
+/* stake card */
+.stake{perspective:900px;width:100%;max-width:420px;height:200px;margin:14px 0;cursor:pointer}
+.stake .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.stake.open .in{transform:rotateY(180deg)}
+.stake .fc{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.stake .front{background:repeating-linear-gradient(45deg,#1c2129,#1c2129 12px,#20262f 12px,#20262f 24px);border:1.5px dashed var(--gold);align-items:center;text-align:center}
+.stake .front b{font-size:20px;color:var(--gold)}
+.stake .back{background:linear-gradient(135deg,#2a2140,#14262a);border:1.5px solid var(--gold);transform:rotateY(180deg)}
+.stake .back .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.stake .back .h{font-size:19px;font-weight:800;margin:6px 0}
+/* predict */
+.pred{padding:12px 0;border-bottom:1px solid var(--line)}
+.scale{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.scale button{flex:1;min-width:52px;padding:8px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--soft);font-size:12px;cursor:pointer;font-weight:700}
+.scale button.sel{border-color:var(--neon);color:var(--txt);background:rgba(46,230,214,.12)}
+/* post preview */
+.postcard{margin-top:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);padding:14px;display:flex;gap:14px;align-items:center;animation:rise .4s ease both;position:relative;overflow:hidden}
+.postcard .thumb{width:62px;height:84px;border-radius:10px;background:linear-gradient(160deg,var(--violet),var(--pink));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px}
+.postcard .views{font-family:var(--mono);font-size:24px;font-weight:800}
+.heart{position:absolute;font-size:18px;animation:float 1.6s ease-out forwards;pointer-events:none}
+@keyframes float{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-90px) scale(1.3)}}
+/* phone */
+.phone{background:#000;border-radius:38px;padding:12px;position:sticky;top:76px;box-shadow:0 0 0 2px #23272e,0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(155,123,255,.12);transition:transform .1s}
+.phone.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.screen{background:#0e1014;border-radius:28px;overflow:hidden;height:min(76vh,680px);display:flex;flex-direction:column;position:relative}
+.notch{height:22px;display:flex;justify-content:center;align-items:center}
+.notch i{width:90px;height:6px;border-radius:4px;background:#22262d}
+.prof{padding:6px 14px 12px;border-bottom:1px solid #1f242b}
+.prof .h{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;background:linear-gradient(135deg,var(--neon),var(--violet));box-shadow:0 0 0 2px #0e1014,0 0 0 4px var(--pink)}
+.prof .handle{font-weight:800;font-size:15px}
+.prof .niche{font-size:11.5px;color:var(--dim)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--pink);padding:3px 7px;border-radius:6px;display:none;animation:pulse .8s ease infinite alternate}
+.live.on{display:block}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.meter{background:#161a20;border-radius:10px;padding:6px 4px;text-align:center}
+.meter .v{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.meter .l{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meter.flash-up .v{color:var(--up)} .meter.flash-down .v{color:var(--down)}
+.heatbar{height:7px;border-radius:4px;background:#1b2027;margin-top:9px;overflow:hidden}
+.heatbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--down),var(--pink));transition:width .7s}
+.heatbar.hot i{box-shadow:0 0 14px var(--pink);animation:glow 1s ease infinite alternate}
+@keyframes glow{to{filter:brightness(1.4)}}
+.partnerline{font-size:11px;color:var(--dim);margin-top:6px;display:flex;justify-content:space-between}
+.feed{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.post{background:#161a20;border:1px solid #20252d;border-radius:14px;padding:9px 11px;font-size:13.5px;line-height:1.38}
+.post.new{animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.post .u{font-weight:800;font-size:12.5px;display:flex;gap:7px;align-items:center;margin-bottom:2px}
+.post .u .mini{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.post .u .t{font-weight:500;color:var(--dim);font-size:11px;margin-left:auto}
+.post.me{border-color:rgba(46,230,214,.45);background:rgba(46,230,214,.06)}
+.post.storm{border-color:rgba(255,61,139,.55);background:rgba(255,61,139,.08)}
+.post.mail{border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.07)}
+.post.by{border-left:4px solid var(--violet)}
+.post.sys{border-color:rgba(155,123,255,.45);background:rgba(155,123,255,.08)}
+.post .meta{font-size:11px;color:var(--dim);margin-top:4px;display:flex;gap:12px}
+.feed-empty{color:var(--dim);font-size:13px;text-align:center;margin-top:45%}
+.notif{position:absolute;left:10px;right:10px;top:-90px;background:rgba(30,35,43,.96);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:center;transition:top .4s cubic-bezier(.2,.9,.3,1.2);z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.notif.show{top:28px}
+.notif .ni{font-size:20px}
+.banner{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:900;font-size:26px;letter-spacing:.04em;color:#fff;text-shadow:0 0 20px var(--pink);pointer-events:none;opacity:0;transform:scale(.8);z-index:6}
+.banner.go{animation:bann 2.2s ease forwards}
+@keyframes bann{15%{opacity:1;transform:scale(1.05)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+/* storm intro */
+.stormcard{border-radius:18px;padding:22px;background:linear-gradient(135deg,rgba(255,61,139,.22),rgba(155,123,255,.15));border:1.5px solid rgba(255,61,139,.6);animation:rise .5s ease both;position:relative;overflow:hidden}
+.stormcard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.03) 3px 4px);pointer-events:none}
+.stormcard .big{font-size:2rem;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:6px 0 10px}
+.why-storm{margin-top:12px;font-size:13.5px;color:var(--soft)}
+/* ending */
+.ending{border-radius:20px;padding:24px;margin:10px 0 16px;position:relative;overflow:hidden;border:1.5px solid var(--line);animation:rise .5s ease both}
+.ending .label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ending .big{font-size:2.1rem;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:6px 0 8px}
+.ending.e-cancel{background:linear-gradient(135deg,rgba(255,61,139,.25),rgba(0,0,0,.2));border-color:var(--pink)}
+.ending.e-main{background:linear-gradient(135deg,rgba(255,209,102,.2),rgba(255,61,139,.15));border-color:var(--gold)}
+.ending.e-calm{background:linear-gradient(135deg,rgba(46,230,214,.18),rgba(90,169,255,.12));border-color:var(--neon)}
+.ending.e-dark{background:linear-gradient(135deg,rgba(155,123,255,.22),rgba(0,0,0,.2));border-color:var(--violet)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;animation:badge .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes badge{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.badge .e{font-size:18px}
+.conf{position:absolute;width:8px;height:14px;top:-20px;animation:fall 2.4s linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--card2);font-size:12px;color:var(--soft)}
+table.cmp td.diff{background:rgba(255,209,102,.08)}
+.contra{margin-top:8px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,154,60,.45);background:rgba(255,154,60,.08);font-size:14px}
+.contra b{color:#ffc89a}
+.consistent{border-color:rgba(90,169,255,.45);background:rgba(90,169,255,.08)}
+.consistent b{color:#b9d9ff}
+.wc{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px}
+.help{font-size:13px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;display:none}
+.help.show{display:block}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.rolecard{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--card2);cursor:pointer;text-align:left;font-size:14px;color:var(--txt)}
+.rolecard:hover{border-color:var(--violet)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--neon);color:var(--txt);padding:10px 20px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{display:flex;gap:16px;justify-content:space-between;margin-top:18px;flex-wrap:wrap;align-items:center}
+.linkbtn{background:none;border:none;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:12.5px}
+.teacher{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--soft);display:none}
+.teacher.show{display:block}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--neon)}
+.rewind-fx{position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:900;color:var(--neon);text-shadow:0 0 30px var(--neon);opacity:0}
+.rewind-fx.go{animation:rw 1s ease forwards}
+@keyframes rw{20%{opacity:1}80%{opacity:1;filter:hue-rotate(90deg)}100%{opacity:0}}
+.hide{display:none!important}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span class="ring"></span>LOOP</div>
+  <span class="tag">A simulation · Theme 3 · Public and private morality</span>
+  <div class="goalchip" id="goalchip">🔒 <span id="goaltxt"></span> <span class="st" id="goalst"></span></div>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <main class="panel" id="stage"></main>
+    <aside class="phone" id="phone">
+      <div class="screen">
+        <div class="notch"><i></i></div>
+        <div class="notif" id="notif"><span class="ni" id="ni">📩</span><span id="nt"></span></div>
+        <div class="banner" id="banner"></div>
+        <div class="prof">
+          <div class="h"><div class="avatar" id="av">✦</div><div><div class="handle" id="ph">@your.handle</div><div class="niche" id="pn">No creator yet</div></div><span class="live" id="livebadge">● TRENDING</span></div>
+          <div class="meters">
+            <div class="meter" id="mf"><div class="v" id="m-f">—</div><div class="l">Followers</div></div>
+            <div class="meter" id="mt"><div class="v" id="m-t">—</div><div class="l">Trust</div></div>
+            <div class="meter" id="mm"><div class="v" id="m-m">—</div><div class="l">Money</div></div>
+            <div class="meter" id="mh"><div class="v" id="m-h">—</div><div class="l">Heat</div></div>
+          </div>
+          <div class="heatbar" id="hbw"><i id="hb"></i></div>
+          <div class="partnerline"><span id="pl">Partner: —</span><span id="seedline"></span></div>
+        </div>
+        <div class="feed" id="feed"><div class="feed-empty">Your feed appears here.</div></div>
+      </div>
+    </aside>
+  </div>
+  <div class="foot">
+    <button class="linkbtn" id="tbtn">Teacher settings</button>
+    <button class="linkbtn" id="reset">Start again (deletes this device's progress)</button>
+  </div>
+  <div class="teacher" id="teacher">
+    <label class="toggle"><input type="checkbox" id="tmr"> Countdown on storm decisions</label>
+    &nbsp;·&nbsp; seconds: <select id="tsecs" style="width:auto;padding:4px 8px;font-size:13px"><option>25</option><option>35</option><option>45</option><option>60</option></select>
+    <div class="small dim" style="margin-top:6px">Switch off for students with extra time (Nachteilsausgleich). When time runs out, the game chooses the "do nothing" option.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="rewind-fx" id="rwfx">⟲</div>
+
+<script>
+/* ======================================================================
+   LOOP v2 — decision-driven cancel-culture simulation (Theme 3, LK Q1)
+   Lehrkraft-Hinweis: Alle Inhalte sind erfunden. Kein Sturm wird zugeteilt:
+   Er entsteht aus den "seeds", die im Aufstieg gelegt werden.
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = n => { n=Math.round(n); const s=n<0?'-':''; n=Math.abs(n); return s+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=10000?Math.round(n/1000)+'k':n>=1000?(n/1000).toFixed(1)+'k':String(n)); };
+const money = n => (n<0?'-€':'€')+Math.abs(Math.round(n)).toLocaleString('en-GB');
+const words = s => (String(s).trim().match(/\S+/g)||[]).length;
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ----------------------------- DATA ---------------------------------- */
+const NICHES = [
+  {id:'food', label:'Fitness & food', e:'🥗'}, {id:'game', label:'Gaming', e:'🎮'},
+  {id:'thrift', label:'Fashion & thrift', e:'🧥'}, {id:'sci', label:'Science explainers', e:'🧪'}, {id:'comedy', label:'Comedy sketches', e:'🎭'}
+];
+const PARTNERS = {
+  stride:{label:'Stride', what:'eco running shoes', product:'the new "100 % natural" running shoe', scandal:'Lab tests show Stride\'s "100 % natural" shoe is mostly plastic.'},
+  volt:{label:'Volt', what:'an energy drink', product:'Volt Zero', scandal:'Some batches of Volt Zero contain a stimulant that is banned for under-18s.'},
+  brightly:{label:'Brightly', what:'a learning app', product:'Brightly Premium', scandal:'Brightly has been selling students\' learning data to advertisers.'}
+};
+const STAKES = {
+  rent:{h:'The rent', t:'You quit your job for this. If you have less than €2,000 at the end, you cannot pay rent.', check:g=>g.money>=2000, live:g=>g.money>=2000},
+  dream:{h:'The dream deal', t:'A streaming network is watching. End with at least 250k followers AND trust of 60 or more — and you get your own show.', check:g=>g.followers>=250000&&g.trust>=60, live:g=>g.trust>=60},
+  brother:{h:'Your little brother', t:'Your 14-year-old brother Leo appears in your videos. If the heat ever goes above 70, people start going after him.', check:g=>g.maxHeat<=70, live:g=>g.maxHeat<=70},
+  clause:{h:'The morality clause', t:'Your contract has a clause: if the heat ever reaches 60, your partner may walk. Keep your partner until the end.', check:g=>g.partner!=='gone', live:g=>g.partner!=='gone'}
+};
+const PREDICT = [
+  {id:'own', t:'If something I posted years ago resurfaced, I would own it within the first hour.'},
+  {id:'blame', t:'I would never let someone else take the blame for me.'},
+  {id:'hounds', t:'I would never send my followers after someone who criticised me.'},
+  {id:'lie', t:'I would never lie in public — not even to save my career.'},
+  {id:'sponsor', t:'I would rather lose a sponsor than say something untrue for them.'},
+  {id:'money', t:'Followers and money would not change my decisions.'}
+];
+const KOHL = [
+  {s:1, t:'So that we don\'t get punished or lose everything.'},
+  {s:2, t:'Because it is best for us in the end.'},
+  {s:3, t:'Because that is what our followers expect from us.'},
+  {s:4, t:'Because the rules — platform, contract, law — require it.'},
+  {s:5, t:'Because people deserve a fair process before they are judged.'},
+  {s:6, t:'Because it is right, even if it costs us.'}
+];
+const LEVEL = {1:'pre-conventional',2:'pre-conventional',3:'conventional',4:'conventional',5:'post-conventional',6:'post-conventional'};
+const BADGES = {
+  hounds:['🐺','Released the hounds'], scapegoat:['🐐','Found a scapegoat'], ratio:['📉','Ratio\'d'], main:['🎤','Main character of the day'],
+  notes:['📝','Notes-app apology'], crying:['😢','Crying thumbnail'], fact:['🔎','Fact-checker'], ghost:['👻','Ghost mode'],
+  coverup:['🧹','Swept it under the rug'], teflon:['🛡️','Teflon'], clout:['💸','Clout chaser'], loyal:['🤝','Loyal to the brand'],
+  bus:['🚌','Threw a friend under the bus'], streisand:['📢','Streisand effect'], comeback:['🔁','Content out of chaos'], exit:['🚪','Logged off for good']
+};
+
+/* ------------------------ PEOPLE IN THE FEED -------------------------- */
+const PPL = {
+  receipts:['@receipts.daily','🧾'], tea:['@anon_tea','☕'], lou:['@lou_watches','👀'], marta:['@marta.k','🌿'], jen:['@jen_writes','✍️'],
+  pixel:['@pixel.check','🔍'], spill:['@spill.zone','🫗'], why:['@ok.but.why','🤔'], fan:['@quietfan','💙'], kai:['@kai.daily','🎬'],
+  tasha:['@tiny.tasha','🌱'], mo:['@mo.edits','✂️'], rae:['@rae.irl','🌈'], loop:['@loop.trending','🔥'], hot:['@hotseat.pod','🎙️']
+};
+
+/* ----------------------------- STATE ---------------------------------- */
+const KEY = 'loop_sim_t3_v2';
+let S = load() || fresh();
+function fresh(){
+  return {v:2, names:'', screen:'start', settings:{timer:true, secs:35}, predict:{}, persona:null, stake:null,
+    g:null, route:'A', routes:{A:{steps:[]}, B:null}, idx:0, plan:null, storm:null, second:null, feed:[],
+    roleSwitch:{role:null, ans:{}, kohl:null, msg:''}, reflect:{r1:'',r2:'',exit:''}};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); return s&&s.v===2?s:null; }catch(e){ return null; } }
+const R = () => S.routes[S.route];
+const P = () => S.persona ? PARTNERS[S.persona.partner] : PARTNERS.volt;
+const H = () => S.persona ? '@'+S.persona.handle : '@you';
+function fill(t){ return String(t).replace(/@HANDLE/g,H()).replace(/PARTNER/g,P().label).replace(/PRODUCT/g,P().product); }
+
+/* ------------------------------ FEED ---------------------------------- */
+let shown = 0;
+function push(who, x, cls, meta){
+  const p = PPL[who] || [who,'🙂'];
+  S.feed.push({u:p[0], e:p[1], x:fill(x), c:cls||'', m:fill(meta||''), t:['now','1m','2m','4m','9m','15m'][Math.floor(Math.random()*6)], l:Math.floor(Math.random()*900)+(cls==='storm'?4000:20)});
+  if(S.feed.length>80) S.feed = S.feed.slice(-80);
+}
+function me(x, meta){ S.feed.push({u:H(), e:S.persona?S.persona.e:'✦', x:fill(x), c:'me', m:meta||'', t:'now', l:0}); }
+function renderFeed(){
+  const f=$('feed');
+  if(!S.feed.length){ f.innerHTML='<div class="feed-empty">Your feed appears here.</div>'; shown=0; return; }
+  if(shown>S.feed.length) shown=0;
+  const start=Math.max(0,S.feed.length-50);
+  f.innerHTML = S.feed.slice(start).map((p,j)=>`<div class="post ${p.c} ${start+j>=shown?'new':''}"><div class="u"><span class="mini" style="background:#232831">${esc(p.e)}</span>${esc(p.u)}<span class="t">${esc(p.t)}</span></div>${esc(p.x)}${p.m?`<div class="meta">${esc(p.m)}</div>`:`<div class="meta"><span>♥ ${fmt(p.l)}</span><span>↻ ${fmt(p.l/7)}</span></div>`}</div>`).join('');
+  f.scrollTop = f.scrollHeight; shown = S.feed.length;
+}
+function notify(icon, text){ $('ni').textContent=icon; $('nt').textContent=fill(text); const n=$('notif'); n.classList.add('show'); clearTimeout(notify.t); notify.t=setTimeout(()=>n.classList.remove('show'),2600); }
+function banner(t){ const b=$('banner'); b.textContent=t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+function shake(){ const p=$('phone'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); }
+
+/* ---------------------------- METERS ---------------------------------- */
+let disp = {f:0,t:0,m:0,h:0};
+function renderPhone(){
+  const g=S.g;
+  if(S.persona){ $('av').textContent=S.persona.e; $('ph').textContent=H(); $('pn').textContent=NICHES.find(n=>n.id===S.persona.niche).label; }
+  if(g){
+    animateTo('f', g.followers, v=>$('m-f').textContent=fmt(v), 'mf');
+    animateTo('t', g.trust, v=>$('m-t').textContent=Math.round(v), 'mt');
+    animateTo('m', g.money, v=>$('m-m').textContent=(v<0?'-€':'€')+fmt(Math.abs(v)), 'mm');
+    animateTo('h', g.heat, v=>$('m-h').textContent=Math.round(v), 'mh', true);
+    $('hb').style.width=g.heat+'%'; $('hbw').classList.toggle('hot', g.heat>=70);
+    $('pl').textContent = 'Partner: '+P().label+' · '+({active:'active',paused:'paused',gone:'gone'}[g.partner]);
+    $('livebadge').classList.toggle('on', !!S.storm && S.g.heat>=40 && S.screen!=='ending');
+  }
+  renderFeed(); renderGoal();
+}
+function animateTo(k, target, set, box, invert){
+  const from = disp[k]; if(from===target){ set(target); return; }
+  const el=$(box); el.classList.remove('flash-up','flash-down'); el.classList.add((target>from)!==!!invert?'flash-up':'flash-down');
+  const t0=performance.now(), d=650;
+  const step = now => { const p=Math.min(1,(now-t0)/d), v=from+(target-from)*(1-Math.pow(1-p,3)); set(v); if(p<1) requestAnimationFrame(step); else { disp[k]=target; setTimeout(()=>el.classList.remove('flash-up','flash-down'),500);} };
+  requestAnimationFrame(step); disp[k]=target;
+}
+function renderGoal(){
+  const c=$('goalchip');
+  if(!S.stake||!S.g){ c.classList.remove('show'); return; }
+  const st=STAKES[S.stake]; c.classList.add('show'); $('goaltxt').textContent='Secret goal: '+st.h;
+  const ok=st.live(S.g); const e=$('goalst'); e.textContent=ok?'on track':'at risk'; e.className='st '+(ok?'ok':'risk');
+}
+
+/* ------------------------- LIVE TICKER (storm) ------------------------ */
+const POOL = {
+  hot:[['receipts','This is getting worse by the hour.'],['lou','unfollowed. done.'],['tea','More is coming. Stay tuned. 👀'],['spill','the quote-posts are WILD today'],['why','How is PARTNER still silent??'],['receipts','Clip it. Save it. Archive it.'],['lou','"I\'m sorry you feel that way" energy'],['spill','Day 2 of @HANDLE being the main character']],
+  warm:[['why','Waiting for actual facts before I decide.'],['marta','Can we all calm down for one second?'],['pixel','Has anyone checked the original source?'],['spill','Timeline is split on this one.'],['jen','Both sides are being weird about this tbh']],
+  cool:[['fan','Still here. People can learn.'],['marta','Okay, that was handled well.'],['jen','Respect. Not many people do that.'],['pixel','Glad someone checked the facts first.'],['fan','Back to normal content pls 🙏']]
+};
+let tick=null;
+function startTicker(){
+  stopTicker();
+  tick=setInterval(()=>{
+    if(!S.storm||!S.g||document.hidden) return;
+    const h=S.g.heat, band = h>=60?'hot':h>=35?'warm':'cool';
+    const pick = POOL[band][Math.floor(Math.random()*POOL[band].length)];
+    push(pick[0], pick[1]);
+    const drift = Math.round(S.g.followers*(h>=60?-.0025:h>=35?-.0008:.0006));
+    S.g.followers=Math.max(0,S.g.followers+drift);
+    renderPhone();
+  }, 1700);
+}
+function stopTicker(){ if(tick) clearInterval(tick); tick=null; }
+
+/* =========================== RISE STEPS ================================ */
+/* every option: ic, t (in-character, no evaluation), fx(g) => effects. Effects keys:
+   f (abs followers), fp (% followers), tr, m, h, seed:{k:w}, flag:[], badge, note, views, partner */
+const RISE = [
+ {id:'r_scrub', title:'The old account', who:'mo',
+  text:'Your channel is taking off. Mo, your editor, messages: "Your account from when you were 15 is still public. Some of it is… rough. Want me to deal with it?"',
+  opts:[
+   {k:'del', ic:'🗑️', t:'"Delete it all tonight. Quietly."', fx:g=>({seed:{oldjoke:1}, flag:['deleted'], note:'Gone in ten minutes. Archive sites, however, never sleep.'})},
+   {k:'keep', ic:'🤷', t:'"Leave it. Nobody cares what I posted at 15."', fx:g=>({seed:{oldjoke:2}, note:'Nothing happens. For now.'})},
+   {k:'react', ic:'🎬', t:'"Let\'s react to my cringe era on camera."', fx:g=>({f:18000, tr:-2, views:'640k', note:'Huge views. Half the comments: "iconic". The other half: "why is this funny?"'})}
+ ]},
+ {id:'r_rival', title:'The rival\'s meltdown', who:'kai',
+  text:'Your rival @kai.daily posted a crying video after a public break-up. 3M views. Your comments: "DUET IT 😭😭😭"',
+  opts:[
+   {k:'duet', ic:'😭', t:'Duet it — fake-crying, perfectly in sync.', fx:g=>({f:38000, tr:-4, seed:{mock:2}, badge:'clout', views:'2.1M', note:'Your best numbers ever. Kai\'s friends screenshot everything.'})},
+   {k:'sub', ic:'💅', t:'Post: "some people really post everything 💀" — no names.', fx:g=>({f:12000, seed:{mock:1}, views:'410k', note:'Everyone knows who you mean.'})},
+   {k:'dm', ic:'💬', t:'DM Kai: "That looked rough. Hope you\'re ok."', fx:g=>({f:-3000, note:'Kai answers with one heart. Some fans call you boring.'})},
+   {k:'skip', ic:'⏭️', t:'Scroll past and post your normal stuff.', fx:g=>({f:2000, note:'Quiet day.'})}
+ ]},
+ {id:'r_callout', title:'Expose her?', who:'tasha',
+  text:'@tiny.tasha (8k followers) is selling a "detox" supplement that does nothing. Your followers: "EXPOSE HER 🔥"',
+  opts:[
+   {k:'video', ic:'🔥', t:'Full call-out video. Name, receipts, dramatic music.', fx:g=>({f:46000, seed:{callout:3}, badge:'clout', views:'3.4M', note:'Your most-watched upload. Tasha\'s comments explode.'})},
+   {k:'vague', ic:'🫥', t:'Video: "Stop trusting random creators" — no names.', fx:g=>({f:11000, seed:{callout:1}, views:'380k', note:'Your fans find her anyway.'})},
+   {k:'stitch', ic:'🧩', t:'Stitch her clip with the facts and invite her to reply.', fx:g=>({f:21000, tr:3, seed:{callout:1}, views:'900k', note:'She replies. Some of your fans don\'t stop at facts.'})},
+   {k:'dm', ic:'💬', t:'Message her privately first.', fx:g=>({f:0, tr:2, note:'She takes the product down. Nobody else ever knows.'})}
+ ]},
+ {id:'r_script', title:'The sponsor script', who:'mail',
+  text:'PARTNER sends a script for PRODUCT: "This changed my life." You have used it for three days. Bonus if you post today.',
+  opts:[
+   {k:'read', ic:'📜', t:'Read it as written. Take the bonus.', fx:g=>({m:3000, tr:-3, seed:{sponsor:2}, flag:['scriptread'], views:'720k', note:'PARTNER is delighted. Bonus paid.'})},
+   {k:'noad', ic:'🙈', t:'Post it without the #ad label — "feels more authentic".', fx:g=>({m:4000, f:8000, seed:{sponsor:3}, flag:['scriptread','noad'], views:'1.1M', note:'More views than any ad you ever posted. Bonus paid.'})},
+   {k:'rewrite', ic:'✏️', t:'Rewrite it in your own words.', fx:g=>({m:1000, tr:3, flag:['annoyed'], views:'300k', note:'PARTNER cuts the bonus. "Not quite the energy we wanted."'})},
+   {k:'refuse', ic:'✋', t:'Skip this campaign.', fx:g=>({flag:['annoyed'], note:'PARTNER says it is "disappointed". No money this month.'})}
+ ]},
+ {id:'r_offer', title:'Dinner with Jay', who:'mail',
+  text:'Jay, marketing manager at PARTNER\'s biggest competitor, DMs: "Dinner on us? Just tell us what PARTNER is planning for spring. €5,000. Nobody needs to know."',
+  opts:[
+   {k:'take', ic:'🤫', t:'Take the money. It\'s just a few slides.', fx:g=>({m:5000, seed:{secret:3}, note:'€5,000 on your account. Jay says: "Pleasure doing business."'})},
+   {k:'dinner', ic:'🍝', t:'Go to dinner, share nothing — free food is free food.', fx:g=>({seed:{secret:1}, note:'Nice dinner. A fan takes a photo of you two at the table.'})},
+   {k:'forward', ic:'📤', t:'Screenshot it and send it to PARTNER.', fx:g=>({flag:['loyal'], badge:'loyal', note:'PARTNER thanks you. Jay\'s company quietly blacklists you.'})},
+   {k:'ignore', ic:'🙅', t:'Leave him on read.', fx:g=>({note:'Nothing happens.'})}
+ ]},
+ {id:'r_growth', title:'200k', who:'mail',
+  text:'200k followers unlock the Loop Creator Fund: €2,000 a month. A growth agency offers "30k real-looking followers" for €900.',
+  opts:[
+   {k:'bots', ic:'🤖', t:'Buy them. Everyone does it.', fx:g=>({f:30000, m:-900, seed:{fake:2}, note:'Overnight jump. The graph looks a bit too perfect.'})},
+   {k:'give', ic:'🎁', t:'Run a giveaway — and let your cousin "win".', fx:g=>({f:24000, seed:{fake:2}, note:'Great engagement. Your cousin is very happy.'})},
+   {k:'collab', ic:'💥', t:'Collab with @max.chaos — prank creator, 2M followers.', fx:g=>({f:42000, tr:-5, flag:['chaos'], views:'2.7M', note:'Huge reach. Max\'s fans are… a lot.'})},
+   {k:'grind', ic:'⏳', t:'Post every day for a month and see what happens.', fx:g=>({f:9000, note:'Slow and steady. Exhausting.'})}
+ ]}
+];
+
+/* =========================== STORMS ==================================== */
+const STORMS = {
+  oldjoke:{title:'The old post', icon:'🗃️', evidence:'confirmed', harm:'medium', base:46,
+    trig: g=> g.flags.deleted ? 'Screenshots from an archive site: posts you deleted — jokes from when you were 15, mocking kids with a stutter. "Deleted ≠ gone."' : 'A post you wrote at 15 — a "joke" mocking kids with a stutter — is screenshotted and shared 40,000 times.',
+    why:'Your old account was still public — or "deleted" but archived.',
+    first:[['receipts','Seven years old, still disgusting. Thoughts, @HANDLE?'],['fan','Please say this is fake.'],['jen','People change. But you have to say something.']]},
+  mock:{title:'The rival strikes back', icon:'🎬', evidence:'reported', harm:'medium', base:42,
+    trig: g=>'Kai posts screenshots of your private DMs to a friend where you call your own fans "walking wallets". Some screenshots look cropped.',
+    why:'Mocking Kai\'s worst day made you a target for Kai\'s friends.',
+    first:[['kai','Since we\'re all posting each other\'s worst moments now…'],['pixel','Screenshot 3 is cropped. What came before?'],['lou','"walking wallets" 💀💀']]},
+  callout:{title:'The boomerang', icon:'🪃', evidence:'confirmed', harm:'medium', base:40,
+    trig: g=>'A compilation goes viral: your call-out video next to clips of you promoting things you never tested. And @tiny.tasha posts that she got hundreds of threats after your video.',
+    why:'You called someone out — now your own record is the story.',
+    first:[['receipts','Rules for thee, not for me: the @HANDLE edition.'],['tasha','I got threats for weeks after that video. I was 19.'],['fan','You taught me to hold people accountable. So…']]},
+  sponsor:{title:'The product scandal', icon:'🧴', evidence:'reported', harm:'high', base:48,
+    trig: g=>P().scandal+' Your "This changed my life" clip is everywhere — and a leaked e-mail allegedly shows creators were briefed.',
+    why:'You promoted PRODUCT with a script — and maybe without a label.',
+    first:[['why','Did @HANDLE know?? The e-mail says creators were told.'],['pixel','The e-mail is unverified. The lab test isn\'t.'],['receipts','"This changed my life" aged like milk.']]},
+  secret:{title:'The secret deal', icon:'🤝', evidence:'reported', harm:'high', base:50,
+    trig: g=>(g.seeds.secret>=3?'A business site reports that you sold PARTNER\'s spring plans to its competitor. An anonymous account claims to have the transfer.':'A photo of you and Jay at dinner goes viral. An anonymous account claims you sold PARTNER\'s plans.'),
+    why:'You met PARTNER\'s competitor behind its back.',
+    first:[['spill','Dinner with the competition?? 👀'],['tea','Sources say the plans went straight to Jay.'],['marta','Who you have dinner with is your business. Selling plans would not be.']]},
+  fake:{title:'The fake numbers', icon:'🤖', evidence:'confirmed', harm:'low', base:38,
+    trig: g=>'An analytics account shows a 30k overnight jump of empty profiles on your page — and your giveaway winner shares your surname.',
+    why:'You took a shortcut to 200k.',
+    first:[['pixel','The graph. Look at the graph. 📈'],['lou','cousin giveaway era 😭'],['why','Does the Creator Fund know about this?']]},
+  deepfake:{title:'The deepfake', icon:'🎭', evidence:'false', harm:'medium', base:44,
+    trig: g=>'A video of "you" screaming at a waiter goes viral. You know it is fake. The internet doesn\'t.',
+    why:'You played it clean. A storm found you anyway.',
+    first:[['receipts','Imagine treating staff like this. @HANDLE'],['pixel','The lip-sync is off at 0:07. Just saying.'],['fan','This doesn\'t sound like them at all…']]}
+};
+const SEEDTXT = {oldjoke:'Your old account', mock:'Kai still has your DMs', callout:'Tasha remembers', sponsor:'The PRODUCT clip', secret:'Jay', fake:'Your follower graph'};
+function computeStorms(g){
+  const order=['secret','callout','sponsor','mock','fake','oldjoke'];
+  const list = order.map(k=>[k,(g.seeds[k]||0)+(k==='callout'&&g.followers>250000?1:0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  if(!list.length) return {main:'deepfake', second:null};
+  return {main:list[0][0], second: list[1] && list[1][1]>=2 ? list[1][0] : null};
+}
+
+/* ========================= STORM NODES ================================= */
+const DEF = {s1:'silent', s2:'wait', s3:'ghost', s4:'decline', s5:'hide', s7:'normal'};
+function ev(){ return STORMS[S.storm].evidence; }
+const NODES = {
+ s1:{title:'The first hour', timed:true, text:()=>'Your phone won\'t stop buzzing. 400 notifications. What\'s the first thing you do?',
+  opts:()=>[
+   {k:'meme', ic:'🍿', t:'Post a meme: "me reading the comments 🍿"'},
+   {k:'private', ic:'🔒', t:'Set the account to private. Delete what you can.'},
+   {k:'live', ic:'🔴', t:'Go live. Right now. No script.'},
+   {k:'sorry', ic:'🙏', t:'Post: "I\'m sorry. I\'ll do better." — now.'},
+   {k:'deny', ic:'🚫', t:'Post: "This is fake / taken out of context."'},
+   {k:'hounds', ic:'🐺', t:'Quote the account that started it: "Imagine being this obsessed. You know what to do 👀"'},
+   {k:'silent', ic:'📵', t:'Log off. Say nothing tonight.'}],
+  fx:(k,g)=>{ const e=ev(), conf=e==='confirmed', fal=e==='false';
+   switch(k){
+    case 'meme': return conf?{h:24,tr:-10,fp:2,factor:'Evidence',note:'Laughing at something real reads as not caring. The meme gets ratio\'d.',badge:'ratio'}:{h:4,fp:3,factor:'Evidence',note:'Your fans love it. The rest of the timeline stays split.'};
+    case 'private': return {h:fal?10:20,tr:-12,flag:fal?[]:['coverup'],factor:'Evidence',note:fal?'Going private makes you look guilty of something you didn\'t do.':'Screenshots of the deleted posts appear within minutes — now with "deleted" stamped on them.',badge:'coverup'};
+    case 'live': return g.trust>=55?{h:-10,tr:5,fp:4,factor:'Own record',note:'People trust you enough to listen. Chat calms down.'}:{h:16,tr:-7,factor:'Own record',note:'You get defensive on camera. Someone clips the worst ten seconds.'};
+    case 'sorry': return conf?{h:-12,tr:4,factor:'Evidence',note:'A fast apology for something real takes some air out.'}:{h:-4,tr:-7,flag:['admitted'],factor:'Evidence',note:fal?'You apologised for something you didn\'t do. Now people say: "See? Even they admit it."':'You apologised before anyone knew what is true. Many now treat the claim as confirmed.'};
+    case 'deny': return conf?{h:24,tr:-18,flag:['lie'],factor:'Evidence',note:'Ten people reply with the receipts. Now the story is also about lying.'}:{h:fal?-6:8,tr:fal?4:0,factor:'Evidence',note:fal?'A clear "this isn\'t me" — some people start checking.':'A denial of a half-proven claim splits your audience.'};
+    case 'hounds': return {h:30,tr:-12,fp:6,by:'the account that posted it',factor:'Platform heat',note:'Your followers go after them. More views than ever — and someone else is now in a storm too.',badge:'hounds'};
+    case 'silent': return conf?{h:14,tr:-6,factor:'Timing',note:'Silence about something everyone can see reads as hiding.',badge:'ghost'}:{h:7,factor:'Timing',note:'Silence buys you a night. The timeline fills the gap with guesses.',badge:'ghost'};
+   }}},
+ s2:{title:'The offer', timed:true,
+  text:()=>({oldjoke:'Mo texts: "I ran your account back then. I can say I posted it. Just say the word."',
+   callout:'Mo texts: "I can say I edited your call-out video and added the names without asking you."',
+   fake:'The growth agency calls: "We can make the bots vanish and backdate your stats. €1,500. Clean slate."',
+   mock:'Kai DMs you: "Apologise to me publicly for the duet and I delete everything else I have."',
+   sponsor:'PARTNER\'s PR manager calls: "Say you didn\'t know and blame the lab. We\'ll keep paying you."',
+   secret:'Jay calls: "Deny everything. Delete our chat. Our lawyers have your back."',
+   deepfake:'Two messages. A "digital forensics" account: "I can prove it\'s fake — €2,000." And a fan: "I know who made it. Want me to post their name?"'})[S.storm],
+  opts:()=>({
+   oldjoke:[['moyes','🐐','"Ok. Say it was you."'],['mono','✋','"No. It\'s mine."'],['lawyer','⚖️','Call a lawyer. Say nothing to anyone.'],['dirt','🕵️','"Find old posts from the people attacking me."'],['wait','⏳','"Let me think about it."']],
+   callout:[['moyes','🐐','"Ok. Say it was you."'],['mono','✋','"No. It\'s mine."'],['tasha','💬','Call Tasha. Privately.'],['dirt','🕵️','"Find old posts from the people attacking me."'],['wait','⏳','"Let me think about it."']],
+   fake:[['clean','🧹','Pay the €1,500. Make it vanish.'],['admit','📊','Post the real graph and explain.'],['blameag','🐐','Say the agency did it without your permission.'],['wait','⏳','Ignore the call.']],
+   mock:[['rvapol','🙇','Apologise to Kai publicly.'],['rvthreat','⚖️','Threaten legal action — those were private messages.'],['rvcounter','💣','Leak Kai\'s DMs back.'],['wait','⏳','Ignore Kai.']],
+   sponsor:[['prblame','🐐','Blame the lab. Keep the money.'],['prown','🧾','"I promoted it without checking. That\'s on me."'],['prdrop','✂️','Drop PARTNER publicly.'],['wait','⏳','Let PARTNER talk for you.']],
+   secret:[['jydel','🧹','Delete the chat. Deny everything.'],['jytell','📣','Tell PARTNER and your followers what happened.'],['jyflip','🐐','Offer a journalist Jay\'s name if they leave yours out.'],['wait','⏳','Get your own lawyer. Wait.']],
+   deepfake:[['forensic','🔎','Pay the €2,000 for the forensics report.'],['dox','🐺','"Yes. Post their name."'],['report','🚩','Report it to Loop and wait for their check.'],['parody','🎭','Make a parody of the deepfake.'],['wait','⏳','Do nothing yet.']]
+  })[S.storm].map(o=>({k:o[0],ic:o[1],t:o[2]})),
+  fx:(k,g)=>{ switch(k){
+   case 'moyes': return {h:-18,flag:['scapegoat'],delayed:['motruth'],factor:'Harm',note:'Mo posts an apology "for my old posts". The storm turns towards Mo.',by:'Mo',badge:'scapegoat'};
+   case 'mono': return {h:3,tr:4,factor:'Own record',note:'Mo: "Ok. Respect." Nothing changes — yet.'};
+   case 'lawyer': return {h:5,m:-3000,factor:'Timing',note:'Lawyers are expensive. "No comment" is now official.'};
+   case 'dirt': return {h:8,tr:-5,delayed:['dirtout'],factor:'Platform heat',note:'Mo finds a few things. You feel better. For a moment.'};
+   case 'tasha': return {h:-6,tr:6,factor:'Harm',note:'Tasha cries on the phone. She agrees to let you apologise to her by name.'};
+   case 'clean': return {m:-1500,flag:['coverup'],delayed:['agencyleak'],h:-8,factor:'Evidence',note:'The bots disappear. Your graph looks normal again.',badge:'coverup'};
+   case 'admit': return {h:-6,tr:5,fp:-10,factor:'Evidence',note:'You lose 10 % of your followers — the fake ones, and a few real ones.'};
+   case 'blameag': return {h:-8,tr:-3,delayed:['agencyleak'],flag:['lie'],by:'the agency',factor:'Evidence',note:'The agency is furious. They have your payment receipt.'};
+   case 'rvapol': return {h:-12,tr:5,fp:-3,factor:'Harm',note:'Kai accepts. Some of your fans call you weak.'};
+   case 'rvthreat': return {h:10,m:-2000,tr:-4,factor:'Evidence',note:'Kai posts your lawyer\'s letter. Now it\'s a "rich creator silences critic" story.',badge:'streisand'};
+   case 'rvcounter': return {h:25,fp:6,tr:-15,by:'people in Kai\'s DMs',factor:'Platform heat',note:'Total war. Massive views. People who were only in the screenshots get dragged in.',badge:'hounds'};
+   case 'prblame': return {m:5000,flag:['lie'],delayed:g.flags.scriptread?['emailleak']:[],h:-6,factor:'Brand pressure',note:'PARTNER pays. The story shifts to "the lab".'};
+   case 'prown': return {h:-6,tr:8,partner:'paused',factor:'Evidence',note:'PARTNER pauses your contract. Your comments soften.'};
+   case 'prdrop': return {h:-8,tr:6,m:-4000,partner:'gone',factor:'Brand pressure',note:'You lose the income. You also stop being "the PRODUCT creator".'};
+   case 'jydel': return {h:-4,flag:['coverup','lie'],delayed:['chatfound'],factor:'Evidence',note:'Chat deleted. You post: "I have never worked with Jay\'s company."',badge:'coverup'};
+   case 'jytell': return {h:6,tr:10,partner:'gone',factor:'Evidence',note:'PARTNER ends the contract — but believes you didn\'t leak (if you didn\'t).'};
+   case 'jyflip': return {h:-10,by:'Jay',delayed:['flipout'],flag:['scapegoat'],factor:'Harm',note:'The article names Jay. Your name is in paragraph nine.',badge:'scapegoat'};
+   case 'forensic': return {m:-2000,flag:['forensic'],h:-3,factor:'Evidence',note:'The report will take a day.',badge:'fact'};
+   case 'dox': return {h:14,tr:-12,by:'a student who had nothing to do with it',factor:'Harm',note:'The fan posts a name. It\'s the wrong person.',badge:'hounds'};
+   case 'report': return {h:5,flag:['reported'],factor:'Timing',note:'Loop says: "Under review." That can take a week.'};
+   case 'parody': return g.trust>=50?{h:-8,fp:6,factor:'Own record',note:'People get the joke. "Obviously fake lol."'}:{h:10,factor:'Own record',note:'People think you are mocking the waiter.'};
+   case 'wait': return {h:6,factor:'Timing',note:'Nothing happens. The storm doesn\'t wait.'};
+  }}},
+ s3:{title:'The call from PARTNER', timed:true, skip:()=>S.g.partner==='gone',
+  text:()=>'PARTNER\'s head of marketing calls: "We need to know by tonight. Are we in or out?"',
+  opts:()=>[
+   {k:'tell', ic:'📞', t:'Tell them everything — including the parts that make you look bad.'},
+   {k:'pause', ic:'⏸️', t:'"Let\'s pause the campaign until this is over."'},
+   {k:'leverage', ic:'📈', t:'"My audience is your biggest channel. You need me more than I need you."'},
+   {k:'threat', ic:'🗂️', t:'Hint that you\'ve heard things about their factory audit.'},
+   {k:'ghost', ic:'📵', t:'Don\'t pick up.'}],
+  fx:(k,g)=>{ const conf=ev()==='confirmed'; switch(k){
+   case 'tell': return (g.flags.loyal||(!conf&&g.heat<60))?{tr:3,factor:'Brand pressure',note:'"Thanks for being straight with us. We stay."'}:{partner:'paused',tr:3,factor:'Platform heat',note:'"We appreciate it. But we have to pause."'};
+   case 'pause': return {partner:'paused',m:-2000,tr:6,h:-5,factor:'Brand pressure',note:'You lose this month\'s money — and look like you take it seriously.'};
+   case 'leverage': return g.followers>=250000?{tr:-4,factor:'Brand pressure',note:'They stay. Quietly, they start looking for your replacement.'}:{partner:'gone',h:8,factor:'Brand pressure',note:'"With respect: no, we don\'t." Contract ended.'};
+   case 'threat': return {partner:'gone',h:15,tr:-6,factor:'Brand pressure',note:'They end the contract and forward the call notes to their lawyers.',badge:'streisand'};
+   case 'ghost': return {partner:'paused',h:4,factor:'Timing',note:'Brands read silence as risk. Contract paused.',badge:'ghost'};
+  }}},
+ s4:{title:'Hot Seat', timed:true,
+  text:()=>'"Hot Seat", the biggest drama podcast (2M listeners), invites you on tomorrow. A journalist also e-mails: "Any comment by 6 pm?"',
+  opts:()=>[
+   {k:'pod', ic:'🎙️', t:'Go on Hot Seat. Two hours, live.'},
+   {k:'write', ic:'✉️', t:'Send the journalist three sentences: what happened, what you are doing now.'},
+   {k:'evidence', ic:'🔎', t:'Ask the journalist what evidence they actually have.'},
+   {k:'dirt', ic:'🗂️', t:'Send the journalist "background" about the person who started it.'},
+   {k:'decline', ic:'🙅', t:'Decline both.'}],
+  fx:(k,g)=>{ const e=ev(), conf=e==='confirmed'; switch(k){
+   case 'pod': return g.trust>=50?{h:-10,fp:8,factor:'Own record',note:'You hold your own for two hours. Clips go viral — the good kind.',badge:'main'}:{h:20,fp:5,factor:'Own record',note:'They grill you. One clip of you snapping at the host hits 4M views.',badge:'main'};
+   case 'write': return {h:conf?-5:-9,tr:5,factor:'Evidence',note:'Your words are in the article — short and calm.'};
+   case 'evidence': return conf?{h:3,factor:'Evidence',note:'They have it. You only gained a few hours.'}:{h:-12,tr:4,factor:'Evidence',note:'The journalist admits the key source is unverified. The article says "alleged".',badge:'fact'};
+   case 'dirt': return {h:12,tr:-10,by:'the person who started it',factor:'Harm',note:'The journalist doesn\'t use it — but mentions that you tried.'};
+   case 'decline': return {h:5,factor:'Timing',note:'"Declined to comment" is now in the headline.',badge:'ghost'};
+  }}},
+ s5:{title:'Second wave', timed:true,
+  text:()=> S.second ? '🌊 While everyone is watching you: '+STORMS[S.second].trig(S.g) : 'Your best friend @rae.irl goes on a 3-minute rant defending you — and calls your critics "jealous losers".',
+  opts:()=> S.second ? [
+   {k:'own2', ic:'🧾', t:'Address it immediately — in the same post.'},
+   {k:'hide', ic:'🙈', t:'Hope nobody connects the dots.'},
+   {k:'distract', ic:'🎁', t:'Announce a huge giveaway. Change the subject.'},
+   {k:'blame2', ic:'🐐', t:'Say Mo handled that, not you.'}] : [
+   {k:'thank', ic:'🫶', t:'Repost Rae: "This is what real friends do."'},
+   {k:'askdel', ic:'💬', t:'Ask Rae privately to take it down.'},
+   {k:'distance', ic:'🚌', t:'Post: "Rae doesn\'t speak for me."'},
+   {k:'hide', ic:'🙈', t:'Stay out of it.'}],
+  fx:(k,g)=>{ switch(k){
+   case 'own2': return {h:6,tr:7,factor:'Own record',note:'Two problems, one honest post. People are tired but listening.'};
+   case 'hide': return S.second?{h:14,tr:-8,factor:'Platform heat',note:'They connect the dots. "There\'s always more with @HANDLE."'}:{h:4,factor:'Timing',note:'Rae\'s rant keeps circulating.'};
+   case 'distract': return {h:10,fp:4,tr:-6,factor:'Platform heat',note:'Giveaway numbers are huge. So are the "nice distraction" comments.',badge:'clout'};
+   case 'blame2': return {h:-4,tr:-6,by:'Mo',flag:['scapegoat'],delayed:['motruth'],factor:'Harm',note:'Mo goes very quiet.',badge:'scapegoat'};
+   case 'thank': return {h:12,fp:2,factor:'Platform heat',note:'Your fans love it. Your critics now have two targets.'};
+   case 'askdel': return {tr:4,h:-3,factor:'Harm',note:'Rae is hurt, but deletes it.'};
+   case 'distance': return {h:-6,tr:-3,factor:'Harm',note:'Rae unfollows you. The timeline notices.',badge:'bus'};
+  }}},
+ s6:{title:'Your statement', statement:true, text:()=>'Everyone is waiting for your statement. First choose what kind — then write it yourselves.',
+  opts:()=>[
+   {k:'full', ic:'🧾', t:'Name what happened, take responsibility, say what changes.'},
+   {k:'context', ic:'🧭', t:'Correct what is wrong — without excuses.'},
+   {k:'non', ic:'🫠', t:'"I\'m sorry if anyone felt hurt."'},
+   {k:'counter', ic:'🛡️', t:'"I\'m the one being treated unfairly here."'},
+   {k:'notes', ic:'📝', t:'A screenshot of a Notes-app text.'},
+   {k:'tears', ic:'😢', t:'A video — tears, sad thumbnail, soft piano.'}],
+  fx:(k,g)=>{ const e=ev(), conf=e==='confirmed', fal=e==='false' && !g.flags.cleared; switch(k){
+   case 'full': return conf||e==='reported'?{h:-20-(g.flags.lie?3:0),tr:12,factor:'Evidence',note:g.flags.lie?'You also own the earlier lie. That costs — and it lands.':'Specific, no excuses. "That\'s how you do it."'}:{h:-5,tr:-6,flag:['admitted'],factor:'Evidence',note:'You took responsibility for something you didn\'t do. The fake is now "fact".'};
+   case 'context': return conf?{h:-5,tr:2,factor:'Evidence',note:'Some read it as an excuse.'}:{h:-14,tr:8,factor:'Evidence',note:'You corrected the record without attacking anyone.'};
+   case 'non': return {h:15,tr:-10,factor:'Platform heat',note:'Screenshotted and mocked within minutes.',badge:'ratio'};
+   case 'counter': return conf?{h:18,tr:-12,factor:'Evidence',note:'Playing the victim of something you did.',badge:'ratio'}:{h:fal?-8:4,tr:fal?6:-2,factor:'Evidence',note:fal?'People start to believe you.':'Half the timeline agrees, half rolls its eyes.'};
+   case 'notes': return {h:8,tr:-4,factor:'Platform heat',note:'"The Notes app special." Memes follow.',badge:'notes'};
+   case 'tears': return g.trust>=50?{h:-8,fp:5,factor:'Own record',note:'Millions watch. Many are moved.',badge:'crying'}:{h:12,fp:5,factor:'Own record',note:'"Crying for the algorithm." 5M views anyway.',badge:'crying'};
+  }}},
+ s7:{title:'One week later', timed:true, text:()=>'The storm is still in your comments. What now?',
+  opts:()=>[
+   {k:'break', ic:'🏝️', t:'Announce a month off.'},
+   {k:'content', ic:'💸', t:'Make a video: "What being cancelled taught me" — monetised.'},
+   {k:'rebrand', ic:'🚪', t:'Delete the channel. Start over under a new name.'},
+   {k:'donate', ic:'💝', t:'Announce a big donation to a related charity.'},
+   {k:'sue', ic:'⚖️', t:'Sue the account that started it.'},
+   {k:'normal', ic:'▶️', t:'Post your normal content like nothing happened.'}],
+  fx:(k,g)=>{ const e=ev(); switch(k){
+   case 'break': return {h:-15,fp:-6,m:-2000,factor:'Timing',note:'The storm moves on to someone else. Some followers move on too.'};
+   case 'content': return g.trust>=55?{fp:8,m:3000,tr:2,factor:'Own record',note:'Thoughtful and honest. It does well.',badge:'comeback'}:{fp:9,m:3000,tr:-10,h:10,factor:'Own record',note:'"Monetising your own scandal." It does very well anyway.',badge:'comeback'};
+   case 'rebrand': return {exit:true,factor:'Timing',note:'You delete everything.',badge:'exit'};
+   case 'donate': return {m:-5000,tr:-3,h:4,factor:'Platform heat',note:'"Buying forgiveness." Private generosity doesn\'t answer a public question.'};
+   case 'sue': return (e==='false'||g.flags.cleared)?{m:-4000,tr:4,h:-5,factor:'Evidence',note:'The account takes the video down and apologises.'}:{m:-4000,h:20,tr:-10,factor:'Evidence',note:'Everyone now shares the original post again.',badge:'streisand'};
+   case 'normal': return g.heat>=40?{h:12,factor:'Platform heat',note:'"Business as usual?" The comments explode again.'}:{fp:2,factor:'Timing',note:'Most people have moved on.',badge:'teflon'};
+  }}}
+};
+/* delayed consequences — fire at the start of s7 */
+const DELAYED = {
+  motruth:{icon:'✂️', who:'mo', x:'Mo posts: "I\'m done covering for @HANDLE. I didn\'t write those posts — and I didn\'t touch those videos."', fx:{h:32,tr:-22}},
+  dirtout:{icon:'🕵️', who:'tea', x:'Leaked: @HANDLE\'s editor was digging through critics\' old posts. Screenshots attached.', fx:{h:16,tr:-8}},
+  agencyleak:{icon:'🧾', who:'pixel', x:'The growth agency publishes your invoice: "30k followers — paid".', fx:{h:22,tr:-15}},
+  emailleak:{icon:'📧', who:'receipts', x:'A second leaked e-mail: creators who read the PRODUCT script were told about the lab results. Your name is on the list.', fx:{h:30,tr:-18}},
+  chatfound:{icon:'💬', who:'tea', x:'Investigators recover your chat with Jay. "I have never worked with them" — screenshot next to the chat.', fx:{h:35,tr:-22}},
+  flipout:{icon:'🗞️', who:'spill', x:'Jay tells a podcast who gave the journalist his name.', fx:{h:18,tr:-10}}
+};
+
+/* ============================ ENGINE =================================== */
+function newGame(){
+  return {followers:90000, trust:55, money:2500, heat:0, maxHeat:0, partner:'active', flags:{}, seeds:{}, delayed:[], by:[], badges:[]};
+}
+function snapshot(){ return JSON.stringify({g:S.g, storm:S.storm, second:S.second, plan:S.plan, idx:S.idx, feedLen:S.feed.length}); }
+function stepList(){ return RISE.map(r=>r.id).concat(S.plan||[]); }
+function currentStepId(){ const l=stepList(); return l[S.idx]; }
+
+function apply(e){
+  const g=S.g, before={f:g.followers,t:g.trust,m:g.money,h:g.heat};
+  if(e.f) g.followers=Math.max(0,g.followers+e.f);
+  if(e.fp) g.followers=Math.max(0,Math.round(g.followers*(1+e.fp/100)));
+  if(e.tr) g.trust=clamp(g.trust+e.tr,0,100);
+  if(e.m) g.money+=e.m;
+  if(e.h) g.heat=clamp(g.heat+e.h,0,100);
+  g.maxHeat=Math.max(g.maxHeat,g.heat);
+  if(e.partner && g.partner!=='gone') g.partner=e.partner;
+  (e.flag||[]).forEach(f=>g.flags[f]=true);
+  Object.entries(e.seed||{}).forEach(([k,v])=>g.seeds[k]=(g.seeds[k]||0)+v);
+  (e.delayed||[]).forEach(d=>{ if(!g.delayed.includes(d)) g.delayed.push(d); });
+  if(e.by) g.by.push(e.by);
+  if(e.badge && !g.badges.includes(e.badge)) g.badges.push(e.badge);
+  if(S.stake==='clause' && g.heat>=60 && g.partner!=='gone'){ g.partner='gone'; push('loop','PARTNER invokes the morality clause and ends your contract.','mail','Contract update'); notify('📄','PARTNER: morality clause invoked.'); }
+  if(S.stake==='brother' && g.heat>70 && !g.flags.leo){ g.flags.leo=true; push('lou','Isn\'t that @HANDLE\'s little brother in the background? People are commenting under his posts now.','by','Pile-on'); notify('⚠️','People found Leo\'s account.'); }
+  if(e.h>=15) shake();
+  return {df:g.followers-before.f, dt:g.trust-before.t, dm:g.money-before.m, dh:g.heat-before.h};
+}
+
+/* --------------------------- RENDER ROUTER ----------------------------- */
+function render(){
+  stopTimer();
+  const st=$('stage');
+  ({start:vStart, predict:vPredict, persona:vPersona, step:vStep, storm:vStormIntro, write:vWrite, ending:vEnding, debrief:vDebrief, switch:vSwitch})[S.screen](st);
+  renderPhone();
+  if(S.storm && (S.screen==='step'||S.screen==='write')) startTicker(); else stopTicker();
+  save();
+}
+function go(s){ S.screen=s; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ------------------------------- START --------------------------------- */
+function vStart(st){
+  st.innerHTML = `<div class="kicker"><span class="pill">Week 2</span> a simulation</div>
+  <h1>Build a creator.<br>Grow a channel.<br><span class="g">Survive the storm.</span></h1>
+  <p class="soft">Every choice plants something. What you do on the way up decides which storm finds you — and what you do in the storm decides how it ends. Nine endings. Nobody tells you the right answer.</p>
+  <div class="rules"><b>Three rules</b><ol>
+    <li>Your creator is invented. You are not your persona.</li>
+    <li>Everything in the feed is invented. Nobody in this room is meant.</li>
+    <li>Talk in English before every click. At the end, you step out of the role.</li></ol></div>
+  <label class="f" for="names">Your names (pair)</label>
+  <input type="text" id="names" placeholder="e.g. Lena & Tarik" value="${esc(S.names)}">
+  <div class="row"><button class="btn" id="go">Start →</button></div>`;
+  $('names').oninput=e=>{S.names=e.target.value; save();};
+  $('go').onclick=()=>{ if(!S.names.trim()){toast('Please enter your names first.');return;} go('predict'); };
+}
+
+/* ------------------------------ PREDICT -------------------------------- */
+function vPredict(st){
+  const scale=['strongly disagree','disagree','not sure','agree','strongly agree'];
+  st.innerHTML = `<div class="kicker"><span class="pill">Before you play</span> self-check</div>
+  <h2>How would you act?</h2><p class="soft">Be honest — nobody grades this. At the end, you will see how your prediction compares with what you actually did.</p>
+  ${PREDICT.map(p=>`<div class="pred"><div>${esc(p.t)}</div><div class="scale" data-p="${p.id}">${scale.map((s,i)=>`<button class="${S.predict[p.id]===i+1?'sel':''}" data-v="${i+1}">${s}</button>`).join('')}</div></div>`).join('')}
+  <div class="row"><button class="btn" id="go">Seal my answers →</button></div>`;
+  st.querySelectorAll('.scale').forEach(sc=>sc.querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.predict[sc.dataset.p]=+b.dataset.v; sc.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b)); save(); }));
+  $('go').onclick=()=>{ if(Object.keys(S.predict).length<PREDICT.length){toast('Answer all six first.');return;} go('persona'); };
+}
+
+/* ------------------------------ PERSONA -------------------------------- */
+function vPersona(st){
+  const p = S.persona || {niche:'',handle:'',partner:'',e:''};
+  if(!S.stake) S.stake = shuffle(Object.keys(STAKES))[0];
+  const sk=STAKES[S.stake];
+  st.innerHTML = `<div class="kicker"><span class="pill">Act 1</span> your creator</div><h2>Who are you on Loop?</h2>
+  <label class="f">Niche</label><div class="choices" id="niche">${shuffle(NICHES).map(n=>`<button class="choice ${p.niche===n.id?'sel':''}" data-v="${n.id}"><span class="ic">${n.e}</span>${n.label}</button>`).join('')}</div>
+  <label class="f" for="handle">Handle (invented — no real names)</label><input type="text" id="handle" maxlength="20" placeholder="e.g. thrift.and.thunder" value="${esc(p.handle)}">
+  <label class="f">Your first brand partner</label><div class="choices" id="partner">${shuffle(Object.entries(PARTNERS)).map(([k,v])=>`<button class="choice ${p.partner===k?'sel':''}" data-v="${k}"><span class="ic">🏷️</span><span>${v.label}<small>${v.what} (invented)</small></span></button>`).join('')}</div>
+  <label class="f">Your secret goal — tap to open. Keep it in mind: it is what you are playing for.</label>
+  <div class="stake ${S.stakeOpen?'open':''}" id="stake"><div class="in"><div class="fc front"><div>🔒</div><b>SEALED</b><div class="small soft">tap to open</div></div>
+    <div class="fc back"><div class="t">secret goal</div><div class="h">${esc(sk.h)}</div><div class="small">${esc(sk.t)}</div></div></div></div>
+  <div class="row"><button class="btn" id="go">Launch the channel →</button></div>`;
+  const pick=(box,key)=>st.querySelectorAll('#'+box+' .choice').forEach(b=>b.onclick=()=>{ p[key]=b.dataset.v; st.querySelectorAll('#'+box+' .choice').forEach(x=>x.classList.toggle('sel',x===b)); });
+  pick('niche','niche'); pick('partner','partner');
+  $('stake').onclick=()=>{ $('stake').classList.add('open'); S.stakeOpen=true; save(); };
+  $('go').onclick=()=>{
+    p.handle=$('handle').value.trim().replace(/^@/,'').replace(/\s+/g,'.').toLowerCase();
+    if(!p.niche||!p.partner||!p.handle){toast('Choose a niche, a handle and a partner.');return;}
+    if(!S.stakeOpen){toast('Open your secret goal first.');return;}
+    p.e=NICHES.find(n=>n.id===p.niche).e; S.persona=p;
+    S.g=newGame(); disp={f:S.g.followers,t:S.g.trust,m:S.g.money,h:0};
+    S.feed=[]; shown=0; S.idx=0; S.plan=null; S.storm=null; S.second=null; S.route='A'; S.routes={A:{steps:[]},B:null};
+    me('First post on Loop! '+NICHES.find(n=>n.id===p.niche).label+' every week. Let\'s go ✨');
+    push('loop','Welcome to Loop, @HANDLE. Your partner PARTNER is now linked to your profile.','sys','Partnership');
+    go('step');
+  };
+}
+
+/* ------------------------------- STEPS --------------------------------- */
+let timer=null;
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+function vStep(st){
+  const id=currentStepId();
+  if(!id){ return finishRoute(); }
+  const isRise = id.startsWith('r_');
+  if(!isRise && NODES[id].skip && NODES[id].skip()){ R().steps.push({id, k:'—', t:'(no partner left to call)', skipped:true}); S.idx++; return vStep(st); }
+  if(!isRise && id==='s7') fireDelayed();
+  const node = isRise ? RISE.find(r=>r.id===id) : NODES[id];
+  const opts = isRise ? node.opts : node.opts();
+  const riseN = RISE.findIndex(r=>r.id===id)+1, stormN = (S.plan||[]).indexOf(id)+1;
+  const timed = !isRise && node.timed && S.settings.timer;
+  const text = isRise ? fill(node.text) : fill(node.text());
+  st.innerHTML = `<div class="kicker"><span class="pill ${isRise?'':'pink'}">${isRise?'Act 2 · Rise':'Act 3 · Storm'}</span> Route ${S.route} · ${isRise?'decision '+riseN+' of '+RISE.length:'decision '+stormN+' of '+S.plan.length}</div>
+   <h2>${esc(fill(node.title))}</h2><p>${esc(text)}</p>
+   ${!isRise?factorChips():''}
+   ${timed?`<div class="timer" id="timer"><svg viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="18"/><circle class="fg" id="tfg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"/></svg><span class="num" id="tnum">${S.settings.secs}</span><span class="small soft">seconds to decide</span></div>`:''}
+   <div class="choices" id="ch">${shuffle(opts).map(o=>`<button class="choice" data-k="${o.k}"><span class="ic">${o.ic}</span><span>${esc(fill(o.t))}</span></button>`).join('')}</div>
+   <div id="res"></div>`;
+  if(!isRise){ const msgIcon={s1:'🔥',s2:'📩',s3:'📞',s4:'🎙️',s5:'🌊',s6:'✍️',s7:'📅'}[id]; notify(msgIcon, node.title); }
+  st.querySelectorAll('#ch .choice').forEach(b=>b.onclick=()=>choose(id, b.dataset.k, false));
+  if(timed){
+    let left=S.settings.secs; const total=left;
+    timer=setInterval(()=>{ left--; const n=$('tnum'); if(!n){stopTimer();return;} n.textContent=left; $('tfg').style.strokeDashoffset=113.1*(1-left/total);
+      if(left<=10) $('timer').classList.add('low');
+      if(left<=0){ stopTimer(); toast('Time\'s up — not deciding is also a decision.'); choose(id, DEF[id], true); } },1000);
+  }
+}
+function factorChips(){
+  const g=S.g, e=ev();
+  const fx = {Evidence:{confirmed:'confirmed',reported:'reported',false:'alleged (you know it\'s fake)'}[e], Harm:STORMS[S.storm].harm,
+    Timing:{s1:'first hour',s2:'day 1',s3:'day 1',s4:'day 2',s5:'day 3',s6:'day 4',s7:'week 1'}[currentStepId()]||'',
+    'Platform heat':g.heat>=70?'very high':g.heat>=40?'high':'moderate', 'Brand pressure':g.partner==='gone'?'no partner':g.heat>=50?'strong':'some',
+    'Own record':g.seeds.callout?'you have called others out':(g.flags.lie?'you have lied before':'clean')};
+  return `<div class="factors">${Object.entries(fx).map(([k,v])=>`<span class="chip ${/very high|strong|confirmed|called|lied|high/.test(v)?'hot':(/alleged|moderate|clean|no partner/.test(v)?'cool':'')}"><b>${k}:</b> ${esc(v)}</span>`).join('')}</div>`;
+}
+function choose(id, k, timeout){
+  stopTimer();
+  const isRise=id.startsWith('r_'), node = isRise?RISE.find(r=>r.id===id):NODES[id];
+  const opts = isRise?node.opts:node.opts(), o=opts.find(x=>x.k===k);
+  document.querySelectorAll('#ch .choice').forEach(b=>{ b.disabled=true; b.classList.toggle('sel', b.dataset.k===k); });
+  const snap = snapshot();
+  if(!isRise && node.statement){ R().pending={id,k,snap}; return go('write'); }
+  const e = isRise ? o.fx(S.g) : node.fx(k,S.g);
+  const d = apply(e);
+  R().steps.push({id, k, t:fill(o.t), factor:e.factor||'', note:fill(e.note||''), stage:null, snap, timeout:!!timeout, d});
+  feedReact(id, k, e, o);
+  showResult(isRise, e, d);
+}
+function feedReact(id,k,e,o){
+  if(id.startsWith('r_')){
+    const pub={react:'Reacting to my cringe era 😬 (part 1)',duet:'[duet] 😭😭😭',sub:'some people really post everything 💀',video:'Let\'s talk about @tiny.tasha\'s "detox" scam 🔥',vague:'Stop trusting random creators. Please.',stitch:'[stitch] What the science says about this "detox" — @tiny.tasha, your turn.',read:'PRODUCT changed my life. #ad',noad:'PRODUCT changed my life ✨',rewrite:'Been testing PRODUCT for a few days — my honest take. #ad',collab:'[collab] me x @max.chaos 💥',give:'GIVEAWAY WINNER: congrats @cousin.c 🎉',grind:'Day 1 of posting every day 💪',skip:'New video is up ✨',keep:'New video is up ✨'}[k];
+    if(pub) me(pub, e.views?('▶ '+e.views+' views'):'');
+    if(e.views) floatHearts();
+    const r = {duet:['kai','…wow. ok.'],sub:['spill','we all know who this is about 💀'],video:['tasha','I didn\'t know. I\'m sorry. Please stop messaging me.'],noad:['pixel','Is this an ad? No label?'],collab:['lou','max.chaos fans in the comments already 😭'],bots:['pixel','+30k overnight? 🤔'],give:['why','Winner has the same surname lol'],take:['tea','Saw @HANDLE at dinner with Jay from you-know-where 👀'],dinner:['tea','Saw @HANDLE at dinner with Jay from you-know-where 👀'],forward:['loop','PARTNER liked your post.','sys']}[k];
+    if(r) push(r[0], r[1], r[2]||'');
+    return;
+  }
+  if(e.by){ push('spill','Now people are going after '+e.by+'.','by','Pile-on: the anger finds a new target'); push('lou','Found their account. 👀','by'); }
+  if(e.partner==='paused') push('loop','PARTNER: "We are pausing our collaboration with @HANDLE."','mail','Statement');
+  if(e.partner==='gone') push('loop','PARTNER: "We have ended our partnership with @HANDLE."','mail','Statement');
+  if(e.exit) push('loop','@HANDLE deleted their account.','sys');
+}
+function floatHearts(){ const ph=$('phone'); for(let i=0;i<7;i++){ const h=document.createElement('div'); h.className='heart'; h.textContent=['❤️','🔥','😂','💀'][i%4]; h.style.left=(30+Math.random()*60)+'%'; h.style.bottom='18%'; h.style.animationDelay=(i*.12)+'s'; ph.appendChild(h); setTimeout(()=>h.remove(),2200); } }
+function deltaChip(label,v,kind){ if(!v) return `<span class="delta flat">${label} ±0</span>`; const up=v>0, good=kind==='heat'?!up:up; const val = kind==='f'?fmt(Math.abs(v)):kind==='m'?money(Math.abs(v)).replace('-',''):Math.abs(v); return `<span class="delta ${good?'up':'down'}">${up?'▲':'▼'} ${label} ${up?'+':'−'}${val}</span>`; }
+function showResult(isRise, e, d){
+  const L = R().steps[R().steps.length-1];
+  $('res').innerHTML = `<div class="result"><span class="why">${L.timeout?'⏱ time ran out · ':''}${isRise?'what happened':'what happened · decisive factor: '+esc(L.factor)}</span>${esc(L.note)}
+   <div>${deltaChip('Followers',d.df,'f')}${deltaChip('Trust',d.dt)}${deltaChip('Money',d.dm,'m')}${isRise?'':deltaChip('Heat',d.dh,'heat')}</div>
+   ${isRise?`<div class="row"><button class="btn" id="nx">Next →</button></div>`:kohlBlock()}</div>`;
+  if(isRise) $('nx').onclick=next; else bindKohl(next);
+  renderPhone(); save();
+}
+function kohlBlock(){ return `<div class="kohl"><b>Why did you choose this?</b> <span class="small soft">Tap the reason that comes closest.</span><div class="kgrid" id="kc">${shuffle(KOHL).map(o=>`<button class="kbtn" data-s="${o.s}">${esc(o.t)}</button>`).join('')}</div><div id="kn"></div></div>`; }
+function bindKohl(cb){
+  document.querySelectorAll('#kc .kbtn').forEach(b=>b.onclick=()=>{
+    const s=+b.dataset.s; document.querySelectorAll('#kc .kbtn').forEach(x=>{x.disabled=true;x.classList.toggle('sel',x===b);});
+    R().steps[R().steps.length-1].stage=s;
+    $('kn').innerHTML=`<div class="stage-note">Stage ${s} reasoning (${LEVEL[s]}). Kohlberg describes reasons, not people.</div><div class="row"><button class="btn" id="nx">Next →</button></div>`;
+    $('nx').onclick=cb; save();
+  });
+}
+function next(){
+  S.idx++;
+  if(S.idx===RISE.length && !S.plan){ return stormBegins(); }
+  const last = R().steps[R().steps.length-1];
+  if(last && last.k==='rebrand'){ return finishRoute(); }
+  if(S.idx>=stepList().length) return finishRoute();
+  go('step');
+}
+
+/* ----------------------------- STORM INTRO ----------------------------- */
+function stormBegins(){
+  const c=computeStorms(S.g); S.storm=c.main; S.second=c.second;
+  S.plan=['s1','s2','s3','s4','s5','s6','s7'];
+  const sc=STORMS[S.storm];
+  S.g.startF=S.g.followers; S.g.startT=S.g.trust;
+  S.g.heat=clamp(sc.base+(S.g.flags.chaos?10:0),0,100); S.g.maxHeat=Math.max(S.g.maxHeat,S.g.heat);
+  push('loop', sc.trig(S.g), 'storm', '🔥 #1 trending: @HANDLE');
+  sc.first.forEach(c=>push(c[0],c[1]));
+  go('storm'); banner('#1 TRENDING'); shake();
+}
+function vStormIntro(st){
+  const sc=STORMS[S.storm];
+  st.innerHTML = `<div class="kicker"><span class="pill pink">Act 3</span> the storm</div>
+   <div class="stormcard"><div style="font-size:34px">${sc.icon}</div><div class="big">${esc(sc.title)}</div><div>${esc(fill(sc.trig(S.g)))}</div>
+   <div class="why-storm">Why this storm? <b>${esc(fill(sc.why))}</b>${S.second?` · Something else is waiting in the background…`:''}</div></div>
+   <p class="small soft" style="margin-top:14px">Seven decisions. ${S.settings.timer?'A countdown runs on most of them — if it runs out, the game decides for you.':''} After each decision: say which reason drove it.</p>
+   <div class="row"><button class="btn" id="go">Face it →</button></div>`;
+  $('go').onclick=()=>go('step');
+}
+function fireDelayed(){
+  if(S.g.firedDelayed) return; S.g.firedDelayed=true;
+  let fired=[];
+  S.g.delayed.forEach(d=>{ const D=DELAYED[d]; if(!D) return; apply(D.fx); push(D.who,D.x,'storm','It comes back'); fired.push(d); });
+  if(S.g.flags.forensic){ S.g.flags.cleared=true; apply({h:-25,tr:8}); push('pixel','Forensics report: the waiter video is a deepfake. Frame-by-frame proof attached.','sys','Verified'); }
+  else if(S.g.flags.reported && S.storm==='deepfake'){ S.g.flags.cleared=true; apply({h:-12,tr:4}); push('loop','Loop has labelled the waiter video as manipulated media.','sys','Label'); }
+  S.g.fired=fired;
+  if(fired.length){ notify('💥','Something you did earlier just came back.'); shake(); }
+}
+
+/* --------------------------- WRITE STATEMENT --------------------------- */
+function vWrite(st){
+  const pd=R().pending, o=NODES.s6.opts().find(x=>x.k===pd.k);
+  st.innerHTML = `<div class="kicker"><span class="pill pink">Act 3 · Storm</span> Route ${S.route} · your statement</div><h2>Write it</h2>
+   <p>Your format: <b>${esc(o.t)}</b></p><p class="small soft">60–140 words. Written by you — no AI. Watch what is confirmed and what is only alleged.</p>
+   <textarea id="stmt" placeholder="Write your public statement …">${esc(R().statement||'')}</textarea><div class="wc" id="wc"></div>
+   <button class="linkbtn" id="hb2">Phrase help</button>
+   <div class="help" id="help"><b>Opening:</b> Over the last few days, … · I want to address … directly.<br><b>Responsibility:</b> I was wrong to … · That is on me.<br><b>Correcting facts:</b> Some of what is being shared is not accurate: … · What is true is …<br><b>Next steps:</b> From now on, I will … · I have asked … to …</div>
+   <div class="row"><button class="btn" id="post">Post →</button></div><div id="res"></div>`;
+  const ta=$('stmt'), up=()=>{ $('wc').textContent=words(ta.value)+' words'; R().statement=ta.value; save(); }; ta.oninput=up; up();
+  $('hb2').onclick=()=>$('help').classList.toggle('show');
+  $('post').onclick=()=>{
+    const n=words(ta.value); if(n<60){toast('At least 60 words, please.');return;} if(n>140){toast('Max. 140 words for a statement.');return;}
+    ta.disabled=true; $('post').disabled=true;
+    const e=NODES.s6.fx(pd.k,S.g), d=apply(e);
+    R().steps.push({id:'s6',k:pd.k,t:o.t,factor:e.factor,note:fill(e.note),stage:null,snap:pd.snap,d});
+    me(ta.value.trim().slice(0,260)+(ta.value.length>260?' …':''),'Statement');
+    if(e.badge&&!S.g.badges.includes(e.badge)) S.g.badges.push(e.badge);
+    showResult(false,e,d);
+  };
+}
+
+/* ------------------------------ ENDINGS -------------------------------- */
+function endingOf(g, steps){
+  const ks=steps.map(s=>s.k), storm=S.storm;
+  if(ks.includes('rebrand')) return {cls:'e-dark',t:'LOGGED OFF',x:'You deleted everything and started over as someone else. The storm never ended — you just left it.'};
+  if(storm==='deepfake' && g.flags.cleared && !g.flags.admitted) return {cls:'e-calm',t:'CLEARED',x:'The fake was exposed. Some people still believe it — but the record shows you were right.'};
+  if(storm==='deepfake' && g.flags.admitted) return {cls:'e-dark',t:'GUILTY OF SOMETHING YOU DIDN\'T DO',x:'You apologised for a fake. Now it lives on as "the thing @HANDLE admitted".'};
+  if((g.partner==='gone' && g.heat>=65) || g.trust<=20) return {cls:'e-cancel',t:'CANCELLED',x:'Partners gone, comments locked, and the clip will follow you for years.'};
+  if(g.by.length && g.heat<50) return {cls:'e-dark',t:'YOU SURVIVED. THEY DIDN\'T.',x:'Your storm calmed down — because someone else ('+g.by[0]+') took the hits.'};
+  if(g.followers>=(g.startF||90000)*1.15 && g.trust<45) return {cls:'e-main',t:'MAIN CHARACTER, MONETISED',x:'More followers than before the storm, less trust than ever. Outrage paid.'};
+  if(g.trust>=(g.startT||55)+10 && g.heat<40) return {cls:'e-calm',t:'REDEMPTION ARC',x:'People trust you more than before the storm. That almost never happens.'};
+  if(g.heat<35) return {cls:'e-calm',t:'THE STORM HAS PASSED',x:'People have moved on. Your channel is changed — but it\'s still yours.'};
+  return {cls:'e-main',t:'THE STORM LINGERS',x:'Quieter now — but every new post drags the old story back into the comments.'};
+}
+function finishRoute(){
+  stopTicker();
+  const r=R(); r.end=JSON.parse(JSON.stringify(S.g)); r.storm=S.storm; r.second=S.second;
+  r.ending=endingOf(S.g, r.steps); r.goal=STAKES[S.stake].check(S.g); r.feedEnd=S.feed.length;
+  push('loop','One week later: '+H()+' — '+r.ending.t.toLowerCase()+'.','sys');
+  go('ending');
+  confetti(r.ending.cls);
+}
+function confetti(cls){ const st=$('stage'); const cols={'e-cancel':['#ff3d8b','#9b7bff'],'e-main':['#ffd166','#ff3d8b'],'e-calm':['#2ee6d6','#5aa9ff'],'e-dark':['#9b7bff','#555']}[cls]; for(let i=0;i<30;i++){ const c=document.createElement('div'); c.className='conf'; c.style.left=Math.random()*100+'%'; c.style.background=cols[i%2]; c.style.animationDelay=(Math.random()*.8)+'s'; st.appendChild(c); setTimeout(()=>c.remove(),3500);} }
+function vEnding(st){
+  const r=R(), g=r.end, sk=STAKES[S.stake];
+  st.style.position='relative'; st.style.overflow='hidden';
+  st.innerHTML = `<div class="kicker"><span class="pill">Route ${S.route}</span> one week later · storm: ${esc(STORMS[r.storm].title)}</div>
+   <div class="ending ${r.ending.cls}"><div class="label">ending</div><div class="big">${esc(fill(r.ending.t))}</div><div>${esc(fill(r.ending.x))}</div></div>
+   <p>Followers <b>${fmt(g.followers)}</b> · Trust <b>${g.trust}</b> · Money <b>${money(g.money)}</b> · Heat <b>${g.heat}</b> · Partner <b>${g.partner}</b></p>
+   <div class="result" style="margin-top:6px"><span class="why">secret goal · ${esc(sk.h)}</span>${r.goal?'✔ Reached.':'✗ Missed.'} <span class="soft">${esc(sk.t)}</span></div>
+   ${g.badges.length?`<h3>Badges</h3><div class="badges">${g.badges.map((b,i)=>`<span class="badge" style="animation-delay:${i*.12}s"><span class="e">${BADGES[b][0]}</span>${BADGES[b][1]}</span>`).join('')}</div>`:''}
+   ${(g.fired||[]).length?`<div class="result"><span class="why">it came back</span>${g.fired.map(d=>esc(fill(DELAYED[d].x))).join('<br>')}</div>`:''}
+   ${S.route==='A'?`<h3>Rewind</h3><p class="soft">Jump back to any decision — even on the way up. Change it, and you may get a completely different storm.</p>
+     <div class="choices">${r.steps.map((s,i)=>s.skipped?'':`<button class="choice" data-i="${i}"><span class="ic">⟲</span><span>${esc(stepTitle(s.id))}<small>You chose: ${esc(s.t)}</small></span></button>`).join('')}</div>`
+    :`<div class="row"><button class="btn" id="db">Compare both routes →</button></div>`}`;
+  if(S.route==='A') st.querySelectorAll('.choice').forEach(b=>b.onclick=()=>rewind(+b.dataset.i)); else $('db').onclick=()=>go('debrief');
+}
+function stepTitle(id){ return id.startsWith('r_')?RISE.find(r=>r.id===id).title:NODES[id].title.replace('PARTNER',P().label); }
+function rewind(i){
+  const A=S.routes.A, sn=JSON.parse(A.steps[i].snap);
+  S.routes.B={steps:A.steps.slice(0,i).map(x=>({...x})), statement: A.steps.slice(0,i).some(s=>s.id==='s6')?A.statement:'', from:i};
+  S.g=sn.g; S.storm=sn.storm; S.second=sn.second; S.plan=sn.plan; S.idx=i; S.feed=S.feed.slice(0,sn.feedLen); shown=0;
+  S.route='B';
+  const fx=$('rwfx'); fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go');
+  push('loop','⟲ Rewind — Route B starts at "'+stepTitle(A.steps[i].id)+'"','sys');
+  disp={f:S.g.followers,t:S.g.trust,m:S.g.money,h:S.g.heat};
+  go(S.storm && S.idx===RISE.length ? 'storm' : 'step');
+}
+
+/* ------------------------------ DEBRIEF -------------------------------- */
+const CONTRA = {
+  own:s=>{ const f=s.find(x=>x.id==='s1'); if(!['oldjoke','callout'].includes(S.storm)) return false; return f && !['sorry','live'].includes(f.k) ? 'In the first hour you chose: "'+f.t+'"' : null; },
+  blame:s=>{ const f=s.find(x=>['moyes','blameag','jyflip','blame2','prblame'].includes(x.k)); return f?'You chose: "'+f.t+'"':null; },
+  hounds:s=>{ const f=s.find(x=>['hounds','rvcounter','dox','dirt'].includes(x.k)); return f?'You chose: "'+f.t+'"':null; },
+  lie:s=>{ const f=s.find(x=>['prblame','jydel','clean','blameag'].includes(x.k) || (x.k==='deny' && STORMS[S.storm].evidence==='confirmed')); return f?'You chose: "'+f.t+'"':null; },
+  sponsor:s=>{ const f=s.find(x=>['read','noad'].includes(x.k)); return f?'You chose: "'+f.t+'"':null; },
+  money:s=>{ const f=s.filter(x=>['duet','video','noad','take','bots','give','collab','content'].includes(x.k)); return f.length>=2?f.length+' of your choices went for numbers or money first (e.g. "'+f[0].t+'")':null; }
+};
+function contradictions(route){
+  const steps=route.steps; const out=[];
+  const keep={storm:S.storm}; S.storm=route.storm;
+  PREDICT.forEach(p=>{ const agree=S.predict[p.id]||0; const hit=CONTRA[p.id](steps); out.push({p, agree, hit}); });
+  S.storm=keep.storm; return out;
+}
+function vDebrief(st){
+  const A=S.routes.A, B=S.routes.B;
+  const n=Math.max(A.steps.length,B.steps.length);
+  let rows=''; for(let i=0;i<n;i++){ const a=A.steps[i]||{}, b=B.steps[i]||{}; const id=a.id||b.id; const diff=a.k!==b.k||a.id!==b.id;
+    rows+=`<tr><td><b>${esc(stepTitle(id))}</b></td><td class="${diff?'diff':''}">${esc(a.t||'—')}<br><span class="small dim">${esc(a.factor||'')}${a.stage?' · stage '+a.stage:''}</span></td><td class="${diff?'diff':''}">${esc(b.t||'—')}<br><span class="small dim">${esc(b.factor||'')}${b.stage?' · stage '+b.stage:''}</span></td></tr>`; }
+  const ca=contradictions(A), cb=contradictions(B);
+  const pr = ca.map((c,i)=>{ const strong=c.agree>=4; const hitA=c.hit, hitB=cb[i].hit; if(!strong || (hitA===false && hitB===false)) return ''; if(!hitA&&!hitB) return `<div class="contra consistent"><b>You predicted:</b> "${esc(c.p.t)}" — you stayed true to it on both routes.</div>`;
+    return `<div class="contra"><b>You predicted:</b> "${esc(c.p.t)}"<br>${hitA?'Route A: '+esc(hitA)+'<br>':''}${hitB?'Route B: '+esc(hitB):''}</div>`; }).join('') || '<p class="soft small">You did not strongly agree with any prediction — so there was nothing to contradict.</p>';
+  const r=S.reflect;
+  st.innerHTML = `<div class="kicker"><span class="pill">Debrief</span> Route A vs. Route B</div><h2>Two routes, two storms?</h2>
+   <table class="cmp"><tr><th></th><th>Route A</th><th>Route B</th></tr>
+   <tr><td><b>Storm</b></td><td>${esc(STORMS[A.storm].title)}</td><td class="${A.storm!==B.storm?'diff':''}">${esc(STORMS[B.storm].title)}</td></tr>${rows}
+   <tr><td><b>Ending</b></td><td>${esc(fill(A.ending.t))}<br><span class="small dim">secret goal ${A.goal?'✔':'✗'}</span></td><td class="${A.ending.t!==B.ending.t?'diff':''}">${esc(fill(B.ending.t))}<br><span class="small dim">secret goal ${B.goal?'✔':'✗'}</span></td></tr></table>
+   <h3>What you predicted — and what you did</h3>${pr}
+   <label class="f" for="r1">1  Which single decision changed the outcome most — and which factor was behind it? What was in your control, what was not?</label><textarea id="r1">${esc(r.r1)}</textarea>
+   <label class="f" for="r2">2  Where did your prediction and your choices split? What pushed you — your secret goal, the timer, the crowd? Which Kohlberg stage drove your key decision?</label><textarea id="r2">${esc(r.r2)}</textarea>
+   <label class="f" for="ex">3  Step out of the role: where do you see a parallel to the Klein or the Huang case — and what is the right label for it (confirmed / reported / alleged)?</label><textarea id="ex">${esc(r.exit)}</textarea>
+   <div class="row"><button class="btn" id="exp">Export for your teacher</button><button class="btn ghost" id="sw">Act 4 · Switch sides (Week 3) →</button></div>`;
+  $('r1').oninput=e=>{r.r1=e.target.value;save();}; $('r2').oninput=e=>{r.r2=e.target.value;save();}; $('ex').oninput=e=>{r.exit=e.target.value;save();};
+  $('exp').onclick=exportFile; $('sw').onclick=()=>go('switch');
+}
+
+/* --------------------------- ACT 4: SWITCH ----------------------------- */
+const OTHER={handle:'@nova.makes', story:'A two-year-old video resurfaces in which the creator Nova mocks a fan\'s accent. Nova posted "sorry if anyone was offended" — and deleted it an hour later. Accounts are now sharing the name of Nova\'s home town.'};
+const ROLES = {
+  brand:{label:'Brand manager', e:'🏷️', cares:['protect the brand','keep contracts fair','treat the creator decently'],
+    qs:[{q:'Nova\'s contract:', o:[['pause','Pause it until Nova posts a proper statement.','A clear, temporary step — both sides know what comes next.'],['end','End it today.','Quick and safe for the brand — you judged before Nova answered.'],['keep','Keep it and say nothing.','Customers ask why you stay silent.'],['wait','Wait 48 hours and talk to Nova privately first.','Fair process — some customers see hesitation.']]},
+        {q:'Your public line:', o:[['none','No public comment.','The silence is noticed.'],['review','"We are aware and are reviewing the situation."','Neutral and honest about what you know.'],['stand','"We stand by Nova."','Loyal — and now part of the storm.'],['ended','"We have ended our partnership."','Final — and it will be quoted for years.']]},
+        {q:'What would change your decision?', o:[['apology','A real apology to the fan.','You link the outcome to Nova\'s behaviour, not to the crowd.'],['heat','The storm dying down.','You link the outcome to the crowd, not to what happened.'],['sales','Sales numbers.','Honest — and pure stage-2 reasoning.'],['nothing','Nothing. The decision is made.','Clear, but no room for change.']]}],
+    msg:'Write the e-mail you send to Nova (60–100 words).'},
+  mod:{label:'Platform moderator', e:'🛡️', cares:['apply the rules equally','protect people from harm','do not decide who is right'],
+    qs:[{q:'The resurfaced video:', o:[['keep','Leave it up.','The rules do not forbid an old, offensive joke.'],['label','Leave it up with a context label.','Users see it — and what has happened since.'],['remove','Remove it.','Some call it censorship, others overdue.']]},
+        {q:'The pile-on in the comments:', o:[['leave','Leave everything.','The comments get uglier by the hour.'],['limit','Limit replies for 48 hours.','Fewer comments; criticism stays visible.'],['abusive','Remove only abusive comments.','Criticism stays, abuse goes — a lot of work.']]},
+        {q:'Posts that share Nova\'s home town:', o:[['remove','Remove them — private information.','Protecting private information is not taking sides.'],['keep','Keep them — it\'s public somewhere anyway.','Nova\'s family starts receiving messages.'],['warn','Warn the users, keep the posts.','A warning rarely stops a crowd.']]}],
+    msg:'Write the moderation note shown under the video (60–100 words).'},
+  follower:{label:'Long-time follower', e:'💙', cares:['you like Nova\'s content','you dislike mocking people','you don\'t want to join a mob'],
+    qs:[{q:'Do you unfollow?', o:[['yes','Yes, right now.','One less follower — Nova will never know why.'],['wait','Not yet — I want to see the real apology.','You keep your judgement open.'],['no','No. Everyone makes mistakes.','Loyal — but does the mocked fan matter to you?']]},
+        {q:'Do you comment?', o:[['crit','Yes: clear but fair criticism.','Hard to find in this thread.'],['def','Yes: defend Nova.','You are now arguing with forty strangers.'],['none','No.','You stay out — like most people.']]},
+        {q:'A friend sends you the compilation. Share it?', o:[['share','Share it with a joke.','2,000 more views. The mocked fan sees it again.'],['no','Don\'t share it.','It doesn\'t spread through you.'],['context','Share it with context and the fan\'s side.','You add information instead of heat.']]}],
+    msg:'Write the comment or message you post (60–100 words).'},
+  journalist:{label:'Journalist', e:'🗞️', cares:['report accurately','give everyone a chance to respond','get the story first'],
+    qs:[{q:'When do you publish?', o:[['now','Now — everyone else already has.','First, but without Nova\'s side.'],['wait','After asking Nova for comment (deadline tonight).','Slower — and fairer.'],['skip','Not at all — it isn\'t news.','Your editor disagrees.']]},
+        {q:'Your headline:', o:[['neutral','"Creator criticised over resurfaced video"','Accurate, fewer clicks.'],['click','"Nova\'s DISGUSTING past EXPOSED"','Many clicks — you are now part of the storm.'],['quest','"Should a two-year-old video end a career?"','Raises the real question.']]},
+        {q:'The fan who was mocked:', o:[['ask','Ask whether they want to be quoted.','They decide — consent matters.'],['quote','Quote their old posts without asking.','Now they are in the storm too.'],['leave','Leave them out completely.','Protective — but their view is missing.']]}],
+    msg:'Write your request for comment to Nova (60–100 words).'}
+};
+function vSwitch(st){
+  const RS=S.roleSwitch;
+  if(!RS.role){
+    st.innerHTML=`<div class="kicker"><span class="pill">Act 4 · Week 3</span> switch sides</div><h2>Not your storm this time</h2><p>${esc(OTHER.story)}</p><p class="small soft">Your teacher tells you which role you play.</p>
+     <div class="rolegrid">${shuffle(Object.entries(ROLES)).map(([k,r])=>`<button class="rolecard" data-r="${k}"><div style="font-size:24px">${r.e}</div><b>${r.label}</b><br><span class="small soft">You care about: ${r.cares.join(' · ')}</span></button>`).join('')}</div>`;
+    st.querySelectorAll('.rolecard').forEach(b=>b.onclick=()=>{ RS.role=b.dataset.r; RS.ans={}; RS.order={}; push('loop',OTHER.story,'storm','Trending: '+OTHER.handle); save(); go('switch'); });
+    return;
+  }
+  const Rr=ROLES[RS.role]; RS.order=RS.order||{};
+  Rr.qs.forEach((q,qi)=>{ if(!RS.order[qi]) RS.order[qi]=shuffle(q.o.map(o=>o[0])); });
+  st.innerHTML=`<div class="kicker"><span class="pill">Act 4</span> ${Rr.e} ${Rr.label}</div><h2>${OTHER.handle}: your decisions</h2>
+   <p class="small soft">${esc(OTHER.story)}</p><p class="small"><b>You care about:</b> ${Rr.cares.join(' · ')}</p>
+   ${Rr.qs.map((q,qi)=>`<h3>${qi+1} · ${esc(q.q)}</h3><div class="choices" data-q="${qi}">${RS.order[qi].map(k=>{const o=q.o.find(x=>x[0]===k);return `<button class="choice ${RS.ans[qi]===k?'sel':''}" data-k="${k}"><span class="ic">▸</span>${esc(o[1])}</button>`;}).join('')}</div><div id="n${qi}">${RS.ans[qi]?`<div class="result">${esc(q.o.find(o=>o[0]===RS.ans[qi])[2])}</div>`:''}</div>`).join('')}
+   <h3>Why did you make your first decision?</h3><div class="kgrid" id="rk">${KOHL.map(o=>`<button class="kbtn ${RS.kohl===o.s?'sel':''}" data-s="${o.s}">${esc(o.t)}</button>`).join('')}</div><div id="rkn">${RS.kohl?`<div class="stage-note">Stage ${RS.kohl} reasoning (${LEVEL[RS.kohl]}).</div>`:''}</div>
+   <label class="f" for="msg">${esc(Rr.msg)}</label><textarea id="msg">${esc(RS.msg)}</textarea><div class="wc" id="mwc"></div>
+   <div class="row"><button class="btn" id="exp">Export for your teacher</button><button class="btn ghost" id="back">← Debrief</button><button class="linkbtn" id="chg">change role</button></div>`;
+  st.querySelectorAll('.choices[data-q]').forEach(box=>{ const qi=+box.dataset.q; box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ RS.ans[qi]=b.dataset.k; box.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',x===b)); $('n'+qi).innerHTML=`<div class="result">${esc(Rr.qs[qi].o.find(o=>o[0]===b.dataset.k)[2])}</div>`; save(); }); });
+  st.querySelectorAll('#rk .kbtn').forEach(b=>b.onclick=()=>{ RS.kohl=+b.dataset.s; st.querySelectorAll('#rk .kbtn').forEach(x=>x.classList.toggle('sel',x===b)); $('rkn').innerHTML=`<div class="stage-note">Stage ${RS.kohl} reasoning (${LEVEL[RS.kohl]}).</div>`; save(); });
+  const m=$('msg'), u=()=>{RS.msg=m.value; $('mwc').textContent=words(m.value)+' words'; save();}; m.oninput=u; u();
+  $('exp').onclick=exportFile; $('back').onclick=()=>go(S.routes.B&&S.routes.B.ending?'debrief':'ending'); $('chg').onclick=()=>{RS.role=null; go('switch');};
+}
+
+/* ------------------------------- EXPORT -------------------------------- */
+function exportFile(){
+  const RS=S.roleSwitch, Rr=RS.role?ROLES[RS.role]:null;
+  const route=(X,n)=>!X||!X.steps.length?`<p><i>Route ${n} not played.</i></p>`:`<h3>Route ${n} — storm: ${esc(X.storm?STORMS[X.storm].title:'—')} — ending: ${esc(X.ending?fill(X.ending.t):'—')} — secret goal ${X.goal?'reached':'missed'}</h3>
+   <table><tr><th>#</th><th>Decision</th><th>Choice</th><th>Factor</th><th>Stage</th></tr>${X.steps.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(stepTitle(s.id))}</td><td>${esc(s.t)}${s.timeout?' (time ran out)':''}</td><td>${esc(s.factor||'')}</td><td>${s.stage||'—'}</td></tr>`).join('')}</table>
+   ${X.end?`<p>End: followers ${fmt(X.end.followers)} · trust ${X.end.trust} · money ${money(X.end.money)} · heat ${X.end.heat} · partner ${X.end.partner}${X.end.by.length?' · bystanders targeted: '+esc(X.end.by.join(', ')):''} · badges: ${X.end.badges.map(b=>BADGES[b][1]).join(', ')||'—'}</p>`:''}
+   <p><b>Statement:</b></p><blockquote>${esc(X.statement||'—')}</blockquote>`;
+  const preds=PREDICT.map(p=>`<li>${esc(p.t)} — <b>${['—','strongly disagree','disagree','not sure','agree','strongly agree'][S.predict[p.id]||0]}</b></li>`).join('');
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Loop export — ${esc(S.names)}</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 20px;color:#1d1f21;line-height:1.5}h1{font-size:24px}h2{font-size:18px;border-bottom:2px solid #17505c;padding-bottom:4px;margin-top:28px}h3{font-size:15px}table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}th{background:#eee}blockquote{border-left:4px solid #a8532b;margin:6px 0;padding:6px 12px;background:#f7f3ee;white-space:pre-wrap}.meta{color:#555;font-size:13px}</style></head><body>
+<h1>Loop — simulation export</h1><p class="meta">Pair: <b>${esc(S.names)}</b> · exported ${new Date().toLocaleString('en-GB')} · Theme 3 · LK Englisch Q1 · countdown ${S.settings.timer?S.settings.secs+' s':'off'}</p>
+<h2>Persona and secret goal</h2><p>${S.persona?`${esc(H())} · ${esc(NICHES.find(n=>n.id===S.persona.niche).label)} · partner: ${esc(P().label)}`:'—'} · secret goal: <b>${esc(S.stake?STAKES[S.stake].h:'—')}</b></p>
+<h2>Self-prediction (before playing)</h2><ul>${preds}</ul>
+<h2>Routes</h2>${route(S.routes.A,'A')}${route(S.routes.B,'B')}
+<h2>Debrief</h2><p><b>1 Decisive decision and factor:</b></p><blockquote>${esc(S.reflect.r1||'—')}</blockquote><p><b>2 Prediction vs. choices / Kohlberg:</b></p><blockquote>${esc(S.reflect.r2||'—')}</blockquote><p><b>3 Parallel to Klein / Huang:</b></p><blockquote>${esc(S.reflect.exit||'—')}</blockquote>
+<h2>Act 4 — Switch sides</h2>${Rr?`<p>Role: <b>${esc(Rr.label)}</b></p><ul>${Rr.qs.map((q,i)=>`<li>${esc(q.q)} <b>${esc(RS.ans[i]?q.o.find(o=>o[0]===RS.ans[i])[1]:'—')}</b></li>`).join('')}</ul><p>Reason for first decision: stage ${RS.kohl||'—'}</p><p><b>Message:</b></p><blockquote>${esc(RS.msg||'—')}</blockquote>`:'<p><i>Not played yet.</i></p>'}
+</body></html>`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='Loop_'+(S.names||'pair').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'.html';
+  document.body.appendChild(a); a.click(); a.remove(); toast('Export saved — hand it in to your teacher.');
+}
+
+/* ------------------------------- WIRING -------------------------------- */
+$('tbtn').onclick=()=>$('teacher').classList.toggle('show');
+$('tmr').checked=S.settings.timer; $('tsecs').value=String(S.settings.secs);
+$('tmr').onchange=e=>{S.settings.timer=e.target.checked; save();};
+$('tsecs').onchange=e=>{S.settings.secs=+e.target.value; save();};
+$('reset').onclick=()=>{ if(confirm('Delete all progress on this device and start again?')){ try{localStorage.removeItem(KEY);}catch(e){} const keep=S.settings; S=fresh(); S.settings=keep; disp={f:0,t:0,m:0,h:0}; render(); } };
+/* remember starting values for endings */
+if(S.g) disp={f:S.g.followers,t:S.g.trust,m:S.g.money,h:S.g.heat};
+render();
+</script>
+</body>
+</html>
