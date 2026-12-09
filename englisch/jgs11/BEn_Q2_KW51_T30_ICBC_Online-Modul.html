@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the Room — Business English</title>
+<style>
+:root{
+  --ink:#1d2330; --muted:#5d6878; --line:#d9dee7; --bg:#eef1f6; --card:#fff;
+  --brand:#14324f; --brand2:#1f5c8b; --accent:#c8601a;
+  --ok:#0b57a4; --okbg:#e3eefa; --oktx:#0b3d6e;
+  --ko:#d35f0b; --kobg:#fdebdf; --kotx:#a4410a;
+  --warn:#e8b100; --warnbg:#fff5d1; --warntx:#5c4300;
+  --ic-ok:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%230b57a4' stroke-width='2'/><path d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230b57a4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --ic-ko:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%23d35f0b' stroke-width='2'/><path d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23d35f0b' stroke-width='2.4' stroke-linecap='round'/></svg>");
+  --ic-mid:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%23e8b100' stroke-width='2'/><path d='M12 2a10 10 0 0 0 0 20z' fill='%23e8b100'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font:16px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+header.top{background:var(--brand);color:#fff;padding:26px 0 22px;margin-bottom:22px}
+header.top .wrap{padding-bottom:0}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9dc2dd;margin:0 0 6px}
+header.top h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.01em}
+header.top p.sub{margin:6px 0 0;color:#c7d8e6;font-size:15px}
+.bar{height:6px;background:#0d2237;border-radius:4px;overflow:hidden;margin-top:18px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+.barlab{font-size:13px;color:#c7d8e6;margin-top:6px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.card.flat{background:transparent;border:0;padding:0}
+h2.step{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+h3{font-size:21px;margin:0 0 10px;line-height:1.3}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+.scn p{background:#f6f8fb;border-left:4px solid var(--brand2);padding:10px 14px;border-radius:0 8px 8px 0}
+.q{font-weight:600;margin:16px 0 10px}
+
+.opt{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 42px;
+  margin:0 0 9px;cursor:pointer;position:relative;background:#fff}
+.opt:hover{border-color:var(--brand2)}
+.opt input{position:absolute;left:14px;top:14px}
+.opt.ok{background-color:var(--okbg);border-color:var(--ok)}
+.opt.ko{background-color:var(--kobg);border-color:var(--ko);border-style:dashed}
+.opt.ok::after,.opt.ko::after{content:"";position:absolute;right:12px;top:12px;width:22px;height:22px;
+  background-repeat:no-repeat;background-size:22px 22px}
+.opt.ok::after{background-image:var(--ic-ok)}
+.opt.ko::after{background-image:var(--ic-ko)}
+
+.fb{border-radius:10px;padding:11px 13px 11px 42px;margin:10px 0 0;position:relative;font-size:15px}
+.fb::before{content:"";position:absolute;left:12px;top:11px;width:22px;height:22px;background-repeat:no-repeat;background-size:22px 22px}
+.fb.g{background:var(--okbg);color:var(--oktx)} .fb.g::before{background-image:var(--ic-ok)}
+.fb.r{background:var(--kobg);color:var(--kotx);border:1px dashed var(--ko)} .fb.r::before{background-image:var(--ic-ko)}
+.fb.y{background:var(--warnbg);color:var(--warntx)} .fb.y::before{background-image:var(--ic-mid)}
+
+.btn{display:inline-block;border:0;border-radius:9px;padding:11px 18px;font:inherit;font-weight:600;
+  background:var(--brand2);color:#fff;cursor:pointer}
+.btn:hover{background:var(--brand)}
+.btn.sec{background:#fff;color:var(--brand);border:1px solid var(--brand2)}
+.btn.big{font-size:17px;padding:14px 22px;background:var(--accent)}
+.btn.big:hover{background:#a44d12}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.item{border-top:1px solid var(--line);padding:14px 0 6px;position:relative}
+.item:first-child{border-top:0}
+.stmt{font-weight:500;margin-bottom:8px;padding-right:32px}
+.pair{display:flex;gap:8px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.tog[aria-pressed="true"]{border-color:var(--brand2);background:#eaf2f9;font-weight:600}
+.item.ok::after,.item.ko::after{content:"";position:absolute;right:0;top:14px;width:22px;height:22px;background-repeat:no-repeat;background-size:22px 22px}
+.item.ok::after{background-image:var(--ic-ok)}
+.item.ko::after{background-image:var(--ic-ko)}
+.item.ok .pair .tog[aria-pressed="true"]{background-color:var(--okbg);border-color:var(--ok)}
+.item.ko .pair .tog[aria-pressed="true"]{background-color:var(--kobg);border-color:var(--ko);border-style:dashed}
+
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:10px 12px;width:100%;max-width:100%}
+select.ok,input.ok{background-color:var(--okbg);border-color:var(--ok)}
+select.ko,input.ko{background-color:var(--kobg);border-color:var(--ko);border-style:dashed}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+label.fl{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+ul.chk{margin:8px 0 0;padding-left:20px;font-size:15px;color:var(--muted)}
+ul.chk li{margin-bottom:3px}
+.count{font-size:14px;color:var(--muted);margin-top:6px}
+.count.okc{color:var(--oktx);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;margin:0 0 18px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details.teach{background:#f7f8fa}
+details.teach h4{margin:16px 0 6px;font-size:15px}
+details.teach li,details.teach p{font-size:14.5px}
+.note{background:#fff8ec;border:1px solid #f0d9b8;border-radius:10px;padding:12px 14px;font-size:15px}
+.pledge{display:flex;gap:10px;align-items:flex-start;background:#f6f8fb;border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;margin-top:12px}
+.pledge input{margin-top:4px;flex:0 0 auto;width:18px;height:18px}
+footer.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.hide{display:none!important}
+.saved{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+table.cando{width:100%;border-collapse:collapse}
+table.cando td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:middle;font-size:15px}
+table.cando td.sel{width:160px;text-align:right}
+table.cando tr:first-child td{border-top:0}
+.smil{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:19px;line-height:1;
+  padding:6px 9px;cursor:pointer;margin-left:4px}
+.smil[aria-pressed="true"]{border-color:var(--brand2);background:#eaf2f9}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="kicker" id="hk"></p>
+  <h1 id="ht"></h1>
+  <p class="sub" id="hs"></p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="barlab" id="plab">0 of 7 steps done</div>
+</div></header>
+
+<div class="wrap">
+
+  <!-- 0 START -->
+  <section class="card" id="sec0">
+    <h2 class="step">Before you start</h2>
+    <h3>How this lesson works</h3>
+    <p>This module replaces our 45-minute lesson. Work through the seven steps in order. Nothing is uploaded anywhere while you work: your answers stay in this browser. At the end you download one small file and hand it in on Teams. We start the 90-minute lesson from <em>your</em> answers, so the file matters.</p>
+    <div class="grid2">
+      <div><label class="fl" for="nm">Your name</label><input type="text" id="nm" placeholder="first name and surname" autocomplete="off"></div>
+      <div><label class="fl" for="cl">Course</label><input type="text" id="cl" value="Business English · Q1" autocomplete="off"></div>
+    </div>
+    <div class="pledge">
+      <input type="checkbox" id="pledge">
+      <label for="pledge">I will work through this on my own, <strong>without an AI chatbot</strong>. The written step asks about my own Pecha Kucha and my own decisions &mdash; a chatbot cannot know either, and the 90-minute lesson is built on what I actually think.</label>
+    </div>
+    <div class="btnrow"><button class="btn" id="go0">Start &rarr;</button></div>
+    <div class="saved" id="sv0"></div>
+  </section>
+
+  <!-- 1 HOOK -->
+  <section class="card hide" id="sec1">
+    <h2 class="step">Step 1 · 5 minutes</h2>
+    <h3>What happened on that call?</h3>
+    <div class="scn" id="scn"></div>
+    <p class="q" id="hookq"></p>
+    <div id="hookopts"></div>
+    <div class="btnrow"><button class="btn" id="chk1">Check</button><button class="btn sec hide" id="go1">Next step &rarr;</button></div>
+    <div id="fb1"></div>
+  </section>
+
+  <!-- 2 TEXT -->
+  <section class="card hide" id="sec2">
+    <h2 class="step">Step 2 · 12 minutes</h2>
+    <h3 id="th"></h3>
+    <div id="tbody"></div>
+    <p class="q">Four questions on the text. Read again if you need to &mdash; this is not a test.</p>
+    <div id="tq"></div>
+    <div class="btnrow"><button class="btn" id="chk2">Check my four answers</button><button class="btn sec hide" id="go2">Next step &rarr;</button></div>
+    <div id="fb2"></div>
+  </section>
+
+  <!-- 3 SORT -->
+  <section class="card hide" id="sec3">
+    <h2 class="step">Step 3 · 7 minutes</h2>
+    <h3>Tendency or stereotype?</h3>
+    <p id="sintro"></p>
+    <div id="sitems"></div>
+    <div class="btnrow"><button class="btn" id="chk3">Check</button><button class="btn sec hide" id="go3">Next step &rarr;</button></div>
+    <div id="fb3"></div>
+  </section>
+
+  <!-- 4 MATCH -->
+  <section class="card hide" id="sec4">
+    <h2 class="step">Step 4 · 5 minutes</h2>
+    <h3>Which dimension is at work?</h3>
+    <p>Five things you might observe in a meeting. Choose the dimension that gives you the most useful hypothesis. Each dimension is used exactly once.</p>
+    <div id="mitems"></div>
+    <div class="btnrow"><button class="btn" id="chk4">Check</button><button class="btn sec hide" id="go4">Next step &rarr;</button></div>
+    <div id="fb4"></div>
+  </section>
+
+  <!-- 5 WRITE -->
+  <section class="card hide" id="sec5">
+    <h2 class="step">Step 5 · 8 minutes</h2>
+    <h3>Your own delivery, one change</h3>
+    <p id="wtask"></p>
+    <p id="wprompt"></p>
+    <ul class="chk" id="wchk"></ul>
+    <label class="fl" for="wt">Your answer</label>
+    <textarea id="wt" placeholder="Write in full sentences."></textarea>
+    <div class="count" id="wc">0 words</div>
+    <div class="btnrow"><button class="btn sec" id="go5">Next step &rarr;</button></div>
+  </section>
+
+  <!-- 6 CHOOSE -->
+  <section class="card hide" id="sec6">
+    <h2 class="step">Step 6 · 2 minutes</h2>
+    <h3>Next week: who do you want to meet?</h3>
+    <p>In the 90-minute lesson we run a meeting simulation in small groups. Your choices here build the groups, so answer honestly rather than strategically.</p>
+    <label class="fl" for="m1">First choice of partner</label><select id="m1"></select>
+    <label class="fl" for="m2">Second choice (in case the groups do not work out)</label><select id="m2"></select>
+    <label class="fl" for="r1">Role you would like</label><select id="r1"></select>
+    <label class="fl" for="r2">Role you could also do</label><select id="r2"></select>
+    <div class="btnrow"><button class="btn sec" id="go6">Next step &rarr;</button></div>
+  </section>
+
+  <!-- 7 SELF -->
+  <section class="card hide" id="sec7">
+    <h2 class="step">Step 7 · 3 minutes</h2>
+    <h3>Where are you now?</h3>
+    <p class="muted">&#128542; not yet &nbsp;·&nbsp; &#128578; more or less &nbsp;·&nbsp; &#128512; yes</p>
+    <table class="cando" id="ct"></table>
+    <label class="fl" for="qq">One question I want the course to answer on Monday</label>
+    <input type="text" id="qq" placeholder="A real question — it goes on the board." autocomplete="off">
+    <div class="btnrow"><button class="btn sec" id="go7">Finish &rarr;</button></div>
+  </section>
+
+  <!-- 8 EXPORT -->
+  <section class="card hide" id="sec8">
+    <h2 class="step">Hand-in</h2>
+    <h3>Download your file and upload it on Teams</h3>
+    <p>The file is a small table (CSV). It contains your name, your answers and your choices &mdash; nothing else, and it is created on your own device.</p>
+    <div id="summ"></div>
+    <div class="btnrow"><button class="btn big" id="dl">&#11015; Download my file</button></div>
+    <div class="note" id="dlnote" style="margin-top:14px">Then: open the Teams assignment <em>&bdquo;Reading the Room &ndash; 14 Dec&ldquo;</em> and attach the file. If the download does not work on your phone, open this page on a computer &mdash; your answers are saved in this browser, so nothing is lost if you come back on the same device.</div>
+  </section>
+
+  <details class="teach">
+    <summary>F&uuml;r die Lehrkraft (Deutsch)</summary>
+    <h4>Einsatz</h4>
+    <p>BEn Jg.&nbsp;11, Termin&nbsp;A (45&prime;), Mo&nbsp;14.12.2026, asynchron von zuhause. Ersetzt die Pr&auml;senzstunde als Auftakt des Moduls <em>Intercultural Business Communication</em> (im Q1-Planungsstand f&uuml;r Q2 vorgemerkt). Zeitbudget: 40&prime; netto (5+12+7+5+8+3), 5&prime; Puffer.</p>
+    <h4>RLP-Bezug</h4>
+    <ul>
+      <li>GOST Teil&nbsp;C Englisch, Themenfeld <em>Nationale und kulturelle Identit&auml;t</em> (Q2) mit Anschluss an &bdquo;Wirtschaft und Globalisierung&ldquo;.</li>
+      <li>Kompetenzschwerpunkt <strong>Leseverstehen</strong> (Schritt&nbsp;2) und <strong>Schreiben</strong> (Schritt&nbsp;5); <strong>interkulturelle Kompetenz</strong> (Perspektivwechsel, Werte und Normen) durchg&auml;ngig.</li>
+      <li>AFB: Schritte&nbsp;1&ndash;2 AFB&nbsp;I&ndash;II, Schritt&nbsp;3&ndash;4 AFB&nbsp;II, Schritt&nbsp;5 AFB&nbsp;III (Transfer auf die eigene Pr&auml;sentationsleistung).</li>
+      <li>Beutelsbacher Konsens: Schritt&nbsp;3 ist der Kontroversit&auml;tsanker &ndash; Kulturmodelle werden als Hypothesen eingef&uuml;hrt, nicht als Faktenwissen; Stereotype &uuml;ber die eigene Gruppe sind bewusst enthalten (S3_4).</li>
+    </ul>
+    <h4>Didaktische Korrektiv-Anmerkung</h4>
+    <p>Das vorhandene Projektmaterial (Cross-Culture-Cafe-Sets DE/US/JP, Etiquette-Readings) arbeitet durchg&auml;ngig mit nationalen Zuschreibungen und fordert SuS an einer Stelle sogar auf, die &bdquo;top ten stereotypes&ldquo; abzugleichen. F&uuml;r die GOST ist das als Einstieg nicht tragf&auml;hig: Es produziert genau die Aussagen, die der RLP unter interkultureller Kompetenz ausschlie&szlig;t. Dieses Modul stellt deshalb <em>zuerst</em> das Analyseraster (Hall: high/low context, mono-/polychrone Zeit, Konsensentscheidung) samt seiner Grenzen bereit. Die vorhandenen L&auml;ndersets lassen sich danach als <em>Datenmaterial</em> verwenden, das die SuS selbst auf Tendenz vs. Stereotyp pr&uuml;fen &ndash; das ist fachlich sauberer und macht das Altmaterial weiter nutzbar.</p>
+    <p>Zweiter Punkt: Das Modul verbucht <strong>Sprachmittlung nicht</strong>. Die im Planungsstand f&uuml;r Q2 verbindlich geforderten zwei Sprachmittlungsschwerpunkte m&uuml;ssen in den Folgestunden gesetzt werden &ndash; die Variante &bdquo;Berlin, inbound&ldquo; in Schritt&nbsp;6 ist dort der nat&uuml;rliche Ankn&uuml;pfungspunkt (deutschsprachiges Material f&uuml;r eine internationale Delegation mitteln).</p>
+    <h4>Datengrundlage</h4>
+    <ul>
+      <li>Lesetext, Szenario, alle Items und R&uuml;ckmeldungen: <strong>eigene Formulierung</strong> (B2), fachlich gest&uuml;tzt auf E.&nbsp;T.&nbsp;Hall (<em>Beyond Culture</em>, 1976) zu high-/low-context und mono-/polychroner Zeit.</li>
+      <li>Firmen (KIEZKRAFT, NANIWA HOUSEHOLD) und Personen sind <strong>erkennbar fiktiv</strong> &ndash; Linie des Q1-Planungsstands (keine realen Firmennamen in Modelltexten).</li>
+      <li>Aus dem Projektbestand wurden <em>keine</em> Texte reproduziert; die CCC-/Etiquette-PDFs sind lizenzpflichtiges Fremdmaterial und bleiben Pr&auml;senzmaterial.</li>
+    </ul>
+    <h4>Kein KI-Einsatz &ndash; wie das Modul das st&uuml;tzt</h4>
+    <ul>
+      <li>Alle pr&uuml;fbaren Aufgaben sind geschlossen und laufen lokal ab; es gibt nichts zu &bdquo;generieren&ldquo;.</li>
+      <li>Die einzige Schreibaufgabe ist an die <em>eigene</em> Pecha-Kucha-Performance gebunden (Tempo, Pausen, Er&ouml;ffnung, Abschlussfrage) und verlangt eine konkrete Selbstbeobachtung &ndash; ein Chatbot kann sie nicht liefern, eine generische Antwort f&auml;llt beim Lesen sofort auf.</li>
+      <li>Selbstverpflichtung als Kontrollk&auml;stchen; sie steht in der CSV (<code>pledge</code>) und ist Selbstauskunft, kein Nachweis.</li>
+    </ul>
+    <h4>CSV &ndash; Aufbau</h4>
+    <p>Trennzeichen <strong>Semikolon</strong>, UTF-8 mit BOM (&ouml;ffnet in Excel ohne Import-Dialog). Langformat, eine Zeile je Antwort:</p>
+    <p><code>name;course;module;step;item;type;answer;correct;max;timestamp</code></p>
+    <ul>
+      <li><code>type</code>: <code>mc</code> (Auswahl), <code>binary</code> (Tendenz/Stereotyp), <code>assign</code> (Zuordnung), <code>text</code> (Freitext), <code>choice</code> (Gruppenwahl), <code>self</code> (Selbsteinsch&auml;tzung), <code>meta</code>.</li>
+      <li><code>correct</code>: 1/0 bei pr&uuml;fbaren Items, leer bei Freitext und Wahl. <code>answer</code> bei <code>mc</code> ist der gew&auml;hlte Text, zus&auml;tzlich steht das Fehlerbild-K&uuml;rzel in <code>item</code> &hellip;<code>|code</code>.</li>
+      <li>Zeile <code>SUM</code> am Ende: Gesamtpunkte der pr&uuml;fbaren Items (max.&nbsp;16).</li>
+      <li>Alle CSVs einer Klasse lassen sich untereinander kopieren (Kopfzeile nur einmal) und mit einer Pivot-Tabelle &uuml;ber <code>item</code> &times; <code>correct</code> auswerten.</li>
+    </ul>
+    <h4>Diagnoseschl&uuml;ssel der Ablenker</h4>
+    <ul>
+      <li><code>STEREO</code> &ndash; nationale Zuschreibung statt Hypothese. H&auml;ufung &rarr; Schritt&nbsp;3 in der 90&prime;-Stunde ausf&uuml;hrlich aufgreifen.</li>
+      <li><code>POLE</code> &ndash; high/low context vertauscht. Rein begrifflich, kurze Sicherung gen&uuml;gt.</li>
+      <li><code>NEAR</code> &ndash; indirekte Absage als &bdquo;Ja mit Vorbehalt&ldquo; gelesen. Das ist der inhaltliche Kern; H&auml;ufung &rarr; Einstieg der 90&prime; &uuml;ber H&ouml;rbeispiele indirekter Absagen.</li>
+      <li><code>JUDGE</code> &ndash; Stilunterschied als Werturteil &uuml;ber eine Person. Direkt an Schritt&nbsp;3 anschlussf&auml;hig.</li>
+      <li><code>LANG</code>, <code>SURF</code>, <code>IRR</code>, <code>LEAP</code> &ndash; Fehlzuschreibung auf Sprachniveau, Oberfl&auml;chen-Etikette, Rang bzw. unbelegter Schluss.</li>
+      <li>Welcher Ablenker gew&auml;hlt wurde, steht nur bei falscher Antwort in der CSV; es wird nichts weiter gespeichert.</li>
+    </ul>
+    <h4>Technik</h4>
+    <p>Einzeldatei, offline lauff&auml;hig, keine externen Ressourcen, keine Netzwerkanfragen, nur Systemschriften. Zwischenstand in <code>localStorage</code> (Abgabe-Arbeitsblatt-Typ): &uuml;berlebt Schlie&szlig;en des Tabs auf demselben Ger&auml;t, ist aber ger&auml;tegebunden. Richtig/falsch barrierefrei (Blau/Orange + Symbol + gestrichelter Rahmen, kein Rot/Gr&uuml;n). Optionsreihenfolge wird bei jedem Laden zuf&auml;llig gemischt.</p>
+    <h4>Vor dem Versand pr&uuml;fen</h4>
+    <ul>
+      <li>Teams-Aufgabe anlegen; Titel in der Schlussbox anpassen, falls er abweicht (Textstelle &bdquo;Reading the Room &ndash; 14 Dec&ldquo;).</li>
+      <li>Abgabefrist so setzen, dass die CSVs vor der 90&prime;-Stunde vorliegen.</li>
+    </ul>
+  </details>
+
+  <footer class="foot">
+    Own material for Business English, Jg.&nbsp;11 (KW&nbsp;51). Concepts after E.&nbsp;T.&nbsp;Hall (1976); all texts, companies and persons are invented for this lesson.
+    Your answers are stored in this browser only, on this device. Nothing is sent anywhere.
+  </footer>
+</div>
+
+<script>
+/* ============================================================================
+   BEn Q1/Q2 · KW 51 · T30 — Online-Modul "Reading the Room"
+   Daten getrennt von der Engine (mfs-html-lernmodule-selfcheck §2.4).
+   Quellenlage: siehe Lehrkraftbereich im Modul.
+   ========================================================================== */
+const DATA = {
+  meta: {
+    module: "BEn-Q2-ICBC-01",
+    course: "Business English · Jg. 11",
+    title: "Reading the Room",
+    subtitle: "Intercultural business communication — session 1",
+    date: "Monday 14 December"
+  },
+
+  /* ---- Schritt 1: Critical incident (Hinge, §2.6) --------------------- */
+  hook: {
+    id: "S1_incident",
+    scenario: [
+      "KIEZKRAFT is a small Berlin company. It makes refillable cleaning products. Lena, one of the founders, has a video call with NANIWA HOUSEHOLD, a possible distribution partner based in Osaka. Both companies work in English.",
+      "Lena opens the call: “Great to meet you, Mr Tanaka — please call me Lena. We only have thirty minutes, so let me go straight to the numbers.” She shares twelve slides, finishes two minutes early and asks: “So — do we have a deal?”",
+      "Mr Tanaka answers: “Thank you. That is very interesting. It will be difficult, but we will study it carefully.” Lena writes “yes, positive” in her notes. Three weeks later there is still no answer, and her emails are not returned."
+    ],
+    q: "Which reading of this call is the most useful one for Lena?",
+    opts: [
+      { t: "“It will be difficult” was the answer. The refusal was in the wording, not in the word “no”.",
+        ok: true,
+        fb: "Yes. In this setting a refusal is often carried by careful wording rather than by a direct “no” — and by what is <em>not</em> said. Lena heard the surface and missed the message." },
+      { t: "Mr Tanaka’s English was not good enough to follow the presentation.", ok:false, code:"LANG",
+        fb: "Careful — this explains a communication problem by blaming someone’s language level. Mr Tanaka’s sentences are perfectly clear. The problem is not <em>what</em> he can say, it is <em>how</em> a message is carried." },
+      { t: "Japanese business people never make quick decisions.", ok:false, code:"STEREO",
+        fb: "That is a fixed trait put on a whole nation — a stereotype. It cannot be tested and it predicts nothing about Mr Tanaka. We will look at the difference between a tendency and a stereotype in step 3." },
+      { t: "Lena was far too friendly and informal for a first meeting.", ok:false, code:"SURF",
+        fb: "This stays on the surface of etiquette (tone, forms of address). Lena’s real problem happened later: she read a carefully worded refusal as agreement." }
+    ]
+  },
+
+  /* ---- Schritt 2: Input text + Verständnis-Check ---------------------- */
+  text: {
+    heading: "Beyond the etiquette list",
+    paras: [
+      "Most advice on “doing business abroad” comes as a list: bow, but not too deeply; take the business card with both hands; never be late. Lists like this are easy to learn and easy to get wrong, because they tell you <em>what</em> to do and not <em>why</em>. The moment the situation is slightly different from the list, the list is of no help.",
+      "A more useful starting point is the idea of <strong>low-context</strong> and <strong>high-context</strong> communication, described by the anthropologist Edward T. Hall. In low-context communication the meaning sits mainly in the words themselves: say what you mean, put the main point first, and a “no” sounds like a no. In high-context communication a large part of the meaning sits around the words — in the relationship, in the situation, in what is left out. “That will be difficult” can be a complete and final refusal.",
+      "A second difference concerns <strong>time</strong>. A <strong>monochronic</strong> working style does one thing at a time: the agenda is sent in advance, it is followed, and a deadline is read as a promise. A <strong>polychronic</strong> working style treats the agenda as a plan rather than a law; the conversation that builds the relationship is not a delay, it is part of the deal.",
+      "A third difference concerns <strong>decisions</strong>. In some organisations one person decides and announces it. In others the decision is prepared quietly with everyone involved before the meeting, and the meeting confirms what has already been agreed — <strong>consensus</strong>. A partner who leaves the room without saying yes may not be hesitating at all; the real work is simply happening elsewhere.",
+      "One warning, and it matters more than the three models together. These are <strong>tendencies</strong> that researchers describe for large groups, not rules about persons. Companies differ, generations differ, and the person in front of you may be nothing like the model. A dimension is useful because it gives you a <em>hypothesis</em> — something to listen for. Turning it into a fixed trait (“the Japanese always …”, “Germans are …”) is a stereotype: it predicts nothing, it cannot be checked, and your partner will notice."
+    ],
+    items: [
+      { id:"S2_q1", q:"In low-context communication, the meaning of a message sits mainly …",
+        opts:[
+          { t:"in the words that are actually spoken.", ok:true, fb:"Correct — low context means: little of the meaning comes from outside the words." },
+          { t:"in the relationship and the situation.", ok:false, code:"POLE", fb:"That is the other pole. High context = much of the meaning sits around the words; low context = in the words." },
+          { t:"in the speaker’s rank in the company.", ok:false, code:"IRR", fb:"Rank belongs to the question of how decisions are made, not to the context dimension." }
+        ]},
+      { id:"S2_q2", q:"Your partner says: “That is very interesting. It will be difficult.” In a high-context setting, your first hypothesis should be …",
+        opts:[
+          { t:"a refusal, put politely and indirectly.", ok:true, fb:"Yes — and a hypothesis is exactly the right word: you now ask a careful follow-up question instead of celebrating." },
+          { t:"agreement, with some reservations.", ok:false, code:"NEAR", fb:"This is the reading Lena chose. It takes the positive words at face value and ignores what the wording is doing." },
+          { t:"a request for more data.", ok:false, code:"SURF", fb:"Possible in a low-context setting, but nothing in the sentence asks for anything. Sending more slides would miss the point." }
+        ]},
+      { id:"S2_q3", q:"A partner spends the first twenty minutes of a sixty-minute meeting on travel, family and food. The most useful hypothesis is …",
+        opts:[
+          { t:"the relationship is being built, and that is part of the business.", ok:true, fb:"Correct — a polychronic reading. The twenty minutes are not lost; they are an investment you can see later." },
+          { t:"the partner is badly prepared.", ok:false, code:"JUDGE", fb:"This turns a difference in working style into a judgement about a person — the fastest way to damage a new relationship." },
+          { t:"the partner is not allowed to decide anything.", ok:false, code:"LEAP", fb:"A big jump. Nothing in the situation says anything about who decides." }
+        ]},
+      { id:"S2_q4", q:"Which sentence uses these models the way they are meant to be used?",
+        opts:[
+          { t:"“My partner may prefer indirect wording — I will listen for what is not said.”", ok:true, fb:"Exactly: a hypothesis about one person, open to being wrong." },
+          { t:"“Japanese people never say no.”", ok:false, code:"STEREO", fb:"A fixed trait for 120 million people. It cannot be checked, and the next person you meet will disprove it." },
+          { t:"“Germans are rude.”", ok:false, code:"STEREO", fb:"Same problem, and note that it is a judgement, not a description. “Direct” describes a style; “rude” evaluates it from outside." }
+        ]}
+    ]
+  },
+
+  /* ---- Schritt 3: Tendenz oder Stereotyp? ----------------------------- */
+  sort: {
+    intro: "Six statements. Decide whether each one works as a <strong>tendency</strong> (a careful, checkable description) or as a <strong>stereotype</strong> (a fixed trait, not checkable).",
+    items: [
+      { id:"S3_1", t:"In many Japanese companies, decisions are prepared before the meeting.", a:"tendency",
+        fb:"Tendency: it is limited (“many”), it is about organisations, and you could check it." },
+      { id:"S3_2", t:"The Japanese are shy.", a:"stereotype",
+        fb:"Stereotype: a character trait for a whole population. Also an evaluation from outside — silence is read as shyness." },
+      { id:"S3_3", t:"US-American business communication is often described as direct and informal.", a:"tendency",
+        fb:"Tendency: hedged (“often described”), about communication style, not about persons." },
+      { id:"S3_4", t:"Germans have no sense of humour.", a:"stereotype",
+        fb:"Stereotype — and worth noticing that this one is about us. Stereotypes about your own group are just as useless." },
+      { id:"S3_5", t:"In this company, deadlines are treated as firm promises.", a:"tendency",
+        fb:"Tendency, and the best kind: an observation about one concrete organisation." },
+      { id:"S3_6", t:"You can tell how someone will negotiate from their passport.", a:"stereotype",
+        fb:"Stereotype in its clearest form: nationality used as a prediction about an individual." }
+    ]
+  },
+
+  /* ---- Schritt 4: Zuordnung Beobachtung -> Dimension ------------------ */
+  match: {
+    choices: ["low-context communication","high-context communication","monochronic time","polychronic time","consensus decision-making"],
+    items: [
+      { id:"S4_1", t:"The agenda is sent three days in advance and followed point by point.", a:"monochronic time" },
+      { id:"S4_2", t:"Nobody says no. The proposal is simply never mentioned again.", a:"high-context communication" },
+      { id:"S4_3", t:"“Could you put your main point into the first sentence of the email?”", a:"low-context communication" },
+      { id:"S4_4", t:"The meeting ends without a result; the manager says she needs to speak to the whole team first.", a:"consensus decision-making" },
+      { id:"S4_5", t:"The 2 p.m. meeting starts at 2.25 because the conversation before it mattered.", a:"polychronic time" }
+    ]
+  },
+
+  /* ---- Schritt 5: Positionierung (Freitext) --------------------------- */
+  write: {
+    task: "In your Pecha Kucha you presented to your own course: German-speaking classmates, in a room you know, 20 slides, 20 seconds each. Now imagine the same presentation delivered to the partner you choose in step 6.",
+    prompt: "Name <strong>one concrete thing in your own delivery</strong> (not in your slides) that you would change — and explain the change with <strong>one dimension</strong> from this session.",
+    checklist: [
+      "one concrete element of your own delivery (pace, pausing, how you opened, how you asked for a decision …)",
+      "named dimension: low/high context, monochronic/polychronic time, or consensus",
+      "the reason, not just the label",
+      "60–80 words"
+    ],
+    min: 55
+  },
+
+  /* ---- Schritt 6: Gruppenbildung ------------------------------------- */
+  choose: {
+    markets: [
+      { v:"JP", t:"Osaka, Japan — the distribution partner from step 1" },
+      { v:"US", t:"Chicago, USA — a retail buyer with a 15-minute slot" },
+      { v:"DE-IN", t:"Berlin, inbound — you host a delegation and have to explain German working style to them" }
+    ],
+    roles: [
+      { v:"RES", t:"Researcher — finds and checks the evidence" },
+      { v:"SCR", t:"Scriptwriter — writes the wording of the meeting" },
+      { v:"SPK", t:"Speaker — runs the meeting in the simulation" },
+      { v:"CHA", t:"Challenger — plays the partner and tests the others" }
+    ]
+  },
+
+  /* ---- Schritt 7: Selbsteinschätzung --------------------------------- */
+  cando: [
+    { id:"C1", t:"I can explain the difference between low-context and high-context communication in my own words." },
+    { id:"C2", t:"I can read an indirect refusal and react to it with a question instead of an assumption." },
+    { id:"C3", t:"I can tell a tendency from a stereotype and say why the difference matters in business." }
+  ]
+};
+
+
+/* ---------- helpers ---------- */
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function words(s){s=(s||"").trim();return s?s.split(/\s+/).length:0;}
+
+var KEY="BEn_"+DATA.meta.module;
+var S={name:"",course:"Business English · Q1",pledge:false,step:0,
+       mc:{},bin:{},asg:{},text:"",m1:"",m2:"",r1:"",r2:"",self:{},question:"",locked:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
+
+/* ---------- header / progress ---------- */
+$("#hk").textContent=DATA.meta.course+" · "+DATA.meta.date;
+$("#ht").textContent=DATA.meta.title;
+$("#hs").textContent=DATA.meta.subtitle;
+function prog(){
+  var n=Math.min(S.step,7);
+  $("#pbar").style.width=(n/7*100)+"%";
+  $("#plab").textContent=n+" of 7 steps done";
+}
+function show(n){
+  for(var i=0;i<=8;i++){var s=document.getElementById("sec"+i);if(s)s.classList.add("hide");}
+  var cur=document.getElementById("sec"+n);if(cur)cur.classList.remove("hide");
+  window.scrollTo(0,0);
+}
+function advance(n){ if(n>S.step)S.step=n; save(); prog(); show(n); }
+
+/* ---------- step 0 ---------- */
+$("#nm").addEventListener("input",function(){S.name=this.value;save();});
+$("#cl").addEventListener("input",function(){S.course=this.value;save();});
+$("#pledge").addEventListener("change",function(){S.pledge=this.checked;save();});
+$("#go0").addEventListener("click",function(){
+  if(!$("#nm").value.trim()){$("#sv0").textContent="Please write your name first — the file needs it.";$("#nm").focus();return;}
+  if(!$("#pledge").checked){$("#sv0").textContent="Please tick the box before you start.";return;}
+  $("#sv0").textContent="";advance(1);
+});
+
+/* ---------- generic MC renderer ---------- */
+function renderMC(host,item,group){
+  host.innerHTML="";
+  var order=shuffle(item.opts.map(function(o,i){return i;}));
+  host._order=order;
+  order.forEach(function(idx,pos){
+    var o=item.opts[idx];
+    var lab=el("label","opt");
+    lab.innerHTML='<input type="radio" name="'+group+'" value="'+idx+'"> '+o.t;
+    host.appendChild(lab);
+    lab.querySelector("input").addEventListener("change",function(){
+      S.mc[item.id]=idx;save();
+    });
+    if(S.mc[item.id]===idx)lab.querySelector("input").checked=true;
+  });
+}
+function gradeMC(host,item,fbhost){
+  var sel=S.mc[item.id];
+  if(sel==null)return null;
+  var labs=$$("#"+host.id+" .opt");
+  labs.forEach(function(l){
+    var i=+l.querySelector("input").value;
+    l.querySelector("input").disabled=true;
+    if(i===sel)l.classList.add(item.opts[i].ok?"ok":"ko");
+    else if(item.opts[i].ok)l.classList.add("ok");
+  });
+  if(fbhost){
+    fbhost.innerHTML="";
+    var chosen=item.opts[sel];
+    fbhost.appendChild(el("div","fb "+(chosen.ok?"g":"r"),chosen.fb));
+    if(!chosen.ok){
+      var right=item.opts.filter(function(o){return o.ok;})[0];
+      fbhost.appendChild(el("div","fb g","<strong>The useful reading:</strong> "+right.t+" "+right.fb));
+    }
+  }
+  return item.opts[sel].ok;
+}
+
+/* ---------- step 1 ---------- */
+(function(){
+  var h=DATA.hook;
+  var sc=$("#scn");h.scenario.forEach(function(p){sc.appendChild(el("p",null,p));});
+  $("#hookq").textContent=h.q;
+  var host=$("#hookopts");host.id="hookopts";
+  renderMC(host,h,"hook");
+  $("#chk1").addEventListener("click",function(){
+    if(S.mc[h.id]==null){$("#fb1").innerHTML='<div class="fb y">Choose one reading first.</div>';return;}
+    gradeMC(host,h,$("#fb1"));
+    S.locked[h.id]=1;save();
+    this.disabled=true;$("#go1").classList.remove("hide");
+  });
+  $("#go1").addEventListener("click",function(){advance(2);});
+})();
+
+/* ---------- step 2 ---------- */
+(function(){
+  var T=DATA.text;
+  $("#th").textContent=T.heading;
+  var b=$("#tbody");T.paras.forEach(function(p){b.appendChild(el("p",null,p));});
+  var box=$("#tq");
+  T.items.forEach(function(it,n){
+    var w=el("div","item");
+    w.appendChild(el("p","q",(n+1)+". "+it.q));
+    var h=el("div");h.id="tq_"+n;w.appendChild(h);
+    var f=el("div");f.id="tf_"+n;w.appendChild(f);
+    box.appendChild(w);
+    renderMC(h,it,"tq"+n);
+  });
+  $("#chk2").addEventListener("click",function(){
+    var missing=T.items.filter(function(it){return S.mc[it.id]==null;}).length;
+    if(missing){$("#fb2").innerHTML='<div class="fb y">'+missing+' question(s) still open.</div>';return;}
+    var ok=0;
+    T.items.forEach(function(it,n){
+      if(gradeMC(document.getElementById("tq_"+n),it,document.getElementById("tf_"+n)))ok++;
+      S.locked[it.id]=1;
+    });
+    save();
+    $("#fb2").innerHTML='<div class="fb '+(ok>=3?"g":(ok===2?"y":"r"))+'">'+ok+' of 4. '+
+      (ok===4?"You have the model. Step 3 is where it gets uncomfortable.":
+       ok>=2?"Read the feedback above once more before you go on — step 3 builds on it.":
+       "Read the text again, then look at the feedback. The models only work once the two poles are clear.")+'</div>';
+    this.disabled=true;$("#go2").classList.remove("hide");
+  });
+  $("#go2").addEventListener("click",function(){advance(3);});
+})();
+
+/* ---------- step 3 ---------- */
+(function(){
+  var S3=DATA.sort;
+  $("#sintro").innerHTML=S3.intro;
+  var box=$("#sitems");
+  shuffle(S3.items).forEach(function(it){
+    var w=el("div","item");w.id="si_"+it.id;
+    w.appendChild(el("p","stmt","“"+it.t+"”"));
+    var p=el("div","pair");
+    ["tendency","stereotype"].forEach(function(v){
+      var b=el("button","tog",v==="tendency"?"tendency":"stereotype");
+      b.type="button";b.setAttribute("aria-pressed",S.bin[it.id]===v?"true":"false");
+      b.addEventListener("click",function(){
+        if(S.locked[it.id])return;
+        S.bin[it.id]=v;save();
+        Array.prototype.forEach.call(p.children,function(c){c.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true");
+      });
+      p.appendChild(b);
+    });
+    w.appendChild(p);
+    var f=el("div");f.id="sf_"+it.id;w.appendChild(f);
+    box.appendChild(w);
+  });
+  $("#chk3").addEventListener("click",function(){
+    var open=DATA.sort.items.filter(function(it){return !S.bin[it.id];}).length;
+    if(open){$("#fb3").innerHTML='<div class="fb y">'+open+' statement(s) still open.</div>';return;}
+    var ok=0;
+    DATA.sort.items.forEach(function(it){
+      var good=S.bin[it.id]===it.a;if(good)ok++;
+      S.locked[it.id]=1;
+      var w=document.getElementById("si_"+it.id);
+      w.classList.add(good?"ok":"ko");
+      Array.prototype.forEach.call(w.querySelectorAll(".tog"),function(b){b.disabled=true;});
+      document.getElementById("sf_"+it.id).appendChild(
+        el("div","fb "+(good?"g":"r"),(good?"":"<strong>This one is a "+it.a+".</strong> ")+it.fb));
+    });
+    save();
+    $("#fb3").innerHTML='<div class="fb '+(ok>=5?"g":(ok>=4?"y":"r"))+'">'+ok+' of 6. The test is not the wording but the question: <em>could this be wrong, and how would I notice?</em></div>';
+    this.disabled=true;$("#go3").classList.remove("hide");
+  });
+  $("#go3").addEventListener("click",function(){advance(4);});
+})();
+
+/* ---------- step 4 ---------- */
+(function(){
+  var M=DATA.match;
+  var box=$("#mitems");
+  M.items.forEach(function(it){
+    var w=el("div","item");w.id="mi_"+it.id;
+    w.appendChild(el("p","stmt",it.t));
+    var s=el("select");s.id="ms_"+it.id;
+    s.appendChild(el("option",null,"— choose —"));
+    shuffle(M.choices).forEach(function(c){var o=el("option",null,c);o.value=c;s.appendChild(o);});
+    if(S.asg[it.id])s.value=S.asg[it.id];
+    s.addEventListener("change",function(){S.asg[it.id]=this.value;save();});
+    w.appendChild(s);
+    var f=el("div");f.id="mf_"+it.id;w.appendChild(f);
+    box.appendChild(w);
+  });
+  $("#chk4").addEventListener("click",function(){
+    var open=M.items.filter(function(it){return !S.asg[it.id];}).length;
+    if(open){$("#fb4").innerHTML='<div class="fb y">'+open+' still open.</div>';return;}
+    var ok=0;
+    M.items.forEach(function(it){
+      var good=S.asg[it.id]===it.a;if(good)ok++;
+      S.locked[it.id]=1;
+      var s=document.getElementById("ms_"+it.id);s.disabled=true;s.classList.add(good?"ok":"ko");
+      document.getElementById("mi_"+it.id).classList.add(good?"ok":"ko");
+      if(!good)document.getElementById("mf_"+it.id).appendChild(
+        el("div","fb r","<strong>"+it.a+".</strong>"));
+    });
+    save();
+    $("#fb4").innerHTML='<div class="fb '+(ok>=4?"g":(ok===3?"y":"r"))+'">'+ok+' of 5.</div>';
+    this.disabled=true;$("#go4").classList.remove("hide");
+  });
+  $("#go4").addEventListener("click",function(){advance(5);});
+})();
+
+/* ---------- step 5 ---------- */
+(function(){
+  var W=DATA.write;
+  $("#wtask").innerHTML=W.task;
+  $("#wprompt").innerHTML=W.prompt;
+  W.checklist.forEach(function(c){$("#wchk").appendChild(el("li",null,c));});
+  var ta=$("#wt");ta.value=S.text||"";
+  function upd(){
+    var n=words(ta.value);
+    var c=$("#wc");c.textContent=n+" word"+(n===1?"":"s");
+    c.className="count"+(n>=W.min?" okc":"");
+    $("#go5").disabled=n<W.min;
+    if(n<W.min)$("#go5").textContent="At least "+W.min+" words →";
+    else $("#go5").textContent="Next step →";
+  }
+  ta.addEventListener("input",function(){S.text=ta.value;save();upd();});
+  upd();
+  $("#go5").addEventListener("click",function(){advance(6);});
+})();
+
+/* ---------- step 6 ---------- */
+(function(){
+  var C=DATA.choose;
+  function fill(sel,arr,cur){
+    sel.appendChild(el("option",null,"— choose —"));
+    arr.forEach(function(o){var x=el("option",null,o.t);x.value=o.v;sel.appendChild(x);});
+    if(cur)sel.value=cur;
+  }
+  fill($("#m1"),C.markets,S.m1);fill($("#m2"),C.markets,S.m2);
+  fill($("#r1"),C.roles,S.r1);fill($("#r2"),C.roles,S.r2);
+  [["m1","m1"],["m2","m2"],["r1","r1"],["r2","r2"]].forEach(function(p){
+    $("#"+p[0]).addEventListener("change",function(){S[p[1]]=this.value;save();});
+  });
+  $("#go6").addEventListener("click",function(){advance(7);});
+})();
+
+/* ---------- step 7 ---------- */
+(function(){
+  var t=$("#ct");
+  DATA.cando.forEach(function(c){
+    var tr=el("tr");tr.appendChild(el("td",null,c.t));
+    var td=el("td","sel");
+    [["1","😞"],["2","🙂"],["3","😀"]].forEach(function(p){
+      var b=el("button","smil",p[1]);b.type="button";b.title=p[0];
+      b.setAttribute("aria-pressed",S.self[c.id]===p[0]?"true":"false");
+      b.setAttribute("aria-label",c.t+" — "+p[0]+" of 3");
+      b.addEventListener("click",function(){
+        S.self[c.id]=p[0];save();
+        Array.prototype.forEach.call(td.children,function(x){x.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true");
+      });
+      td.appendChild(b);
+    });
+    tr.appendChild(td);t.appendChild(tr);
+  });
+  $("#qq").value=S.question||"";
+  $("#qq").addEventListener("input",function(){S.question=this.value;save();});
+  $("#go7").addEventListener("click",function(){buildSummary();advance(8);});
+})();
+
+/* ---------- CSV ---------- */
+function esc(v){
+  v=String(v==null?"":v).replace(/\r?\n/g," ").replace(/"/g,'""');
+  return '"'+v+'"';
+}
+function rows(){
+  var now=new Date().toISOString().slice(0,16).replace("T"," ");
+  var out=[["name","course","module","step","item","type","answer","correct","max","timestamp"]];
+  function add(step,item,type,ans,cor,max){
+    out.push([S.name,S.course,DATA.meta.module,step,item,type,ans,cor==null?"":cor,max==null?"":max,now]);
+  }
+  var score=0,maxs=0;
+  function mcRow(step,it){
+    var sel=S.mc[it.id];
+    if(sel==null){add(step,it.id,"mc","",null,1);maxs++;return;}
+    var o=it.opts[sel];var c=o.ok?1:0;score+=c;maxs++;
+    add(step,it.id+(o.ok?"":"|"+(o.code||"?")),"mc",o.t,c,1);
+  }
+  mcRow(1,DATA.hook);
+  DATA.text.items.forEach(function(it){mcRow(2,it);});
+  DATA.sort.items.forEach(function(it){
+    var a=S.bin[it.id]||"";var c=a?(a===it.a?1:0):null;if(c!=null)score+=c;maxs++;
+    add(3,it.id,"binary",a,c,1);
+  });
+  DATA.match.items.forEach(function(it){
+    var a=S.asg[it.id]||"";var c=a?(a===it.a?1:0):null;if(c!=null)score+=c;maxs++;
+    add(4,it.id,"assign",a,c,1);
+  });
+  add(5,"S5_text","text",S.text||"",null,null);
+  add(5,"S5_words","meta",words(S.text),null,null);
+  add(6,"S6_market_1","choice",S.m1||"",null,null);
+  add(6,"S6_market_2","choice",S.m2||"",null,null);
+  add(6,"S6_role_1","choice",S.r1||"",null,null);
+  add(6,"S6_role_2","choice",S.r2||"",null,null);
+  DATA.cando.forEach(function(c){add(7,c.id,"self",S.self[c.id]||"",null,3);});
+  add(7,"S7_question","text",S.question||"",null,null);
+  add(0,"pledge","meta",S.pledge?"yes":"no",null,null);
+  add(0,"SUM","meta","",score,maxs);
+  return out;
+}
+function csv(){
+  return "﻿"+rows().map(function(r){return r.map(esc).join(";");}).join("\r\n")+"\r\n";
+}
+function fileName(){
+  var n=(S.name||"student").normalize("NFD").replace(/[̀-ͯ]/g,"")
+        .replace(/[^A-Za-z0-9 ]+/g,"").trim().replace(/\s+/g,"-");
+  return "BEn_ICBC01_"+(n||"student")+"_"+new Date().toISOString().slice(0,10)+".csv";
+}
+function buildSummary(){
+  var r=rows(),sum=r[r.length-1];
+  var h=el("div","note");
+  h.innerHTML="<strong>"+(S.name||"")+"</strong> &middot; "+sum[7]+" of "+sum[8]+
+    " on the checked tasks &middot; "+words(S.text)+" words written &middot; "+
+    (S.m1?"first choice: "+S.m1:"no partner chosen yet");
+  var box=$("#summ");box.innerHTML="";box.appendChild(h);
+}
+$("#dl").addEventListener("click",function(){
+  var blob=new Blob([csv()],{type:"text/csv;charset=utf-8;"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=fileName();
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+  $("#dlnote").innerHTML="<strong>Downloaded as "+fileName()+".</strong> Now open the Teams assignment <em>&bdquo;Reading the Room &ndash; 14 Dec&ldquo;</em> and attach it. If nothing happened, check your downloads folder before you try again.";
+});
+
+/* ---------- restore ---------- */
+load();
+$("#nm").value=S.name||"";
+if(S.course)$("#cl").value=S.course;
+$("#pledge").checked=!!S.pledge;
+prog();
+show(Math.min(S.step,8));
+if(S.step>=8)buildSummary();
+/* re-apply locks on reload */
+(function(){
+  if(S.locked[DATA.hook.id]){gradeMC($("#hookopts"),DATA.hook,$("#fb1"));$("#chk1").disabled=true;$("#go1").classList.remove("hide");}
+  DATA.text.items.forEach(function(it,n){
+    if(S.locked[it.id]){gradeMC(document.getElementById("tq_"+n),it,document.getElementById("tf_"+n));$("#chk2").disabled=true;$("#go2").classList.remove("hide");}
+  });
+  DATA.sort.items.forEach(function(it){
+    if(S.locked[it.id]){
+      var w=document.getElementById("si_"+it.id);if(!w)return;
+      var good=S.bin[it.id]===it.a;w.classList.add(good?"ok":"ko");
+      Array.prototype.forEach.call(w.querySelectorAll(".tog"),function(b){b.disabled=true;});
+      document.getElementById("sf_"+it.id).innerHTML=
+        '<div class="fb '+(good?"g":"r")+'">'+(good?"":"<strong>This one is a "+it.a+".</strong> ")+it.fb+'</div>';
+      $("#chk3").disabled=true;$("#go3").classList.remove("hide");
+    }
+  });
+  DATA.match.items.forEach(function(it){
+    if(S.locked[it.id]){
+      var s=document.getElementById("ms_"+it.id);if(!s)return;
+      var good=S.asg[it.id]===it.a;s.disabled=true;s.classList.add(good?"ok":"ko");
+      document.getElementById("mi_"+it.id).classList.add(good?"ok":"ko");
+      if(!good)document.getElementById("mf_"+it.id).innerHTML='<div class="fb r"><strong>'+it.a+'.</strong></div>';
+      $("#chk4").disabled=true;$("#go4").classList.remove("hide");
+    }
+  });
+})();
+window.__MOD={DATA:DATA,S:S,csv:csv,rows:rows,save:save,advance:advance};
+</script>
+</body>
+</html>
