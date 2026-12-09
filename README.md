@@ -23,6 +23,6 @@ franzoesisch/jgs7 … jgs12/ Module Französisch
 <a class="card t-vq" href="DATEINAME.html"><span class="ico" aria-hidden="true">🗺️</span><span class="txt"><strong>Vokabelquest</strong><small>Teil 2 · Titel</small></span><span class="go" aria-hidden="true">›</span></a>
 ```
 
-Symbole: 🧰 Lernwerkstatt · 🗺️ Vokabelquest · 📝 Hausaufgaben · 🔤 Vokabeltrainer · 📖 Textarbeit · 📅 Selbstlernwoche · 💼 Online-Modul · 🎧 Übungen · 🎒 Studientag
+Symbole: 🧰 Lernwerkstatt · 🗺️ Vokabelquest · 📝 Hausaufgaben · 🔤 Vokabeltrainer · 📖 Textarbeit · 📅 Selbstlernwoche · 💼 Online-Modul · 🎧 Übungen · ⏱️ Bewertung · 🎒 Studientag
 
 3. Die Modulzahl auf der Fach- bzw. WPF-Seite (`englisch/index.html`, `franzoesisch/index.html`) anpassen.
