@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethos, Pathos, Logos — Online Lesson</title>
+<style>
+  :root{
+    --ink:#1f2a30; --paper:#fbfaf7; --line:#d8d3c8;
+    --einstieg:#DCE9F5; --erarbeitung:#E2EFE3; --zwischen:#FDF2D8; --abschluss:#E7E1F0; --puffer:#ECECEC;
+    --dark:#2F4858; --accent:#b5651d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper); color:var(--ink); margin:0; padding:0 16px 60px;
+    font-family:"Calibri Light","Segoe UI",Arial,sans-serif; line-height:1.5;
+  }
+  .wrap{max-width:820px; margin:0 auto;}
+  header.top{
+    background:var(--dark); color:#fff; margin:0 -16px 24px; padding:22px 16px 18px;
+  }
+  header.top h1{margin:0 0 4px; font-size:1.5rem; font-weight:600;}
+  header.top p{margin:0; font-size:.92rem; opacity:.9;}
+  .meta-bar{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;
+  }
+  .meta-bar span{
+    background:rgba(255,255,255,.15); border-radius:999px; padding:4px 12px; font-size:.8rem;
+  }
+  .name-field{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:24px;
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  }
+  .name-field label{font-weight:600; font-size:.9rem;}
+  .name-field input{
+    flex:1; min-width:180px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:.95rem;
+    font-family:inherit;
+  }
+  .save-note{font-size:.78rem; color:#6b6458; width:100%;}
+
+  .timeline{
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom:28px; font-size:.78rem;
+  }
+  .timeline div{
+    flex:1; min-width:70px; text-align:center; padding:6px 4px; border-radius:6px; font-weight:600;
+  }
+  .t-einstieg{background:var(--einstieg);}
+  .t-erarbeitung{background:var(--erarbeitung);}
+  .t-zwischen{background:var(--zwischen);}
+  .t-abschluss{background:var(--abschluss);}
+  .t-puffer{background:var(--puffer);}
+
+  section.phase{
+    border:1px solid var(--line); border-radius:10px; margin-bottom:22px; overflow:hidden; background:#fff;
+  }
+  section.phase > .head{
+    padding:12px 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px;
+  }
+  section.phase > .head h2{margin:0; font-size:1.08rem;}
+  section.phase > .head .dur{font-size:.82rem; font-weight:600; color:#4a4438;}
+  .p-einstieg > .head{background:var(--einstieg);}
+  .p-erarbeitung > .head{background:var(--erarbeitung);}
+  .p-abschluss > .head{background:var(--abschluss);}
+  .p-puffer > .head{background:var(--puffer);}
+  .body-inner{padding:16px 18px 20px;}
+
+  .task-label{
+    display:inline-block; background:var(--dark); color:#fff; font-size:.72rem; font-weight:700;
+    letter-spacing:.04em; padding:2px 9px; border-radius:4px; margin-bottom:8px; text-transform:uppercase;
+  }
+  .consigne{
+    font-style:italic; border-left:3px solid var(--dark); padding:8px 14px; margin:10px 0; background:#f5f6f3;
+  }
+  .operator{font-size:.8rem; color:#6b6458; margin-top:-4px; margin-bottom:10px;}
+
+  textarea, select{
+    width:100%; font-family:inherit; font-size:.95rem; padding:10px; border:1px solid var(--line);
+    border-radius:8px; resize:vertical;
+  }
+  textarea{min-height:70px;}
+  .wordcount{font-size:.78rem; color:#6b6458; text-align:right; margin-top:2px;}
+
+  .videobox{position:relative; padding-top:56.25%; margin:12px 0; border-radius:8px; overflow:hidden; background:#000;}
+  .videobox iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .video-note{font-size:.8rem; color:#6b6458;}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:14px 0;}
+  .card{
+    border:1px solid var(--line); border-radius:8px; padding:12px; background:#fdfcf9;
+  }
+  .card .num{
+    display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--dark); color:#fff;
+    text-align:center; line-height:22px; font-size:.78rem; font-weight:700; margin-right:6px;
+  }
+  .card select{margin-top:8px;}
+  .card .justif{margin-top:6px;}
+  .card .justif input{width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-size:.85rem; font-family:inherit;}
+
+  button{
+    font-family:inherit; font-size:.92rem; font-weight:600; padding:9px 18px; border-radius:8px; border:none;
+    cursor:pointer; background:var(--dark); color:#fff;
+  }
+  button.secondary{background:#efece4; color:var(--ink);}
+  button:disabled{opacity:.5; cursor:not-allowed;}
+
+  .reveal{
+    display:none; margin-top:16px; border-top:1px dashed var(--line); padding-top:14px;
+  }
+  .reveal.shown{display:block;}
+  .reveal-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0;}
+  .reveal-grid .grp{border-radius:8px; padding:10px 12px; font-size:.88rem;}
+  .grp.ethos{background:var(--einstieg);}
+  .grp.pathos{background:var(--abschluss);}
+  .grp.logos{background:var(--erarbeitung);}
+  .grp h4{margin:0 0 4px; font-size:.85rem; text-transform:uppercase; letter-spacing:.03em;}
+
+  .langbank{
+    background:#f5f6f3; border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:12px 0; font-size:.88rem;
+  }
+  .langbank .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .langbank .chip{background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:.82rem;}
+
+  .checklist label{display:flex; gap:8px; align-items:flex-start; margin:6px 0; font-size:.9rem;}
+  .checklist input[type=checkbox]{margin-top:4px;}
+
+  .model{
+    background:#f5f6f3; border-left:3px solid var(--accent); padding:10px 14px; margin:10px 0; font-size:.9rem;
+  }
+  .model h4{margin:0 0 4px; font-size:.82rem; color:var(--accent); text-transform:uppercase;}
+
+  footer.bottom{
+    margin-top:30px; text-align:center; font-size:.8rem; color:#6b6458;
+  }
+  .export-box{
+    background:var(--dark); color:#fff; border-radius:10px; padding:18px; text-align:center; margin-top:10px;
+  }
+  .export-box button{background:#fff; color:var(--dark); margin-top:8px;}
+  .placeholder-note{
+    background:#fff3cd; border:1px solid #f0d78c; border-radius:8px; padding:10px 14px; font-size:.85rem; margin-bottom:22px;
+  }
+  @media (max-width:480px){
+    header.top h1{font-size:1.25rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Ethos, Pathos, Logos — the anatomy of persuasion</h1>
+  <p>Business English · Q1 · Module B · KW 38</p>
+  <div class="meta-bar">
+    <span>90 minutes, self-paced</span>
+    <span>Work alone</span>
+    <span>Internet required</span>
+  </div>
+</header>
+
+<div class="placeholder-note">
+  <strong>Hinweis für die Aufsicht / Vertretung:</strong> Die Fachlehrkraft ist in dieser Stunde abwesend. Die SuS laden ihre exportierte Datei am Ende selbst in die Teams-Aufgabe für diese Stunde hoch (siehe Hinweis unten beim Export-Button).
+</div>
+
+<div class="name-field">
+  <label for="studentName">Name:</label>
+  <input type="text" id="studentName" placeholder="Your full name">
+  <label for="studentGroup">Group / class:</label>
+  <input type="text" id="studentGroup" placeholder="e.g. 11 Q1">
+  <span class="save-note">Your answers save automatically in this browser as you type. Use the export button at the end to hand in your work — do not close this tab before exporting.</span>
+</div>
+
+<div class="timeline">
+  <div class="t-einstieg">Warm-up<br>10′</div>
+  <div class="t-erarbeitung">Sort<br>22′</div>
+  <div class="t-zwischen">Check<br>8′</div>
+  <div class="t-erarbeitung">Analyse<br>24′</div>
+  <div class="t-zwischen">Check<br>8′</div>
+  <div class="t-abschluss">Reflect<br>8′</div>
+  <div class="t-puffer">Buffer / HW<br>10′</div>
+</div>
+
+
+<section class="phase p-einstieg">
+  <div class="head"><h2>1 · Warm-up</h2><span class="dur">10 minutes</span></div>
+  <div class="body-inner">
+    <div class="task-label">Task 1</div>
+    <p>Watch this TED-Ed lesson by Camille A. Langston. It runs about 4 minutes.</p>
+    <div class="videobox">
+      <iframe src="https://www.youtube.com/embed/3klMM9BkW5o" title="How to use rhetoric to get what you want" allowfullscreen></iframe>
+    </div>
+    <p class="video-note">If the video does not load, open it directly: <a href="https://www.youtube.com/watch?v=3klMM9BkW5o" target="_blank" rel="noopener">youtube.com/watch?v=3klMM9BkW5o</a> (TED-Ed, CC BY-NC-ND — for streaming only).</p>
+    <div class="consigne">« Watch. Afterwards, in one sentence: what does the speaker say persuasion is actually made of? »</div>
+    <div class="operator">Operator: outline (AFB I)</div>
+    <textarea data-field="t1-summary" placeholder="Persuasion is made of …" maxlength="300"></textarea>
+  </div>
+</section>
+
+
+<section class="phase p-erarbeitung">
+  <div class="head"><h2>2 · Working</h2><span class="dur">22 minutes</span></div>
+  <div class="body-inner">
+    <div class="task-label">Task 2</div>
+    <div class="consigne">« Sort the nine lines below into three groups. You decide the groups — but you must be able to say what your groups have in common. Some lines might seem to fit more than one group: pick the one that fits best and note why in the box underneath. »</div>
+    <div class="operator">Operator: classify / justify (AFB II)</div>
+
+    <div class="cards" id="sortCards">
+      
+    </div>
+
+    <button id="checkSortBtn" class="secondary">Compare with the model answer</button>
+
+    <div class="reveal" id="sortReveal">
+      <p><strong>Now that you have sorted the lines yourself</strong> — here are the three modes of persuasion the lines belong to, and why.</p>
+      <div class="reveal-grid">
+        <div class="grp ethos"><h4>Ethos — credibility</h4>Lines 1, 6, 9. An appeal to the speaker's authority, experience, or trustworthiness.</div>
+        <div class="grp pathos"><h4>Pathos — emotion</h4>Lines 2, 4, 8. An appeal to the audience's feelings, hopes, or fears.</div>
+        <div class="grp logos"><h4>Logos — logic</h4>Lines 3, 5, 7. An appeal to facts, numbers, and rational argument.</div>
+      </div>
+      <p><strong>The line doing two jobs:</strong> line 2 contains a statistic ("every ninety seconds") — but the statistic is there to make you <em>feel</em> something, not to support an inference. That makes it pathos dressed up as logos.</p>
+      <p><strong>Borrowed credibility:</strong> line 9 is ethos, but it isn't the speaker's own credibility — it is borrowed from an outside authority.</p>
+      <p>Compare this to what you wrote above. Where did you sort differently — and why might that be? You don't need to write anything down for this; just notice it.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="phase p-erarbeitung">
+  <div class="head"><h2>3 · Working</h2><span class="dur">24 minutes</span></div>
+  <div class="body-inner">
+    <div class="task-label">Task 3</div>
+    <div class="consigne">« Choose one line and analyse it in about 60 words using Point, Evidence, Effect. Use the analysis verbs from the language bank below. »</div>
+    <div class="operator">Operator: analyse (AFB II) · Extension (★★★): analyse two lines and compare their effect.</div>
+
+    <label for="lineChoice" style="font-size:.85rem; font-weight:600;">Which line are you analysing?</label>
+    <select id="lineChoice">
+      <option value="">— choose a line —</option>
+      <option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option>
+      <option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option>
+      <option value="7">Line 7</option><option value="8">Line 8</option><option value="9">Line 9</option>
+    </select>
+
+    <div class="langbank">
+      <strong>Language bank — analysis verbs</strong>
+      <div class="chips">
+        <span class="chip">appeals to</span><span class="chip">draws on</span><span class="chip">relies on</span>
+        <span class="chip">exploits</span><span class="chip">invites the reader to</span><span class="chip">creates a sense of</span>
+        <span class="chip">positions the audience as</span><span class="chip">undercuts</span><span class="chip">reinforces</span>
+        <span class="chip">signals</span>
+      </div>
+      <p style="margin:8px 0 0; font-size:.82rem;">Sentence frame: <em>"The line appeals to the audience's … by … . The effect is that the reader/listener …"</em></p>
+    </div>
+
+    <div class="model">
+      <h4>Modelled example (a different line, so you can't copy it)</h4>
+      "The line about the receipt (line 8) relies on a small, concrete detail rather than a general claim. By specifying that the receipt has been kept for thirty years, the speaker invites the reader to picture a real, ordinary person, which creates a sense of quiet loyalty. The effect is that the product's value feels proven by lived experience, not just claimed."
+    </div>
+
+    <textarea id="peeText" placeholder="Write your ~60-word P–E–E analysis here…" maxlength="700"></textarea>
+    <div class="wordcount"><span id="wc">0</span> words</div>
+  </div>
+</section>
+
+
+<section class="phase p-erarbeitung" style="border-color:var(--zwischen);">
+  <div class="head" style="background:var(--zwischen);"><h2>Check</h2><span class="dur">8 minutes</span></div>
+  <div class="body-inner">
+    <p><em>In the classroom, this would be a gallery walk where you read three classmates' analyses. Working alone, you check your own paragraph against a model and a checklist instead.</em></p>
+    <div class="consigne">« Check your analysis against the model and the checklist. Be honest: does your Effect really explain the impact, or does it just restate the technique? »</div>
+    <div class="checklist">
+      <label><input type="checkbox" data-field="chk1"> I named the specific technique (ethos/pathos/logos), not just "it's persuasive".</label>
+      <label><input type="checkbox" data-field="chk2"> My Evidence is a specific word or phrase from the line, not a paraphrase of the whole line.</label>
+      <label><input type="checkbox" data-field="chk3"> My Effect explains what happens to the reader/listener — it doesn't just repeat the Point in different words.</label>
+      <label><input type="checkbox" data-field="chk4"> I used at least one verb from the language bank.</label>
+      <label><input type="checkbox" data-field="chk5"> My analysis is close to 60 words — not a one-line answer, not a full page.</label>
+    </div>
+  </div>
+</section>
+
+
+<section class="phase p-abschluss">
+  <div class="head"><h2>4 · Wrap-up</h2><span class="dur">8 minutes</span></div>
+  <div class="body-inner">
+    <div class="task-label">Task 4</div>
+    <div class="consigne">« Line 6 admits a weakness. Line 2 uses a dying child. Both are techniques. Where does persuasion turn into manipulation? Write a short, reasoned response — try to write something that a third person could follow, even if they disagreed with you. »</div>
+    <div class="operator">Operator: discuss / evaluate (AFB III)</div>
+
+    <div class="langbank">
+      <strong>Language bank — taking a position</strong>
+      <div class="chips">
+        <span class="chip">In my view, …</span><span class="chip">One could argue that …</span>
+        <span class="chip">The line is crossed when …</span><span class="chip">This raises the question of whether …</span>
+        <span class="chip">Unlike line X, line Y …</span><span class="chip">It could be defended by saying that …</span>
+      </div>
+      <p style="margin:8px 0 0; font-size:.82rem;">Normally this question is discussed live in class. Because this lesson is online, write your position instead — be ready to defend it out loud next lesson.</p>
+    </div>
+
+    <textarea id="reflectionText" placeholder="Write your reflection here (roughly 80–120 words)…" maxlength="1200" style="min-height:130px;"></textarea>
+    <div class="wordcount"><span id="wc2">0</span> words</div>
+  </div>
+</section>
+
+
+<section class="phase p-puffer">
+  <div class="head"><h2>5 · Buffer &amp; homework</h2><span class="dur">10 minutes</span></div>
+  <div class="body-inner">
+    <p>Use any remaining time as a technical buffer.</p>
+    <p><strong>Homework:</strong> find an advertisement online (an image or a short video ad) and write down your first guess about which mode of persuasion it leans on most.</p>
+    <textarea data-field="hw-ad" placeholder="Link or short description of the ad, and your first guess (ethos / pathos / logos) and why…" maxlength="400"></textarea>
+    <p style="font-size:.85rem; color:#6b6458;">Next lesson: the same three modes, at work in advertising.</p>
+  </div>
+</section>
+
+<div class="export-box">
+  <p style="margin:0 0 4px; font-weight:600;">Finished? Export your work.</p>
+  <p style="margin:0 0 10px; font-size:.85rem;">This creates a copy of this page with all your answers filled in. Save the downloaded file, then upload it to the Teams assignment for this lesson (Teams → your class team → Assignments → this lesson's task → Add work).</p>
+  <button id="exportBtn">Export &amp; save my answers</button>
+</div>
+
+<footer class="bottom">
+  Business English Q1 · Module B · T7 (KW 38) — online adaptation for independent work
+</footer>
+
+</div>
+
+<script>!function(){const e="ben_q1_kw38_t7_online_v1",t=document.getElementById("sortCards");function n(){return Array.from(document.querySelectorAll("[data-field]"))}function o(){try{const t={};n().forEach(e=>{const n=e.dataset.field;"checkbox"===e.type?t[n]=e.checked:t[n]=e.value}),t.studentName=document.getElementById("studentName").value,t.studentGroup=document.getElementById("studentGroup").value,t.lineChoice=document.getElementById("lineChoice").value,t.peeText=document.getElementById("peeText").value,t.reflectionText=document.getElementById("reflectionText").value,t.sortRevealShown=document.getElementById("sortReveal").classList.contains("shown"),localStorage.setItem(e,JSON.stringify(t))}catch(e){}}function c(e){return(e.trim().match(/\S+/g)||[]).length}function d(){document.getElementById("wc").textContent=c(document.getElementById("peeText").value),document.getElementById("wc2").textContent=c(document.getElementById("reflectionText").value)}["I've spent eleven years building supply chains for companies exactly your size — I know where they break.","Somewhere in the world, a child goes without clean water every ninety seconds. Your subscription changes that today.","Our production costs fell by 24% last quarter, and by another 31% this quarter, after we switched suppliers.","Picture walking up to your own front door on a cold evening — the light already on, waiting for you.","The results have been peer-reviewed and independently replicated three times since 2023.","Three years ago, we nearly went under. We made mistakes, and we're not afraid to say which ones.","If the market grows at even half the rate analysts expect, we break even in month fourteen.","She still has the receipt. Thirty years later, she keeps it folded in her wallet.","Recommended by the National Nutrition Association for over a decade."].forEach((e,n)=>{const o=n+1,c=document.createElement("div");c.className="card",c.innerHTML=`\n      <div><span class="num">${o}</span>${e}</div>\n      <select data-field="sort-${o}">\n        <option value="">— your group —</option>\n        <option value="A">Group A</option>\n        <option value="B">Group B</option>\n        <option value="C">Group C</option>\n      </select>\n      <div class="justif"><input type="text" data-field="sortwhy-${o}" placeholder="Why this group? (one phrase)"></div>\n    `,t.appendChild(c)}),document.getElementById("checkSortBtn").addEventListener("click",function(){document.getElementById("sortReveal").classList.add("shown"),this.disabled=!0,this.textContent="Model answer shown below ↓",o()}),document.addEventListener("input",function(e){"peeText"!==e.target.id&&"reflectionText"!==e.target.id||d(),o()}),document.addEventListener("change",o),function(){try{const t=localStorage.getItem(e);if(!t)return;const o=JSON.parse(t);if(n().forEach(e=>{const t=e.dataset.field;t in o&&("checkbox"===e.type?e.checked=!!o[t]:e.value=o[t])}),o.studentName&&(document.getElementById("studentName").value=o.studentName),o.studentGroup&&(document.getElementById("studentGroup").value=o.studentGroup),o.lineChoice&&(document.getElementById("lineChoice").value=o.lineChoice),o.peeText&&(document.getElementById("peeText").value=o.peeText),o.reflectionText&&(document.getElementById("reflectionText").value=o.reflectionText),o.sortRevealShown){document.getElementById("sortReveal").classList.add("shown");const e=document.getElementById("checkSortBtn");e.disabled=!0,e.textContent="Model answer shown below ↓"}d()}catch(e){}}(),document.getElementById("exportBtn").addEventListener("click",function(){const e=document.documentElement.cloneNode(!0),t=document.querySelectorAll("input, textarea, select"),n=e.querySelectorAll("input, textarea, select");if(t.forEach((e,t)=>{const o=n[t];o&&("checkbox"===e.type?e.checked?o.setAttribute("checked","checked"):o.removeAttribute("checked"):"TEXTAREA"===e.tagName?o.textContent=e.value:"SELECT"===e.tagName?Array.from(o.options).forEach((t,n)=>{e.selectedIndex===n?t.setAttribute("selected","selected"):t.removeAttribute("selected")}):o.setAttribute("value",e.value))}),document.getElementById("sortReveal").classList.contains("shown")){const t=e.querySelector("#sortReveal");t&&t.classList.add("shown");const n=e.querySelector("#checkSortBtn");n&&(n.setAttribute("disabled","disabled"),n.textContent="Model answer shown below ↓")}const o=e.querySelector("#exportBtn");o&&(o.setAttribute("disabled","disabled"),o.textContent="Exported ✓");const c="<!DOCTYPE html>\n"+e.outerHTML,d=new Blob([c],{type:"text/html"}),a=URL.createObjectURL(d),l=document.createElement("a"),r=(document.getElementById("studentName").value||"student").trim().replace(/\s+/g,"_");l.href=a,l.download=`BEn_KW38_T7_${r}.html`,document.body.appendChild(l),l.click(),document.body.removeChild(l),URL.revokeObjectURL(a)})}();</script>
+</body>
+</html>

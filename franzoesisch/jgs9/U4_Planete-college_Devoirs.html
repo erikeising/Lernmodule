@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoirs — Unité 4 « Planète collège »</title>
+<style>
+  :root{
+    --plum:#4A2545; --cream:#FDF6EC; --ink:#2B1B2E; --brick:#8C1D18;
+    --teal:#1F5F52; --gold:#F2B705; --card:#FFFFFF; --tint:#F6EDE2;
+    --ok:#1F5F52; --no:#8C1D18; --muted:#6B5B66;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Segoe UI",Calibri,system-ui,-apple-system,sans-serif;
+    line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:16px 16px 60px;}
+  header.top{background:var(--plum); color:var(--cream); padding:22px 16px;}
+  header.top .wrap{padding-bottom:0;}
+  header.top h1{margin:0 0 4px; font-size:1.45rem; letter-spacing:.2px;}
+  header.top p{margin:0; color:#E8DCCF; font-size:.95rem;}
+
+  .card{background:var(--card); border-radius:12px; padding:20px;
+        box-shadow:0 2px 10px rgba(0,0,0,.10); margin-bottom:18px;}
+  h2{font-size:1.2rem; margin:0 0 12px;}
+  h3{font-size:1.02rem; margin:22px 0 8px; color:var(--plum);}
+  label{display:block; font-weight:600; margin-bottom:6px;}
+  input[type=text]{
+    width:100%; padding:11px 12px; font-size:1rem; border:2px solid #D8CBBE;
+    border-radius:8px; background:#fff; color:var(--ink); font-family:inherit;
+  }
+  input[type=text]:focus{outline:none; border-color:var(--teal);}
+
+  button{font-family:inherit; font-size:1rem; cursor:pointer; border:none; border-radius:8px;}
+  .btn{background:var(--brick); color:#fff; padding:12px 20px; font-weight:600;}
+  .btn:hover{filter:brightness(1.12);}
+  .btn:disabled{background:#C4B5AE; cursor:not-allowed;}
+  .btn-alt{background:var(--plum); color:var(--cream);}
+  .btn-ghost{background:transparent; color:var(--plum); border:2px solid var(--plum); padding:10px 16px; font-weight:600;}
+
+  .modlist{display:grid; gap:12px;}
+  .mod{
+    display:flex; gap:14px; align-items:flex-start; width:100%; text-align:left;
+    background:var(--card); border:2px solid #E4D8CC; border-radius:12px; padding:16px;
+  }
+  .mod:hover{border-color:var(--teal);}
+  .mod .num{
+    flex:0 0 auto; width:42px; height:42px; border-radius:50%; background:var(--plum);
+    color:var(--gold); font-weight:700; display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem;
+  }
+  .mod .t{font-weight:700; font-size:1.02rem; margin-bottom:2px;}
+  .mod .s{color:var(--muted); font-size:.9rem;}
+
+  .bar{height:9px; background:#E4D8CC; border-radius:6px; overflow:hidden; margin:4px 0 18px;}
+  .bar i{display:block; height:100%; background:var(--teal); width:0; transition:width .25s;}
+  .meta{display:flex; justify-content:space-between; font-size:.88rem; color:var(--muted); margin-bottom:4px;}
+
+  .consigne{color:var(--brick); font-weight:700; font-size:1.06rem; margin:0 0 4px;}
+  .prompt{font-size:1.12rem; margin:10px 0 14px;}
+  .prompt .gap{display:inline-block; min-width:70px; border-bottom:2px solid var(--brick);}
+
+  .opts{display:grid; gap:9px;}
+  .opt{
+    width:100%; text-align:left; background:var(--tint); color:var(--ink);
+    padding:12px 14px; border:2px solid transparent; font-size:1rem;
+  }
+  .opt:hover{border-color:var(--teal);}
+  .opt.sel{border-color:var(--plum); background:#EFE2D4;}
+  .opt.ok{border-color:var(--ok); background:#E3F0EA;}
+  .opt.no{border-color:var(--no); background:#F7E4E2;}
+
+  .words{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;}
+  .word{background:var(--tint); border:2px solid #D8CBBE; padding:8px 13px; font-size:1rem;}
+  .word:hover{border-color:var(--teal);}
+  .word.used{opacity:.32; pointer-events:none;}
+  .answerline{
+    min-height:52px; border:2px dashed #C9B9AA; border-radius:8px; padding:8px;
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#fff;
+  }
+  .answerline .word{background:var(--plum); color:var(--cream); border-color:var(--plum);}
+  .answerline .ph{color:var(--muted); font-size:.92rem; padding-left:4px;}
+
+  .matchrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; margin-bottom:9px;}
+  .matchrow .l{background:var(--tint); padding:10px 12px; border-radius:8px; font-weight:600;}
+  select{
+    width:100%; padding:10px; font-size:1rem; font-family:inherit; border:2px solid #D8CBBE;
+    border-radius:8px; background:#fff; color:var(--ink);
+  }
+  select.ok{border-color:var(--ok); background:#E3F0EA;}
+  select.no{border-color:var(--no); background:#F7E4E2;}
+
+  .aide{background:var(--teal); color:#fff; border-radius:8px; padding:12px 14px; margin:12px 0 0; font-size:.96rem;}
+  .aide b{color:var(--gold);}
+  .aidebtn{background:transparent; color:var(--teal); border:2px solid var(--teal); padding:8px 14px; font-weight:600; font-size:.92rem;}
+
+  .fb{border-radius:8px; padding:12px 14px; margin-top:14px; font-size:1rem;}
+  .fb.ok{background:#E3F0EA; border:2px solid var(--ok);}
+  .fb.no{background:#F7E4E2; border:2px solid var(--no);}
+  .fb b{display:block; margin-bottom:2px;}
+
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  .note{background:var(--tint); border-radius:8px; padding:12px 14px; font-size:.92rem; color:var(--muted);}
+
+  /* --- Certificat --- */
+  .cert{
+    background:var(--plum); color:var(--cream); border-radius:14px; padding:30px 26px;
+    text-align:center; border:4px solid var(--gold);
+  }
+  .cert .seal{
+    width:74px; height:74px; border-radius:50%; background:var(--gold); color:var(--plum);
+    font-size:2.05rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px;
+  }
+  .cert h2{color:var(--gold); font-size:1.5rem; margin:0 0 4px; letter-spacing:.5px;}
+  .cert .sub{color:#E8DCCF; font-size:.95rem; margin-bottom:20px;}
+  .cert .name{font-size:1.85rem; font-weight:700; margin:8px 0 4px; word-break:break-word;}
+  .cert .line{height:2px; background:var(--gold); opacity:.55; margin:16px auto; max-width:280px;}
+  .cert .score{font-size:2.5rem; font-weight:700; color:var(--gold); line-height:1.1;}
+  .cert .scorelab{color:#E8DCCF; font-size:.95rem; margin-bottom:12px;}
+  .cert .date{color:#E8DCCF; font-size:.9rem;}
+  .todo{background:var(--gold); color:var(--plum); border-radius:10px; padding:14px 16px;
+        font-weight:600; margin-top:18px; text-align:left;}
+  .fail{background:#F7E4E2; border:2px solid var(--no); border-radius:12px; padding:22px;}
+  .fail h2{color:var(--brick); margin-top:0;}
+
+  .hide{display:none;}
+  @media (max-width:520px){
+    .matchrow{grid-template-columns:1fr;}
+    .cert .name{font-size:1.45rem;}
+    .cert .score{font-size:2.1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Devoirs — Unité 4 « Planète collège »</h1>
+    <p>Français · Classe 9 · un module par semaine</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  
+  <section id="screen-start">
+    <div class="card">
+      <h2>Avant de commencer</h2>
+      <label for="nom">Écris ton prénom et ton nom :</label>
+      <input type="text" id="nom" placeholder="Prénom Nom" autocomplete="name">
+      <div class="note" style="margin-top:12px;">
+        Ton nom apparaît sur le certificat à la fin. Sans nom, pas de certificat.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Choisis ton module</h2>
+      <div class="modlist" id="modlist"></div>
+    </div>
+
+    <div class="card">
+      <h2>Comment ça marche</h2>
+      <ol style="margin:0; padding-left:20px;">
+        <li>Écris ton nom, puis choisis le module de la semaine.</li>
+        <li>Réponds aux 12 questions. Tu as la correction tout de suite.</li>
+        <li>À partir de <b>80 %</b> de bonnes réponses, tu reçois ton certificat.</li>
+        <li>Fais une capture d'écran du certificat et charge-la dans la tâche MS Teams.</li>
+      </ol>
+      <div class="note" style="margin-top:12px;">
+        Moins de 80 % ? Pas de problème — tu peux recommencer autant de fois que tu veux.
+        Le bouton <b>Aide</b> ne coûte aucun point : sers-t'en !
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="screen-quiz" class="hide">
+    <div class="card">
+      <div class="meta">
+        <span id="q-mod"></span>
+        <span id="q-count"></span>
+      </div>
+      <div class="bar"><i id="q-bar"></i></div>
+
+      <p class="consigne" id="q-consigne"></p>
+      <div class="prompt" id="q-prompt"></div>
+      <div id="q-body"></div>
+
+      <div id="q-aide-wrap" class="row"></div>
+      <div id="q-fb"></div>
+
+      <div class="row">
+        <button class="btn" id="btn-check">Vérifier</button>
+        <button class="btn btn-alt hide" id="btn-next">Question suivante</button>
+        <button class="btn-ghost" id="btn-quit">Retour au menu</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="screen-end" class="hide">
+    <div id="end-body"></div>
+    <div class="row">
+      <button class="btn" id="btn-retry">Recommencer ce module</button>
+      <button class="btn-ghost" id="btn-menu">Retour au menu</button>
+    </div>
+  </section>
+
+</div>
+
+<script>const MODULES=[{id:1,semaine:"Semaine 1",titre:"Les personnalités & la vie des élèves",sous:"Vocabulaire : les huit personnalités du collège, parler de la vie scolaire",questions:[{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« l'intello »",options:["der/die Streber/in","der Nerd","die Quasselstrippe","der Liebling"],answer:0,aide:"Cette personne travaille beaucoup et a de très bonnes notes."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« la brute »",options:["der/die Vermittler/in","der/die Unruhestifter/in","der/die Clown/in","die Unzertrennlichen"],answer:1,aide:"Cette personne cherche souvent les problèmes avec les autres."},{type:"qcm",consigne:"Comment dit-on en français ?",prompt:"die Unzertrennlichen",options:["les indispensables","les inséparables","les incomparables","les inoubliables"],answer:1,aide:"Cherche le mot qui contient « séparer »."},{type:"match",consigne:"Associe chaque mot à sa traduction.",prompt:"Les personnalités du collège",pairs:[["le geek","der Nerd"],["le clown","der/die Clown/in"],["le chouchou","der Liebling"],["le médiateur","der/die Vermittler/in"]],aide:"Deux de ces mots existent aussi en allemand — commence par ceux-là."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« mettre la pression à quelqu'un »",options:["jdn unter Druck setzen","jdn in Ruhe lassen","jdm eine Frage stellen","jdm etwas zurückgeben"],answer:0,aide:"« la pression » = der Druck."},{type:"text",consigne:"Complète avec le bon verbe.",prompt:"Je ne comprends pas l'exercice. Je vais ___ une question au prof.",answers:["poser"],aide:"En français, on ne « demande » pas une question : on la … (poser)."},{type:"qcm",consigne:"Que veut dire ce verbe ?",prompt:"« réviser ses cours »",options:["den Unterricht schwänzen","lernen, wiederholen","im Unterricht mitarbeiten","die Hausaufgaben abgeben"],answer:1,aide:"On fait ça à la maison, avant un contrôle."},{type:"text",consigne:"Complète la phrase.",prompt:"Il a eu 3 sur 20. C'est une très ___ note.",answers:["mauvaise"],aide:"Le contraire de « bonne ». Attention : « la note » est féminin."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« la moyenne »",options:["die Note","der Durchschnitt","das Zeugnis","der Unterricht"],answer:1,aide:"C'est le résultat de toutes tes notes ensemble."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["Je","participe","souvent","en","cours"],answer:"Je participe souvent en cours",aide:"Commence par le sujet, puis le verbe, puis l'expression de temps."},{type:"qcm",consigne:"Complète la phrase.",prompt:"À la fin du cours, le prof ___ les contrôles aux élèves.",options:["rend","révise","pose","participe"],answer:0,aide:"« rendre qc à qn » = jdm etw. zurückgeben."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« seul / seule »",options:["ernsthaft","allein","krank","letzter"],answer:1,aide:"Le contraire de « en groupe »."}]},{id:2,semaine:"Semaine 2",titre:"lui / leur & le discours indirect",sous:"Donner un conseil, rapporter ce que quelqu'un dit",questions:[{type:"qcm",consigne:"Remplace l'objet indirect par le bon pronom.",prompt:"Je parle à Kylian. → Je ___ parle.",options:["le","lui","leur","la"],answer:1,aide:"Il y a « à » devant la personne, et c'est une seule personne."},{type:"qcm",consigne:"Remplace l'objet indirect par le bon pronom.",prompt:"Je parle à mes parents. → Je ___ parle.",options:["les","lui","leur","leurs"],answer:2,aide:"Plusieurs personnes ! Et attention : le pronom ne prend jamais de « s »."},{type:"text",consigne:"Complète avec « lui » ou « leur ».",prompt:"Tu écris à Alice ? — Oui, je ___ écris ce soir.",answers:["lui"],aide:"Alice = une seule personne."},{type:"qcm",consigne:"Quel verbe se construit avec un objet indirect (avec « à ») ?",prompt:"",options:["regarder quelqu'un","écouter quelqu'un","expliquer quelque chose à quelqu'un","aimer quelqu'un"],answer:2,aide:"Cherche le verbe où il y a vraiment la préposition « à » devant la personne."},{type:"qcm",consigne:"Mets la phrase au discours indirect.",prompt:"Elle dit : « J'ai un contrôle. » → Elle dit ___ elle a un contrôle.",options:["si","que","qu'","est-ce que"],answer:2,aide:"C'est une phrase déclarative. Attention à la voyelle qui suit."},{type:"qcm",consigne:"Mets la question au discours indirect.",prompt:"Il demande : « Est-ce que tu viens ? » → Il demande ___ tu viens.",options:["que","qu'","si","est-ce que"],answer:2,aide:"C'est une question. Et « est-ce que » disparaît toujours."},{type:"text",consigne:"Complète la question indirecte.",prompt:"Il demande : « Est-ce qu'il est malade ? » → Il demande ___ est malade.",answers:["s'il","sil"],aide:"« si » + « il » → attention à l'apostrophe."},{type:"qcm",consigne:"Complète avec la bonne forme de « dire ».",prompt:"Vous ___ toujours la vérité.",options:["disez","dites","disons","disent"],answer:1,aide:"Forme irrégulière — comme « vous êtes » et « vous faites »."},{type:"text",consigne:"Complète avec la bonne forme de « dire ».",prompt:"Nous ___ que c'est difficile.",answers:["disons"],aide:"Forme régulière à la 1re personne du pluriel."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["Je","leur","explique","les","devoirs"],answer:"Je leur explique les devoirs",aide:"Le pronom se place devant le verbe conjugué."},{type:"qcm",consigne:"Où se place le pronom « lui » ou « leur » ?",prompt:"",options:["à la fin de la phrase","devant le verbe conjugué","après le verbe conjugué","devant le sujet"],answer:1,aide:"Regarde une phrase que tu as déjà écrite : « Je lui parle. »"},{type:"match",consigne:"Quel pronom pour quel objet indirect ?",prompt:"Choisis « lui » ou « leur ».",pairs:[["à Maël","lui"],["à mes copines","leur"],["à la prof","lui"],["aux élèves","leur"]],options:["lui","leur"],aide:"Une personne → lui. Plusieurs personnes → leur."}]},{id:3,semaine:"Semaine 3",titre:"Les systèmes de notes",sous:"Vocabulaire du Volet 3 + révision pour le contrôle",questions:[{type:"qcm",consigne:"Que sais-tu sur l'école en France ?",prompt:"En France, les notes vont de…",options:["1 à 6","0 à 15","0 à 20","1 à 20"],answer:2,aide:"On parle souvent d'une note « sur 20 »."},{type:"qcm",consigne:"Que sais-tu sur l'école en France ?",prompt:"« Avoir la moyenne » en France, c'est avoir au moins…",options:["6 sur 20","10 sur 20","12 sur 20","14 sur 20"],answer:1,aide:"C'est exactement la moitié de 20."},{type:"qcm",consigne:"Que sais-tu sur l'école en France ?",prompt:"En France, les élèves reçoivent combien de bulletins par an ?",options:["un","deux","trois","quatre"],answer:2,aide:"L'année est divisée en trimestres."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« juste »",options:["genau","gerecht","hart","anders"],answer:1,aide:"On l'utilise quand tout le monde est traité de la même façon."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« les gens »",options:["die Leute","die Noten","die Lehrer","die Eltern"],answer:0,aide:"C'est un mot très général pour parler des personnes."},{type:"text",consigne:"Complète la phrase.",prompt:"En France, 20 est la meilleure note. En Allemagne, c'est le ___ : le 1 est la meilleure note.",answers:["contraire"],aide:"« le contraire » = das Gegenteil."},{type:"qcm",consigne:"Que veut dire cette expression ?",prompt:"« par contre »",options:["deswegen","jedoch, allerdings","zum Beispiel","außerdem"],answer:1,aide:"On l'utilise pour marquer une opposition."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« précis / précise »",options:["genau, exakt","gerecht","motivierend","schwer"],answer:0,aide:"Une note sur 20 est plus … qu'une note de 1 à 6."},{type:"match",consigne:"Associe chaque mot à sa traduction.",prompt:"Le vocabulaire du Volet 3",pairs:[["le stress","der Stress"],["la catastrophe","die Katastrophe"],["dur / dure","hart, schwer"],["calculer","berechnen"]],aide:"Deux mots sont transparents : ils ressemblent à l'allemand."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["La","meilleure","note","c'est","le","1"],answer:"La meilleure note c'est le 1",aide:"Commence par le groupe sujet : « La meilleure note … »"},{type:"qcm",consigne:"Révision : quel pronom ?",prompt:"J'écris à mes grands-parents. → Je ___ écris.",options:["lui","leur","les","leurs"],answer:1,aide:"Plusieurs personnes."},{type:"qcm",consigne:"Révision : discours indirect.",prompt:"Elle demande : « Est-ce que tu as révisé ? » → Elle demande ___ tu as révisé.",options:["que","qu'","si","est-ce que"],answer:2,aide:"C'est une question, pas une déclaration."}]},{id:4,semaine:"Semaine 4",titre:"Décrire une personne",sous:"Les adjectifs du portrait + grammaire pour la tâche",questions:[{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« débrouillard / débrouillarde »",options:["ernsthaft","geschickt, pfiffig","beliebt","krank"],answer:1,aide:"Cette personne trouve toujours une solution à ses problèmes."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« sérieux / sérieuse »",options:["ernst, ernsthaft","lustig","beliebt","müde"],answer:0,aide:"Cette personne révise toujours ses cours à la maison."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« populaire »",options:["berühmt","beliebt","freundlich","laut"],answer:1,aide:"Cette personne a beaucoup d'amis."},{type:"text",consigne:"Complète avec le bon adjectif.",prompt:"Elle a beaucoup d'amis au collège : elle est très ___.",answers:["populaire"],aide:"L'adjectif est le même au masculin et au féminin."},{type:"text",consigne:"Complète avec le bon adjectif.",prompt:"Il trouve toujours une solution à ses problèmes : il est ___.",answers:["débrouillard","debrouillard"],aide:"Attention à la fin du mot : -ard au masculin."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["Je","lui","donne","un","conseil"],answer:"Je lui donne un conseil",aide:"Le pronom vient juste avant le verbe conjugué."},{type:"qcm",consigne:"Mets la phrase au discours indirect.",prompt:"Le prof dit : « Vous devez réviser. » → Le prof dit ___ nous devons réviser.",options:["si","que","qu'","est-ce que"],answer:1,aide:"Phrase déclarative, et le mot suivant commence par une consonne."},{type:"text",consigne:"Complète au discours indirect.",prompt:"Ma mère dit ___ elle est fatiguée.",answers:["qu'","qu"],aide:"« que » + voyelle → apostrophe."},{type:"qcm",consigne:"Complète la question indirecte.",prompt:"Elle veut savoir ___ on a un contrôle demain.",options:["que","qu'","si","est-ce que"],answer:2,aide:"« vouloir savoir si » — c'est une question."},{type:"match",consigne:"Associe chaque adjectif à sa traduction.",prompt:"Les adjectifs du portrait",pairs:[["bavard","gesprächig"],["malade","krank"],["dernier","letzter"],["mauvais","schlecht"]],aide:"Tu connais déjà « le bavard » et « la mauvaise note »."},{type:"qcm",consigne:"Complète avec la bonne forme de « écrire ».",prompt:"Nous ___ un portrait de notre camarade.",options:["écrivons","écrions","écrivez","écris"],answer:0,aide:"Le radical du pluriel est « écriv- »."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["Il","dit","qu'","il","est","fatigué"],answer:"Il dit qu'il est fatigué",aide:"Sujet + verbe + « qu' » + la phrase rapportée."}]},{id:5,semaine:"Semaine 5",titre:"Bilan de l'unité 4",sous:"Tout ce que tu as appris : vocabulaire, lui/leur, discours indirect",questions:[{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« le conseil »",options:["das Ergebnis","der Rat, Ratschlag","das Zeugnis","der Test"],answer:1,aide:"C'est ce qu'on donne à un ami qui a un problème."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« l'excuse »",options:["die Entschuldigung, Ausrede","die Erklärung","die Hilfe","der Eindruck"],answer:0,aide:"« Mon chien a mangé mes devoirs » — c'est ça !"},{type:"text",consigne:"Complète avec « lui » ou « leur ».",prompt:"Mes copains ont un problème. Je ___ explique la situation.",answers:["leur"],aide:"« mes copains » = plusieurs personnes."},{type:"text",consigne:"Complète avec « lui » ou « leur ».",prompt:"Le prof est fatigué. Je ___ laisse tranquille.",answers:["le"],aide:"Attention, piège ! « laisser quelqu'un tranquille » — y a-t-il un « à » ? Non → objet direct."},{type:"qcm",consigne:"Mets au discours indirect.",prompt:"Alice dit : « Je ne comprends pas. » → Alice dit ___ elle ne comprend pas.",options:["si","que","qu'","—"],answer:2,aide:"Le mot suivant commence par une voyelle."},{type:"qcm",consigne:"Mets au discours indirect.",prompt:"Kylian demande : « Est-ce que le contrôle est difficile ? » → Il demande ___ le contrôle est difficile.",options:["que","qu'","si","s'il"],answer:2,aide:"Question indirecte + le mot suivant est « le », pas « il »."},{type:"match",consigne:"Associe chaque expression à sa traduction.",prompt:"Les expressions de l'unité",pairs:[["à mon avis","meiner Meinung nach"],["au moins","mindestens"],["à cause de","wegen"],["ça veut dire","das heißt"]],aide:"Tu as utilisé « à mon avis » pour donner ton opinion."},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« avoir besoin de quelqu'un »",options:["jdm vertrauen","jdn brauchen","jdn stressen","jdn fragen"],answer:1,aide:"« le besoin » = das Bedürfnis."},{type:"order",consigne:"Remets la phrase dans le bon ordre.",prompt:"",words:["Mes","parents","me","mettent","la","pression"],answer:"Mes parents me mettent la pression",aide:"Sujet + pronom + verbe + complément."},{type:"qcm",consigne:"Complète avec la bonne forme de « devoir ».",prompt:"Nous ___ réviser pour le contrôle.",options:["devons","devez","doivent","dois"],answer:0,aide:"1re personne du pluriel : nous …"},{type:"qcm",consigne:"Choisis la bonne traduction.",prompt:"« faire confiance à quelqu'un »",options:["jdn stressen","jdm vertrauen","jdn in Ruhe lassen","jdm etwas erklären"],answer:1,aide:"« la confiance » = das Vertrauen."},{type:"text",consigne:"Complète la phrase.",prompt:"Je n'ai pas fini mes devoirs. J'ai besoin de ton ___ !",answers:["aide"],aide:"« l'aide » = die Hilfe."}]}],SEUIL=.8,el=e=>document.getElementById(e),$start=el("screen-start"),$quiz=el("screen-quiz"),$end=el("screen-end");let state={nom:"",mod:null,idx:0,score:0,checked:!1,items:[]};function shuffle(e){const n=e.slice();for(let e=n.length-1;e>0;e--){const s=Math.floor(Math.random()*(e+1));[n[e],n[s]]=[n[s],n[e]]}return n}function norm(e){return(e||"").toLowerCase().trim().replace(/[’´`]/g,"'").replace(/\s+/g," ").replace(/[.!?,;:]+$/,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function esc(e){return String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function showGap(e){return esc(e).replace(/___/g,'<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')}function buildMenu(){const e=el("modlist");e.innerHTML="",MODULES.forEach(n=>{const s=document.createElement("button");s.className="mod",s.innerHTML='<span class="num">'+n.id+'</span><span><span class="t">'+esc(n.semaine)+" — "+esc(n.titre)+'</span><span class="s">'+esc(n.sous)+"</span></span>",s.onclick=()=>startModule(n.id),e.appendChild(s)})}function startModule(e){const n=el("nom").value.trim();if(!n)return alert("Écris d'abord ton prénom et ton nom."),void el("nom").focus();state.nom=n,state.mod=MODULES.find(n=>n.id===e),state.idx=0,state.score=0,state.items=shuffle(state.mod.questions),$start.classList.add("hide"),$end.classList.add("hide"),$quiz.classList.remove("hide"),renderQuestion(),window.scrollTo(0,0)}let current=null;function renderQuestion(){const e=state.items[state.idx];state.checked=!1,current={q:e,sel:null,order:[],matchSel:[]},el("q-mod").textContent=state.mod.semaine+" · "+state.mod.titre,el("q-count").textContent="Question "+(state.idx+1)+" / "+state.items.length,el("q-bar").style.width=state.idx/state.items.length*100+"%",el("q-consigne").textContent=e.consigne,el("q-prompt").innerHTML=e.prompt?showGap(e.prompt):"",el("q-fb").innerHTML="",el("btn-check").classList.remove("hide"),el("btn-check").disabled=!1,el("btn-next").classList.add("hide");const n=el("q-aide-wrap");if(n.innerHTML="",e.aide){const s=document.createElement("button");s.className="aidebtn",s.textContent="💡 Aide",s.onclick=()=>{s.remove();const t=document.createElement("div");t.className="aide",t.innerHTML="<b>Aide :</b> "+esc(e.aide),n.appendChild(t)},n.appendChild(s)}const s=el("q-body");if(s.innerHTML="","qcm"===e.type){const n=shuffle(e.options.map((n,s)=>({t:n,ok:s===e.answer})));current.opts=n;const t=document.createElement("div");t.className="opts",n.forEach((e,n)=>{const s=document.createElement("button");s.className="opt",s.textContent=e.t,s.onclick=()=>{state.checked||(t.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel")),s.classList.add("sel"),current.sel=n)},t.appendChild(s)}),s.appendChild(t)}if("text"===e.type){const e=document.createElement("input");e.type="text",e.id="q-input",e.placeholder="Ta réponse…",e.autocomplete="off",e.autocapitalize="off",e.spellcheck=!1,e.addEventListener("keydown",e=>{"Enter"===e.key&&(e.preventDefault(),onCheck())}),s.appendChild(e)}if("order"===e.type){const n=document.createElement("div");n.className="answerline",n.id="q-line",n.innerHTML='<span class="ph">Clique sur les mots dans le bon ordre.</span>';const t=document.createElement("div");t.className="words",t.id="q-pool",s.appendChild(n),s.appendChild(t);shuffle(e.words.map((e,n)=>({w:e,i:n}))).forEach(e=>{const n=document.createElement("button");n.className="word",n.textContent=e.w,n.onclick=()=>{state.checked||(n.classList.add("used"),current.order.push({w:e.w,src:n}),drawLine())},t.appendChild(n)})}if("match"===e.type){const n=e.options?e.options.slice():shuffle(e.pairs.map(e=>e[1]));current.rights=n,e.pairs.forEach((e,t)=>{const i=document.createElement("div");i.className="matchrow";const o=document.createElement("div");o.className="l",o.textContent=e[0];const r=document.createElement("select");r.id="m"+t,r.innerHTML='<option value="">— choisis —</option>'+n.map(e=>'<option value="'+esc(e)+'">'+esc(e)+"</option>").join(""),i.appendChild(o),i.appendChild(r),s.appendChild(i)})}}function drawLine(){const e=el("q-line");e.innerHTML="",0!==current.order.length?current.order.forEach((n,s)=>{const t=document.createElement("button");t.className="word",t.textContent=n.w,t.onclick=()=>{state.checked||(n.src.classList.remove("used"),current.order.splice(s,1),drawLine())},e.appendChild(t)}):e.innerHTML='<span class="ph">Clique sur les mots dans le bon ordre.</span>'}function onCheck(){if(state.checked)return;const e=current.q;let n=!1,s="";if("qcm"===e.type){if(null===current.sel)return void alert("Choisis d'abord une réponse.");n=current.opts[current.sel].ok,s=current.opts.find(e=>e.ok).t;const e=el("q-body").querySelectorAll(".opt");current.opts.forEach((n,s)=>{e[s].classList.remove("sel"),n.ok?e[s].classList.add("ok"):s===current.sel&&e[s].classList.add("no")})}if("text"===e.type){const t=el("q-input").value;if(!t.trim())return void alert("Écris d'abord ta réponse.");n=e.answers.some(e=>norm(e)===norm(t)),s=e.answers[0],el("q-input").style.borderColor=n?"#1F5F52":"#8C1D18",el("q-input").disabled=!0}if("order"===e.type){if(current.order.length!==e.words.length)return void alert("Utilise tous les mots.");n=norm(current.order.map(e=>e.w).join(" "))===norm(e.answer),s=e.answer+".",el("q-line").style.borderColor=n?"#1F5F52":"#8C1D18"}if("match"===e.type){let t=!0,i=0;if(e.pairs.forEach((e,n)=>{el("m"+n).value||(t=!1)}),!t)return void alert("Complète toutes les lignes.");e.pairs.forEach((e,n)=>{const s=el("m"+n),t=norm(s.value)===norm(e[1]);s.classList.add(t?"ok":"no"),s.disabled=!0,t&&i++}),n=i===e.pairs.length,s=e.pairs.map(e=>e[0]+" → "+e[1]).join(" · ")}n&&state.score++,state.checked=!0;el("q-fb").innerHTML=n?'<div class="fb ok"><b>✅ Bravo !</b>'+("text"===e.type?"Réponse : "+esc(s):"C'est la bonne réponse.")+"</div>":'<div class="fb no"><b>❌ Pas encore.</b>La bonne réponse : <b style="display:inline">'+esc(s)+"</b></div>",el("btn-check").classList.add("hide");const t=el("btn-next");t.classList.remove("hide"),t.textContent=state.idx===state.items.length-1?"Voir mon résultat":"Question suivante"}function onNext(){state.idx!==state.items.length-1?(state.idx++,renderQuestion(),window.scrollTo(0,0)):showEnd()}function showEnd(){$quiz.classList.add("hide"),$end.classList.remove("hide");const e=state.items.length,n=Math.round(state.score/e*100),s=state.score/e>=.8,t=new Date,i=String(t.getDate()).padStart(2,"0")+"."+String(t.getMonth()+1).padStart(2,"0")+"."+t.getFullYear(),o=el("end-body");if(s)o.innerHTML='<div class="cert"><div class="seal">★</div><h2>CERTIFICAT</h2><div class="sub">Devoirs — Unité 4 « Planète collège »</div><div class="line"></div><div style="color:#E8DCCF; font-size:.9rem;">Élève</div><div class="name">'+esc(state.nom)+'</div><div style="color:#E8DCCF; font-size:.95rem; margin-top:10px;">'+esc(state.mod.semaine)+" — Module "+state.mod.id+"<br>"+esc(state.mod.titre)+'</div><div class="line"></div><div class="score">'+n+' %</div><div class="scorelab">'+state.score+" / "+e+' bonnes réponses</div><div class="date">Terminé le '+i+'</div></div><div class="todo">📸 Fais une capture d\'écran de ce certificat et charge-la dans la tâche MS Teams.</div>';else{const s=Math.ceil(.8*e)-state.score;o.innerHTML='<div class="fail"><h2>Presque !</h2><p style="font-size:1.15rem; margin:0 0 8px;"><b>'+state.score+" / "+e+"</b> bonnes réponses ("+n+' %).</p><p style="margin:0 0 10px;">Il te faut <b>80 %</b> pour recevoir le certificat — il te manque '+s+" bonne"+(s>1?"s":"")+" réponse"+(s>1?"s":"")+'.</p><p style="margin:0;">Recommence : les questions changent d\'ordre et tu peux utiliser le bouton <b>💡 Aide</b> à chaque question. Ça ne coûte aucun point.</p></div>'}window.scrollTo(0,0)}function toMenu(){$quiz.classList.add("hide"),$end.classList.add("hide"),$start.classList.remove("hide"),window.scrollTo(0,0)}el("btn-check").onclick=onCheck,el("btn-next").onclick=onNext,el("btn-quit").onclick=()=>{confirm("Retourner au menu ? Ta progression sera perdue.")&&toMenu()},el("btn-menu").onclick=toMenu,el("btn-retry").onclick=()=>startModule(state.mod.id),buildMenu();</script>
+</body>
+</html>
