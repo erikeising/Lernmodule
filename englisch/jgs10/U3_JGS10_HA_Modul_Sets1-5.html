@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="robots" content="noindex, nofollow">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homework – Theme 3 “Global challenges” · Global Youth Summit</title>
@@ -259,6 +259,785 @@ footer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:18px}
 </section>
 </div>
 
-<script>function norm(e){return String(null==e?"":e).normalize("NFC").replace(/[’‘´`ʼ]/g,"'").replace(/[«»“”"]/g," ").toLowerCase().replace(/\s*'\s*/g,"'").replace(/\s*\/\s*/g,"/").replace(/\s+[-–—]\s+/g," ").replace(/[.!?¡¿;:,…]/g," ").replace(/\s+/g," ").trim()}const _PH=/^(qn|qc|algn|algo|alguien|sb|sth|s\.o\.|s\.th\.|someone|something|jdn|jdm|jds|jmd|jmdn|jmdm|etw)(\/(qn|qc|algn|algo|alguien|sb|sth|jdn|jdm|jds|jmd|jmdn|jmdm|etw))*$/;function _stripPH(e){return(" "+e+" ").replace(/ quelque chose /g," ").replace(/ quelqu'un /g," ").replace(/ algo /g," ").replace(/ alguien /g," ").replace(/ something /g," ").replace(/ someone /g," ").trim().split(" ").filter(e=>!_PH.test(e)).join(" ")}const _LET=/[A-Za-zÀ-ÖØ-öø-ÿ]/;function _expandGlued(e){let t=[e];for(let e=0;e<6;e++){let e=!1;const n=[];if(t.forEach(t=>{const r=/(\S?)\(([^()]*)\)(\S?)/g;let a,o=null;for(;a=r.exec(t);){if(_LET.test(a[1])||_LET.test(a[3])){o=a;break}r.lastIndex=a.index+1}if(o){const r=o[2].replace(/-$/,""),a=t.slice(0,o.index)+o[1],i=o[3]+t.slice(o.index+o[0].length);n.push(a+r+i,a+i),e=!0}else n.push(t)}),t=n,!e)break}return t}function _expandParens(e,t){t=t||0;const n=e.match(/\(([^()]*)\)/);if(!n||t>4)return[e.replace(/[()]/g," ")];const r=e.slice(0,n.index),a=e.slice(n.index+n[0].length);return _expandParens(r+" "+n[1]+" "+a,t+1).concat(_expandParens(r+" "+a,t+1))}const _ART=["le","la","l'","les","un","une","el","la","los","las","un","una","the","a","an","der","die","das","den","dem","ein","eine"];function _expandSlashes(e){let t=[""];return e.split(" ").forEach(e=>{let n=[e];if(e.indexOf("/")>0){const t=e.split("/").filter(Boolean);n=[e],t.forEach((e,r)=>{if(r>0&&/^-[a-zà-ÿ]{1,3}$/.test(e)){const r=e.slice(1);n.push(/[aeiou]$/.test(t[0])&&/^[aeiou]/.test(r)?t[0].slice(0,-1)+r:t[0]+r)}else r>0&&e.length<=2&&_ART.indexOf(e)<0?n.push(t[0]+e):n.push(e)})}const r=[];t.forEach(e=>n.forEach(t=>{r.length<64&&r.push(e?e+" "+t:t)})),t=r}),t}function _dropArticle(e){return e.replace(/^(der|die|das|den|dem|ein|eine|le|la|les|l'|un|une|el|los|las|the|an) /,"")}function answerKeys(e,t){const n=new Set,r=e=>{(e=(e||"").replace(/\s+/g," ").trim())&&n.add(e)};return _expandGlued(String(null==e?"":e)).forEach(e=>{_expandParens(e.replace(/(\S)-(?=\s|$)/g,"$1")).forEach(e=>{const n=norm(e);[n].concat(_expandSlashes(n),n.split("/")).forEach(e=>{r(e),r(_stripPH(e)),t&&(r(_dropArticle(e)),r(_dropArticle(_stripPH(e))))})})}),n}function inputKeys(e,t){const n=new Set,r=e=>{(e=(e||"").replace(/\s+/g," ").trim())&&n.add(e)},a=String(null==e?"":e),o=[];return[a].concat(_expandGlued(a)).forEach(e=>{e=e.replace(/(\S)-(?=\s|$)/g,"$1"),o.push(norm(e),norm(e.replace(/[()]/g," ")))}),o.forEach(e=>{r(e),r(_stripPH(e)),t&&(r(_dropArticle(e)),r(_dropArticle(_stripPH(e))))}),n}function _deaccentFirst(e){return e?e.charAt(0).normalize("NFD").replace(/[̀-ͯ]/g,"")+e.slice(1):e}function accepts(e,t,n){const r=!(!n||!n.de),a=inputKeys(e,r);if(0===a.size)return!1;const o=/^[A-ZÀÉÈÊÂÎÔÛÇÑÁÍÓÚÜ]/.test(String(e||"").trim()),i=Array.isArray(t)?t:[t];for(const e of i)for(const t of answerKeys(e,r)){if(a.has(t))return!0;if(o){const e=_deaccentFirst(t);if(a.has(e))return!0}}return!1}function splitMeanings(e){const t=[];let n="",r=0;for(const a of String(e))"("===a&&r++,")"===a&&(r=Math.max(0,r-1)),","!==a&&";"!==a||r?n+=a:(t.push(n),n="");t.push(n);const a=t.map(e=>e.replace(/^\s*(\(?(hier|auch)\)?( AE| BE)?|fig\.|ugs\.)\s*:?\)?\s*/i,"").trim()).filter(Boolean);return[String(e)].concat(a)}function _lev(e,t){if(e===t)return 0;const n=e.length,r=t.length;if(!n)return r;if(!r)return n;let a=Array.from({length:r+1},(e,t)=>t);for(let o=1;o<=n;o++){const n=[o];for(let i=1;i<=r;i++)n[i]=Math.min(a[i]+1,n[i-1]+1,a[i-1]+(e[o-1]===t[i-1]?0:1));a=n}return a[r]}function nearMiss(e,t,n){const r=inputKeys(e,n&&n.de),a=Array.isArray(t)?t:[t];for(const e of a)for(const t of answerKeys(e,n&&n.de))for(const e of r)if(t.length>=4&&_lev(e,t)<=1)return!0;return!1}function deacc(e){return norm(e).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe")}function _baseCh(e){return e.normalize("NFD").replace(/[̀-ͯ]/g,"")}function accentOnly(e,t){const n=norm(e),r=deacc(e);if(!r)return!1;const a=Array.isArray(t)?t:[t];for(const e of a)for(const t of answerKeys(e,!1)){if(deacc(t)!==r||t===n)continue;const e=Array.from(n),a=Array.from(t);if(e.length===a.length&&e.every((e,t)=>e===a[t]||_baseCh(a[t])!==a[t]&&(_baseCh(a[t])===e||_baseCh(e)===_baseCh(a[t]))))return!0}return!1}var SETS=[{id:1,due:"due Tue 8 Dec",title:"First words: migration, climate, global economy",sub:"SB pp. 60–63 (headlines, WordPool) · describing a cartoon",questions:[{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“drought”",options:["Dürre, Trockenheit","Hungersnot","Überschwemmung","Erdbeben"],answer:0,aide:"During a ___, you are not allowed to water your garden."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“famine”",options:["Armut","Hungersnot","Seuche","Dürre"],answer:1,aide:"The potato ___ in Ireland forced many people to emigrate."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“to deport”",options:["einwandern","einbürgern","abschieben","ausreisen"],answer:2,aide:"The criminal was ___ to his home country to be prosecuted."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"WordPool: migration",pairs:[["refugee","Flüchtling"],["xenophobia","Fremdenfeindlichkeit"],["hostility","Feindseligkeit"],["unrest","Unruhe(n)"]],aide:"You know one of these words from Theme 2: his suggestions were met with ___ from the other team members."},{type:"text",consigne:"Complete the sentence.",prompt:"There are many camps for ___ along the border.",answers:["refugees"],aide:"People who have to leave their country because of war or danger. Careful: plural."},{type:"text",consigne:"Complete the sentence.",prompt:"It’s easier to ___ into a new country when you can speak the language.",answers:["integrate"],aide:"German: (sich) integrieren."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"WordPool: climate and energy",pairs:[["fossil fuel","fossiler Brennstoff"],["greenhouse gas","Treibhausgas"],["consumption","Verbrauch, Konsum"],["carbon","Kohlenstoff"]],aide:"The main ___ are coal, oil and natural gas."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“vulnerable”",options:["wertvoll","verantwortlich","verwundbar, verletzlich","gefährlich"],answer:2,aide:"She felt very ___ waiting alone in the dark at the bus stop."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"WordPool: global economy",pairs:[["sweatshop","Ausbeutungsbetrieb"],["wage(s)","Lohn"],["crop","Feldfrucht, Ernte"],["labour","Arbeit"]],aide:"Jobs in London often offer higher ___ than jobs elsewhere in the UK."},{type:"text",consigne:"Complete with the correct form of the verb.",prompt:"The assassination of the diplomat ___ war between the two countries. &nbsp;<span class='cue'>(to trigger)</span>",answers:["triggered"],aide:"German: auslösen. The sentence is about the past."},{type:"qcm",consigne:"Describing a cartoon: which sentence is correct?",prompt:"",options:["In the foreground, two men are sitting at a table.","In the foreground, two men sit at a table every day.","In the front ground, two men are sitting at a table."],answer:0,whys:["","You describe what is happening in the picture right now – use the present progressive.","The word is “foreground” (Vordergrund)."],aide:"Use the present progressive for what people in a cartoon are doing."},{type:"order",consigne:"Put the sentence in the correct order.",prompt:"Interpreting a cartoon",words:["The","cartoon","shows","that","politicians","act","too","slowly"],answers:["The cartoon shows that politicians act too slowly"],aide:"Start with “The cartoon …”. The that-clause has normal word order: subject – verb – adverb."}]},{id:2,due:"due Tue 15 Dec",title:"Energy: charts and discussions",sub:"SB pp. 72f. (statistics, cartoons) · gerunds and infinitives",questions:[{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“to surge”",options:["schwanken","steil ansteigen","sinken","stagnieren"],answer:1,aide:"The number of visitors to Brazil ___ when it hosted the Olympic Games."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“demand”",options:["Angebot","Preis","(An)forderung, Nachfrage","Verbrauch"],answer:2,aide:"There is an increasing ___ for housing as the population grows."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“hydro (= hydroelectric)”",options:["Wasserkraft(-)","Windkraft(-)","Kernkraft(-)","Erdwärme(-)"],answer:0,aide:"The Greek word <i>hydor</i> means ‘water’."},{type:"match",consigne:"Talking about charts: match each verb to its meaning.",prompt:"Chart language",pairs:[["to rise","to go up"],["to fall","to go down"],["to double","to become twice as big"],["to level off","to stop rising or falling"]],aide:"“Level” can mean flat. A line that levels off becomes flat."},{type:"qcm",consigne:"Talking about charts: which sentence is correct?",prompt:"The share of coal fell from 50 % to 30 %.",options:["It fell by 20 percentage points.","It fell by 20 per cent.","It fell by 30 percentage points."],answer:0,whys:["","20 per cent of 50 % would be only 10 points. The difference between two percentages is measured in percentage points.","Calculate the difference: 50 minus 30."],aide:"The difference between two percentages: 50 – 30 = ?"},{type:"text",consigne:"Complete with the correct form of the verb.",prompt:"Between 2015 and 2025, the use of wind and solar power ___ sharply. &nbsp;<span class='cue'>(rise)</span>",answers:["rose"],aide:"Irregular verb: rise – rose – risen. The time period is finished."},{type:"qcm",consigne:"Which sentence is a good <b>first sentence</b> for a chart talk?",prompt:"",options:["This bar chart shows how electricity was produced in Northland in 2015 and 2025.","Coal is the worst energy source of all.","I think this chart is very interesting."],answer:0,whys:["","That is an opinion. First say what the chart shows: topic, place, time.","That says nothing about the chart. Name the topic, the place and the time."],aide:"A good first sentence names the type of chart, the topic, the place and the time."},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"I suggest ___ more solar panels on the school roof.",options:["installing","to install","install"],answer:0,whys:["","After <i>suggest</i> we use the -ing form, not the to-infinitive.","After <i>suggest</i> you need the -ing form."],aide:"<i>suggest</i> works like <i>enjoy</i> and <i>avoid</i>."},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"Our town has decided ___ a new wind farm.",options:["building","to build","build"],answer:1,whys:["After <i>decide</i> we use the to-infinitive.","","After <i>decide</i> you need <i>to</i> + verb."],aide:"<i>decide</i> works like <i>want</i>, <i>plan</i> and <i>hope</i>."},{type:"text",consigne:"Grammar: complete the sentence.",prompt:"I can’t stand ___ about the climate without doing anything. &nbsp;<span class='cue'>(talk)</span>",answers:["talking"],aide:"<i>can’t stand</i> is followed by the -ing form – just like <i>doing</i> in the same sentence."},{type:"match",consigne:"Grammar: which form follows each verb?",prompt:"-ing or to?",pairs:[["enjoy","+ -ing"],["refuse","+ to + verb"],["avoid","+ -ing"],["promise","+ to + verb"]],options:["+ -ing","+ to + verb"],aide:"Two verbs take the -ing form, two take the to-infinitive."},{type:"text",consigne:"Grammar: complete the sentence.",prompt:"Saving energy at school is worth ___ about. &nbsp;<span class='cue'>(think)</span>",answers:["thinking"],aide:"<i>to be worth</i> is always followed by the -ing form."}]},{id:3,due:"due Tue 12 Jan",title:"Migration: reading and summarizing an article",sub:"Workshop SB pp. 64–69 · summary · language analysis",questions:[{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“to vilify”",options:["loben","verunglimpfen, verleumden","ignorieren","wählen"],answer:1,aide:"The candidate ___ his opponent in front of the TV crew."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“crucial”",options:["grausam","zufällig","entscheidend, äußerst wichtig","neugierig"],answer:2,aide:"Baking powder is a ___ ingredient in the recipe: without it, the cake won’t rise."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"Workshop",pairs:[["to embrace","umarmen, aufgreifen"],["to naturalize","einbürgern"],["to enable","ermöglichen"],["to omit","weglassen"]],aide:"After 20 years in the UK, she was finally ___ and received her British passport."},{type:"text",consigne:"Complete the sentence.",prompt:"In ___ of this new evidence, the police are reopening the case.",answers:["light","the light"],aide:"German: angesichts, vor dem Hintergrund."},{type:"text",consigne:"Complete with the correct form of the verb.",prompt:"All his hard work ___ in a place at the best university in the country. &nbsp;<span class='cue'>(to culminate)</span>",answers:["culminated"],aide:"German: gipfeln. The sentence is about the past."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“mutual”",options:["einseitig","gegenseitig","stumm","veränderlich"],answer:1,aide:"The couple’s decision to break up was ___ – both wanted it."},{type:"qcm",consigne:"Writing a summary: what belongs in it?",prompt:"",options:["the main ideas of the text in your own words","quotations from the text and your own opinion","every detail, in the same order as the text"],answer:0,whys:["","A summary is neutral and short: no quotations, no opinion.","A summary leaves out details and examples."],aide:"A summary is short and neutral."},{type:"qcm",consigne:"Writing a summary: which tense do you normally use?",prompt:"",options:["the simple past","the simple present","the will-future"],answer:1,whys:["You report what the text says – that is still true now.","","A summary reports what the text says, not what will happen."],aide:"“The author <b>explains</b> that …”"},{type:"match",consigne:"Language analysis: match each device to its description.",prompt:"Language devices",pairs:[["rhetorical question","a question that needs no answer"],["alliteration","words that start with the same sound"],["enumeration","a list of examples or facts"],["emotive language","words that create strong feelings"]],aide:"“Enumerate” means to count or list."},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"The government refused ___ the law.",options:["changing","to change","change"],answer:1,whys:["After <i>refuse</i> we use the to-infinitive.","","After <i>refuse</i> you need <i>to</i> + verb."],aide:"<i>refuse</i> works like <i>promise</i> and <i>decide</i>."},{type:"text",consigne:"Grammar: complete the sentence.",prompt:"Many immigrants look forward to ___ citizens one day. &nbsp;<span class='cue'>(become)</span>",answers:["becoming"],aide:"Careful: in <i>look forward to</i>, “to” is a preposition – so the -ing form follows."},{type:"order",consigne:"Put the sentence for a summary in the correct order.",prompt:"",words:["The","author","claims","that","immigrants","are","crucial","for","the","economy"],answers:["The author claims that immigrants are crucial for the economy"],aide:"Start with “The author …”, then the reporting verb."}]},{id:4,due:"due Tue 19 Jan",title:"Mediation – and revision for the vocabulary test",sub:"Skills training SB pp. 78–84 · word list Theme 3 (vocabulary test Tue 19 Jan)",questions:[{type:"qcm",consigne:"Mediation: what is it?",prompt:"",options:["passing on the important information in another language, for a certain person and purpose","translating every sentence word for word","giving your opinion on a German text in English"],answer:0,whys:["","Mediation is not a translation. You choose what is important for your reader.","Your opinion is not part of mediation – you pass on information."],aide:"Think of the task: someone needs information, you help them."},{type:"qcm",consigne:"Mediation: what do you check <b>first</b>?",prompt:"",options:["how many words the German text has","who you are writing for and why","which German words you don’t know"],answer:1,whys:["The length of the German text does not decide what you write.","","Unknown words matter later. First decide what your reader needs."],aide:"The task always names a person and a purpose."},{type:"qcm",consigne:"Mediation: you write an e-mail to your British exchange partner. Which beginning fits?",prompt:"",options:["Dear Sir or Madam,","Hi Jack, you asked me about our school, so here’s what I found out.","To whom it may concern:"],answer:1,whys:["That is for a formal letter to a stranger.","","That is for very formal letters."],aide:"An exchange partner is a friend of your age: informal register."},{type:"qcm",consigne:"Mediation: a German word has no English equivalent (e.g. “Willkommensklasse”). What do you do?",prompt:"",options:["leave it out","translate it word for word and add nothing","explain it in simple English"],answer:2,whys:["Your reader then misses important information.","A word-for-word translation may not make sense to your reader.",""],aide:"Your reader must understand the idea."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“to denounce”",options:["verkünden","verurteilen, beschuldigen","verteidigen","verzichten"],answer:1,aide:"The activist ___ the company’s policies for harming the environment."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“ordeal”",options:["Anordnung","Abenteuer","Tortur, Quälerei","Urteil"],answer:2,aide:"She did not want to talk about the traumatic ___ she suffered as a child."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"Word list Theme 3",pairs:[["to stigmatize","brandmarken, stigmatisieren"],["to demonize","verteufeln"],["depiction","Darstellung"],["friction","Reibung, Spannungen"]],aide:"The film was an accurate ___ of the war."},{type:"text",consigne:"Complete the sentence.",prompt:"There can be ___ consequences when you break the law.",answers:["severe"],aide:"German: schwer, schlimm, heftig."},{type:"text",consigne:"Complete the sentence with the missing preposition.",prompt:"It can take some time to settle ___ a new house when you first move.",answers:["into"],aide:"German: sich gewöhnen an."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"Word list Theme 3",pairs:[["to implement","ausführen, umsetzen"],["to amplify","verstärken"],["raid","Razzia"],["to back","unterstützen, befürworten"]],aide:"The school ___ a new recycling scheme after the students’ campaign."},{type:"text",consigne:"Complete the sentence.",prompt:"Spain has a large population of British ___.",answers:["expatriates","expats"],aide:"German: Auswanderer/innen. Careful: plural."},{type:"text",consigne:"Complete with the correct form of the verb.",prompt:"The factory ___ all types of clothing items, from dresses to jeans. &nbsp;<span class='cue'>(to manufacture)</span>",answers:["manufactures"],aide:"German: herstellen. Simple present – he, she, it: the s must fit!"}]},{id:5,due:"due Tue 26 Jan",title:"Consumerism: words, grammar and discussion",sub:"SB pp. 76f. (radio report, Rana Plaza, blog) · gerunds and infinitives · speech",questions:[{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“cotton”",options:["Wolle","Seide","Baumwolle","Leinen"],answer:2,aide:"Clothes made out of 100% ___ are very soft."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“to fancy sth” (BE, informal)",options:["etw. wollen, mögen","sich etw. vorstellen","sich verkleiden","von etw. träumen"],answer:0,aide:"He ___ Indian food for dinner."},{type:"match",consigne:"Match each word to its German meaning.",prompt:"Texts SB pp. 74–77",pairs:[["cattle","Vieh, Rinder"],["prosperous","wohlhabend, erfolgreich"],["to ship","versenden, verschicken"],["sound","gesund, solide"]],aide:"The house was old, but the structure was ___."},{type:"qcm",consigne:"Choose the correct German meaning.",prompt:"“distribution”",options:["Verteilung, Vertrieb","Herstellung","Verschmutzung","Verbrauch"],answer:0,aide:"Volunteers helped with the ___ of food and clothing to those affected by the flood."},{type:"text",consigne:"Complete the sentence.",prompt:"The farm kept ___, sheep and chickens.",answers:["cattle"],aide:"German: Vieh, Rinder. This word has no singular form."},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"I’ll never forget ___ the photos of the collapsed factory.",options:["seeing","to see"],answer:0,whys:["","<i>forget to do</i> = not do something you should do. Here it is a memory of the past: <i>forget doing</i>."],aide:"Is it a memory of something in the past, or a task for the future?"},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"Please remember ___ your old clothes to the swap party on Friday.",options:["bringing","to bring"],answer:1,whys:["<i>remember doing</i> = a memory of the past. This is a task for the future: <i>remember to do</i>.",""],aide:"Is it a memory of something in the past, or a task for the future?"},{type:"qcm",consigne:"Grammar: choose the correct form.",prompt:"After the documentary, we stopped ___ fast fashion.",options:["buying","to buy"],answer:0,whys:["","<i>stop to buy</i> = stop (doing something else) in order to buy. Here they don’t buy it any more."],aide:"Do they still buy fast fashion?"},{type:"text",consigne:"Grammar: complete the sentence.",prompt:"Instead of ___ new jeans, I repaired my old ones. &nbsp;<span class='cue'>(buy)</span>",answers:["buying"],aide:"After a preposition (<i>instead of, before, without …</i>) we use the -ing form."},{type:"match",consigne:"Discussion: what does each phrase do?",prompt:"Fishbowl phrases",pairs:[["That’s a good point, but …","disagreeing politely"],["Could you explain what you mean by …?","asking for clarification"],["Let me add something to that.","adding a point"],["So, all in all, …","concluding"]],aide:"Start with the phrase you are surest about."},{type:"qcm",consigne:"Speech analysis: which device does Obama use here?",prompt:"“We are the first generation to feel the effect of climate change and the last generation who can do something about it.” <span class='cue'>(UN Climate Summit, 2014)</span>",options:["contrast (first – last)","a rhetorical question","alliteration"],answer:0,whys:["","There is no question in the sentence.","Alliteration means several words that start with the same sound."],aide:"Look at the two words in front of “generation”."},{type:"order",consigne:"Put the sentence in the correct order.",prompt:"",words:["Buying","fewer","clothes","is","one","way","of","protecting","the","planet"],answers:["Buying fewer clothes is one way of protecting the planet","One way of protecting the planet is buying fewer clothes"],aide:"An -ing form can be the subject of a sentence: “Buying fewer clothes is …”"}]}],MODULE_KEY="EN10-U3-HA-v1",SEUIL=.8,ALPH="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";function fnv(e){for(var t=2166136261,n=0;n<e.length;n++)t^=e.charCodeAt(n),t=Math.imul(t,16777619)>>>0;return t>>>0}function mix(e){return e^=e>>>16,e=Math.imul(e,2246822507)>>>0,e^=e>>>13,e=Math.imul(e,3266489909)>>>0,(e^=e>>>16)>>>0}function nameKey(e){return String(e||"").normalize("NFC").toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^\p{L}]+/gu," ").trim().split(" ").filter(Boolean).sort().join(" ")}function cleanName(e){return String(e||"").normalize("NFC").replace(/[’‘´`ʼ]/g,"'").replace(/\s+/g," ").trim().slice(0,40)}function nameHash(e,t){return 67108863&mix(fnv(MODULE_KEY+"|"+nameKey(e)+"|"+t))}function keyMask(){return 1073741823&mix(fnv("KEY|"+MODULE_KEY))}function encodeProgress(e,t){for(var n=nameHash(e,t),r=((15&(t^15&n))<<26|n)^keyMask(),a="",o=5;o>=0;o--)a+=ALPH[r>>>5*o&31];return a.slice(0,3)+"-"+a.slice(3)}function decodeProgress(e,t){var n=String(t||"").toUpperCase().replace(/[^0-9A-Z]/g,"");if(6!==n.length||!nameKey(e))return null;for(var r=0,a=0;a<n.length;a++){var o=ALPH.indexOf(n[a]);if(o<0)return null;r=32*r+o}var i=67108863&(r=(r^keyMask())>>>0),s=r>>>26&15^15&i;return s<1||s>SETS.length?null:nameHash(e,s)===i?s:null}var MEDAL_PALETTE=[{name:"Gold",light:"#FFE38A",base:"#E8B923",dark:"#9C7A0E"},{name:"Saphirblau",light:"#8DB6F5",base:"#2E6FD8",dark:"#1B3F80"},{name:"Smaragdgrün",light:"#8FE0B6",base:"#1E9E62",dark:"#0F5C38"},{name:"Rubinrot",light:"#F29AA3",base:"#D23B4B",dark:"#7D1622"},{name:"Amethyst",light:"#C9A8F2",base:"#8A4FD6",dark:"#4B2386"},{name:"Türkis",light:"#8EDFE8",base:"#16A6B6",dark:"#0B5F69"},{name:"Orange",light:"#FFC08A",base:"#F07F1A",dark:"#8F4507"},{name:"Magenta",light:"#F5A3CC",base:"#D9418F",dark:"#7F1D52"},{name:"Anthrazit",light:"#A7B4C2",base:"#4A5A6A",dark:"#26313C"},{name:"Oliv",light:"#D2DD8A",base:"#8A9A2B",dark:"#4F5A12"}];function medalOf(e){return MEDAL_PALETTE[(e-1)%MEDAL_PALETTE.length]}function medalStyle(e){var t=medalOf(e);return"--medal-light:"+t.light+";--medal-base:"+t.base+";--medal-dark:"+t.dark+";"}var AREAS={W:{n:"Words",c:"#2E6FD8"},G:{n:"Grammar",c:"#E8740F"},M:{n:"Speaking",c:"#C2307A"},T:{n:"Writing & reading",c:"#2F8F4E"},S:{n:"Mediation",c:"#7A3FC8"}},SETCOL=["#2E6FD8","#E8740F","#2F8F4E","#7A3FC8","#C2307A"];function hexmix(e,t,n){var r=[1,3,5].map(function(t){return parseInt(e.substr(t,2),16)}),a=[1,3,5].map(function(e){return parseInt(t.substr(e,2),16)});return"#"+r.map(function(e,t){return("0"+Math.round(e*(1-n)+a[t]*n).toString(16)).slice(-2)}).join("")}function areaOf(e){var t=e.consigne;return/Grammar/.test(t)?"G":/Mediation/.test(t)?"S":/summary|Language analysis|Speech analysis/i.test(t)?"T":/cartoon|chart|Discussion|first sentence/i.test(t)?"M":"W"}function areaStyle(e){var t=AREAS[e].c;return"--ac:"+t+";--ad:"+hexmix(t,"#000000",.42)+";"}function setStyle(e){var t=SETCOL[(e-1)%SETCOL.length];return"--sc:"+t+";--sl:"+hexmix(t,"#ffffff",.88)+";--sd:"+hexmix(t,"#000000",.42)+";"}var SKEY="HA:"+MODULE_KEY;try{Object.keys(localStorage).forEach(function(e){(e.indexOf(MODULE_KEY)>=0||0===e.indexOf("HA:"))&&localStorage.removeItem(e)})}catch(e){}var S={name:"",k:0};try{var _s=JSON.parse(sessionStorage.getItem(SKEY));_s&&"number"==typeof _s.k&&(S=_s)}catch(e){}function save(){try{sessionStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}var el=function(e){return document.getElementById(e)};function esc(e){return String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function shuffle(e){for(var t=e.slice(),n=t.length-1;n>0;n--){var r=Math.floor(Math.random()*(n+1)),a=t[n];t[n]=t[r],t[r]=a}return t}function showGap(e){return e.replace(/___/g,'<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')}function dstr(e){return String(e.getDate()).padStart(2,"0")+"."+String(e.getMonth()+1).padStart(2,"0")+"."+e.getFullYear()}function initials(e){var t=cleanName(e).split(" ").filter(Boolean);return t.length?(t[0][0]+(t.length>1?t[t.length-1][0]:"")).toUpperCase():"?"}function statusOf(e){var t=SETS[e-1];if(e<=S.k)return"done";for(var n=0;n<e-1;n++)if(!SETS[n].questions.length)return"lock";return t.questions.length?e===S.k+1?"open":"lock":"soon"}function drawTop(){el("av").textContent=S.name?initials(S.name):"?",el("bname").textContent=S.name?cleanName(S.name):"Delegate",el("quorum").innerHTML=SETS.map(function(e,t){return'<i class="'+(t<S.k?"on":"")+'"></i>'}).join("")+'<span style="margin-left:6px">'+S.k+" / "+SETS.length+"</span>"}function drawHall(){var e=SETS.length,t="";t+='<path d="M70 160 A190 132 0 0 1 450 160" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/>';for(var n=0;n<e;n++){var r=Math.PI*(1-(n+.5)/e),a=260+168*Math.cos(r),o=154-108*Math.sin(r),i=statusOf(n+1),s=medalOf(n+1),c=SETCOL[n%SETCOL.length],l="done"===i?s.base:"open"===i?c:hexmix(c,"#0B2A33",.6);t+='<circle cx="'+a.toFixed(1)+'" cy="'+o.toFixed(1)+'" r="21" fill="'+l+'" stroke="'+("done"===i?s.dark:"open"===i?"#F2C879":c)+'" stroke-width="'+("open"===i?3.5:2.5)+'"/>',t+='<text x="'+a.toFixed(1)+'" y="'+(o+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">'+("lock"===i?"🔒":n+1)+"</text>"}t+='<rect x="222" y="128" width="76" height="30" rx="6" fill="#fff"/><text x="260" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2A33">'+S.k+" / "+e+"</text>",el("hall").innerHTML=t}function codeBoxHtml(e){return'<div class="codebox"><span style="font-size:.85rem;color:#5d6876">Your code</span><code class="cv">'+esc(e)+'</code><button type="button" class="cp">📋 Copy</button></div>'}function bindCopy(e){(e||document).querySelectorAll(".codebox .cp").forEach(function(e){e.onclick=function(){var t=e.parentNode.querySelector(".cv").textContent;function n(){e.textContent="✓ Copied"}function r(){var t=document.createRange();t.selectNodeContents(e.parentNode.querySelector(".cv"));var r=window.getSelection();r.removeAllRanges(),r.addRange(t);try{document.execCommand("copy")&&n()}catch(e){}}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(n,r):r()}})}function drawId(){var e=S.k>0&&S.name;el("id-form").classList.toggle("hide",!!e),el("id-known").classList.toggle("hide",!e),e?(el("knm").textContent=cleanName(S.name),el("kk").textContent=S.k+" of "+SETS.length+" sessions passed",el("kcode").innerHTML=codeBoxHtml(encodeProgress(S.name,S.k)),bindCopy(el("kcode"))):S.name&&!el("nom").value&&(el("nom").value=S.name)}function buildMenu(){drawTop(),drawHall(),drawId();var e=el("agenda");e.innerHTML="",SETS.forEach(function(t,n){var r=n+1,a=statusOf(r),o=document.createElement("button");o.className="item "+a,o.setAttribute("style",medalStyle(r)+setStyle(r));var i={};t.questions.forEach(function(e){i[areaOf(e)]=1});var s=Object.keys(AREAS).filter(function(e){return i[e]}).map(function(e){return'<span class="area" style="'+areaStyle(e)+'">'+AREAS[e].n+"</span>"}).join(""),c="done"===a?"✓ passed – you can do it again":"open"===a?"open":"soon"===a?"coming soon":"🔒 First: session "+(S.k+1)+" with 80 %.";o.innerHTML='<span class="seal">'+("done"===a?"SET<br>"+r:"lock"===a?"🔒":"SET<br>"+r)+'</span><span><span class="t">Session '+r+" · "+esc(t.title)+'</span><span class="s">'+esc(t.sub)+'</span><span class="meta">'+s+'</span><span class="meta"><span class="chip">'+esc(t.due)+'</span><span class="chip st">'+esc(c)+"</span></span></span>","lock"===a||"soon"===a?(o.setAttribute("aria-disabled","true"),o.onclick=function(){idWarn("soon"===a?"This session is not ready yet.":"🔒 First: session "+(S.k+1)+" with 80 %.")}):o.onclick=function(){startModule(r)},e.appendChild(o)})}function idWarn(e){var t=el("idwarn");e?(t.textContent=e,t.classList.remove("hide"),el("id-form").classList.contains("hide")?alert(e):el("idcard").scrollIntoView({behavior:"smooth",block:"center"})):t.classList.add("hide")}var BADCODE="That didn’t work. Check your code (there is no 0, O, 1 or I) and write your name exactly as last time.";function tryCode(){var e=cleanName(el("nom").value),t=el("code").value.trim();if(!e)return idWarn("Write your first name and surname first."),!1;if(!t)return!0;var n=decodeProgress(e,t);if(!n)return idWarn(BADCODE),!1;var r=nameKey(S.name)===nameKey(e);return S.k=Math.max(n,r?S.k:0),S.name=e,save(),idWarn(""),buildMenu(),!0}el("btn-code").onclick=function(){el("code").value.trim()?tryCode():idWarn("Type your code first – or just choose session 1.")},el("nom").addEventListener("input",function(){idWarn("")}),el("btn-notme").onclick=function(){confirm("Start again with another name? The progress on this screen will be deleted (your code still works).")&&(S={name:"",k:0},save(),el("nom").value="",el("code").value="",buildMenu())};var state={mod:null,n:0,idx:0,score:0,checked:!1,items:[]},current=null;function startModule(e){if(el("id-form")&&!el("id-form").classList.contains("hide")){var t=cleanName(el("nom").value);if(!t)return idWarn("Write your first name and surname first."),void el("nom").focus();if(el("code").value.trim()){if(!tryCode())return}else nameKey(t)!==nameKey(S.name)&&(S.k=0),S.name=t,save();if("lock"===statusOf(e))return buildMenu(),void idWarn("🔒 First: session "+(S.k+1)+" with 80 %.")}state.mod=SETS[e-1],state.n=e,state.idx=0,state.score=0,state.items=shuffle(state.mod.questions),el("screen-start").classList.add("hide"),el("screen-end").classList.add("hide"),el("screen-quiz").classList.remove("hide"),drawTop(),renderQuestion(),window.scrollTo(0,0)}function warnQ(e){var t=el("q-warn");e?(t.textContent=e,t.classList.remove("hide")):t.classList.add("hide")}function renderQuestion(){var e=state.items[state.idx];state.checked=!1,current={q:e,sel:null,order:[]},warnQ(""),el("q-mod").textContent="Session "+state.n+" · "+state.mod.title,el("q-count").textContent="Question "+(state.idx+1)+" / "+state.items.length,el("q-bar").style.width=state.idx/state.items.length*100+"%";var t=areaOf(e);el("qcard").setAttribute("style",areaStyle(t)),el("q-area").textContent=AREAS[t].n,el("q-consigne").innerHTML=e.consigne,el("q-prompt").innerHTML=e.prompt?showGap(e.prompt):"",el("q-fb").innerHTML="",el("btn-check").classList.remove("hide"),el("btn-next").classList.add("hide");var n=el("q-aide");if(n.innerHTML="",e.aide){var r=document.createElement("button");r.className="aidebtn",r.textContent="💡 Help",r.onclick=function(){r.remove();var t=document.createElement("div");t.className="aide",t.innerHTML="<b>Help:</b> "+e.aide,n.appendChild(t)},n.appendChild(r)}var a=el("q-body");if(a.innerHTML="","qcm"===e.type){var o=shuffle(e.options.map(function(t,n){return{t:t,ok:n===e.answer,why:(e.whys||[])[n]||""}}));current.opts=o;var i=document.createElement("div");i.className="opts",o.forEach(function(e,t){var n=document.createElement("button");n.className="opt",n.innerHTML=e.t,n.onclick=function(){state.checked||(i.querySelectorAll(".opt").forEach(function(e){e.classList.remove("sel")}),n.classList.add("sel"),current.sel=t,warnQ(""))},i.appendChild(n)}),a.appendChild(i)}if("text"===e.type){var s=document.createElement("input");s.type="text",s.id="q-input",s.placeholder="Your answer…",s.autocomplete="off",s.setAttribute("autocapitalize","off"),s.spellcheck=!1,s.addEventListener("keydown",function(e){"Enter"===e.key&&(e.preventDefault(),state.checked?onNext():onCheck())}),a.appendChild(s),setTimeout(function(){s.focus()},30)}if("order"===e.type){var c=document.createElement("div");c.className="answerline",c.id="q-line";var l=document.createElement("div");l.className="words",l.id="q-pool",a.appendChild(c),a.appendChild(l);var d,h=e.words.map(function(e,t){return t}),u=0;do{d=shuffle(h),u++}while(u<20&&d.join()===h.join());d.forEach(function(t){var n=e.words[t],r=document.createElement("button");r.className="word",r.textContent=n,r.onclick=function(){state.checked||(r.classList.add("used"),current.order.push({w:n,src:r}),drawLine(),warnQ(""))},l.appendChild(r)}),drawLine()}if("match"===e.type){var m=shuffle(e.options?e.options.slice():e.pairs.map(function(e){return e[1]}));e.pairs.forEach(function(e,t){var n=document.createElement("div");n.className="mrow",n.id="mr"+t;var r=document.createElement("div");r.className="l",r.textContent=e[0];var o=document.createElement("select");o.id="m"+t,o.setAttribute("aria-label",e[0]),o.innerHTML='<option value="">— choose —</option>'+m.map(function(e){return'<option value="'+esc(e)+'">'+esc(e)+"</option>"}).join(""),n.appendChild(r),n.appendChild(o),a.appendChild(n)})}}function drawLine(){var e=el("q-line");e.innerHTML="",current.order.length?current.order.forEach(function(t,n){var r=document.createElement("button");r.className="word",r.textContent=t.w,r.onclick=function(){state.checked||(t.src.classList.remove("used"),current.order.splice(n,1),drawLine())},e.appendChild(r)}):e.innerHTML='<span class="ph">Click the words in the correct order.</span>'}function plain(e){return String(e).replace(/<[^>]+>/g,"")}function onCheck(){if(!state.checked){var e=current.q,t=!1,n="",r="";if("qcm"===e.type){if(null===current.sel)return void warnQ("Choose an answer first.");var a=current.opts[current.sel];r=(t=a.ok)?"":a.why,n=plain(current.opts.filter(function(e){return e.ok})[0].t);var o=el("q-body").querySelectorAll(".opt");current.opts.forEach(function(e,t){o[t].classList.remove("sel"),e.ok?o[t].classList.add("ok"):t===current.sel&&o[t].classList.add("no")})}if("text"===e.type){var i=el("q-input"),s=i.value;if(!s.trim())return void warnQ("Write your answer first.");t=accepts(s,e.answers),n=e.answers[0],!t&&nearMiss(s,e.answers)&&(r="Check your spelling – you were very close."),i.classList.add(t?"ok":"no"),i.disabled=!0}if("order"===e.type){if(current.order.length!==e.words.length)return void warnQ("Use all the words.");t=accepts(current.order.map(function(e){return e.w}).join(" "),e.answers),n=e.answers[0]+".",el("q-line").classList.add(t?"ok":"no")}if("match"===e.type){if(!e.pairs.every(function(e,t){return!!el("m"+t).value}))return void warnQ("Complete every line.");var c=0;e.pairs.forEach(function(e,t){var n=el("m"+t),r=norm(n.value)===norm(e[1]);n.classList.add(r?"ok":"no"),n.disabled=!0,el("mr"+t).classList.add(r?"ok":"no"),r&&c++}),t=c===e.pairs.length,n=e.pairs.map(function(e){return e[0]+" → "+e[1]}).join(" · ")}t&&state.score++,state.checked=!0,warnQ(""),el("q-fb").innerHTML=t?'<div class="fb ok"><b>Correct – well done!</b>'+("text"===e.type?"Answer: "+esc(n):"")+"</div>":'<div class="fb no"><b>Not yet.</b>The correct answer: <b style="display:inline">'+esc(n)+"</b>"+(r?'<span class="why">💡 '+r+"</span>":"")+"</div>",el("btn-check").classList.add("hide");var l=el("btn-next");l.classList.remove("hide"),l.textContent=state.idx===state.items.length-1?"See my result":"Next question",l.focus()}}function onNext(){state.idx!==state.items.length-1?(state.idx++,renderQuestion(),window.scrollTo(0,0)):showEnd()}function showEnd(){el("screen-quiz").classList.add("hide"),el("screen-end").classList.remove("hide");var e=state.items.length,t=Math.round(state.score/e*100),n=state.score/e>=SEUIL,r=state.n,a=state.mod,o=!1;n&&r===S.k+1&&(S.k=r,o=!0,save());var i=S.k>0?encodeProgress(S.name,S.k):"",s=el("end-body");if(n){var c=S.k<SETS.length&&SETS[S.k].questions.length;s.innerHTML='<div class="cert" style="'+medalStyle(r)+'"><span class="arc"></span><div class="inner"><div class="medal"><small>SESSION</small><span>'+r+'</span></div><span class="band">ADOPTED</span><h2>Delegate certificate</h2><div class="sub">Global Youth Summit · Homework Theme 3 “Global challenges”</div><div class="lbl">Delegate</div><div class="name">'+esc(cleanName(S.name))+'</div><div class="sub">Session '+r+" – "+esc(a.title)+'</div><div class="line"></div><div class="score">'+t+' %</div><div class="sub">'+state.score+" / "+e+' correct answers</div><div class="date" style="margin-top:6px">Completed on '+dstr(new Date)+"</div>"+codeBoxHtml(i)+(o&&c?'<div class="unlock">✓ Session '+(r+1)+" is open.</div>":o&&S.k===SETS.length?'<div class="unlock">✓ All sessions passed.</div>':"")+'</div></div><div class="todo">📸 Take a screenshot of this certificate – with the code – and upload it to the MS Teams assignment.<br>✍️ Write your code in your exercise book.</div>'}else{var l=Math.ceil(e*SEUIL)-state.score;s.innerHTML='<div class="fail"><h2>Almost there!</h2><p style="font-size:1.15rem;margin:0 0 8px"><b>'+state.score+" / "+e+"</b> correct ("+t+' %).</p><p style="margin:0 0 10px">You need <b>80 %</b> for the certificate – that is '+l+" more correct answer"+(l>1?"s":"")+'.</p><p style="margin:0">Start again: the questions come in a different order, and the 💡 <b>Help</b> button costs nothing.</p>'+(i?'<div style="margin-top:10px">Your code is still: </div>'+codeBoxHtml(i):"")+"</div>"}el("btn-retry").textContent="↺ Do session "+r+" again",bindCopy(s),drawTop(),window.scrollTo(0,0)}function toMenu(){el("screen-quiz").classList.add("hide"),el("screen-end").classList.add("hide"),el("screen-start").classList.remove("hide"),buildMenu(),window.scrollTo(0,0)}el("btn-check").onclick=onCheck,el("btn-next").onclick=onNext,el("btn-quit").onclick=function(){confirm("Back to the agenda? The answers in this session will be lost.")&&toMenu()},el("btn-menu").onclick=toMenu,el("btn-retry").onclick=function(){startModule(state.n)},el("tlink").onclick=function(){var e=el("tpanel");e.classList.contains("hide")?(e.classList.remove("hide"),e.innerHTML='<div class="tbox" lang="de"><h3>Für die Lehrkraft</h3><p style="margin:0">HA-Modul Unit 3 (Kl. 10), fünf Sets à 12 Aufgaben, ersetzt das Workbook. Ab 80 % (10/12) erscheint das Zertifikat; SuS laden einen Screenshot in TEAMS hoch.</p><h4>Code prüfen</h4><label for="tn">Name (wie auf dem Zertifikat)</label><input type="text" id="tn" placeholder="Vorname Nachname"><label for="tc">Code</label><input type="text" id="tc" class="codein" placeholder="ABC-DEF"><div class="row"><button class="btn" id="tgo">Prüfen</button></div><div class="out" id="tout" style="display:none"></div><h4>Sets und Medaillenfarben</h4><table>'+SETS.map(function(e,t){var n=medalOf(t+1);return'<tr><td><span class="swatch" style="background:'+n.base+'"></span>Set '+(t+1)+" · "+n.name+"</td><td>"+esc(e.due.replace("due ","fällig "))+"</td></tr>"}).join("")+"</table><h4>Freischaltung und Code</h4><ul><li>Set n öffnet sich erst, wenn Set n−1 mit mindestens 80 % bestanden ist. Bestandene Sets bleiben wiederholbar; der Stand sinkt nie.</li><li>Der 6-stellige Code enthält nur die Zahl der bestandenen Sets, als Prüfsumme an den Namen gebunden (Modulschlüssel "+MODULE_KEY+'). Kein Name, kein Datum, keine Antworten im Code.</li><li>Toleriert beim Namen: Groß-/Kleinschreibung, Akzente, ä/ae, Leerzeichen, Bindestriche, Reihenfolge Vor-/Nachname. Ein fehlender Namensteil oder Tippfehler wird abgelehnt.</li><li>Code verloren: Er steht auf dem zuletzt in TEAMS hochgeladenen Zertifikat.</li><li>Eine Freischaltung durch die Lehrkraft gibt es bewusst nicht (wäre für SuS erreichbar). Die Sperre ist eine didaktische Schranke; Nachweis bleibt das Zertifikat.</li></ul><h4>Datenschutz</h4><p style="margin:0">Keine Netzwerkanfragen, keine Speicherung über das Schließen des Tabs hinaus (nur sessionStorage: Name und Zahl der bestandenen Sets).</p><h4>Inhalte und Quellen</h4><ul><li>Wortschatz, deutsche Bedeutungen und Beispielsätze: Wordlist Theme 3 (Webcode WES-73630-06), SB S. 60–77. Wiederholung aus Theme 2 nur, wo die Liste das Wort erneut führt (hostility).</li><li>Grammatik: gerunds and infinitives (SchiC Kl. 10), induktiv eingeführt in T5; Erklärungen zu falschen Antworten = eigene Formulierung.</li><li>Eigene Formulierungen: Definitionen der Diagrammverben und Stilmittel, Aufgaben zu summary und Mediation, Diskussionsredemittel, Beispielsätze zu Grammatik und Diagramm („Northland“ ist erfunden, wie in der Lernwerkstatt).</li><li>Zitat Set 5: Barack Obama, UN-Klimagipfel 23.09.2014 (SB S. 73–75).</li><li>Set 4 ist auf den Vokabeltest (Di 19.01.) zugeschnitten: Wiederholung über die ganze Wortliste.</li></ul><h4>Abgleich</h4><p style="margin:0">Tolerant bei Groß-/Kleinschreibung, Leerzeichen, Apostroph-Varianten und Satzzeichen; streng bei Rechtschreibung. Ein Zeichen Abstand gilt als falsch, mit Hinweis „very close“.</p></div>',el("tgo").onclick=function(){var e=cleanName(el("tn").value),t=el("tc").value,n=el("tout");if(n.style.display="block",e){var r=decodeProgress(e,t);n.innerHTML=r?"<b>Gültig</b> für „"+esc(e)+"“. Bestanden: "+SETS.map(function(e,t){return"Set "+(t+1)+" "+(t<r?"✓":"–")}).join(" · "):"<b>Ungültig</b> (anderer Name, Tippfehler oder anderes Modul)."}else n.textContent="Bitte den Namen eingeben."}):e.classList.add("hide")},buildMenu(),window.__HA={SETS:SETS,accepts:accepts,encodeProgress:encodeProgress,decodeProgress:decodeProgress,medalOf:medalOf,S:function(){return S},nameKey:nameKey};</script>
+<script>
+function norm(s){
+  return String(s==null?"":s).normalize("NFC")
+    .replace(/[’‘´`ʼ]/g,"'")
+    .replace(/[«»“”"]/g," ")
+    .toLowerCase()
+    .replace(/\s*'\s*/g,"'")
+    .replace(/\s*\/\s*/g,"/")
+    .replace(/\s+[-–—]\s+/g," ")
+    .replace(/[.!?¡¿;:,…]/g," ")   // ¡ ¿ (ES) wie andere Satzzeichen
+    .replace(/\s+/g," ").trim();
+}
+
+// Platzhalter, die in einer SuS-Antwort fehlen dürfen (FR/ES/EN/DE)
+const _PH = /^(qn|qc|algn|algo|alguien|sb|sth|s\.o\.|s\.th\.|someone|something|jdn|jdm|jds|jmd|jmdn|jmdm|etw)(\/(qn|qc|algn|algo|alguien|sb|sth|jdn|jdm|jds|jmd|jmdn|jmdm|etw))*$/;
+function _stripPH(s){
+  const t = (" "+s+" ")
+    .replace(/ quelque chose /g," ").replace(/ quelqu'un /g," ")
+    .replace(/ algo /g," ").replace(/ alguien /g," ")
+    .replace(/ something /g," ").replace(/ someone /g," ")
+    .trim().split(" ").filter(w=>!_PH.test(w));
+  return t.join(" ");
+}
+
+// Klammern direkt am Wort = Wortbestandteil: "(Schuss)waffe", "zu(aller)erst", "seul(e)", "forward(s)", "Sicherheit(s-)"
+const _LET = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+function _expandGlued(s){
+  let out=[s];
+  for(let g=0; g<6; g++){
+    let changed=false; const next=[];
+    out.forEach(t=>{
+      const re=/(\S?)\(([^()]*)\)(\S?)/g; let m, hit=null;
+      while((m=re.exec(t))){ if(_LET.test(m[1])||_LET.test(m[3])){ hit=m; break; } re.lastIndex=m.index+1; }
+      if(hit){ const inner=hit[2].replace(/-$/,""), pre=t.slice(0,hit.index)+hit[1], post=hit[3]+t.slice(hit.index+hit[0].length);
+        next.push(pre+inner+post, pre+post); changed=true; }
+      else next.push(t);
+    });
+    out=next; if(!changed) break;
+  }
+  return out;
+}
+
+// Klammern mit Leerzeichen davor = optionaler Teil: "rendre qc (à qn)" → ["rendre qc à qn", "rendre qc"]
+function _expandParens(s, depth){
+  depth = depth||0;
+  const m = s.match(/\(([^()]*)\)/);
+  if(!m || depth>4) return [s.replace(/[()]/g," ")];
+  const pre = s.slice(0,m.index), post = s.slice(m.index+m[0].length);
+  return _expandParens(pre+" "+m[1]+" "+post, depth+1)
+    .concat(_expandParens(pre+" "+post, depth+1));
+}
+
+const _ART = ["le","la","l'","les","un","une","el","la","los","las","un","una","the","a","an","der","die","das","den","dem","ein","eine"];
+
+// löst Schrägstrich-Varianten auf: "seul/seule" → ["seul","seule"]; "Streber/in" → ["Streber","Streberin"]
+function _expandSlashes(s){
+  let combos = [""];
+  s.split(" ").forEach(tok=>{
+    let alts = [tok];
+    if(tok.indexOf("/")>0){
+      const p = tok.split("/").filter(Boolean);
+      alts = [tok];
+      p.forEach((a,i)=>{
+        // „alumno/-a“ → alumna (Endvokal ersetzt), „profesor/-a“ → profesora (angehängt)
+        if(i>0 && /^-[a-zà-ÿ]{1,3}$/.test(a)){
+          const suf=a.slice(1);
+          alts.push(/[aeiou]$/.test(p[0]) && /^[aeiou]/.test(suf) ? p[0].slice(0,-1)+suf : p[0]+suf);
+        }
+        else if(i>0 && a.length<=2 && _ART.indexOf(a)<0) alts.push(p[0]+a);
+        else alts.push(a);
+      });
+    }
+    const next = [];
+    combos.forEach(c=>alts.forEach(a=>{ if(next.length<64) next.push(c? c+" "+a : a); }));
+    combos = next;
+  });
+  return combos;
+}
+
+function _dropArticle(s){
+  return s.replace(/^(der|die|das|den|dem|ein|eine|le|la|les|l'|un|une|el|los|las|the|an) /,"");
+}
+
+// de:true → deutscher Artikel darf fehlen (Standardfall bei Wortschatz-Abfragen Zielsprache→Deutsch)
+function answerKeys(ans, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  _expandGlued(String(ans==null?"":ans)).forEach(g=>{
+    _expandParens(g.replace(/(\S)-(?=\s|$)/g,"$1")).forEach(p=>{   // "Lebensmittel-" → "Lebensmittel"
+      const b = norm(p);
+      [b].concat(_expandSlashes(b), b.split("/")).forEach(e=>{
+        add(e); add(_stripPH(e));
+        if(de){ add(_dropArticle(e)); add(_dropArticle(_stripPH(e))); }
+      });
+    });
+  });
+  return out;
+}
+
+function inputKeys(inp, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  const raw = String(inp==null?"":inp), forms = [];
+  [raw].concat(_expandGlued(raw)).forEach(v=>{
+    v = v.replace(/(\S)-(?=\s|$)/g,"$1");
+    forms.push(norm(v), norm(v.replace(/[()]/g," ")));
+  });
+  forms.forEach(x=>{
+    add(x); add(_stripPH(x));
+    if(de){ add(_dropArticle(x)); add(_dropArticle(_stripPH(x))); }
+  });
+  return out;
+}
+
+function _deaccentFirst(s){
+  return s ? s.charAt(0).normalize("NFD").replace(/[̀-ͯ]/g,"") + s.slice(1) : s;
+}
+
+function accepts(input, answers, opt){
+  const de = !!(opt && opt.de);
+  const ins = inputKeys(input, de);
+  if(ins.size===0) return false;
+  const capStart = /^[A-ZÀÉÈÊÂÎÔÛÇÑÁÍÓÚÜ]/.test(String(input||"").trim());
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list){
+    for(const k of answerKeys(a, de)){
+      if(ins.has(k)) return true;
+      if(capStart){ const kk=_deaccentFirst(k); if(ins.has(kk)) return true; }
+    }
+  }
+  return false;
+}
+
+/* Bedeutungsliste aus einem Wortlisten-Eintrag: "in Verbindung bringen, hier: Kontakt haben/halten"
+   → ["in Verbindung bringen, hier: …", "in Verbindung bringen", "Kontakt haben/halten"] (jede Bedeutung einzeln richtig).
+   Kommas in Klammern trennen nicht ("ältere(r, s)"); "(auch:)", "(hier:)", "hier AE:" werden entfernt. */
+function splitMeanings(s){
+  const raw=[]; let cur="", d=0;
+  for(const ch of String(s)){
+    if(ch==="(") d++; if(ch===")") d=Math.max(0,d-1);
+    if((ch===","||ch===";") && !d){ raw.push(cur); cur=""; } else cur+=ch;
+  }
+  raw.push(cur);
+  const parts = raw.map(x=>x.replace(/^\s*(\(?(hier|auch)\)?( AE| BE)?|fig\.|ugs\.)\s*:?\)?\s*/i,"").trim()).filter(Boolean);
+  return [String(s)].concat(parts);
+}
+
+/* Fast richtig? Genau ein Zeichen Abstand (Levenshtein) ab 4 Zeichen. Nie als richtig werten, wenn
+   die Zielsprache abgefragt wird – nur als „Almost“ mit zweitem Versuch. Akzentfehler (ecole/école) fallen hierunter. */
+function _lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+  return p[n]; }
+function nearMiss(input, answers, opt){
+  const ins = inputKeys(input, opt && opt.de);
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a, opt && opt.de)) for(const i of ins)
+    if(k.length>=4 && _lev(i,k)<=1) return true;
+  return false;
+}
+
+/* Nur Akzentfehler? Erkennt fehlende oder vertauschte Akzente an Stellen, an denen die Lösung einen hat.
+   Ein zusätzlicher Akzent (révise → révisé) ist ein Formfehler, kein Akzentfehler. */
+function deacc(s){ return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe"); }
+function _baseCh(c){ return c.normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function accentOnly(input, answers){
+  const raw=norm(input); const i=deacc(input); if(!i) return false;
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a,false)){
+    if(deacc(k)!==i || k===raw) continue;
+    const A=Array.from(raw), K=Array.from(k); if(A.length!==K.length) continue;
+    if(A.every((c,j)=>c===K[j] || (_baseCh(K[j])!==K[j] && (_baseCh(K[j])===c || _baseCh(c)===_baseCh(K[j]))))) return true;
+  }
+  return false;
+}
+
+/* ============================================================
+   DATA – Homework module Unit 3 "Global challenges: In times of rapid change" (Kl. 10)
+   Vocabulary: publisher word list Theme 3 (Webcode WES-73630-06), SB pp. 60–77,
+               German meanings and example sentences from that list.
+   Theme 2 retrieval only where the list repeats the word (hostility, to encounter, to adapt).
+   Grammar:    SchiC Kl. 10 – gerunds and infinitives (introduced inductively in T5).
+   Own formulations (marked in the teacher area): English definitions of chart verbs and
+               language devices, mediation and summary items, all distractor explanations.
+   Quotation Set 5/11: Barack Obama, UN Climate Summit, 23 Sept 2014 (SB pp. 73–75).
+   Order of SETS must never change while codes are in use (append only).
+   ============================================================ */
+var SETS = [
+{
+  id:1, due:"due Tue 8 Dec",
+  title:"First words: migration, climate, global economy",
+  sub:"SB pp. 60–63 (headlines, WordPool) · describing a cartoon",
+  questions:[
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“drought”",
+     options:["Dürre, Trockenheit","Hungersnot","Überschwemmung","Erdbeben"], answer:0,
+     aide:"During a ___, you are not allowed to water your garden."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“famine”",
+     options:["Armut","Hungersnot","Seuche","Dürre"], answer:1,
+     aide:"The potato ___ in Ireland forced many people to emigrate."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“to deport”",
+     options:["einwandern","einbürgern","abschieben","ausreisen"], answer:2,
+     aide:"The criminal was ___ to his home country to be prosecuted."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"WordPool: migration",
+     pairs:[["refugee","Flüchtling"],["xenophobia","Fremdenfeindlichkeit"],["hostility","Feindseligkeit"],["unrest","Unruhe(n)"]],
+     aide:"You know one of these words from Theme 2: his suggestions were met with ___ from the other team members."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"There are many camps for ___ along the border.",
+     answers:["refugees"],
+     aide:"People who have to leave their country because of war or danger. Careful: plural."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"It’s easier to ___ into a new country when you can speak the language.",
+     answers:["integrate"],
+     aide:"German: (sich) integrieren."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"WordPool: climate and energy",
+     pairs:[["fossil fuel","fossiler Brennstoff"],["greenhouse gas","Treibhausgas"],["consumption","Verbrauch, Konsum"],["carbon","Kohlenstoff"]],
+     aide:"The main ___ are coal, oil and natural gas."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“vulnerable”",
+     options:["wertvoll","verantwortlich","verwundbar, verletzlich","gefährlich"], answer:2,
+     aide:"She felt very ___ waiting alone in the dark at the bus stop."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"WordPool: global economy",
+     pairs:[["sweatshop","Ausbeutungsbetrieb"],["wage(s)","Lohn"],["crop","Feldfrucht, Ernte"],["labour","Arbeit"]],
+     aide:"Jobs in London often offer higher ___ than jobs elsewhere in the UK."},
+    {type:"text", consigne:"Complete with the correct form of the verb.", prompt:"The assassination of the diplomat ___ war between the two countries. &nbsp;<span class='cue'>(to trigger)</span>",
+     answers:["triggered"],
+     aide:"German: auslösen. The sentence is about the past."},
+    {type:"qcm", consigne:"Describing a cartoon: which sentence is correct?", prompt:"",
+     options:["In the foreground, two men are sitting at a table.","In the foreground, two men sit at a table every day.","In the front ground, two men are sitting at a table."], answer:0,
+     whys:["","You describe what is happening in the picture right now – use the present progressive.","The word is “foreground” (Vordergrund)."],
+     aide:"Use the present progressive for what people in a cartoon are doing."},
+    {type:"order", consigne:"Put the sentence in the correct order.", prompt:"Interpreting a cartoon",
+     words:["The","cartoon","shows","that","politicians","act","too","slowly"],
+     answers:["The cartoon shows that politicians act too slowly"],
+     aide:"Start with “The cartoon …”. The that-clause has normal word order: subject – verb – adverb."}
+  ]
+},
+{
+  id:2, due:"due Tue 15 Dec",
+  title:"Energy: charts and discussions",
+  sub:"SB pp. 72f. (statistics, cartoons) · gerunds and infinitives",
+  questions:[
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“to surge”",
+     options:["schwanken","steil ansteigen","sinken","stagnieren"], answer:1,
+     aide:"The number of visitors to Brazil ___ when it hosted the Olympic Games."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“demand”",
+     options:["Angebot","Preis","(An)forderung, Nachfrage","Verbrauch"], answer:2,
+     aide:"There is an increasing ___ for housing as the population grows."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“hydro (= hydroelectric)”",
+     options:["Wasserkraft(-)","Windkraft(-)","Kernkraft(-)","Erdwärme(-)"], answer:0,
+     aide:"The Greek word <i>hydor</i> means ‘water’."},
+    {type:"match", consigne:"Talking about charts: match each verb to its meaning.", prompt:"Chart language",
+     pairs:[["to rise","to go up"],["to fall","to go down"],["to double","to become twice as big"],["to level off","to stop rising or falling"]],
+     aide:"“Level” can mean flat. A line that levels off becomes flat."},
+    {type:"qcm", consigne:"Talking about charts: which sentence is correct?", prompt:"The share of coal fell from 50 % to 30 %.",
+     options:["It fell by 20 percentage points.","It fell by 20 per cent.","It fell by 30 percentage points."], answer:0,
+     whys:["","20 per cent of 50 % would be only 10 points. The difference between two percentages is measured in percentage points.","Calculate the difference: 50 minus 30."],
+     aide:"The difference between two percentages: 50 – 30 = ?"},
+    {type:"text", consigne:"Complete with the correct form of the verb.", prompt:"Between 2015 and 2025, the use of wind and solar power ___ sharply. &nbsp;<span class='cue'>(rise)</span>",
+     answers:["rose"],
+     aide:"Irregular verb: rise – rose – risen. The time period is finished."},
+    {type:"qcm", consigne:"Which sentence is a good <b>first sentence</b> for a chart talk?", prompt:"",
+     options:["This bar chart shows how electricity was produced in Northland in 2015 and 2025.","Coal is the worst energy source of all.","I think this chart is very interesting."], answer:0,
+     whys:["","That is an opinion. First say what the chart shows: topic, place, time.","That says nothing about the chart. Name the topic, the place and the time."],
+     aide:"A good first sentence names the type of chart, the topic, the place and the time."},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"I suggest ___ more solar panels on the school roof.",
+     options:["installing","to install","install"], answer:0,
+     whys:["","After <i>suggest</i> we use the -ing form, not the to-infinitive.","After <i>suggest</i> you need the -ing form."],
+     aide:"<i>suggest</i> works like <i>enjoy</i> and <i>avoid</i>."},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"Our town has decided ___ a new wind farm.",
+     options:["building","to build","build"], answer:1,
+     whys:["After <i>decide</i> we use the to-infinitive.","","After <i>decide</i> you need <i>to</i> + verb."],
+     aide:"<i>decide</i> works like <i>want</i>, <i>plan</i> and <i>hope</i>."},
+    {type:"text", consigne:"Grammar: complete the sentence.", prompt:"I can’t stand ___ about the climate without doing anything. &nbsp;<span class='cue'>(talk)</span>",
+     answers:["talking"],
+     aide:"<i>can’t stand</i> is followed by the -ing form – just like <i>doing</i> in the same sentence."},
+    {type:"match", consigne:"Grammar: which form follows each verb?", prompt:"-ing or to?",
+     pairs:[["enjoy","+ -ing"],["refuse","+ to + verb"],["avoid","+ -ing"],["promise","+ to + verb"]],
+     options:["+ -ing","+ to + verb"],
+     aide:"Two verbs take the -ing form, two take the to-infinitive."},
+    {type:"text", consigne:"Grammar: complete the sentence.", prompt:"Saving energy at school is worth ___ about. &nbsp;<span class='cue'>(think)</span>",
+     answers:["thinking"],
+     aide:"<i>to be worth</i> is always followed by the -ing form."}
+  ]
+},
+{
+  id:3, due:"due Tue 12 Jan",
+  title:"Migration: reading and summarizing an article",
+  sub:"Workshop SB pp. 64–69 · summary · language analysis",
+  questions:[
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“to vilify”",
+     options:["loben","verunglimpfen, verleumden","ignorieren","wählen"], answer:1,
+     aide:"The candidate ___ his opponent in front of the TV crew."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“crucial”",
+     options:["grausam","zufällig","entscheidend, äußerst wichtig","neugierig"], answer:2,
+     aide:"Baking powder is a ___ ingredient in the recipe: without it, the cake won’t rise."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"Workshop",
+     pairs:[["to embrace","umarmen, aufgreifen"],["to naturalize","einbürgern"],["to enable","ermöglichen"],["to omit","weglassen"]],
+     aide:"After 20 years in the UK, she was finally ___ and received her British passport."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"In ___ of this new evidence, the police are reopening the case.",
+     answers:["light","the light"],
+     aide:"German: angesichts, vor dem Hintergrund."},
+    {type:"text", consigne:"Complete with the correct form of the verb.", prompt:"All his hard work ___ in a place at the best university in the country. &nbsp;<span class='cue'>(to culminate)</span>",
+     answers:["culminated"],
+     aide:"German: gipfeln. The sentence is about the past."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“mutual”",
+     options:["einseitig","gegenseitig","stumm","veränderlich"], answer:1,
+     aide:"The couple’s decision to break up was ___ – both wanted it."},
+    {type:"qcm", consigne:"Writing a summary: what belongs in it?", prompt:"",
+     options:["the main ideas of the text in your own words","quotations from the text and your own opinion","every detail, in the same order as the text"], answer:0,
+     whys:["","A summary is neutral and short: no quotations, no opinion.","A summary leaves out details and examples."],
+     aide:"A summary is short and neutral."},
+    {type:"qcm", consigne:"Writing a summary: which tense do you normally use?", prompt:"",
+     options:["the simple past","the simple present","the will-future"], answer:1,
+     whys:["You report what the text says – that is still true now.","","A summary reports what the text says, not what will happen."],
+     aide:"“The author <b>explains</b> that …”"},
+    {type:"match", consigne:"Language analysis: match each device to its description.", prompt:"Language devices",
+     pairs:[["rhetorical question","a question that needs no answer"],["alliteration","words that start with the same sound"],["enumeration","a list of examples or facts"],["emotive language","words that create strong feelings"]],
+     aide:"“Enumerate” means to count or list."},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"The government refused ___ the law.",
+     options:["changing","to change","change"], answer:1,
+     whys:["After <i>refuse</i> we use the to-infinitive.","","After <i>refuse</i> you need <i>to</i> + verb."],
+     aide:"<i>refuse</i> works like <i>promise</i> and <i>decide</i>."},
+    {type:"text", consigne:"Grammar: complete the sentence.", prompt:"Many immigrants look forward to ___ citizens one day. &nbsp;<span class='cue'>(become)</span>",
+     answers:["becoming"],
+     aide:"Careful: in <i>look forward to</i>, “to” is a preposition – so the -ing form follows."},
+    {type:"order", consigne:"Put the sentence for a summary in the correct order.", prompt:"",
+     words:["The","author","claims","that","immigrants","are","crucial","for","the","economy"],
+     answers:["The author claims that immigrants are crucial for the economy"],
+     aide:"Start with “The author …”, then the reporting verb."}
+  ]
+},
+{
+  id:4, due:"due Tue 19 Jan",
+  title:"Mediation – and revision for the vocabulary test",
+  sub:"Skills training SB pp. 78–84 · word list Theme 3 (vocabulary test Tue 19 Jan)",
+  questions:[
+    {type:"qcm", consigne:"Mediation: what is it?", prompt:"",
+     options:["passing on the important information in another language, for a certain person and purpose","translating every sentence word for word","giving your opinion on a German text in English"], answer:0,
+     whys:["","Mediation is not a translation. You choose what is important for your reader.","Your opinion is not part of mediation – you pass on information."],
+     aide:"Think of the task: someone needs information, you help them."},
+    {type:"qcm", consigne:"Mediation: what do you check <b>first</b>?", prompt:"",
+     options:["how many words the German text has","who you are writing for and why","which German words you don’t know"], answer:1,
+     whys:["The length of the German text does not decide what you write.","","Unknown words matter later. First decide what your reader needs."],
+     aide:"The task always names a person and a purpose."},
+    {type:"qcm", consigne:"Mediation: you write an e-mail to your British exchange partner. Which beginning fits?", prompt:"",
+     options:["Dear Sir or Madam,","Hi Jack, you asked me about our school, so here’s what I found out.","To whom it may concern:"], answer:1,
+     whys:["That is for a formal letter to a stranger.","","That is for very formal letters."],
+     aide:"An exchange partner is a friend of your age: informal register."},
+    {type:"qcm", consigne:"Mediation: a German word has no English equivalent (e.g. “Willkommensklasse”). What do you do?", prompt:"",
+     options:["leave it out","translate it word for word and add nothing","explain it in simple English"], answer:2,
+     whys:["Your reader then misses important information.","A word-for-word translation may not make sense to your reader.",""],
+     aide:"Your reader must understand the idea."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“to denounce”",
+     options:["verkünden","verurteilen, beschuldigen","verteidigen","verzichten"], answer:1,
+     aide:"The activist ___ the company’s policies for harming the environment."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“ordeal”",
+     options:["Anordnung","Abenteuer","Tortur, Quälerei","Urteil"], answer:2,
+     aide:"She did not want to talk about the traumatic ___ she suffered as a child."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"Word list Theme 3",
+     pairs:[["to stigmatize","brandmarken, stigmatisieren"],["to demonize","verteufeln"],["depiction","Darstellung"],["friction","Reibung, Spannungen"]],
+     aide:"The film was an accurate ___ of the war."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"There can be ___ consequences when you break the law.",
+     answers:["severe"],
+     aide:"German: schwer, schlimm, heftig."},
+    {type:"text", consigne:"Complete the sentence with the missing preposition.", prompt:"It can take some time to settle ___ a new house when you first move.",
+     answers:["into"],
+     aide:"German: sich gewöhnen an."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"Word list Theme 3",
+     pairs:[["to implement","ausführen, umsetzen"],["to amplify","verstärken"],["raid","Razzia"],["to back","unterstützen, befürworten"]],
+     aide:"The school ___ a new recycling scheme after the students’ campaign."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"Spain has a large population of British ___.",
+     answers:["expatriates","expats"],
+     aide:"German: Auswanderer/innen. Careful: plural."},
+    {type:"text", consigne:"Complete with the correct form of the verb.", prompt:"The factory ___ all types of clothing items, from dresses to jeans. &nbsp;<span class='cue'>(to manufacture)</span>",
+     answers:["manufactures"],
+     aide:"German: herstellen. Simple present – he, she, it: the s must fit!"}
+  ]
+},
+{
+  id:5, due:"due Tue 26 Jan",
+  title:"Consumerism: words, grammar and discussion",
+  sub:"SB pp. 76f. (radio report, Rana Plaza, blog) · gerunds and infinitives · speech",
+  questions:[
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“cotton”",
+     options:["Wolle","Seide","Baumwolle","Leinen"], answer:2,
+     aide:"Clothes made out of 100% ___ are very soft."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“to fancy sth” (BE, informal)",
+     options:["etw. wollen, mögen","sich etw. vorstellen","sich verkleiden","von etw. träumen"], answer:0,
+     aide:"He ___ Indian food for dinner."},
+    {type:"match", consigne:"Match each word to its German meaning.", prompt:"Texts SB pp. 74–77",
+     pairs:[["cattle","Vieh, Rinder"],["prosperous","wohlhabend, erfolgreich"],["to ship","versenden, verschicken"],["sound","gesund, solide"]],
+     aide:"The house was old, but the structure was ___."},
+    {type:"qcm", consigne:"Choose the correct German meaning.", prompt:"“distribution”",
+     options:["Verteilung, Vertrieb","Herstellung","Verschmutzung","Verbrauch"], answer:0,
+     aide:"Volunteers helped with the ___ of food and clothing to those affected by the flood."},
+    {type:"text", consigne:"Complete the sentence.", prompt:"The farm kept ___, sheep and chickens.",
+     answers:["cattle"],
+     aide:"German: Vieh, Rinder. This word has no singular form."},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"I’ll never forget ___ the photos of the collapsed factory.",
+     options:["seeing","to see"], answer:0,
+     whys:["","<i>forget to do</i> = not do something you should do. Here it is a memory of the past: <i>forget doing</i>."],
+     aide:"Is it a memory of something in the past, or a task for the future?"},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"Please remember ___ your old clothes to the swap party on Friday.",
+     options:["bringing","to bring"], answer:1,
+     whys:["<i>remember doing</i> = a memory of the past. This is a task for the future: <i>remember to do</i>.",""],
+     aide:"Is it a memory of something in the past, or a task for the future?"},
+    {type:"qcm", consigne:"Grammar: choose the correct form.", prompt:"After the documentary, we stopped ___ fast fashion.",
+     options:["buying","to buy"], answer:0,
+     whys:["","<i>stop to buy</i> = stop (doing something else) in order to buy. Here they don’t buy it any more."],
+     aide:"Do they still buy fast fashion?"},
+    {type:"text", consigne:"Grammar: complete the sentence.", prompt:"Instead of ___ new jeans, I repaired my old ones. &nbsp;<span class='cue'>(buy)</span>",
+     answers:["buying"],
+     aide:"After a preposition (<i>instead of, before, without …</i>) we use the -ing form."},
+    {type:"match", consigne:"Discussion: what does each phrase do?", prompt:"Fishbowl phrases",
+     pairs:[["That’s a good point, but …","disagreeing politely"],["Could you explain what you mean by …?","asking for clarification"],["Let me add something to that.","adding a point"],["So, all in all, …","concluding"]],
+     aide:"Start with the phrase you are surest about."},
+    {type:"qcm", consigne:"Speech analysis: which device does Obama use here?", prompt:"“We are the first generation to feel the effect of climate change and the last generation who can do something about it.” <span class='cue'>(UN Climate Summit, 2014)</span>",
+     options:["contrast (first – last)","a rhetorical question","alliteration"], answer:0,
+     whys:["","There is no question in the sentence.","Alliteration means several words that start with the same sound."],
+     aide:"Look at the two words in front of “generation”."},
+    {type:"order", consigne:"Put the sentence in the correct order.", prompt:"",
+     words:["Buying","fewer","clothes","is","one","way","of","protecting","the","planet"],
+     answers:["Buying fewer clothes is one way of protecting the planet","One way of protecting the planet is buying fewer clothes"],
+     aide:"An -ing form can be the subject of a sentence: “Buying fewer clothes is …”"}
+  ]
+}
+];
+
+/* ============================================================
+   APP – HA-Modul nach mfs-html-lernmodule-selfcheck §5 (Fortschrittscode §5.2, Medaillen §5.1)
+   ============================================================ */
+var MODULE_KEY = "EN10-U3-HA-v1";
+var SEUIL = 0.80;
+var ALPH = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; }
+function mix(h){ h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16; return h>>>0; }
+function nameKey(s){
+  return String(s||"").normalize("NFC").toLowerCase().replace(/ß/g,"ss")
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u")
+    .replace(/[^\p{L}]+/gu," ").trim().split(" ").filter(Boolean).sort().join(" ");
+}
+function cleanName(s){ return String(s||"").normalize("NFC").replace(/[’‘´`ʼ]/g,"'").replace(/\s+/g," ").trim().slice(0,40); }
+function nameHash(name,k){ return mix(fnv(MODULE_KEY+"|"+nameKey(name)+"|"+k)) & 0x3FFFFFF; }
+function keyMask(){ return mix(fnv("KEY|"+MODULE_KEY)) & 0x3FFFFFFF; }
+function encodeProgress(name, k){
+  var h=nameHash(name,k), v=((((k^(h&15))&15)<<26)|h) ^ keyMask();
+  var c=""; for(var i=5;i>=0;i--) c+=ALPH[(v>>>(i*5))&31];
+  return c.slice(0,3)+"-"+c.slice(3);
+}
+function decodeProgress(name, code){
+  var c=String(code||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
+  if(c.length!==6 || !nameKey(name)) return null;
+  var v=0; for(var j=0;j<c.length;j++){ var i=ALPH.indexOf(c[j]); if(i<0) return null; v=v*32+i; }
+  v=(v ^ keyMask())>>>0;
+  var h=v & 0x3FFFFFF, k=((v>>>26)&15) ^ (h&15);
+  if(k<1 || k>SETS.length) return null;
+  return nameHash(name,k)===h ? k : null;
+}
+
+/* medal colour per session (= Woche des HA-Moduls), §5.1 */
+var MEDAL_PALETTE = [
+  { name:"Gold",        light:"#FFE38A", base:"#E8B923", dark:"#9C7A0E" },
+  { name:"Saphirblau",  light:"#8DB6F5", base:"#2E6FD8", dark:"#1B3F80" },
+  { name:"Smaragdgrün", light:"#8FE0B6", base:"#1E9E62", dark:"#0F5C38" },
+  { name:"Rubinrot",    light:"#F29AA3", base:"#D23B4B", dark:"#7D1622" },
+  { name:"Amethyst",    light:"#C9A8F2", base:"#8A4FD6", dark:"#4B2386" },
+  { name:"Türkis",      light:"#8EDFE8", base:"#16A6B6", dark:"#0B5F69" },
+  { name:"Orange",      light:"#FFC08A", base:"#F07F1A", dark:"#8F4507" },
+  { name:"Magenta",     light:"#F5A3CC", base:"#D9418F", dark:"#7F1D52" },
+  { name:"Anthrazit",   light:"#A7B4C2", base:"#4A5A6A", dark:"#26313C" },
+  { name:"Oliv",        light:"#D2DD8A", base:"#8A9A2B", dark:"#4F5A12" }
+];
+function medalOf(n){ return MEDAL_PALETTE[(n-1) % MEDAL_PALETTE.length]; }
+function medalStyle(n){ var p=medalOf(n); return "--medal-light:"+p.light+";--medal-base:"+p.base+";--medal-dark:"+p.dark+";"; }
+
+/* Bereichsfarben wie die Ausschüsse der Lernwerkstatt */
+var AREAS = { W:{n:"Words", c:"#2E6FD8"}, G:{n:"Grammar", c:"#E8740F"}, M:{n:"Speaking", c:"#C2307A"}, T:{n:"Writing & reading", c:"#2F8F4E"}, S:{n:"Mediation", c:"#7A3FC8"} };
+var SETCOL = ["#2E6FD8","#E8740F","#2F8F4E","#7A3FC8","#C2307A"];
+function hexmix(h,t,a){ var p=[1,3,5].map(function(i){ return parseInt(h.substr(i,2),16); }), q=[1,3,5].map(function(i){ return parseInt(t.substr(i,2),16); }); return "#"+p.map(function(v,i){ return ("0"+Math.round(v*(1-a)+q[i]*a).toString(16)).slice(-2); }).join(""); }
+function areaOf(q){ var c=q.consigne;
+  if(/Grammar/.test(c)) return "G"; if(/Mediation/.test(c)) return "S";
+  if(/summary|Language analysis|Speech analysis/i.test(c)) return "T";
+  if(/cartoon|chart|Discussion|first sentence/i.test(c)) return "M"; return "W"; }
+function areaStyle(k){ var c=AREAS[k].c; return "--ac:"+c+";--ad:"+hexmix(c,"#000000",0.42)+";"; }
+function setStyle(n){ var c=SETCOL[(n-1)%SETCOL.length]; return "--sc:"+c+";--sl:"+hexmix(c,"#ffffff",0.88)+";--sd:"+hexmix(c,"#000000",0.42)+";"; }
+
+/* ---------- state: sessionStorage only ---------- */
+var SKEY = "HA:"+MODULE_KEY;
+try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(MODULE_KEY)>=0 || k.indexOf("HA:")===0) localStorage.removeItem(k); }); }catch(e){}
+var S = {name:"", k:0};
+try{ var _s = JSON.parse(sessionStorage.getItem(SKEY)); if(_s && typeof _s.k==="number") S=_s; }catch(e){}
+function save(){ try{ sessionStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+
+var el = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function shuffle(a){ var b=a.slice(); for(var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+function showGap(t){ return t.replace(/___/g,'<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'); }
+function dstr(d){ return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear(); }
+function initials(n){ var p=cleanName(n).split(" ").filter(Boolean); return p.length ? (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase() : "?"; }
+
+function statusOf(n){
+  var set=SETS[n-1];
+  if(n<=S.k) return "done";
+  for(var i=0;i<n-1;i++){ if(!SETS[i].questions.length) return "lock"; }
+  if(!set.questions.length) return "soon";
+  return n===S.k+1 ? "open" : "lock";
+}
+
+/* ---------- start screen ---------- */
+function drawTop(){
+  el("av").textContent = S.name ? initials(S.name) : "?";
+  el("bname").textContent = S.name ? cleanName(S.name) : "Delegate";
+  el("quorum").innerHTML = SETS.map(function(s,i){ return '<i class="'+(i<S.k?"on":"")+'"></i>'; }).join("")+'<span style="margin-left:6px">'+S.k+" / "+SETS.length+"</span>";
+}
+function drawHall(){
+  var n=SETS.length, cx=260, cy=160, r=118, h="";
+  h+='<path d="M70 160 A190 132 0 0 1 450 160" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/>';
+  for(var i=0;i<n;i++){
+    var a=Math.PI*(1-(i+0.5)/n), x=cx+168*Math.cos(a), y=cy-6-108*Math.sin(a), st=statusOf(i+1), p=medalOf(i+1);
+    var sc=SETCOL[i%SETCOL.length]; var fill = st==="done" ? p.base : (st==="open" ? sc : hexmix(sc,"#0B2A33",0.6));
+    var col = "#fff";
+    h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="21" fill="'+fill+'" stroke="'+(st==="done"?p.dark:(st==="open"?"#F2C879":sc))+'" stroke-width="'+(st==="open"?3.5:2.5)+'"/>';
+    h+='<text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+col+'">'+(st==="lock"?"🔒":(i+1))+'</text>';
+  }
+  h+='<rect x="222" y="128" width="76" height="30" rx="6" fill="#fff"/><text x="260" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2A33">'+S.k+' / '+n+'</text>';
+  el("hall").innerHTML=h;
+}
+function codeBoxHtml(code){
+  return '<div class="codebox"><span style="font-size:.85rem;color:#5d6876">Your code</span><code class="cv">'+esc(code)+'</code><button type="button" class="cp">📋 Copy</button></div>';
+}
+function bindCopy(root){
+  (root||document).querySelectorAll(".codebox .cp").forEach(function(b){
+    b.onclick=function(){
+      var t=b.parentNode.querySelector(".cv").textContent;
+      function ok(){ b.textContent="✓ Copied"; }
+      function fb(){ var r=document.createRange(); r.selectNodeContents(b.parentNode.querySelector(".cv")); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); try{ if(document.execCommand("copy")) ok(); }catch(e){} }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+    };
+  });
+}
+function drawId(){
+  var known = S.k>0 && S.name;
+  el("id-form").classList.toggle("hide", !!known);
+  el("id-known").classList.toggle("hide", !known);
+  if(known){
+    el("knm").textContent = cleanName(S.name);
+    el("kk").textContent = S.k+" of "+SETS.length+" sessions passed";
+    el("kcode").innerHTML = codeBoxHtml(encodeProgress(S.name, S.k));
+    bindCopy(el("kcode"));
+  } else if(S.name && !el("nom").value) el("nom").value = S.name;
+}
+function buildMenu(){
+  drawTop(); drawHall(); drawId();
+  var box=el("agenda"); box.innerHTML="";
+  SETS.forEach(function(m,i){
+    var n=i+1, st=statusOf(n);
+    var b=document.createElement("button");
+    b.className="item "+st; b.setAttribute("style", medalStyle(n)+setStyle(n));
+    var ar={}; m.questions.forEach(function(q){ ar[areaOf(q)]=1; });
+    var arHtml=Object.keys(AREAS).filter(function(k){ return ar[k]; }).map(function(k){ return '<span class="area" style="'+areaStyle(k)+'">'+AREAS[k].n+'</span>'; }).join("");
+    var stTxt = st==="done" ? "✓ passed – you can do it again" : st==="open" ? "open" : st==="soon" ? "coming soon" : "🔒 First: session "+(S.k+1)+" with 80 %.";
+    b.innerHTML='<span class="seal">'+(st==="done"?"SET<br>"+n:(st==="lock"?"🔒":"SET<br>"+n))+'</span><span><span class="t">Session '+n+' · '+esc(m.title)+'</span><span class="s">'+esc(m.sub)+'</span><span class="meta">'+arHtml+'</span>'+
+      '<span class="meta"><span class="chip">'+esc(m.due)+'</span><span class="chip st">'+esc(stTxt)+'</span></span></span>';
+    if(st==="lock"||st==="soon"){ b.setAttribute("aria-disabled","true"); b.onclick=function(){ idWarn(st==="soon"?"This session is not ready yet.":"🔒 First: session "+(S.k+1)+" with 80 %."); }; }
+    else b.onclick=function(){ startModule(n); };
+    box.appendChild(b);
+  });
+}
+function idWarn(t){ var w=el("idwarn"); if(!t){ w.classList.add("hide"); return; } w.textContent=t; w.classList.remove("hide"); if(!el("id-form").classList.contains("hide")) el("idcard").scrollIntoView({behavior:"smooth",block:"center"}); else alert(t); }
+var BADCODE = "That didn’t work. Check your code (there is no 0, O, 1 or I) and write your name exactly as last time.";
+function tryCode(){
+  var nm=cleanName(el("nom").value), c=el("code").value.trim();
+  if(!nm){ idWarn("Write your first name and surname first."); return false; }
+  if(!c) return true;
+  var k=decodeProgress(nm, c);
+  if(!k){ idWarn(BADCODE); return false; }
+  var same=nameKey(S.name)===nameKey(nm); S.k=Math.max(k, same?S.k:0); S.name=nm; save(); idWarn(""); buildMenu(); return true;
+}
+el("btn-code").onclick=function(){ if(!el("code").value.trim()){ idWarn("Type your code first – or just choose session 1."); return; } tryCode(); };
+el("nom").addEventListener("input", function(){ idWarn(""); });
+el("btn-notme").onclick=function(){
+  if(!confirm("Start again with another name? The progress on this screen will be deleted (your code still works).")) return;
+  S={name:"",k:0}; save(); el("nom").value=""; el("code").value=""; buildMenu();
+};
+
+/* ---------- quiz ---------- */
+var state={mod:null, n:0, idx:0, score:0, checked:false, items:[]}, current=null;
+function startModule(n){
+  if(el("id-form") && !el("id-form").classList.contains("hide")){
+    var nm=cleanName(el("nom").value);
+    if(!nm){ idWarn("Write your first name and surname first."); el("nom").focus(); return; }
+    if(el("code").value.trim()){ if(!tryCode()) return; }
+    else { if(nameKey(nm)!==nameKey(S.name)) S.k=0; S.name=nm; save(); }
+    if(statusOf(n)==="lock"){ buildMenu(); idWarn("🔒 First: session "+(S.k+1)+" with 80 %."); return; }
+  }
+  state.mod=SETS[n-1]; state.n=n; state.idx=0; state.score=0; state.items=shuffle(state.mod.questions);
+  el("screen-start").classList.add("hide"); el("screen-end").classList.add("hide"); el("screen-quiz").classList.remove("hide");
+  drawTop(); renderQuestion(); window.scrollTo(0,0);
+}
+function warnQ(m){ var w=el("q-warn"); if(!m){ w.classList.add("hide"); return; } w.textContent=m; w.classList.remove("hide"); }
+function renderQuestion(){
+  var q=state.items[state.idx];
+  state.checked=false; current={q:q, sel:null, order:[]}; warnQ("");
+  el("q-mod").textContent="Session "+state.n+" · "+state.mod.title;
+  el("q-count").textContent="Question "+(state.idx+1)+" / "+state.items.length;
+  el("q-bar").style.width=(state.idx/state.items.length*100)+"%";
+  var ak=areaOf(q); el("qcard").setAttribute("style", areaStyle(ak)); el("q-area").textContent=AREAS[ak].n;
+  el("q-consigne").innerHTML=q.consigne;
+  el("q-prompt").innerHTML=q.prompt ? showGap(q.prompt) : "";
+  el("q-fb").innerHTML="";
+  el("btn-check").classList.remove("hide"); el("btn-next").classList.add("hide");
+  var aw=el("q-aide"); aw.innerHTML="";
+  if(q.aide){ var ab=document.createElement("button"); ab.className="aidebtn"; ab.textContent="💡 Help";
+    ab.onclick=function(){ ab.remove(); var d=document.createElement("div"); d.className="aide"; d.innerHTML="<b>Help:</b> "+q.aide; aw.appendChild(d); }; aw.appendChild(ab); }
+  var body=el("q-body"); body.innerHTML="";
+  if(q.type==="qcm"){
+    var opts=shuffle(q.options.map(function(t,i){ return {t:t, ok:i===q.answer, why:(q.whys||[])[i]||""}; }));
+    current.opts=opts;
+    var box=document.createElement("div"); box.className="opts";
+    opts.forEach(function(o,i){ var b=document.createElement("button"); b.className="opt"; b.innerHTML=o.t;
+      b.onclick=function(){ if(state.checked) return; box.querySelectorAll(".opt").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); current.sel=i; warnQ(""); };
+      box.appendChild(b); });
+    body.appendChild(box);
+  }
+  if(q.type==="text"){
+    var inp=document.createElement("input"); inp.type="text"; inp.id="q-input"; inp.placeholder="Your answer…";
+    inp.autocomplete="off"; inp.setAttribute("autocapitalize","off"); inp.spellcheck=false;
+    inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); if(state.checked) onNext(); else onCheck(); } });
+    body.appendChild(inp); setTimeout(function(){ inp.focus(); },30);
+  }
+  if(q.type==="order"){
+    var line=document.createElement("div"); line.className="answerline"; line.id="q-line";
+    var pool=document.createElement("div"); pool.className="words"; pool.id="q-pool";
+    body.appendChild(line); body.appendChild(pool);
+    var idx=q.words.map(function(w,i){ return i; }), sh, t=0; do{ sh=shuffle(idx); t++; }while(t<20 && sh.join()===idx.join());
+    sh.forEach(function(i){ var w=q.words[i]; var b=document.createElement("button"); b.className="word"; b.textContent=w;
+      b.onclick=function(){ if(state.checked) return; b.classList.add("used"); current.order.push({w:w, src:b}); drawLine(); warnQ(""); };
+      pool.appendChild(b); });
+    drawLine();
+  }
+  if(q.type==="match"){
+    var rights = shuffle(q.options ? q.options.slice() : q.pairs.map(function(p){ return p[1]; }));
+    q.pairs.forEach(function(p,i){
+      var row=document.createElement("div"); row.className="mrow"; row.id="mr"+i;
+      var l=document.createElement("div"); l.className="l"; l.textContent=p[0];
+      var s=document.createElement("select"); s.id="m"+i; s.setAttribute("aria-label", p[0]);
+      s.innerHTML='<option value="">— choose —</option>'+rights.map(function(r){ return '<option value="'+esc(r)+'">'+esc(r)+'</option>'; }).join("");
+      row.appendChild(l); row.appendChild(s); body.appendChild(row);
+    });
+  }
+}
+function drawLine(){
+  var line=el("q-line"); line.innerHTML="";
+  if(!current.order.length){ line.innerHTML='<span class="ph">Click the words in the correct order.</span>'; return; }
+  current.order.forEach(function(o,i){ var b=document.createElement("button"); b.className="word"; b.textContent=o.w;
+    b.onclick=function(){ if(state.checked) return; o.src.classList.remove("used"); current.order.splice(i,1); drawLine(); };
+    line.appendChild(b); });
+}
+function plain(s){ return String(s).replace(/<[^>]+>/g,""); }
+function onCheck(){
+  if(state.checked) return;
+  var q=current.q, ok=false, corr="", why="";
+  if(q.type==="qcm"){
+    if(current.sel===null){ warnQ("Choose an answer first."); return; }
+    var chosen=current.opts[current.sel]; ok=chosen.ok; why=ok?"":chosen.why;
+    corr=plain(current.opts.filter(function(o){ return o.ok; })[0].t);
+    var btns=el("q-body").querySelectorAll(".opt");
+    current.opts.forEach(function(o,i){ btns[i].classList.remove("sel"); if(o.ok) btns[i].classList.add("ok"); else if(i===current.sel) btns[i].classList.add("no"); });
+  }
+  if(q.type==="text"){
+    var inp=el("q-input"), v=inp.value;
+    if(!v.trim()){ warnQ("Write your answer first."); return; }
+    ok=accepts(v, q.answers); corr=q.answers[0];
+    if(!ok && nearMiss(v, q.answers)) why="Check your spelling – you were very close.";
+    inp.classList.add(ok?"ok":"no"); inp.disabled=true;
+  }
+  if(q.type==="order"){
+    if(current.order.length!==q.words.length){ warnQ("Use all the words."); return; }
+    ok=accepts(current.order.map(function(o){ return o.w; }).join(" "), q.answers); corr=q.answers[0]+".";
+    el("q-line").classList.add(ok?"ok":"no");
+  }
+  if(q.type==="match"){
+    var filled=q.pairs.every(function(p,i){ return !!el("m"+i).value; });
+    if(!filled){ warnQ("Complete every line."); return; }
+    var good=0;
+    q.pairs.forEach(function(p,i){ var s=el("m"+i), r=norm(s.value)===norm(p[1]); s.classList.add(r?"ok":"no"); s.disabled=true; el("mr"+i).classList.add(r?"ok":"no"); if(r) good++; });
+    ok=good===q.pairs.length; corr=q.pairs.map(function(p){ return p[0]+" → "+p[1]; }).join(" · ");
+  }
+  if(ok) state.score++;
+  state.checked=true; warnQ("");
+  el("q-fb").innerHTML = ok
+    ? '<div class="fb ok"><b>Correct – well done!</b>'+(q.type==="text"?"Answer: "+esc(corr):"")+'</div>'
+    : '<div class="fb no"><b>Not yet.</b>The correct answer: <b style="display:inline">'+esc(corr)+'</b>'+(why?'<span class="why">💡 '+why+'</span>':'')+'</div>';
+  el("btn-check").classList.add("hide");
+  var nx=el("btn-next"); nx.classList.remove("hide");
+  nx.textContent = state.idx===state.items.length-1 ? "See my result" : "Next question"; nx.focus();
+}
+function onNext(){ if(state.idx===state.items.length-1){ showEnd(); return; } state.idx++; renderQuestion(); window.scrollTo(0,0); }
+
+/* ---------- result ---------- */
+function showEnd(){
+  el("screen-quiz").classList.add("hide"); el("screen-end").classList.remove("hide");
+  var total=state.items.length, pct=Math.round(state.score/total*100), passed=state.score/total>=SEUIL, n=state.n, m=state.mod;
+  var newly=false;
+  if(passed && n===S.k+1){ S.k=n; newly=true; save(); }
+  var code=S.k>0 ? encodeProgress(S.name, S.k) : "";
+  var box=el("end-body");
+  if(passed){
+    var nextOpen = S.k<SETS.length && SETS[S.k].questions.length;
+    box.innerHTML=
+      '<div class="cert" style="'+medalStyle(n)+'"><span class="arc"></span><div class="inner">'+
+        '<div class="medal"><small>SESSION</small><span>'+n+'</span></div>'+
+        '<span class="band">ADOPTED</span>'+
+        '<h2>Delegate certificate</h2>'+
+        '<div class="sub">Global Youth Summit · Homework Theme 3 “Global challenges”</div>'+
+        '<div class="lbl">Delegate</div><div class="name">'+esc(cleanName(S.name))+'</div>'+
+        '<div class="sub">Session '+n+' – '+esc(m.title)+'</div>'+
+        '<div class="line"></div>'+
+        '<div class="score">'+pct+' %</div><div class="sub">'+state.score+' / '+total+' correct answers</div>'+
+        '<div class="date" style="margin-top:6px">Completed on '+dstr(new Date())+'</div>'+
+        codeBoxHtml(code)+
+        (newly && nextOpen ? '<div class="unlock">✓ Session '+(n+1)+' is open.</div>' : (newly && S.k===SETS.length ? '<div class="unlock">✓ All sessions passed.</div>' : ''))+
+      '</div></div>'+
+      '<div class="todo">📸 Take a screenshot of this certificate – with the code – and upload it to the MS Teams assignment.<br>✍️ Write your code in your exercise book.</div>';
+  } else {
+    var missing=Math.ceil(total*SEUIL)-state.score;
+    box.innerHTML='<div class="fail"><h2>Almost there!</h2>'+
+      '<p style="font-size:1.15rem;margin:0 0 8px"><b>'+state.score+' / '+total+'</b> correct ('+pct+' %).</p>'+
+      '<p style="margin:0 0 10px">You need <b>80 %</b> for the certificate – that is '+missing+' more correct answer'+(missing>1?"s":"")+'.</p>'+
+      '<p style="margin:0">Start again: the questions come in a different order, and the 💡 <b>Help</b> button costs nothing.</p>'+
+      (code?'<div style="margin-top:10px">Your code is still: </div>'+codeBoxHtml(code):'')+'</div>';
+  }
+  el("btn-retry").textContent = "↺ Do session "+n+" again";
+  bindCopy(box); drawTop(); window.scrollTo(0,0);
+}
+function toMenu(){ el("screen-quiz").classList.add("hide"); el("screen-end").classList.add("hide"); el("screen-start").classList.remove("hide"); buildMenu(); window.scrollTo(0,0); }
+el("btn-check").onclick=onCheck;
+el("btn-next").onclick=onNext;
+el("btn-quit").onclick=function(){ if(confirm("Back to the agenda? The answers in this session will be lost.")) toMenu(); };
+el("btn-menu").onclick=toMenu;
+el("btn-retry").onclick=function(){ startModule(state.n); };
+
+/* ---------- teacher area (Deutsch) ---------- */
+el("tlink").onclick=function(){
+  var p=el("tpanel");
+  if(!p.classList.contains("hide")){ p.classList.add("hide"); return; }
+  p.classList.remove("hide");
+  p.innerHTML='<div class="tbox" lang="de">'+
+    '<h3>Für die Lehrkraft</h3>'+
+    '<p style="margin:0">HA-Modul Unit 3 (Kl. 10), fünf Sets à 12 Aufgaben, ersetzt das Workbook. Ab 80 % (10/12) erscheint das Zertifikat; SuS laden einen Screenshot in TEAMS hoch.</p>'+
+    '<h4>Code prüfen</h4>'+
+    '<label for="tn">Name (wie auf dem Zertifikat)</label><input type="text" id="tn" placeholder="Vorname Nachname">'+
+    '<label for="tc">Code</label><input type="text" id="tc" class="codein" placeholder="ABC-DEF">'+
+    '<div class="row"><button class="btn" id="tgo">Prüfen</button></div><div class="out" id="tout" style="display:none"></div>'+
+    '<h4>Sets und Medaillenfarben</h4><table>'+SETS.map(function(m,i){ var c=medalOf(i+1); return '<tr><td><span class="swatch" style="background:'+c.base+'"></span>Set '+(i+1)+' · '+c.name+'</td><td>'+esc(m.due.replace("due ","fällig "))+'</td></tr>'; }).join("")+'</table>'+
+    '<h4>Freischaltung und Code</h4><ul>'+
+      '<li>Set n öffnet sich erst, wenn Set n−1 mit mindestens 80 % bestanden ist. Bestandene Sets bleiben wiederholbar; der Stand sinkt nie.</li>'+
+      '<li>Der 6-stellige Code enthält nur die Zahl der bestandenen Sets, als Prüfsumme an den Namen gebunden (Modulschlüssel '+MODULE_KEY+'). Kein Name, kein Datum, keine Antworten im Code.</li>'+
+      '<li>Toleriert beim Namen: Groß-/Kleinschreibung, Akzente, ä/ae, Leerzeichen, Bindestriche, Reihenfolge Vor-/Nachname. Ein fehlender Namensteil oder Tippfehler wird abgelehnt.</li>'+
+      '<li>Code verloren: Er steht auf dem zuletzt in TEAMS hochgeladenen Zertifikat.</li>'+
+      '<li>Eine Freischaltung durch die Lehrkraft gibt es bewusst nicht (wäre für SuS erreichbar). Die Sperre ist eine didaktische Schranke; Nachweis bleibt das Zertifikat.</li></ul>'+
+    '<h4>Datenschutz</h4><p style="margin:0">Keine Netzwerkanfragen, keine Speicherung über das Schließen des Tabs hinaus (nur sessionStorage: Name und Zahl der bestandenen Sets).</p>'+
+    '<h4>Inhalte und Quellen</h4><ul>'+
+      '<li>Wortschatz, deutsche Bedeutungen und Beispielsätze: Wordlist Theme 3 (Webcode WES-73630-06), SB S. 60–77. Wiederholung aus Theme 2 nur, wo die Liste das Wort erneut führt (hostility).</li>'+
+      '<li>Grammatik: gerunds and infinitives (SchiC Kl. 10), induktiv eingeführt in T5; Erklärungen zu falschen Antworten = eigene Formulierung.</li>'+
+      '<li>Eigene Formulierungen: Definitionen der Diagrammverben und Stilmittel, Aufgaben zu summary und Mediation, Diskussionsredemittel, Beispielsätze zu Grammatik und Diagramm („Northland“ ist erfunden, wie in der Lernwerkstatt).</li>'+
+      '<li>Zitat Set 5: Barack Obama, UN-Klimagipfel 23.09.2014 (SB S. 73–75).</li>'+
+      '<li>Set 4 ist auf den Vokabeltest (Di 19.01.) zugeschnitten: Wiederholung über die ganze Wortliste.</li></ul>'+
+    '<h4>Abgleich</h4><p style="margin:0">Tolerant bei Groß-/Kleinschreibung, Leerzeichen, Apostroph-Varianten und Satzzeichen; streng bei Rechtschreibung. Ein Zeichen Abstand gilt als falsch, mit Hinweis „very close“.</p>'+
+  '</div>';
+  el("tgo").onclick=function(){
+    var n=cleanName(el("tn").value), c=el("tc").value, o=el("tout"); o.style.display="block";
+    if(!n){ o.textContent="Bitte den Namen eingeben."; return; }
+    var k=decodeProgress(n,c);
+    o.innerHTML = k ? "<b>Gültig</b> für „"+esc(n)+"“. Bestanden: "+SETS.map(function(s,i){ return "Set "+(i+1)+" "+(i<k?"✓":"–"); }).join(" · ") : "<b>Ungültig</b> (anderer Name, Tippfehler oder anderes Modul).";
+  };
+};
+
+buildMenu();
+window.__HA = { SETS:SETS, accepts:accepts, encodeProgress:encodeProgress, decodeProgress:decodeProgress, medalOf:medalOf, S:function(){ return S; }, nameKey:nameKey };
+
+</script>
 </body>
 </html>
