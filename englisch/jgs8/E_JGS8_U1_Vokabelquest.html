@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6LFfxdvnxgx5V7smh+wQtevXhauZDxSvEpYGoSuKpQ=' 'sha256-nKs9XBYag+lJGuFuVSCaEwTlyyL16Y5tHie1miOS5Gg=' 'sha256-weXdh7j3c+Zdv2aKBS+CQ+NOsvIpylXwpBH0E+i/F6g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6LFfxdvnxgx5V7smh+wQtevXhauZDxSvEpYGoSuKpQ=' 'sha256-65Y6+e6k0c3+zz74Q83HVr/5nruvUGEYU0ubCVq83Ow=' 'sha256-LUXilyKpRc06u/cm5oOsmXHOkhZsQDTalOA2mKeRF3I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>River High · Locker Quest</title>
@@ -727,6 +727,30 @@ body.skin-homecoming{
 
 .drop.ball{background:radial-gradient(ellipse at 35% 35%,#a8653a,#6e3a1c);color:#fff;border:1.5px solid #f4e3cf;border-radius:46% 46% 46% 46% / 60% 60% 40% 40%;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 
+
+/* Avatar v3 (Nachrüstung 16.12.2026) */
+.av2 .av2-idle{animation:av2breath 4.6s ease-in-out infinite;transform-origin:60px 140px}
+.av2 .av2-head{animation:av2tilt 9s ease-in-out infinite;transform-origin:60px 86px}
+.av2 .av2-glint{animation:av2glint 6s ease-in-out infinite}
+.av2 .av2-lid{transform-box:fill-box;transform-origin:50% 0;animation:av2blink 5.3s infinite}
+.av2 .av2-brow{animation:av2brow 11s ease-in-out infinite}
+.av2 .av2-pupil{animation:av2look 13s ease-in-out infinite}
+.av2 .av2-drift{animation:av2drift 22s linear infinite}
+.av2 .av2-walk{animation:av2walk 26s linear infinite}
+.av2 .av2-glow{animation:av2glow 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.av2 .av2-steam{animation:av2steam 3.2s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes av2breath{0%,100%{transform:translateY(0)}50%{transform:translateY(1.1px)}}
+@keyframes av2tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}62%{transform:rotate(1.4deg)}}
+@keyframes av2blink{0%,91%,97%,100%{opacity:0;transform:scaleY(.2)}93%,95%{opacity:1;transform:scaleY(1)}}
+@keyframes av2brow{0%,80%,92%,100%{transform:translateY(0)}84%,88%{transform:translateY(-1.3px)}}
+@keyframes av2look{0%,38%,100%{transform:translateX(0)}44%,58%{transform:translateX(1px)}64%,80%{transform:translateX(-.8px)}}
+@keyframes av2drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes av2walk{from{transform:translateX(70px)}to{transform:translateX(-70px)}}
+@keyframes av2glow{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.06);opacity:1}}
+@keyframes av2glint{0%,84%,100%{opacity:.25}90%{opacity:1}}
+@keyframes av2steam{0%{transform:translateY(0) scaleY(.6);opacity:0}30%{opacity:.75}100%{transform:translateY(-10px) scaleY(1.2);opacity:0}}
+.hav .av2 *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.av2 *{animation:none!important}}
 </style>
 </head>
 <body class="skin-locker">
@@ -970,23 +994,23 @@ var RANKS = [
 var ITEMDEF = [
   {id:"pen",    slot:"Notebook", how:"Win stars everywhere.", unit:"stars",
     t:[["📝","Sticky notes"],["✏️","Pencil case"],["📓","Composition notebook"],["🗂️","Binder of the year"]]},
-  {id:"laptop", slot:"Locker sticker", how:"Win ★★ Recall in projects.", unit:"projects with ★★",
+  {id:"laptop", slot:"Locker sticker", how:"Win ★★ Recall in projects. On your avatar: one patch on your sleeve for each level.", unit:"projects with ★★",
     t:[["🔵","Dot sticker"],["⭐","Gold sticker"],["🌈","Rainbow sticker"],["🦅","Eagle sticker"]]},
-  {id:"bag",    slot:"Backpack", how:"Win ★★★ Master in projects.", unit:"projects with ★★★",
+  {id:"bag",    slot:"Backpack", how:"Win ★★★ Master in projects. On your avatar: backpack straps.", unit:"projects with ★★★",
     t:[["👜","Tote bag"],["🎒","School backpack"],["🧳","Sports bag"],["🛹","Skateboard"]]},
-  {id:"trophy", slot:"Award", how:"Win 👑 Expert – the hardest level. Starts at Rare.", unit:"projects with 👑",
+  {id:"trophy", slot:"Award", how:"Win 👑 Expert – the hardest level. Starts at Rare. On your avatar: a ribbon bar – one more stripe for each level.", unit:"projects with 👑",
     t:[["🎖️","Ribbon"],["🥇","Gold medal"],["🏆","Trophy"],["💠","Hall of Fame plaque"]]},
-  {id:"idcard", slot:"Pass", how:"Pass the Final exam. ★★★ (95 %) gives an Epic item straight away.", unit:"",
+  {id:"idcard", slot:"Pass", how:"Pass the Final exam. ★★★ (95 %) gives an Epic item straight away. On your avatar: a badge in the colour of the level.", unit:"",
     t:[["🎟️","Hall pass"],["🪪","Student ID"],["🔑","Locker key"],["🗝️","Master key"]]},
-  {id:"phone",  slot:"School days", how:"Practise on different days.", unit:"practice days",
+  {id:"phone",  slot:"School days", how:"Practise on different days. On your avatar: a neckerchief – a new colour for each level.", unit:"practice days",
     t:[["🌄","Early bus"],["🏫","Morning bell"],["🌇","After school"],["🌃","Homecoming night"]]},
-  {id:"watch",  slot:"Bell", how:"Score high in Passing Period.", unit:"points in one round",
+  {id:"watch",  slot:"Bell", how:"Score high in Passing Period. On your avatar: sunglasses – a new pair for each level.", unit:"points in one round",
     t:[["⏳","Sand timer"],["⏰","Alarm clock"],["⏱️","Stopwatch"],["🔔","School bell"]]},
   {id:"mug",    slot:"Lunch tray", how:"Go far in Cross-Country.", unit:"right answers in one game",
     t:[["🍎","Apple"],["🥪","Sandwich"],["🌮","Taco Tuesday"],["🥧","Pumpkin pie"]]},
   {id:"plant",  slot:"Club pin", how:"Win practice badges: Clean spelling, Full word web, Good partners, Mediation.", unit:"practice badges",
     t:[["📌","Pin"],["🎨","Art club pin"],["🎼","Band pin"],["🎙️","Radio club pin"]]},
-  {id:"outfit", slot:"Outfit", how:"Move up through the school year.", unit:"",
+  {id:"outfit", slot:"Outfit", how:"Move up through the school year. On your avatar: a new top for each level – T-shirt, fleece jacket, shirt, jacket.", unit:"",
     t:[["👕","River High T-shirt"],["🧥","Hoodie"],["🥋","Varsity jacket"],["🎓","Cap and gown"]]}
 ];
 var AV = {
@@ -996,7 +1020,7 @@ var AV = {
   scarf:["#2d4b8e","#8a4fd6","#0f766e","#c2307a","#d99a0b","#3a3a3a"]
 };
 /* Avatar (SVG, ohne Geschlechterschalter): Outfit = Belohnung, ID-Karte am Band = Boss (idTier) */
-function avatarSVG(look, outfit, idTier, size){
+function avatarSVG_v1(look, outfit, idTier, size){
   const sk=AV.skin[look.skin]||AV.skin[1], hc=AV.hc[look.hc]||AV.hc[1], sc=AV.scarf[look.hc]||AV.scarf[0], h=look.hair|0;
   const OUT=[{b:"#c9d3e6"},{b:"#2B5C8A",c:"tee"},{b:"#5b6b7a",c:"hoodie"},{b:"#7A1F2B",c:"varsity"},{b:"#1B2F4A",c:"gown"}];
   const o=OUT[outfit]||OUT[0];
@@ -1088,6 +1112,265 @@ var TEACHER = {
   end:'<p><b>Formgestaltung:</b> Ränge eines Austauschjahres (New arrival → Graduate), Objekte als Spind-Inhalt, Avatar mit Outfits als Belohnung und Ausweis am Band; Umgebung Locker hall → Classroom → Football stadium → Homecoming dance. Rückmeldefarben in allen Looks Blau/Orange/Gelb mit Symbol.</p>'
 };
 
+
+/* ===================== Avatar v3 (gemeinsam für alle Quests, Neuentwurf 16.12.2026) =====================
+   Anlass (Rückmeldung der Lehrkraft zu v2): Hals zu lang und nicht mit dem Körper verbunden; Fortschritt soll am
+   Avatar sichtbar werden (Sonnenbrille, Halstuch, farbige Garderobe).
+   Bauweise: kurzer Hals, der UNTER dem Oberteil beginnt (der Ausschnitt des Oberteils schneidet ihn) → Kopf, Hals
+   und Schultern bilden eine Figur. Schultern mit Trapezlinie, Arme angedeutet.
+   Ausstattung über o.wear (alles optional, deterministisch aus den Objektstufen der Spielschicht):
+     top    {type:"tee"|"fleece"|"shirt"|"uniform", col, col2 (Jacke), print (SVG), trim}
+     straps {col, buckle}            Rucksackgurte über den Schultern
+     scarf  {col, col2, dots, ring}  Halstuch (Neckerchief), ring = Halstuchring
+     shades {style:1–4, frame, lens} Sonnenbrille, auf dem Kopf getragen (Augen bleiben sichtbar);
+                                     mit Hut sitzt sie auf dem Hutband
+     patches[{c, s}]  bis 4 Aufnäher am Ärmel (s = "peak"|"tree"|"drop"|"sun"|"star"|"dot")
+     binos  true                     Fernglas am Riemen
+     badge  {col}                    Abzeichen (Schild) auf der Brust
+     ribbon {cols:[…]}               Ordensspange über der Tasche
+     hat    {type:"flat"|"cap"|"beanie", col, band}
+   Ältere Spielschichten (outfit/hat/badge als SVG-Schnipsel oder Funktionen) laufen weiter.
+   Ruhige Idle-Animation über av2-*-Klassen in base.css; ohne CSS (PNG-Export) sind die Augen offen.
+   Kein Geschlechterschalter; Frisur 5 ist das Kopftuch. Look-Indizes wie in v1/v2 (Speichercodes bleiben gültig). */
+var AV2 = (function(){
+  var N = 0;
+  function hx(h){ h=String(h).replace("#",""); return [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16)||0; }); }
+  function to(a){ return "#"+a.map(function(v){ v=Math.max(0,Math.min(255,Math.round(v))); return ("0"+v.toString(16)).slice(-2); }).join(""); }
+  function dark(h,t){ return to(hx(h).map(function(v){ return v*(1-t); })); }
+  function light(h,t){ return to(hx(h).map(function(v){ return v+(255-v)*t; })); }
+  var IRIS = ["#3a2a1e","#4b3423","#6a4e2a","#3f6a45","#3d6496","#5a6670"];
+  /* Oberkörper: Ausschnitt 52–68 bei y 88 (Rundhals bis y 95); Hals reicht darunter bis y 98 */
+  var BODY = "M8 140 C9 117 17 103 34 97 C42 94 48 92 51.5 88.5 Q60 96 68.5 88.5 C72 92 78 94 86 97 C103 103 111 117 112 140 Z";
+  var BODYV = "M8 140 C9 117 17 103 34 97 C42 94 48 92 51.5 88.5 L60 103 L68.5 88.5 C72 92 78 94 86 97 C103 103 111 117 112 140 Z";
+
+  function hairBack(h, hc, sc){
+    var sh=dark(hc,.28), o="";
+    if(h===1) o+='<path d="M34 58 C31 30 45 21 60 21 C76 21 90 30 86 58 L89 98 C84 104 76 102 73 95 L47 95 C44 102 36 104 31 98 Z" fill="'+sh+'"/>'
+      +'<path d="M37 70 C36 82 37 90 34 97 M83 70 C84 82 83 90 86 97" stroke="'+dark(hc,.45)+'" stroke-width="1.2" fill="none" opacity=".6"/>';
+    if(h===2) [[34,52,11],[38,38,11],[48,28,11],[60,25,11],[72,28,11],[82,38,11],[86,52,11],[36,64,9],[84,64,9]].forEach(function(c){ o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+sh+'"/>'; });
+    if(h===6){ o+='<circle cx="60" cy="47" r="34" fill="'+hc+'"/>';
+      [[37,34,4],[48,21,3.5],[70,19,4],[85,32,3.5],[91,50,3],[31,52,3.5],[44,30,2.5],[78,26,2.8],[62,16,2.6]].forEach(function(c,i){ o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+(i%2?light(hc,.18):sh)+'" opacity=".55"/>'; }); }
+    if(h===5) o+='<path d="M30 62 C28 31 43 18 60 18 C77 18 92 31 90 62 C90 78 86 88 80 94 L40 94 C34 88 30 78 30 62 Z" fill="'+sc+'"/>';
+    return o;
+  }
+  function hairFront(h, hc, sc){
+    var hl=light(hc,.32), sh=dark(hc,.3), o="";
+    if(h===0) o='<path d="M37 55 C35 32 49 25 62 26 C76 27 86 36 83 56 C80 47 74 41 66 40 C60 45 50 47 41 48 C39 50 38 52 37 55 Z" fill="'+hc+'"/>'
+      +'<path d="M49 31 Q56 37 53 45 M62 29 Q69 35 70 42 M73 33 Q79 39 80 48" stroke="'+sh+'" stroke-width="1.2" fill="none" opacity=".7"/>'
+      +'<path d="M45 33 Q55 27 66 29" stroke="'+hl+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>';
+    if(h===1) o='<path d="M37 58 C35 33 49 26 62 27 C77 28 87 37 84 60 C81 51 77 45 70 42 C62 47 52 46 44 44 C41 48 39 52 37 58 Z" fill="'+hc+'"/>'
+      +'<path d="M52 30 Q58 38 55 45 M66 30 Q72 37 72 44 M44 36 Q46 44 41 52" stroke="'+sh+'" stroke-width="1.2" fill="none" opacity=".7"/>'
+      +'<path d="M46 32 Q56 27 68 30" stroke="'+hl+'" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>';
+    if(h===2){ [[40,44,7],[45,35,7.5],[54,30,7.5],[64,29,7.5],[73,32,7.5],[80,40,7],[83,50,6],[37,52,6]].forEach(function(c){
+        o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+hc+'"/><path d="M'+(c[0]-c[2]*.5)+' '+(c[1]-c[2]*.35)+' a'+(c[2]*.55)+' '+(c[2]*.55)+' 0 0 1 '+(c[2]*.8)+' -'+(c[2]*.25)+'" stroke="'+hl+'" stroke-width="1.3" fill="none" opacity=".7"/>'; }); }
+    if(h===3) o='<circle cx="60" cy="21" r="9.5" fill="'+hc+'"/><path d="M53 17 Q60 13 67 17" stroke="'+hl+'" stroke-width="1.6" fill="none" opacity=".75"/><rect x="54" y="28" width="12" height="3.4" rx="1.7" fill="'+sh+'"/>'
+      +'<path d="M38 53 C37 34 50 29 60 29 C72 29 84 35 82 53 C79 43 70 38 60 38 C50 38 41 43 38 53 Z" fill="'+hc+'"/>'
+      +'<path d="M46 40 Q53 33 59 30 M74 40 Q67 33 61 30" stroke="'+sh+'" stroke-width="1.1" fill="none" opacity=".7"/><path d="M48 34 Q56 30 64 31" stroke="'+hl+'" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>';
+    if(h===4){ o='<path d="M39 51 C39 34 50 29.5 60 29.5 C72 29.5 82 35 81 51 C77 42 70 38.5 60 38.5 C50 38.5 43 42 39 51 Z" fill="'+hc+'" opacity=".92"/>';
+      for(var i=0;i<14;i++){ var x=44+i*2.6, y=33+((i*7)%5); o+='<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r=".55" fill="'+hl+'" opacity=".55"/>'; } }
+    if(h===5) o='<path d="M38 57 C38 36 48 29 60 29 C72 29 82 36 82 57 C82 46 74 37 60 37 C46 37 38 46 38 57 Z" fill="'+light(sc,.12)+'"/>'
+      +'<path d="M41 49 C46 40 53 36.5 60 36.5 M45 33 Q53 30 60 30" stroke="'+dark(sc,.25)+'" stroke-width="1.2" fill="none" opacity=".7"/>';
+    if(h===6) o='<path d="M38 52 C40 37 50 33 60 33 C72 33 81 39 82 52 C76 45 68 43 60 43 C52 43 44 45 38 52 Z" fill="'+sh+'"/>';
+    return o;
+  }
+  function eye(cx, ey, sk, iris, k){
+    return '<g><ellipse cx="'+cx+'" cy="'+ey+'" rx="4.7" ry="3.7" fill="#fff"/>'
+      +'<g class="av2-pupil"><circle cx="'+(cx+.3)+'" cy="'+(ey+.3)+'" r="2.95" fill="'+iris+'"/><circle cx="'+(cx+.3)+'" cy="'+(ey+.3)+'" r="1.45" fill="#15110f"/>'
+      +'<circle cx="'+(cx-.85)+'" cy="'+(ey-.85)+'" r=".95" fill="#fff"/><circle cx="'+(cx+1.25)+'" cy="'+(ey+1.2)+'" r=".45" fill="#fff" opacity=".85"/></g>'
+      +'<path d="M'+(cx-5.1)+' '+(ey-.2)+' Q'+cx+' '+(ey-4.6)+' '+(cx+5.1)+' '+(ey-.4)+'" stroke="#2b1d16" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M'+(cx+(k?4.6:-4.6))+' '+(ey-.9)+' l'+(k?1.6:-1.6)+' -1.2" stroke="#2b1d16" stroke-width="1.1" stroke-linecap="round"/>'
+      +'<path d="M'+(cx-3.6)+' '+(ey+3.4)+' Q'+cx+' '+(ey+4.6)+' '+(cx+3.6)+' '+(ey+3.3)+'" stroke="'+dark(sk,.35)+'" stroke-width=".8" fill="none" opacity=".45"/>'
+      +'<ellipse class="av2-lid" opacity="0" cx="'+cx+'" cy="'+(ey-.2)+'" rx="5.2" ry="4.3" fill="'+dark(sk,.06)+'"/></g>';
+  }
+
+  /* ---------- Oberteile ---------- */
+  function arms(c){ return '<path d="M27 112 Q23 126 24.5 140 M93 112 Q97 126 95.5 140" stroke="'+dark(c,.22)+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    +'<path d="M8 140 C9 117 17 103 34 97 C27 104 24 114 24.5 140 Z" fill="#000" opacity=".07"/>'; }
+  function top(t, sk){
+    t=t||{}; var c=t.col||"#c9d3c7", sh=dark(c,.2), hl=light(c,.3), ty=t.type||"tee", o="";
+    if(ty==="tee"){
+      o='<path d="'+BODY+'" fill="'+c+'"/>'+arms(c)
+        +'<path d="M50.6 88 Q60 97.2 69.4 88" stroke="'+(t.trim||sh)+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+        +'<path d="M31 99 Q28 104 27.5 110 M89 99 Q92 104 92.5 110" stroke="'+sh+'" stroke-width="1.1" fill="none" opacity=".55"/>';
+      if(t.print) o+=t.print;
+      return o;
+    }
+    if(ty==="fleece"){
+      o='<path d="'+BODY+'" fill="'+c+'"/>';
+      for(var i=0;i<30;i++) o+='<circle cx="'+(16+(i*17)%88)+'" cy="'+(104+((i*11)%34))+'" r=".85" fill="'+hl+'" opacity=".55"/>';
+      o+=arms(c)
+        +'<path d="M49.5 85 Q60 91.5 70.5 85 L71.5 92 Q60 99.5 48.5 92 Z" fill="'+(t.col2||dark(c,.12))+'"/><path d="M49 88.5 Q60 95.5 71 88.5" stroke="'+sh+'" stroke-width=".9" fill="none" opacity=".6"/>'
+        +'<path d="M60 96 V140" stroke="#2a2118" stroke-width="1.7"/><rect x="58.4" y="99" width="3.2" height="6" rx="1.2" fill="#d5d5d5" stroke="#6b6b6b" stroke-width=".5"/>'
+        +'<path d="M70 114 H82" stroke="#2a2118" stroke-width="1.3"/><rect x="80.5" y="112.6" width="2.2" height="3.8" rx=".8" fill="#d5d5d5"/>';
+      return o;
+    }
+    /* shirt und uniform: Hemd mit Kragen, Knopfleiste, Brusttaschen, Schulterklappen */
+    var b=c; o='<path d="'+BODYV+'" fill="'+b+'"/>'+arms(b)
+      +'<path d="M51.5 88.5 L60 103 L68.5 88.5 Z" fill="'+sk+'"/>'
+      +'<path d="M50.5 87 L55 101 L60 96 L65 101 L69.5 87 L68.5 88.5 L60 99.5 L51.5 88.5 Z" fill="'+hl+'" stroke="'+sh+'" stroke-width=".9" stroke-linejoin="round"/>'
+      +'<path d="M60 103 V140" stroke="'+sh+'" stroke-width="1.2"/>'
+      +[110,121,132].map(function(y){ return '<circle cx="60" cy="'+y+'" r="1.15" fill="'+dark(b,.45)+'"/>'; }).join("")
+      +'<rect x="39" y="113" width="14" height="12" rx="1.6" fill="none" stroke="'+sh+'" stroke-width="1.2"/><path d="M39 113 H53 V117 Q46 119 39 117 Z" fill="'+dark(b,.08)+'" stroke="'+sh+'" stroke-width="1"/>'
+      +'<rect x="67" y="113" width="14" height="12" rx="1.6" fill="none" stroke="'+sh+'" stroke-width="1.2"/><path d="M67 113 H81 V117 Q74 119 67 117 Z" fill="'+dark(b,.08)+'" stroke="'+sh+'" stroke-width="1"/>'
+      +'<path d="M24 105 L36 99.5 L38 103 L26 108.6 Z M96 105 L84 99.5 L82 103 L94 108.6 Z" fill="'+sh+'"/>';
+    if(ty==="uniform"){
+      var j=t.col2||"#2F4B3A", js=dark(j,.25);
+      o+='<path d="M8 140 C9 117 17 103 34 97 C42 94 47 92 50.5 88 L55 101 L48 140 Z" fill="'+j+'"/><path d="M112 140 C111 117 103 103 86 97 C78 94 73 92 69.5 88 L65 101 L72 140 Z" fill="'+j+'"/>'
+        +'<path d="M50.5 88 L55 101 L50 112 L44 98 Z M69.5 88 L65 101 L70 112 L76 98 Z" fill="'+light(j,.12)+'" stroke="'+js+'" stroke-width=".9" stroke-linejoin="round"/>'
+        +'<path d="M27 112 Q23 126 24.5 140 M93 112 Q97 126 95.5 140" stroke="'+js+'" stroke-width="1.5" fill="none"/>'
+        +'<path d="M24 105 L36 99.5 L38 103 L26 108.6 Z M96 105 L84 99.5 L82 103 L94 108.6 Z" fill="'+js+'"/>'
+        +'<circle cx="51" cy="126" r="1.3" fill="#d8b04c"/><circle cx="51" cy="135" r="1.3" fill="#d8b04c"/>';
+    }
+    return o;
+  }
+  /* ---------- Ausstattung ---------- */
+  function straps(s){ var c=s.col||"#5b4a3a", d2=dark(c,.3);
+    var o='<path d="M37 96 Q41 112 40 140 L46 140 Q47 112 44 94 Z" fill="'+c+'"/><path d="M83 96 Q79 112 80 140 L74 140 Q73 112 76 94 Z" fill="'+c+'"/>'
+      +'<path d="M40.5 100 Q43 118 42.5 140 M79.5 100 Q77 118 77.5 140" stroke="'+d2+'" stroke-width=".8" stroke-dasharray="2 1.6" fill="none" opacity=".8"/>'
+      +'<rect x="38.6" y="118" width="7" height="3.2" rx="1" fill="#2a2a2a"/><rect x="74.4" y="118" width="7" height="3.2" rx="1" fill="#2a2a2a"/>';
+    if(s.buckle) o+='<path d="M44.5 127 H75.5" stroke="'+(s.buckle)+'" stroke-width="2.4"/><rect x="56.5" y="124.6" width="7" height="4.8" rx="1.2" fill="#2a2a2a"/>';
+    return o; }
+  function scarf(s){ var c=s.col||"#c0392b", d2=dark(c,.25), l2=light(c,.3), o="";
+    o+='<path d="M48.5 87.5 Q60 99 71.5 87.5 L73 91 Q66 101 60 117 Q54 101 47 91 Z" fill="'+c+'"/>'
+      +'<path d="M48.5 87.5 Q60 99 71.5 87.5" stroke="'+d2+'" stroke-width="1.6" fill="none"/>'
+      +'<path d="M60 117 Q57 106 52 96 M60 117 Q63 106 68 96" stroke="'+d2+'" stroke-width=".8" fill="none" opacity=".6"/>';
+    if(s.dots) [[54,98],[60,103],[66,98],[57,109],[63,109],[60,96.5]].forEach(function(p){ o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.15" fill="'+(s.col2||l2)+'"/>'; });
+    if(s.col2 && !s.dots) o+='<path d="M50 92 Q60 101 70 92" stroke="'+s.col2+'" stroke-width="1.4" fill="none"/>';
+    if(s.ring) o+='<ellipse cx="60" cy="100.5" rx="3.6" ry="2.8" fill="'+s.ring+'" stroke="'+dark(s.ring,.35)+'" stroke-width=".8"/><path d="M58 99.5 Q60 98.6 62 99.5" stroke="#fff" stroke-width=".7" fill="none" opacity=".7"/>';
+    else o+='<path d="M56.5 98 Q60 96.5 63.5 98 L62.5 102.5 Q60 103.6 57.5 102.5 Z" fill="'+d2+'"/>';
+    return o; }
+  function patch(x, y, p){ var c=p.c||"#2F6B4F", o='<circle cx="'+x+'" cy="'+y+'" r="5.2" fill="'+c+'" stroke="#EFE6CF" stroke-width="1.1"/>';
+    if(p.s==="peak") o+='<path d="M'+(x-3.2)+' '+(y+2.2)+' L'+(x-.4)+' '+(y-2.6)+' L'+(x+1.2)+' '+(y-.4)+' L'+(x+2.2)+' '+(y-1.6)+' L'+(x+3.4)+' '+(y+2.2)+' Z" fill="#EFE6CF"/>';
+    if(p.s==="tree") o+='<path d="M'+x+' '+(y-3.4)+' L'+(x+2.6)+' '+(y+1.4)+' L'+(x-2.6)+' '+(y+1.4)+' Z" fill="#EFE6CF"/><rect x="'+(x-.6)+'" y="'+(y+1.4)+'" width="1.2" height="1.8" fill="#EFE6CF"/>';
+    if(p.s==="drop") o+='<path d="M'+x+' '+(y-3.4)+' Q'+(x+3)+' '+(y+.4)+' '+x+' '+(y+2.6)+' Q'+(x-3)+' '+(y+.4)+' '+x+' '+(y-3.4)+' Z" fill="#cfe9f7"/>';
+    if(p.s==="star"){ var pts=[]; for(var k=0;k<10;k++){ var r=k%2?1.5:3.6, a=-Math.PI/2+k*Math.PI/5; pts.push((x+r*Math.cos(a)).toFixed(2)+" "+(y+r*Math.sin(a)).toFixed(2)); } o+='<path d="M'+pts.join(" L")+' Z" fill="#EFE6CF"/>'; }
+    if(p.s==="dot") o+='<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="none" stroke="#EFE6CF" stroke-width="1.3"/><circle cx="'+x+'" cy="'+y+'" r=".9" fill="#EFE6CF"/>';
+    if(p.s==="sun") o+='<circle cx="'+x+'" cy="'+y+'" r="1.9" fill="#f7d08a"/><path d="M'+(x-3.4)+' '+y+' H'+(x-2.5)+' M'+(x+2.5)+' '+y+' H'+(x+3.4)+' M'+x+' '+(y-3.4)+' V'+(y-2.5)+' M'+x+' '+(y+2.5)+' V'+(y+3.4)+'" stroke="#f7d08a" stroke-width=".9"/>';
+    return o; }
+  function binos(){ return '<path d="M46.5 92 Q50 112 54 121 M73.5 92 Q70 112 66 121" stroke="#2a2a2a" stroke-width="1.1" fill="none"/>'
+    +'<g><rect x="51" y="120" width="7.6" height="11" rx="2.4" fill="#33393f"/><rect x="61.4" y="120" width="7.6" height="11" rx="2.4" fill="#33393f"/><rect x="57.4" y="122.5" width="5.2" height="4.2" rx="1" fill="#1f2328"/>'
+    +'<circle cx="54.8" cy="131" r="3" fill="#1f2328"/><circle cx="65.2" cy="131" r="3" fill="#1f2328"/><circle cx="54" cy="130.3" r="1" fill="#8fb2cc" opacity=".8"/><circle cx="64.4" cy="130.3" r="1" fill="#8fb2cc" opacity=".8"/></g>'; }
+  function badge(b){ var c=b.col||"#B8860B";
+    return '<g><path d="M70 104 l5 -2.6 l5 2.6 v5.4 q0 4.6 -5 7 q-5 -2.4 -5 -7 Z" fill="'+c+'" stroke="'+light(c,.55)+'" stroke-width="1.1"/><path d="M72.6 111 L75 106.2 L77.4 111 Z" fill="#fff" opacity=".9"/></g>'; }
+  function ribbon(r){ var cs=r.cols||["#1F4E79"], w=4, x0=46-cs.length*w/2, o="";
+    cs.forEach(function(c,i){ o+='<rect x="'+(x0+i*w)+'" y="108.4" width="'+w+'" height="3" fill="'+c+'"/>'; });
+    return o+'<rect x="'+x0+'" y="108.4" width="'+(cs.length*w)+'" height="3" fill="none" stroke="#3a3122" stroke-width=".5"/>'; }
+  /* Sonnenbrille: auf dem Kopf (y ≈ 37) – Augen bleiben sichtbar; style 1 rund schwarz · 2 sportlich blau · 3 Pilotenbrille gold · 4 verspiegelt (Sonnenuntergang) */
+  function shadesGlyph(x, y, s, k){
+    var st=s.style||1, fr=s.frame||(st===3?"#c9a227":st===2?"#1d3557":"#1f2328"), id=k+"sh", o="";
+    var lens = st===4 ? 'url(#'+id+')' : st===3 ? 'url(#'+id+')' : st===2 ? "#2f6fb0" : "#2b2f36";
+    if(st>=3) o+='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+(st===4?'<stop offset="0" stop-color="#ff7a59"/><stop offset=".5" stop-color="#f7c35f"/><stop offset="1" stop-color="#8e44ad"/>':'<stop offset="0" stop-color="#4b3a2a"/><stop offset="1" stop-color="#b08b52"/>')+'</linearGradient></defs>';
+    var L=st===3? 'M'+(x-12)+' '+y+' Q'+(x-12)+' '+(y+7)+' '+(x-6.5)+' '+(y+7)+' Q'+(x-1.6)+' '+(y+7)+' '+(x-1.8)+' '+(y+.4)+' Z' : null;
+    var R=st===3? 'M'+(x+12)+' '+y+' Q'+(x+12)+' '+(y+7)+' '+(x+6.5)+' '+(y+7)+' Q'+(x+1.6)+' '+(y+7)+' '+(x+1.8)+' '+(y+.4)+' Z' : null;
+    if(st===3) o+='<path d="'+L+'" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.2"/><path d="'+R+'" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.2"/>';
+    else if(st===1) o+='<circle cx="'+(x-6.6)+'" cy="'+(y+3.2)+'" r="4.6" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.4"/><circle cx="'+(x+6.6)+'" cy="'+(y+3.2)+'" r="4.6" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.4"/>';
+    else o+='<rect x="'+(x-12.4)+'" y="'+(y-.2)+'" width="10.8" height="7" rx="3" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.4"/><rect x="'+(x+1.6)+'" y="'+(y-.2)+'" width="10.8" height="7" rx="3" fill="'+lens+'" stroke="'+fr+'" stroke-width="1.4"/>';
+    o+='<path d="M'+(x-1.8)+' '+(y+1.6)+' Q'+x+' '+(y+.2)+' '+(x+1.8)+' '+(y+1.6)+'" stroke="'+fr+'" stroke-width="1.3" fill="none"/>'
+      +'<path class="av2-glint" d="M'+(x-9.6)+' '+(y+2)+' l2.6 -1.4 M'+(x+3.8)+' '+(y+2)+' l2.6 -1.4" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>';
+    return o; }
+  function hat(h){ var c=h.col||"#9a7440", d2=dark(c,.22), o="";
+    if(h.type==="flat") return '<ellipse cx="60" cy="31" rx="35" ry="6.6" fill="'+d2+'"/><ellipse cx="60" cy="30" rx="35" ry="5.6" fill="'+c+'"/>'
+      +'<path d="M42 30 C42 14 50 8 60 8 C70 8 78 14 78 30 Z" fill="'+dark(c,.1)+'"/><path d="M60 8 L60 22 M50 11 L54 24 M70 11 L66 24" stroke="'+d2+'" stroke-width="1.4" opacity=".8"/>'
+      +'<rect x="42" y="24" width="36" height="5" fill="'+(h.band||"#3b2a18")+'"/><path d="M45 19 Q60 14 75 19" stroke="'+light(c,.25)+'" stroke-width="1.2" fill="none" opacity=".7"/>';
+    if(h.type==="cap") return '<path d="M38 44 C38 26 48 20 60 20 C72 20 82 26 82 44 Z" fill="'+c+'"/><path d="M58 44 Q80 40 94 46 Q80 50 58 47 Z" fill="'+d2+'"/>'
+      +'<circle cx="60" cy="20.5" r="2" fill="'+d2+'"/><path d="M60 21 V44 M48 24 Q52 34 50 44 M72 24 Q68 34 70 44" stroke="'+d2+'" stroke-width="1" fill="none" opacity=".7"/>'
+      +(h.band?'<path d="M50 36 L55 30 L58 34 L61 31 L66 36 Z" fill="'+h.band+'"/>':'');
+    if(h.type==="beanie") return '<path d="M37 46 C37 24 48 16 60 16 C72 16 83 24 83 46 Z" fill="'+c+'"/><rect x="36" y="40" width="48" height="8" rx="3.5" fill="'+d2+'"/>'
+      +'<circle cx="60" cy="14" r="5" fill="'+(h.band||light(c,.4))+'"/>';
+    return o; }
+
+  function svg(o){
+    var look=o.look||{}, h=look.hair|0, size=o.size||140, id="av2_"+(++N), w=o.wear||{};
+    var AVc = window.AV || {};
+    var sk=(AVc.skin&&AVc.skin[look.skin])||"#eac09a", hc=(AVc.hc&&AVc.hc[look.hc])||"#4a2f1d", sc=(AVc.scarf&&AVc.scarf[look.hc])||"#2d4b8e";
+    var shs=dark(sk,.16), iris=IRIS[look.hc|0]||IRIS[1], brow=dark(hc,.12), ey=58;
+    var ctx={sk:sk, hc:hc, sc:sc, id:id, dark:dark, light:light, BODY:BODY, hair:h};
+    function call(x){ return typeof x==="function" ? x(ctx) : (x||""); }
+    var hatOn = !!(w.hat || o.hat);
+    var s='<svg class="av2" viewBox="0 0 120 140" width="'+size+'" height="'+Math.round(size*140/120)+'" role="img" aria-label="'+(o.label||"Your avatar")+'">';
+    s+='<defs><clipPath id="'+id+'c"><circle cx="60" cy="64" r="56"/></clipPath></defs>';
+    s+='<g clip-path="url(#'+id+'c)">'+call(o.scene)+'</g>';
+    s+='<circle cx="60" cy="64" r="56" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>';
+    s+='<g class="av2-idle">';
+    s+=hairBack(h,hc,sc);
+    /* Hals: beginnt hinter dem Kinn und endet unter dem Ausschnitt → mit Kopf und Oberteil verbunden */
+    s+='<path d="M52.6 70 L52.6 99 L67.4 99 L67.4 70 Z" fill="'+sk+'"/><path d="M52.6 80 Q60 90 67.4 80 L67.4 86 Q60 93 52.6 86 Z" fill="'+shs+'" opacity=".7"/>';
+    var oc = o.outfit ? call(o.outfit) : top(w.top, sk);
+    s+=oc;
+    if(h===5) s+='<path d="M41 70 Q60 99 79 70 L84 95 Q60 106 36 95 Z" fill="'+sc+'"/><path d="M45 82 Q60 98 75 82" stroke="'+dark(sc,.25)+'" stroke-width="1.2" fill="none" opacity=".6"/>';
+    if(w.straps) s+=straps(w.straps);
+    if(w.ribbon) s+=ribbon(w.ribbon);
+    if(w.badge) s+=badge(w.badge);
+    if(w.binos) s+=binos();
+    if(w.scarf) s+=scarf(w.scarf);
+    (w.patches||[]).slice(0,4).forEach(function(p,i){ s+=patch(i%2? 31:23, 112+Math.floor(i/2)*12+(i%2?-3:3), p); });
+    s+=call(o.badge);
+    s+='<g class="av2-head">';
+    if(h!==5) s+='<ellipse cx="38.6" cy="59" rx="4.6" ry="6.2" fill="'+sk+'"/><path d="M38 55.5 Q35.8 59 38.4 62.5" stroke="'+shs+'" stroke-width="1.4" fill="none"/>'
+      +'<ellipse cx="81.4" cy="59" rx="4.6" ry="6.2" fill="'+sk+'"/><path d="M82 55.5 Q84.2 59 81.6 62.5" stroke="'+shs+'" stroke-width="1.4" fill="none"/>';
+    s+='<path d="M38 54 C38 34 48 28 60 28 C72 28 82 34 82 54 C82 70 74 83 60 83 C46 83 38 70 38 54 Z" fill="'+sk+'"/>';
+    s+='<path d="M75 38 C83 49 82 68 70 80 C77 69 79 53 75 38 Z" fill="#000" opacity=".06"/>';
+    s+=hairFront(h,hc,sc);
+    s+='<g class="av2-brow"><path d="M45.8 51.2 Q51 48.4 56 50.6" stroke="'+brow+'" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M64 50.6 Q69 48.4 74.2 51.2" stroke="'+brow+'" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>';
+    s+=eye(51,ey,sk,iris,0)+eye(69,ey,sk,iris,1);
+    s+='<path d="M60.2 60 Q58.3 65.6 60.6 66.8" stroke="'+dark(sk,.3)+'" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".6"/><ellipse cx="62" cy="66.4" rx="2.4" ry="1.1" fill="'+shs+'" opacity=".45"/>';
+    s+='<ellipse cx="46.5" cy="66" rx="4.1" ry="2.6" fill="#e66f63" opacity=".22"/><ellipse cx="73.5" cy="66" rx="4.1" ry="2.6" fill="#e66f63" opacity=".22"/>';
+    s+='<path d="M53.5 71.4 Q60 77.4 66.5 71.4 Q60 74.4 53.5 71.4 Z" fill="#7d2f2a"/><path d="M55.4 72.1 Q60 73.9 64.6 72.1 Q60 73.2 55.4 72.1 Z" fill="#fff" opacity=".92"/>'
+      +'<path d="M56 75.4 Q60 76.7 64 75.4" stroke="'+dark(sk,.28)+'" stroke-width=".9" fill="none" opacity=".45"/>';
+    if(look.gl) s+='<g fill="none" stroke="#1f2328" stroke-width="1.8"><rect x="44.2" y="53" width="13.6" height="10.4" rx="4.2"/><rect x="62.2" y="53" width="13.6" height="10.4" rx="4.2"/><path d="M57.8 57.4 Q60 56 62.2 57.4 M44.2 57 L39.5 55.6 M75.8 57 L80.5 55.6"/></g>'
+      +'<path d="M46.5 55.5 l3 -1.4 M64.5 55.5 l3 -1.4" stroke="#fff" stroke-width="1.1" opacity=".7" stroke-linecap="round"/>';
+    if(w.shades && !hatOn) s+='<path d="M41 40.5 Q38 43 38.6 47 M79 40.5 Q82 43 81.4 47" stroke="'+(w.shades.frame||"#1f2328")+'" stroke-width="1.2" fill="none"/>'+shadesGlyph(60,36.5,w.shades,id);
+    if(w.hat) s+=hat(w.hat);
+    s+=call(o.hat);
+    if(w.shades && hatOn) s+='<g transform="translate(60 21) scale(.82) translate(-60 -21)">'+shadesGlyph(60,19,w.shades,id)+'</g>';
+    s+='</g></g>';
+    return s+'</svg>';
+  }
+  return {svg:svg, dark:dark, light:light, BODY:BODY};
+})();
+
+
+/* ===================== Avatar v3 – Nachrüstung 16.12.2026 =====================
+   Wunsch der Lehrkraft: kein langer, abgesetzter Hals; Fortschritt sichtbar am Avatar.
+   Szene und Oberteilfarben stammen aus der bisherigen Fassung dieser Quest (avatarSVG_v1),
+   die Ausrüstung folgt deterministisch den Objektstufen (keine Zufallsdrops):
+   outfit (Rang) → Oberteil: T-Shirt · T-Shirt in Unit-Farbe · Fleecejacke · Hemd · Jacke über Hemd
+   phone → Halstuch · watch → Sonnenbrille (Stil 1–4, auf dem Kopf) · bag → Rucksackgurte
+   laptop → Aufnäher am Ärmel (einer je Stufe) · trophy → Ordensspange · idcard → Abzeichen in Stufenfarbe */
+var AV3X = {cache:{}, fall:["#6b7280","#2E6FD8","#1E9E62","#3a4a5c","#1f2f45"]};
+function av3Old(k){
+  if(AV3X.cache[k]) return AV3X.cache[k];
+  var r={scene:"", col:AV3X.fall[k]};
+  try{
+    var s=avatarSVG_v1({skin:1,hair:0,hc:1,gl:0}, k, 0, 120), j=s.indexOf(">")+1,
+        i=s.indexOf('<path d="M16 140 C16 110 34 96 60 96');
+    if(i>j){ r.scene=s.slice(j,i); var m=s.slice(i).match(/^<path d="M16 140 C16 110 34 96 60 96 C86 96 104 110 104 140 Z" fill="(#[0-9a-fA-F]{3,8})"/); if(m) r.col=m[1]; }
+  }catch(e){}
+  return AV3X.cache[k]=r;
+}
+function av3Wear(g){
+  var D=AV2.dark, L=AV2.light, c=[0,1,2,3,4].map(function(k){ return av3Old(k).col; });
+  if(c[0].length===4) c=c.map(function(x){ return x.length===4? "#"+x[1]+x[1]+x[2]+x[2]+x[3]+x[3] : x; });
+  function lum(x){ var v=[1,3,5].map(function(i){ return parseInt(x.substr(i,2),16)/255; }); return .2126*v[0]+.7152*v[1]+.0722*v[2]; }
+  var acc=[c[1],c[4],c[3],c[2]].filter(function(x){ return lum(x)<.55; })[0]||"#1F4E79";
+  var o=Math.min(4,g.outfit|0), w={}, n;
+  w.top = o===0? {type:"tee",col:c[0]} : o===1? {type:"tee",col:c[1],trim:L(c[1],.35)}
+        : o===2? {type:"fleece",col:(c[2]===c[1]? D(c[2],.18) : c[2])} : o===3? {type:"shirt",col:c[3]}
+        : {type:"uniform",col:(lum(c[4])>.7? acc : L(c[4],.78)),col2:c[4]};
+  if((n=Math.min(4,g.phone|0))) w.scarf=[null,{col:"#C0392B"},{col:"#1F4E79",col2:"#9fc4e8"},{col:"#D4A017",dots:true,col2:"#fff5d1"},{col:acc,dots:true,col2:"#ffffff",ring:"#d8b04c"}][n];
+  if((n=Math.min(4,g.watch|0))) w.shades={style:n};
+  if((n=Math.min(4,g.bag|0))) w.straps=[null,{col:"#6b4f36"},{col:"#6b4f36",buckle:acc},{col:"#3a3f4a",buckle:acc},{col:D(c[4],.1),buckle:"#d8b04c"}][n];
+  if((n=Math.min(4,g.laptop|0))) w.patches=[{c:acc,s:"star"},{c:"#1F4E79",s:"dot"},{c:"#8E2C48",s:"star"},{c:"#B8860B",s:"sun"}].slice(0,n);
+  if((n=Math.min(4,g.trophy|0))) w.ribbon={cols:["#1F4E79","#D9822B",acc,"#B8860B"].slice(0,n)};
+  if((n=Math.min(4,g.idcard|0))) w.badge={col:{1:"#7b8794",2:"#2f6fd8",3:"#8a4fd6",4:"#d99a0b"}[n]};
+  return w;
+}
+function avatarSVG(look, outfit, idTier, size, gear){
+  gear = gear || {outfit:outfit|0, idcard:idTier|0};
+  var sc = av3Old(Math.min(4,(gear.outfit==null? outfit : gear.outfit)|0)).scene;
+  return AV2.svg({look:look, size:size, label:(document.documentElement.lang==="fr" ? "Ton avatar" : "Your avatar"),
+    scene:function(){ return sc; }, wear:av3Wear(gear)});
+}
 </script>
 <script>
 (function(){
@@ -1531,7 +1814,7 @@ function itemPopups(){
       announce(T.items.newItem+" "+d[1]+", "+r.n); } }); }
   S.seenItems=now;
 }
-function myAvatar(size){ return avatarSVG(G.look, itemTier(ITEMS.find(i=>i.id==="outfit")), itemTier(ITEMS.find(i=>i.id==="idcard")), size); }
+function myAvatar(size){ return avatarSVG(G.look, itemTier(ITEMS.find(i=>i.id==="outfit")), itemTier(ITEMS.find(i=>i.id==="idcard")), size,(function(){var g={};ITEMS.forEach(function(i){g[i.id]=itemTier(i)});return g})()); }
 function officeLevel(){ const r=rankIdx(G.voices); return r>=9?3:r>=6?2:r>=3?1:0; }
 
 /* ===================== Ton (Web Audio, standardmäßig aus) ===================== */
