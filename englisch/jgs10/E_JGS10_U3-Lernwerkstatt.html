@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7n1B9YCWcyqNRYG6/EiY8DEZRX4e0dzq/riJu5NdM1w=' 'sha256-FQd6x51c8BO7mtJjAPl8rFeD+5KqYk9+NMYSiDZOWEs=' 'sha256-G6jQj7mi4taXclGz1geYluIyv0QUOXH9TGhndYIEySw=' 'sha256-PPm4cROuio5OdDcTb152QPRlC9iF5J/5rdKO09TFBQA=' 'sha256-VK5KLEcTeDeg2XYwJT4HoXuXr0ysuD60vHZCBFGE6V8=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-njNhtuz82LZ/cljpRafYGJDjCQ34YQ8w3HcNWscj28E=' 'sha256-oU4a4GAGK4l3e/OSyvPpBjG/aw6kCHliUAf3FEIcJMs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">window.__lwSan=function s(v){if(typeof v==='string')return v.replace(/</g,'‹').replace(/>/g,'›');if(Array.isArray(v))return v.map(s);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')o[s(k)]=s(v[k]);return o}return v};window.__csvSafe=function(v){const t=String(v==null?'':v);return/^[=+\-@\t\r]/.test(t)&&!/^[-+]?\d+([.,]\d+)?%?$/.test(t)?"'"+t:t};</script><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>U3 – Global Youth Summit · Lernwerkstatt Englisch 10</title>
 <style>/* ===== Lernwerkstatt-MFS · Basis-CSS (Arbeitsflächen gleich in allen Skins) ===== */
 :root{
@@ -2857,7 +2857,7 @@ function loadPdfs(files){
   var arr=Array.prototype.slice.call(files), done=0, bad=0, other=0;
   arr.forEach(function(f){ var r=new FileReader(); r.onload=function(){
       var txt=new TextDecoder("latin1").decode(new Uint8Array(r.result)), m=txt.match(/LWDATA1:([A-Za-z0-9+\/=]+):END/);
-      if(!m){ bad++; } else { try{ var p=JSON.parse(unb64(m[1])); if(p.mod!==D.moduleId) other++; else merge(p); }catch(e){ bad++; } }
+      if(!m){ bad++; } else { try{ var p=__lwSan(JSON.parse(unb64(m[1]))); if(p.mod!==D.moduleId) other++; else merge(p); }catch(e){ bad++; } }
       if(++done===arr.length){ $("#tmsg").textContent = (arr.length-bad-other)+" PDF(s) ausgewertet"+(bad?", "+bad+" ohne Lernwerkstatt-Daten":"")+(other?", "+other+" aus einem anderen Modul":"")+"."; drawTable(); }
     }; r.readAsArrayBuffer(f); });
 }
@@ -2903,7 +2903,7 @@ function single(k){
 function csv(){
   var head=["Name","Klasse"]; ST.forEach(function(s){ head.push(s.id+"_Stempel", s.id+"_Bestwert"); }); head.push("gestempelt");
   var rows=[head.join(";")];
-  TEACH.order.forEach(function(k){ var P=TEACH.people[k], r=[P.name,P.cls], n=0; ST.forEach(function(s){ var x=P.st[s.id], c=cellOf(x); r.push(x?x.b||0:0, c.best!=null?c.best:""); if(x&&x.b>0) n++; }); r.push(n); rows.push(r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(";")); });
+  TEACH.order.forEach(function(k){ var P=TEACH.people[k], r=[P.name,P.cls], n=0; ST.forEach(function(s){ var x=P.st[s.id], c=cellOf(x); r.push(x?x.b||0:0, c.best!=null?c.best:""); if(x&&x.b>0) n++; }); r.push(n); rows.push(r.map(function(v){ return '"'+__csvSafe(v).replace(/"/g,'""')+'"'; }).join(";")); });
   download(new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv"}), D.unit+"_Lernwerkstatt_Klassenuebersicht_"+today()+".csv");
 }
 

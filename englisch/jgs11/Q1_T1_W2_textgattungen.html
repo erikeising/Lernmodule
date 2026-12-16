@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AsT1tTW9DCs9QoUWsCXEQ1xl+ErJNmgz8z3NuwheKpU=' 'sha256-kG5IM7r7hA0Q1Tia9qr38ZhT1XdGeK7q+qCL8NuFeBA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-lmclick]');if(!el)return;const c=el.getAttribute('data-lmclick').trim().replace(/;$/,'');let m;if(c==='location.reload()')return location.reload();if(m=c.match(/^document\.getElementById\('([^']+)'\)\.classList\.(add|remove|toggle)\('([^']+)'\)$/)){const t=document.getElementById(m[1]);if(t)t.classList[m[2]](m[3]);return}if(m=c.match(/^([A-Za-z_$][\w$]*)\((.*)\)$/)){const f=window[m[1]];if(typeof f!=='function')return;const a=m[2].trim()?m[2].split(',').map(function(x){x=x.trim();if(x==='this')return el;if(/^-?\d+(\.\d+)?$/.test(x))return+x;const q=x.match(/^'(.*)'$|^"(.*)"$/);return q?(q[1]!=null?q[1]:q[2]):undefined}):[];f.apply(el,a)}});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Text Genres — LK English</title>
 <style>
@@ -600,7 +600,7 @@
   .op3 { background: var(--afb3-bg); color: var(--afb3); border: 1px solid #e0b882; }
 
 </style>
-</head>
+<style>html,body{overflow-x:clip}</style></head>
 <body>
 
 <div class="hero">
@@ -620,13 +620,13 @@
 <div class="shell">
   
   <nav class="tab-nav" role="tablist">
-    <button class="tab-btn active" onclick="showTab('overview')" role="tab">Overview</button>
-    <button class="tab-btn" onclick="showTab('summary')" role="tab">Summary / Outline <span class="afb-tag tag-1">AFB I</span></button>
-    <button class="tab-btn" onclick="showTab('analysis')" role="tab">Analysis <span class="afb-tag tag-2">AFB II</span></button>
-    <button class="tab-btn" onclick="showTab('characterisation')" role="tab">Characterisation <span class="afb-tag tag-2">AFB II</span></button>
-    <button class="tab-btn" onclick="showTab('comment')" role="tab">Comment <span class="afb-tag tag-3">AFB III</span></button>
-    <button class="tab-btn" onclick="showTab('discussion')" role="tab">Discussion <span class="afb-tag tag-3">AFB III</span></button>
-    <button class="tab-btn" onclick="showTab('quiz')" role="tab">Self-Check ✓</button>
+    <button class="tab-btn active" data-lmclick="showTab('overview')" role="tab">Overview</button>
+    <button class="tab-btn" data-lmclick="showTab('summary')" role="tab">Summary / Outline <span class="afb-tag tag-1">AFB I</span></button>
+    <button class="tab-btn" data-lmclick="showTab('analysis')" role="tab">Analysis <span class="afb-tag tag-2">AFB II</span></button>
+    <button class="tab-btn" data-lmclick="showTab('characterisation')" role="tab">Characterisation <span class="afb-tag tag-2">AFB II</span></button>
+    <button class="tab-btn" data-lmclick="showTab('comment')" role="tab">Comment <span class="afb-tag tag-3">AFB III</span></button>
+    <button class="tab-btn" data-lmclick="showTab('discussion')" role="tab">Discussion <span class="afb-tag tag-3">AFB III</span></button>
+    <button class="tab-btn" data-lmclick="showTab('quiz')" role="tab">Self-Check ✓</button>
   </nav>
 
   
@@ -637,19 +637,19 @@
     <div class="section-block">
       <p class="sec-head">At a glance — choose a genre to dive in</p>
       <div class="overview-grid">
-        <div class="ov-card c1" onclick="showTab('summary')">
+        <div class="ov-card c1" data-lmclick="showTab('summary')">
           <div class="ov-afb">AFB I · Requirement Level 1</div>
           <h3>Summary &amp; Outline</h3>
           <p>Reproduce and restructure the main ideas of a text accurately — in your own words.</p>
           <p class="ov-arrow">Explore →</p>
         </div>
-        <div class="ov-card c2" onclick="showTab('analysis')">
+        <div class="ov-card c2" data-lmclick="showTab('analysis')">
           <div class="ov-afb">AFB II · Requirement Level 2</div>
           <h3>Analysis</h3>
           <p>Examine how a non-fictional text works: language, rhetoric, structure, effect on the reader.</p>
           <p class="ov-arrow">Explore →</p>
         </div>
-        <div class="ov-card c2" onclick="showTab('characterisation')">
+        <div class="ov-card c2" data-lmclick="showTab('characterisation')">
           <div class="ov-afb">AFB II · Requirement Level 2</div>
           <h3>Characterisation</h3>
           <p>Analyse a fictional character systematically using textual evidence.</p>
@@ -657,19 +657,19 @@
         </div>
       </div>
       <div class="overview-grid" style="grid-template-columns:repeat(3,1fr);">
-        <div class="ov-card c3" onclick="showTab('comment')">
+        <div class="ov-card c3" data-lmclick="showTab('comment')">
           <div class="ov-afb">AFB III · Linear argumentation</div>
           <h3>Comment</h3>
           <p>Develop one clear position linearly with at least 3 strong arguments and evidence.</p>
           <p class="ov-arrow">Explore →</p>
         </div>
-        <div class="ov-card c3" onclick="showTab('discussion')">
+        <div class="ov-card c3" data-lmclick="showTab('discussion')">
           <div class="ov-afb">AFB III · Dialectical argumentation</div>
           <h3>Discussion</h3>
           <p>Weigh exactly 2 PRO and 2 CONTRA arguments before reaching a reasoned conclusion.</p>
           <p class="ov-arrow">Explore →</p>
         </div>
-        <div class="ov-card c2" onclick="showTab('analysis')">
+        <div class="ov-card c2" data-lmclick="showTab('analysis')">
           <div class="ov-afb">AFB II/III · Borderline operator</div>
           <h3>Assess</h3>
           <p>Evaluate a claim or view in a balanced way — consider arguments for and against.</p>
@@ -852,34 +852,34 @@
         <div class="phrase-category">
           <div class="phrase-cat-label">Introductory sentence</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">In [his/her] [year] [text type] "[Title]", [author] argues that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author]'s [text type] "[Title]" ([year]) examines the question of…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Published in [source] in [year], "[Title]" by [author] focuses on…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In [his/her] [year] [text type] "[Title]", [author] argues that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author]'s [text type] "[Title]" ([year]) examines the question of…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Published in [source] in [year], "[Title]" by [author] focuses on…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Introducing main points</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author] begins by pointing out that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author] goes on to explain that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Furthermore, [author] states that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">In addition, [author] points out that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Finally, [author] concludes that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">According to [author], …<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author] also draws attention to the fact that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author] begins by pointing out that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author] goes on to explain that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Furthermore, [author] states that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In addition, [author] points out that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Finally, [author] concludes that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">According to [author], …<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author] also draws attention to the fact that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category" style="border:none;">
           <div class="phrase-cat-label">Connectives</div>
           <div class="phrase-list" style="border:none;">
-            <span class="phrase-chip" onclick="copyPhrase(this)">However,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Moreover,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">In contrast,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">As a result,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Consequently,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">In addition,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Nevertheless,<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">By contrast,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">However,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Moreover,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In contrast,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">As a result,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Consequently,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In addition,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Nevertheless,<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">By contrast,<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
       </div>
@@ -974,36 +974,36 @@
         <div class="phrase-category">
           <div class="phrase-cat-label">Introducing the analysis</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author] employs a [formal/informal/urgent] tone throughout the text in order to…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The text's central argument is structured around…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author]'s primary rhetorical strategy is to…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author] employs a [formal/informal/urgent] tone throughout the text in order to…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The text's central argument is structured around…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author]'s primary rhetorical strategy is to…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Identifying a device</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Author] uses [device] when [he/she] writes "…" (l. X).<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The repetition of "…" (ll. X–Y) creates the impression that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">By employing a rhetorical question ("…", l. X), [author] invites the reader to…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The emotive language in "…" (l. X) appeals to the reader's sense of…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Author] uses [device] when [he/she] writes "…" (l. X).<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The repetition of "…" (ll. X–Y) creates the impression that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">By employing a rhetorical question ("…", l. X), [author] invites the reader to…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The emotive language in "…" (l. X) appeals to the reader's sense of…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Explaining effect</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">This creates a sense of…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This reinforces the author's central argument that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The effect on the reader is one of [urgency / empathy / unease]…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This serves to persuade the reader that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">As a result, the reader is encouraged to…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This creates a sense of…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This reinforces the author's central argument that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The effect on the reader is one of [urgency / empathy / unease]…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This serves to persuade the reader that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">As a result, the reader is encouraged to…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category" style="border:none;">
           <div class="phrase-cat-label">Conclusion</div>
           <div class="phrase-list" style="border:none;">
-            <span class="phrase-chip" onclick="copyPhrase(this)">In conclusion, [author]'s analysis demonstrates that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Taken together, these findings reveal that [author]'s overarching strategy is to…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Ultimately, the text is most effective in its use of … because…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In conclusion, [author]'s analysis demonstrates that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Taken together, these findings reveal that [author]'s overarching strategy is to…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Ultimately, the text is most effective in its use of … because…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
       </div>
@@ -1112,26 +1112,26 @@
         <div class="phrase-category">
           <div class="phrase-cat-label">Introducing the character</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Character] is the [protagonist / narrator / antagonist] of the extract from "[Title]" by [Author].<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The focus of this characterisation is [character]'s [trait / role / relationship with X].<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Character] is the [protagonist / narrator / antagonist] of the extract from "[Title]" by [Author].<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The focus of this characterisation is [character]'s [trait / role / relationship with X].<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Describing traits with evidence</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Character] appears to be [adjective], as [he/she] [action], suggesting that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This is illustrated by the fact that [character] [action] (l. X).<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">When [character] says "…" (l. X), it becomes clear that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Character]'s behaviour towards [other character] reveals [his/her] [trait].<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The description of [character] as "…" (l. X) suggests that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Character] appears to be [adjective], as [he/she] [action], suggesting that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This is illustrated by the fact that [character] [action] (l. X).<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">When [character] says "…" (l. X), it becomes clear that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Character]'s behaviour towards [other character] reveals [his/her] [trait].<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The description of [character] as "…" (l. X) suggests that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category" style="border:none;">
           <div class="phrase-cat-label">Mood / feelings / relationships</div>
           <div class="phrase-list" style="border:none;">
-            <span class="phrase-chip" onclick="copyPhrase(this)">At this point in the text, [character] feels [emotion], which is evident from…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The relationship between [character] and [other] is characterised by [tension / warmth / conflict]…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">[Character]'s reaction to [event] demonstrates [his/her] [trait].<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">At this point in the text, [character] feels [emotion], which is evident from…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The relationship between [character] and [other] is characterised by [tension / warmth / conflict]…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">[Character]'s reaction to [event] demonstrates [his/her] [trait].<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
       </div>
@@ -1256,43 +1256,43 @@
         <div class="phrase-category">
           <div class="phrase-cat-label">Thesis / stating a position</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">I would argue that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">It is my contention that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This comment will argue that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">I am firmly convinced that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">I would argue that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">It is my contention that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This comment will argue that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">I am firmly convinced that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Introducing arguments (linear build)</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">First and foremost,…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">A further argument in support of this view is that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Perhaps the most compelling evidence for this is…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This is illustrated by the fact that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">First and foremost,…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">A further argument in support of this view is that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Perhaps the most compelling evidence for this is…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This is illustrated by the fact that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Acknowledging &amp; refuting counter-arguments</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">Admittedly, one could argue that… However,…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">While it is true that… this does not mean that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Critics might object that… Nevertheless,…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Some would argue that… Yet this overlooks the fact that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Admittedly, one could argue that… However,…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">While it is true that… this does not mean that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Critics might object that… Nevertheless,…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Some would argue that… Yet this overlooks the fact that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">Defining terms</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">The term "[X]" refers to [category] + [distinguishing features].<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">For the purposes of this argument, "[X]" is understood as…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The term "[X]" refers to [category] + [distinguishing features].<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">For the purposes of this argument, "[X]" is understood as…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category" style="border:none;">
           <div class="phrase-cat-label">Conclusion</div>
           <div class="phrase-list" style="border:none;">
-            <span class="phrase-chip" onclick="copyPhrase(this)">In conclusion, the evidence strongly suggests that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Taken together, these arguments demonstrate that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This matters because, in the long run,…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">In conclusion, the evidence strongly suggests that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Taken together, these arguments demonstrate that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This matters because, in the long run,…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
       </div>
@@ -1412,36 +1412,36 @@
         <div class="phrase-category">
           <div class="phrase-cat-label">Introducing the question (neutral)</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">The question of whether [X] is one of the most contested issues in…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">There are compelling arguments both for and against the view that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">The following discussion will examine the main arguments on both sides of…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The question of whether [X] is one of the most contested issues in…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">There are compelling arguments both for and against the view that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">The following discussion will examine the main arguments on both sides of…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">PRO arguments</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">One of the strongest arguments in favour of [X] is that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">A further point supporting this view is that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Proponents of [X] point out that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">This is supported by [evidence/statistic], which shows that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">One of the strongest arguments in favour of [X] is that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">A further point supporting this view is that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Proponents of [X] point out that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">This is supported by [evidence/statistic], which shows that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category">
           <div class="phrase-cat-label">CONTRA arguments (explicit transition)</div>
           <div class="phrase-list">
-            <span class="phrase-chip" onclick="copyPhrase(this)">On the other hand, critics argue that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">However, there are also strong arguments against [X]. First,…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Opponents of this view maintain that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">A significant counter-argument is that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">On the other hand, critics argue that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">However, there are also strong arguments against [X]. First,…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Opponents of this view maintain that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">A significant counter-argument is that…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
         <div class="phrase-category" style="border:none;">
           <div class="phrase-cat-label">Conclusion — take sides at last</div>
           <div class="phrase-list" style="border:none;">
-            <span class="phrase-chip" onclick="copyPhrase(this)">Having weighed both sides, I conclude that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">While both positions have merit, the [PRO/CONTRA] arguments are ultimately more convincing because…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">On balance, the evidence suggests that…<span class="copy-hint">click to copy</span></span>
-            <span class="phrase-chip" onclick="copyPhrase(this)">Ultimately, the strongest case is made by those who argue that… because…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Having weighed both sides, I conclude that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">While both positions have merit, the [PRO/CONTRA] arguments are ultimately more convincing because…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">On balance, the evidence suggests that…<span class="copy-hint">click to copy</span></span>
+            <span class="phrase-chip" data-lmclick="copyPhrase(this)">Ultimately, the strongest case is made by those who argue that… because…<span class="copy-hint">click to copy</span></span>
           </div>
         </div>
       </div>
@@ -1470,7 +1470,7 @@
       <p style="margin-bottom:20px; font-size:14px; color:var(--ink-soft);">11 questions covering all genres, all three AFB levels, and the Comment/Discussion distinction. Select your answer and click <em>Check</em>.</p>
       <div class="quiz" id="quiz-container"></div>
       <div class="quiz-score" id="quiz-score"></div>
-      <button class="quiz-reset" id="quiz-reset-btn" onclick="resetQuiz()" style="display:none;">Try again</button>
+      <button class="quiz-reset" id="quiz-reset-btn" data-lmclick="resetQuiz()" style="display:none;">Try again</button>
     </div>
   </div>
 
@@ -1478,6 +1478,6 @@
 
 <div class="toast" id="toast">Copied!</div>
 
-<script>function showTab(e){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active")),document.querySelectorAll(".tab-btn").forEach(e=>e.classList.remove("active")),document.getElementById("panel-"+e).classList.add("active");document.querySelectorAll(".tab-btn").forEach(t=>{t.getAttribute("onclick")===`showTab('${e}')`&&t.classList.add("active")})}function showToast(e){const t=document.getElementById("toast");t.textContent=e,t.classList.add("show"),setTimeout(()=>t.classList.remove("show"),1800)}function copyPhrase(e){const t=e.childNodes[0].textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>showToast("Copied to clipboard!"));else{const e=document.createElement("textarea");e.value=t,document.body.appendChild(e),e.select(),document.execCommand("copy"),document.body.removeChild(e),showToast("Copied!")}}const checklistData={summary:{items:["There is an introductory sentence naming author, title, text type, place/date of publication, and main idea.","The summary focuses on essential main points only.","The summary is written in the present tense throughout.","I have used my own words — no copying from the text.","I have worked through the text in chronological order.","I have left out irrelevant details and examples.","I do not quote directly from the text.","I do not analyse the text's style or language.","I do not give my personal opinion.","I have used connectives to link sentences, and formal language throughout."]},analysis:{items:["My analysis has a clear introduction, main part, and conclusion.","My introduction ends with a central claim (thesis) about the text.","The main part is divided into paragraphs — one aspect per paragraph.","I identify and quote specific stylistic/rhetorical devices.","For each device, I explain its function and effect on the reader.","I analyse word choice and its connotations.","I explain the structure of the text and its function.","My conclusion refers back to the task and makes an abstract statement.","I use selective evidence (quotes + line numbers) throughout.","I have used phrases typical of a non-fictional text analysis."]},characterisation:{groups:[{label:"Content",items:["I clearly state who I am writing about and the focus of my analysis.","I describe the character's outward appearance (if given in the text).","I explain the character's background, life, and social context.","I describe the character's behaviour and relationships with others.","I name and evidence at least two character traits.","I describe the character's mood and feelings in the current situation."]},{label:"Structure & Evidence",items:["There is an introduction that introduces the character with a focus statement.","The main part is divided into paragraphs by aspect (not by plot).","I support every claim with evidence from the text (quotes + line numbers).","There is a conclusion that sums up the essence of the characterisation."]}]},comment:{groups:[{label:"Introduction",items:["My introduction presents the issue clearly.","The last sentence of the introduction states my position (thesis) specifically."]},{label:"Arguments (minimum 3)",items:["I have at least 3 distinct arguments — each in its own paragraph.","Every argument starts with a clear claim statement.","Every argument is supported by concrete evidence (facts, statistics, examples, quotes).","I address and refute at least one counter-argument.","My arguments build up — the strongest argument comes last."]},{label:"Conclusion & Language",items:["My conclusion restates my thesis (in different words) and points to broader significance.","I have defined key terms where necessary.","I have used formal language and explicit paragraph transitions."]}]},discussion:{groups:[{label:"Introduction",items:["My introduction presents the question neutrally — I do not take sides yet.","The introduction explains why this question is relevant or contested."]},{label:"PRO arguments (exactly 2)",items:["PRO argument 1 is stated clearly and supported with concrete evidence.","PRO argument 2 is a distinct line of argument — not a repetition of PRO 1."]},{label:"CONTRA arguments (exactly 2)",items:["I transition explicitly to the CONTRA side (e.g. 'On the other hand…').","CONTRA argument 1 is stated clearly and supported with concrete evidence.","CONTRA argument 2 is a distinct line of argument — not a repetition of CONTRA 1."]},{label:"Conclusion & Language",items:["My conclusion states MY position for the first time and justifies it.","I refer to the strongest argument from my discussion to support my conclusion.","I have used formal language and explicit transitions throughout."]}]}};function buildChecklist(e){const t=checklistData[e],n=document.getElementById("cl-"+e);let a=[];t.groups?t.groups.forEach(t=>{const o=document.createElement("div");o.className="checklist-group-label",o.textContent=t.label,n.appendChild(o),t.items.forEach((t,o)=>{const i=e+"_"+a.length;a.push(i),n.appendChild(makeItem(i,t,e))})}):t.items.forEach((t,o)=>{const i=e+"_"+o;a.push(i),n.appendChild(makeItem(i,t,e))}),updateProgress(e)}function makeItem(e,t,n){const a=document.createElement("div");a.className="checklist-item",a.id="ci-"+e;const o=document.createElement("input");o.type="checkbox",o.id="cb-"+e,o.onchange=()=>{a.classList.toggle("checked",o.checked),updateProgress(n)};const i=document.createElement("label");return i.htmlFor="cb-"+e,i.textContent=t,a.appendChild(o),a.appendChild(i),a.addEventListener("click",e=>{e.target!==o&&o.click()}),a}function updateProgress(e){const t=document.getElementById("cl-"+e).querySelectorAll('input[type="checkbox"]'),n=t.length,a=Array.from(t).filter(e=>e.checked).length;document.getElementById("cl-"+e+"-count").textContent=a+" / "+n;const o=n?a/n*100:0;document.getElementById("cl-"+e+"-bar").style.width=o+"%"}["summary","analysis","characterisation","comment","discussion"].forEach(buildChecklist);const quizData=[{q:"Which genre requires you to give your personal opinion?",opts:["Summary","Analysis of a non-fictional text","Characterisation","Comment"],correct:3,fb:{correct:"Correct. A comment (AFB III) requires a defended personal position. All other genres listed are either AFB I or AFB II and exclude personal opinion.",wrong:"Not quite. Only a Comment (AFB III) requires your own reasoned opinion. Summary, Analysis, and Characterisation are all text-based and exclude personal opinion."}},{q:"An exam task says: 'Outline the author's main argument.' What do you do?",opts:["Write a detailed analysis of the rhetorical devices used.","Give a structured, concise reproduction of the main points — in your own words.","Write a comment on whether you agree with the author.","Characterise the narrator's attitude."],correct:1,fb:{correct:"Exactly. 'Outline' is AFB I — your job is concise, accurate reproduction of main ideas. No analysis, no opinion.",wrong:"'Outline' is an AFB I operator. It requires a structured reproduction of the main points in your own words — not analysis, not opinion, not characterisation."}},{q:"In a characterisation, you claim a character is 'ambitious'. What must you do?",opts:["Nothing — it is your interpretation, which is always valid.","Support the claim with a quote and line number from the text.","Compare the character to a historical figure.","Write this claim only in the conclusion."],correct:1,fb:{correct:"Correct. Every character trait in a characterisation must be supported by textual evidence — a quote and line number.",wrong:"In a characterisation, every claim about a character must be backed up with a quote and line number from the text. Unsupported claims have no value in this genre."}},{q:"What is the AFB level of the operator 'analyse'?",opts:["AFB I","AFB II","AFB III","It depends on the text type."],correct:1,fb:{correct:"Correct. 'Analyse' is AFB II — it requires systematic examination and explanation, not just reproduction (AFB I) or evaluation/judgement (AFB III).",wrong:"'Analyse' is AFB II. It requires you to examine how something works and explain its effect — more than reproduction, less than evaluation."}},{q:"A comment on 'Should the voting age be lowered to 16?' requires a minimum of how many strong arguments?",opts:["1 — one clear, well-evidenced position is enough.","2 — one PRO and one CONTRA argument.","3 — a comment requires at least three distinct, evidenced arguments for one position.","4 — two PRO and two CONTRA arguments."],correct:2,fb:{correct:"Correct. A comment is a linear argumentation with a minimum of three strong, evidenced arguments all supporting one position. Two PRO + two CONTRA is the structure of a discussion, not a comment.",wrong:"A comment requires at least 3 strong arguments for one position (linear). Two PRO + two CONTRA is the structure of a discussion. Make sure you do not confuse the two genres."}},{q:"Which of the following does NOT belong in a summary?",opts:["An introductory sentence naming the author and text type.","Connectives linking paragraphs.","A sentence about whether you agree with the author's thesis.","A paraphrase of the text's main claim."],correct:2,fb:{correct:"Correct. Personal opinion is strictly forbidden in a summary. That belongs in a Comment (AFB III).",wrong:"Personal opinion ('I agree / I disagree') has no place in a summary. Summaries reproduce — they do not evaluate."}},{q:"What is the 'P → E → E' technique in analysis?",opts:["Paraphrase → Evaluate → Expand","Point → Evidence → Effect","Paragraph → Example → Elaboration","Proof → Explanation → Extension"],correct:1,fb:{correct:"Correct. Point (what you observe) → Evidence (selective quote + line number) → Effect (what it does to the reader and why). Missing the Effect step is the most common weakness in analysis.",wrong:"P → E → E stands for Point → Evidence → Effect. You identify a device or strategy, quote it, and then explain what effect it creates on the reader. The Effect step is what separates analysis from description."}},{q:"When is it appropriate to define a term in a comment?",opts:["Always — every term used must be defined.","Never — definitions make a comment sound like a summary.","When the term is central to your argument and its meaning is contestable.","Only when the teacher specifically asks for it."],correct:2,fb:{correct:"Correct. Define a term only when it is central to your argument AND its meaning could be misunderstood or contested. One definition per text is usually enough.",wrong:"You define terms when they are central to your argument and their meaning is contestable — not always, and not never. Over-defining makes your text sound like a dictionary; under-defining leaves your argument unclear."}},{q:"Which tense do you use in a characterisation?",opts:["Past tense — because the events described are in the past.","Present tense — because we discuss the text as if it is happening now.","Future tense — because we predict what the character will do.","Mixed — past for narrated events, present for analysis."],correct:1,fb:{correct:"Correct. Like all text genres in English Leistungskurs, characterisation uses the present tense throughout. We discuss texts as if they are happening now.",wrong:"Characterisation uses the present tense throughout. This applies to all genres in this module — we always write about texts in the present."}},{q:"What is the structural requirement that distinguishes a 'discuss' task from a 'comment' task?",opts:["A discussion is always longer and more formal than a comment.","A comment requires AFB II; a discussion requires AFB III.","A discussion requires exactly 2 PRO and 2 CONTRA arguments before concluding; a comment argues one position linearly with at least 3 arguments.","There is no structural difference — both use the same paragraph format."],correct:2,fb:{correct:"Exactly. This is the core structural distinction: discuss = dialectical (2 PRO + 2 CONTRA), comment = linear (min. 3 arguments for one position). Both are AFB III. Confusing the two is a structural error in the exam.",wrong:"Both are AFB III. The key difference is structural: discuss = dialectical (2 PRO + 2 CONTRA, then conclusion), comment = linear (at least 3 arguments defending one position throughout). The operator tells you which structure to use."}},{q:"An exam task says: 'Assess the author's view of the American Dream.' What does this require?",opts:["A summary of the author's main argument.","An analysis of rhetorical devices only.","A balanced examination of the author's view — weighing its strengths and limitations — followed by a reasoned evaluative judgement.","A comment arguing whether the American Dream still exists."],correct:2,fb:{correct:"Correct. 'Assess' sits at the AFB II/III boundary: you analyse the evidence on both sides (AFB II) and then reach an evaluative judgement on the validity or effectiveness of the view (AFB III). It is not a summary, and not a free-standing comment.",wrong:"'Assess' requires a balanced weighing of the evidence for and against a view, concluded with your reasoned judgement. It is not a summary, not a pure analysis, and not a comment — it combines elements of AFB II analysis with AFB III evaluation."}}];let quizState=quizData.map(()=>({selected:null,submitted:!1}));function buildQuiz(){const e=document.getElementById("quiz-container");e.innerHTML="",quizData.forEach((t,n)=>{const a=document.createElement("div");a.className="quiz-question",a.id="qq-"+n;const o=document.createElement("div");o.className="quiz-q-head",o.innerHTML='<div class="q-num">Question '+(n+1)+" of "+quizData.length+"</div>"+t.q,a.appendChild(o);const i=document.createElement("div");i.className="quiz-options",t.opts.forEach((e,t)=>{const a=document.createElement("div");a.className="quiz-opt",a.id="qo-"+n+"-"+t,a.innerHTML='<input type="radio" name="q'+n+'" value="'+t+'" id="qr-'+n+"-"+t+'"><label for="qr-'+n+"-"+t+'">'+e+"</label>",a.querySelector("input").addEventListener("change",()=>{quizState[n].selected=t,document.getElementById("qsubmit-"+n).disabled=!1}),i.appendChild(a)}),a.appendChild(i);const s=document.createElement("div");s.className="quiz-feedback",s.id="qfb-"+n,a.appendChild(s);const r=document.createElement("div");r.style.padding="0 18px 14px";const c=document.createElement("button");c.className="quiz-submit",c.id="qsubmit-"+n,c.textContent="Check answer",c.disabled=!0,c.addEventListener("click",()=>submitQuestion(n)),r.appendChild(c),a.appendChild(r),e.appendChild(a)})}function submitQuestion(e){const t=quizData[e],n=quizState[e].selected;if(null===n)return;quizState[e].submitted=!0;const a=n===t.correct,o=document.getElementById("qfb-"+e);o.textContent=(a?"✓ ":"✗ ")+(a?t.fb.correct:t.fb.wrong),o.className="quiz-feedback show "+(a?"correct":"wrong"),t.opts.forEach((o,i)=>{const s=document.getElementById("qo-"+e+"-"+i);i===t.correct?s.style.background="#f0faf6":i!==n||a||(s.style.background="#fdf4f4"),s.querySelector("input").disabled=!0}),document.getElementById("qsubmit-"+e).disabled=!0,document.getElementById("qsubmit-"+e).textContent=a?"✓ Correct!":"✗ See feedback",checkAllSubmitted()}function checkAllSubmitted(){if(!quizState.every(e=>e.submitted))return;const e=quizState.filter((e,t)=>e.selected===quizData[t].correct).length,t=quizData.length,n=document.getElementById("quiz-score"),a=Math.round(e/t*100);let o=a>=80?"good":a>=60?"meh":"bad",i=a>=80?`🎯 ${e} / ${t} — Strong work. You have a solid grasp of the genre system.`:a>=60?`${e} / ${t} — Decent. Review the genres where you slipped and check the checklists.`:`${e} / ${t} — Worth reviewing. Go back through the genre tabs and retry.`;n.textContent=i,n.className="quiz-score show "+o,document.getElementById("quiz-reset-btn").style.display="inline-block"}function resetQuiz(){quizState=quizData.map(()=>({selected:null,submitted:!1})),buildQuiz(),document.getElementById("quiz-score").className="quiz-score",document.getElementById("quiz-reset-btn").style.display="none"}buildQuiz();</script>
+<script>function showTab(e){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active")),document.querySelectorAll(".tab-btn").forEach(e=>e.classList.remove("active")),document.getElementById("panel-"+e).classList.add("active");document.querySelectorAll(".tab-btn").forEach(t=>{t.getAttribute("data-lmclick")===`showTab('${e}')`&&t.classList.add("active")})}function showToast(e){const t=document.getElementById("toast");t.textContent=e,t.classList.add("show"),setTimeout(()=>t.classList.remove("show"),1800)}function copyPhrase(e){const t=e.childNodes[0].textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>showToast("Copied to clipboard!"));else{const e=document.createElement("textarea");e.value=t,document.body.appendChild(e),e.select(),document.execCommand("copy"),document.body.removeChild(e),showToast("Copied!")}}const checklistData={summary:{items:["There is an introductory sentence naming author, title, text type, place/date of publication, and main idea.","The summary focuses on essential main points only.","The summary is written in the present tense throughout.","I have used my own words — no copying from the text.","I have worked through the text in chronological order.","I have left out irrelevant details and examples.","I do not quote directly from the text.","I do not analyse the text's style or language.","I do not give my personal opinion.","I have used connectives to link sentences, and formal language throughout."]},analysis:{items:["My analysis has a clear introduction, main part, and conclusion.","My introduction ends with a central claim (thesis) about the text.","The main part is divided into paragraphs — one aspect per paragraph.","I identify and quote specific stylistic/rhetorical devices.","For each device, I explain its function and effect on the reader.","I analyse word choice and its connotations.","I explain the structure of the text and its function.","My conclusion refers back to the task and makes an abstract statement.","I use selective evidence (quotes + line numbers) throughout.","I have used phrases typical of a non-fictional text analysis."]},characterisation:{groups:[{label:"Content",items:["I clearly state who I am writing about and the focus of my analysis.","I describe the character's outward appearance (if given in the text).","I explain the character's background, life, and social context.","I describe the character's behaviour and relationships with others.","I name and evidence at least two character traits.","I describe the character's mood and feelings in the current situation."]},{label:"Structure & Evidence",items:["There is an introduction that introduces the character with a focus statement.","The main part is divided into paragraphs by aspect (not by plot).","I support every claim with evidence from the text (quotes + line numbers).","There is a conclusion that sums up the essence of the characterisation."]}]},comment:{groups:[{label:"Introduction",items:["My introduction presents the issue clearly.","The last sentence of the introduction states my position (thesis) specifically."]},{label:"Arguments (minimum 3)",items:["I have at least 3 distinct arguments — each in its own paragraph.","Every argument starts with a clear claim statement.","Every argument is supported by concrete evidence (facts, statistics, examples, quotes).","I address and refute at least one counter-argument.","My arguments build up — the strongest argument comes last."]},{label:"Conclusion & Language",items:["My conclusion restates my thesis (in different words) and points to broader significance.","I have defined key terms where necessary.","I have used formal language and explicit paragraph transitions."]}]},discussion:{groups:[{label:"Introduction",items:["My introduction presents the question neutrally — I do not take sides yet.","The introduction explains why this question is relevant or contested."]},{label:"PRO arguments (exactly 2)",items:["PRO argument 1 is stated clearly and supported with concrete evidence.","PRO argument 2 is a distinct line of argument — not a repetition of PRO 1."]},{label:"CONTRA arguments (exactly 2)",items:["I transition explicitly to the CONTRA side (e.g. 'On the other hand…').","CONTRA argument 1 is stated clearly and supported with concrete evidence.","CONTRA argument 2 is a distinct line of argument — not a repetition of CONTRA 1."]},{label:"Conclusion & Language",items:["My conclusion states MY position for the first time and justifies it.","I refer to the strongest argument from my discussion to support my conclusion.","I have used formal language and explicit transitions throughout."]}]}};function buildChecklist(e){const t=checklistData[e],n=document.getElementById("cl-"+e);let a=[];t.groups?t.groups.forEach(t=>{const o=document.createElement("div");o.className="checklist-group-label",o.textContent=t.label,n.appendChild(o),t.items.forEach((t,o)=>{const i=e+"_"+a.length;a.push(i),n.appendChild(makeItem(i,t,e))})}):t.items.forEach((t,o)=>{const i=e+"_"+o;a.push(i),n.appendChild(makeItem(i,t,e))}),updateProgress(e)}function makeItem(e,t,n){const a=document.createElement("div");a.className="checklist-item",a.id="ci-"+e;const o=document.createElement("input");o.type="checkbox",o.id="cb-"+e,o.onchange=()=>{a.classList.toggle("checked",o.checked),updateProgress(n)};const i=document.createElement("label");return i.htmlFor="cb-"+e,i.textContent=t,a.appendChild(o),a.appendChild(i),a.addEventListener("click",e=>{e.target!==o&&o.click()}),a}function updateProgress(e){const t=document.getElementById("cl-"+e).querySelectorAll('input[type="checkbox"]'),n=t.length,a=Array.from(t).filter(e=>e.checked).length;document.getElementById("cl-"+e+"-count").textContent=a+" / "+n;const o=n?a/n*100:0;document.getElementById("cl-"+e+"-bar").style.width=o+"%"}["summary","analysis","characterisation","comment","discussion"].forEach(buildChecklist);const quizData=[{q:"Which genre requires you to give your personal opinion?",opts:["Summary","Analysis of a non-fictional text","Characterisation","Comment"],correct:3,fb:{correct:"Correct. A comment (AFB III) requires a defended personal position. All other genres listed are either AFB I or AFB II and exclude personal opinion.",wrong:"Not quite. Only a Comment (AFB III) requires your own reasoned opinion. Summary, Analysis, and Characterisation are all text-based and exclude personal opinion."}},{q:"An exam task says: 'Outline the author's main argument.' What do you do?",opts:["Write a detailed analysis of the rhetorical devices used.","Give a structured, concise reproduction of the main points — in your own words.","Write a comment on whether you agree with the author.","Characterise the narrator's attitude."],correct:1,fb:{correct:"Exactly. 'Outline' is AFB I — your job is concise, accurate reproduction of main ideas. No analysis, no opinion.",wrong:"'Outline' is an AFB I operator. It requires a structured reproduction of the main points in your own words — not analysis, not opinion, not characterisation."}},{q:"In a characterisation, you claim a character is 'ambitious'. What must you do?",opts:["Nothing — it is your interpretation, which is always valid.","Support the claim with a quote and line number from the text.","Compare the character to a historical figure.","Write this claim only in the conclusion."],correct:1,fb:{correct:"Correct. Every character trait in a characterisation must be supported by textual evidence — a quote and line number.",wrong:"In a characterisation, every claim about a character must be backed up with a quote and line number from the text. Unsupported claims have no value in this genre."}},{q:"What is the AFB level of the operator 'analyse'?",opts:["AFB I","AFB II","AFB III","It depends on the text type."],correct:1,fb:{correct:"Correct. 'Analyse' is AFB II — it requires systematic examination and explanation, not just reproduction (AFB I) or evaluation/judgement (AFB III).",wrong:"'Analyse' is AFB II. It requires you to examine how something works and explain its effect — more than reproduction, less than evaluation."}},{q:"A comment on 'Should the voting age be lowered to 16?' requires a minimum of how many strong arguments?",opts:["1 — one clear, well-evidenced position is enough.","2 — one PRO and one CONTRA argument.","3 — a comment requires at least three distinct, evidenced arguments for one position.","4 — two PRO and two CONTRA arguments."],correct:2,fb:{correct:"Correct. A comment is a linear argumentation with a minimum of three strong, evidenced arguments all supporting one position. Two PRO + two CONTRA is the structure of a discussion, not a comment.",wrong:"A comment requires at least 3 strong arguments for one position (linear). Two PRO + two CONTRA is the structure of a discussion. Make sure you do not confuse the two genres."}},{q:"Which of the following does NOT belong in a summary?",opts:["An introductory sentence naming the author and text type.","Connectives linking paragraphs.","A sentence about whether you agree with the author's thesis.","A paraphrase of the text's main claim."],correct:2,fb:{correct:"Correct. Personal opinion is strictly forbidden in a summary. That belongs in a Comment (AFB III).",wrong:"Personal opinion ('I agree / I disagree') has no place in a summary. Summaries reproduce — they do not evaluate."}},{q:"What is the 'P → E → E' technique in analysis?",opts:["Paraphrase → Evaluate → Expand","Point → Evidence → Effect","Paragraph → Example → Elaboration","Proof → Explanation → Extension"],correct:1,fb:{correct:"Correct. Point (what you observe) → Evidence (selective quote + line number) → Effect (what it does to the reader and why). Missing the Effect step is the most common weakness in analysis.",wrong:"P → E → E stands for Point → Evidence → Effect. You identify a device or strategy, quote it, and then explain what effect it creates on the reader. The Effect step is what separates analysis from description."}},{q:"When is it appropriate to define a term in a comment?",opts:["Always — every term used must be defined.","Never — definitions make a comment sound like a summary.","When the term is central to your argument and its meaning is contestable.","Only when the teacher specifically asks for it."],correct:2,fb:{correct:"Correct. Define a term only when it is central to your argument AND its meaning could be misunderstood or contested. One definition per text is usually enough.",wrong:"You define terms when they are central to your argument and their meaning is contestable — not always, and not never. Over-defining makes your text sound like a dictionary; under-defining leaves your argument unclear."}},{q:"Which tense do you use in a characterisation?",opts:["Past tense — because the events described are in the past.","Present tense — because we discuss the text as if it is happening now.","Future tense — because we predict what the character will do.","Mixed — past for narrated events, present for analysis."],correct:1,fb:{correct:"Correct. Like all text genres in English Leistungskurs, characterisation uses the present tense throughout. We discuss texts as if they are happening now.",wrong:"Characterisation uses the present tense throughout. This applies to all genres in this module — we always write about texts in the present."}},{q:"What is the structural requirement that distinguishes a 'discuss' task from a 'comment' task?",opts:["A discussion is always longer and more formal than a comment.","A comment requires AFB II; a discussion requires AFB III.","A discussion requires exactly 2 PRO and 2 CONTRA arguments before concluding; a comment argues one position linearly with at least 3 arguments.","There is no structural difference — both use the same paragraph format."],correct:2,fb:{correct:"Exactly. This is the core structural distinction: discuss = dialectical (2 PRO + 2 CONTRA), comment = linear (min. 3 arguments for one position). Both are AFB III. Confusing the two is a structural error in the exam.",wrong:"Both are AFB III. The key difference is structural: discuss = dialectical (2 PRO + 2 CONTRA, then conclusion), comment = linear (at least 3 arguments defending one position throughout). The operator tells you which structure to use."}},{q:"An exam task says: 'Assess the author's view of the American Dream.' What does this require?",opts:["A summary of the author's main argument.","An analysis of rhetorical devices only.","A balanced examination of the author's view — weighing its strengths and limitations — followed by a reasoned evaluative judgement.","A comment arguing whether the American Dream still exists."],correct:2,fb:{correct:"Correct. 'Assess' sits at the AFB II/III boundary: you analyse the evidence on both sides (AFB II) and then reach an evaluative judgement on the validity or effectiveness of the view (AFB III). It is not a summary, and not a free-standing comment.",wrong:"'Assess' requires a balanced weighing of the evidence for and against a view, concluded with your reasoned judgement. It is not a summary, not a pure analysis, and not a comment — it combines elements of AFB II analysis with AFB III evaluation."}}];let quizState=quizData.map(()=>({selected:null,submitted:!1}));function buildQuiz(){const e=document.getElementById("quiz-container");e.innerHTML="",quizData.forEach((t,n)=>{const a=document.createElement("div");a.className="quiz-question",a.id="qq-"+n;const o=document.createElement("div");o.className="quiz-q-head",o.innerHTML='<div class="q-num">Question '+(n+1)+" of "+quizData.length+"</div>"+t.q,a.appendChild(o);const i=document.createElement("div");i.className="quiz-options",t.opts.forEach((e,t)=>{const a=document.createElement("div");a.className="quiz-opt",a.id="qo-"+n+"-"+t,a.innerHTML='<input type="radio" name="q'+n+'" value="'+t+'" id="qr-'+n+"-"+t+'"><label for="qr-'+n+"-"+t+'">'+e+"</label>",a.querySelector("input").addEventListener("change",()=>{quizState[n].selected=t,document.getElementById("qsubmit-"+n).disabled=!1}),i.appendChild(a)}),a.appendChild(i);const s=document.createElement("div");s.className="quiz-feedback",s.id="qfb-"+n,a.appendChild(s);const r=document.createElement("div");r.style.padding="0 18px 14px";const c=document.createElement("button");c.className="quiz-submit",c.id="qsubmit-"+n,c.textContent="Check answer",c.disabled=!0,c.addEventListener("click",()=>submitQuestion(n)),r.appendChild(c),a.appendChild(r),e.appendChild(a)})}function submitQuestion(e){const t=quizData[e],n=quizState[e].selected;if(null===n)return;quizState[e].submitted=!0;const a=n===t.correct,o=document.getElementById("qfb-"+e);o.textContent=(a?"✓ ":"✗ ")+(a?t.fb.correct:t.fb.wrong),o.className="quiz-feedback show "+(a?"correct":"wrong"),t.opts.forEach((o,i)=>{const s=document.getElementById("qo-"+e+"-"+i);i===t.correct?s.style.background="#f0faf6":i!==n||a||(s.style.background="#fdf4f4"),s.querySelector("input").disabled=!0}),document.getElementById("qsubmit-"+e).disabled=!0,document.getElementById("qsubmit-"+e).textContent=a?"✓ Correct!":"✗ See feedback",checkAllSubmitted()}function checkAllSubmitted(){if(!quizState.every(e=>e.submitted))return;const e=quizState.filter((e,t)=>e.selected===quizData[t].correct).length,t=quizData.length,n=document.getElementById("quiz-score"),a=Math.round(e/t*100);let o=a>=80?"good":a>=60?"meh":"bad",i=a>=80?`🎯 ${e} / ${t} — Strong work. You have a solid grasp of the genre system.`:a>=60?`${e} / ${t} — Decent. Review the genres where you slipped and check the checklists.`:`${e} / ${t} — Worth reviewing. Go back through the genre tabs and retry.`;n.textContent=i,n.className="quiz-score show "+o,document.getElementById("quiz-reset-btn").style.display="inline-block"}function resetQuiz(){quizState=quizData.map(()=>({selected:null,submitted:!1})),buildQuiz(),document.getElementById("quiz-score").className="quiz-score",document.getElementById("quiz-reset-btn").style.display="none"}buildQuiz();</script>
 </body>
 </html>

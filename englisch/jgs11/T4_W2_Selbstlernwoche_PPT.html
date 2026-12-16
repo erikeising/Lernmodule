@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j5HpBx9LZOjFPCnIv/d29apyliKBruZLtcPBQ9rPdxE=' 'sha256-kG5IM7r7hA0Q1Tia9qr38ZhT1XdGeK7q+qCL8NuFeBA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-lmclick]');if(!el)return;const c=el.getAttribute('data-lmclick').trim().replace(/;$/,'');let m;if(c==='location.reload()')return location.reload();if(m=c.match(/^document\.getElementById\('([^']+)'\)\.classList\.(add|remove|toggle)\('([^']+)'\)$/)){const t=document.getElementById(m[1]);if(t)t.classList[m[2]](m[3]);return}if(m=c.match(/^([A-Za-z_$][\w$]*)\((.*)\)$/)){const f=window[m[1]];if(typeof f!=='function')return;const a=m[2].trim()?m[2].split(',').map(function(x){x=x.trim();if(x==='this')return el;if(/^-?\d+(\.\d+)?$/.test(x))return+x;const q=x.match(/^'(.*)'$|^"(.*)"$/);return q?(q[1]!=null?q[1]:q[2]):undefined}):[];f.apply(el,a)}});</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T4 W2 Selbstlernwoche: Exam preparation (Harris speech)</title>
 <style>:root{
   --night:#241538;--plum:#4A2A6E;--plum2:#3A1F57;--lilac:#CDB4F0;--lilac2:#E9DEF8;
@@ -258,8 +258,8 @@ details.teach summary{font-size:30px;font-weight:800;cursor:pointer;color:var(--
 <div id="root"></div>
 <div id="ctl"></div>
 <div id="toast" role="status"></div>
-<div class="panel" id="pov" role="dialog" aria-label="Overview"><button class="x" type="button" onclick="document.getElementById('pov').classList.remove('on')">Close ✕</button><h2>All slides</h2><div class="ovg" id="ovg"></div></div>
-<div class="panel" id="phelp" role="dialog" aria-label="Help"><button class="x" type="button" onclick="document.getElementById('phelp').classList.remove('on')">Close ✕</button>
+<div class="panel" id="pov" role="dialog" aria-label="Overview"><button class="x" type="button" data-lmclick="document.getElementById('pov').classList.remove('on')">Close ✕</button><h2>All slides</h2><div class="ovg" id="ovg"></div></div>
+<div class="panel" id="phelp" role="dialog" aria-label="Help"><button class="x" type="button" data-lmclick="document.getElementById('phelp').classList.remove('on')">Close ✕</button>
 <h2>Help</h2>
 <ul>
 <li><b>Move:</b> arrow keys or the two arrow buttons. <b>O</b> = overview of all slides. <b>F</b> = full screen. <b>Esc</b> closes this window.</li>
