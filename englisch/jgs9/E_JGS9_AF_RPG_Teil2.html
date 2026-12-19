@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-J+M1rWTMyjv9TdGJ9USfSKAfpV9t6P6I/1LvyMOr0RI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-lGTw9GOcyjTHCFdnopzY1tXwY1EBGKrhML69WTrhXcU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 2 – Beyond the Barn</title>
@@ -271,7 +271,7 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <li><b>Schreibprozess:</b> Die Summary-Erstfassung bleibt handschriftlich und KI-frei; das Spiel nimmt erst die überarbeitete Endfassung auf und zeigt die Musterlösung erst danach.</li>
 </ul>
 <h3>Lernwerkstatt-Areale (LWS)</h3>
-<p>Jeder Teil hat ein eigenes Areal „The Workshop“ mit acht leeren Werkbänken (Teil 1: Tür im Farmyard, Level 3; Teil 2: Tür in der History Hall, Level 5; außerdem über 🗺 Map erreichbar). Einbau später im Quelltext unter <code>lws.slots</code>: je Werkbank entweder <code>{title, text, url}</code> (Link auf das Lernwerkstatt-Modul) oder <code>{st:"ID"}</code> (Station im selben Datenformat wie die übrigen Quests). Danach das Build-Skript erneut ausführen (CSP-Hashes).</p>
+<p><b>Werkstatt „Snowball's Plans“:</b> In jedem Teil gibt es die Werkstatt (Teil 1: Tür im Farmyard, Level 3; Teil 2: Tür in der History Hall, Level 5; außerdem über 🗺 Map → Visit). Auf dem Boden liegt Snowballs Windmühlenplan in Kreide als Miniatur der Lernwerkstatt (vier Flügel R · W · M · G, Abschnitte = Stationen); Tiere „üben“ an den Werkbänken. Jede Werkbank öffnet den ersten Abschnitt eines Flügels, die Tafel oben den ganzen Plan – jeweils die eigene Datei <code>E_JGS9_AF_Lernwerkstatt.html</code> im selben Ordner, in einem neuen Tab. Zwischen Spiel und Lernwerkstatt werden keine Daten ausgetauscht; die Lernwerkstatt hat ihren eigenen Fortschrittscode und eigene PDF-Abgaben.</p>
 <h3>Speichern und Datenschutz</h3>
 <ul>
 <li>Antworten liegen nur im <code>localStorage</code> dieses Browsers, getrennt nach Gruppencode und Name (Abgabecharakter über mehrere Stunden). Knopf „Eingaben auf diesem Gerät löschen“ am Seitenende löscht nur die Schlüssel dieses Spiels. Auf geteilten Geräten nach der Stunde löschen lassen.</li>
@@ -797,6 +797,35 @@ window.AFC = {
     {lines:["**Role card D – Speculator.** Speculate about the text and how it might continue.","_As I see it, he is going to … · I believe he will talk about … · I suppose that he …_"]}
   ],
   phrases: "**Useful phrases (KV 1, KV 3A, KV 10A):** In the picture I can _see_ … · In the **foreground** / **background** you can _see_ … · On the **left** / **right** there is/are … · In the **middle** I can _identify_ … · **At the bottom** I can _make out_ … · **At the top** I can _recognize_ …",
+  /* Werkstatt = Miniatur der Lernwerkstatt „Snowball's Plans“ (eigene Datei E_JGS9_AF_Lernwerkstatt.html im selben Ordner).
+     Kreideplan auf dem Boden, je Flügel eine Werkbank (öffnet den ersten Abschnitt im neuen Tab), Tafel = ganzer Plan.
+     Die Tiere „üben“ an den Werkbänken (Mise en abyme). Keine Daten zwischen Spiel und Lernwerkstatt. */
+  lwsWorkshop: {
+    title: "The Workshop: Snowball's Plans",
+    book: [9,1], start: [9,11],
+    benches: [[3,2],[16,2],[16,9],[3,9],[10,1,"board"]],
+    intro: ["Welcome to the workshop. On the floor you can see Snowball's windmill plan, drawn in chalk.",
+      "This is your Lernwerkstatt: four sails, one for every skill – R Reading, W Writing a summary, M Mediation and G Grammar.",
+      "Every workbench opens one sail of the Lernwerkstatt in a new tab. The board at the top opens the whole plan.",
+      "The Lernwerkstatt is your own practice: nothing from the game goes there, and nothing comes back. Write down your code there!",
+      "Go out through the door at the bottom to get back to the farm."],
+    slots: [
+      {name:"Workbench R · Reading", title:"Sail R · Reading the story", text:"What happens on Animal Farm – and what does it stand for? Practise chapter by chapter. (Klassenarbeit!)", url:"E_JGS9_AF_Lernwerkstatt.html#/s/R1"},
+      {name:"Workbench W · Writing", title:"Sail W · Writing a summary", text:"Rules, the introductory sentence, linking words – and your own summary. (Klassenarbeit!)", url:"E_JGS9_AF_Lernwerkstatt.html#/s/W1"},
+      {name:"Workbench M · Mediation", title:"Sail M · Mediation", text:"Pass on what a German review says about Animal Farm – in English.", url:"E_JGS9_AF_Lernwerkstatt.html#/s/M1"},
+      {name:"Workbench G · Grammar", title:"Sail G · Grammar", text:"Reported speech and let / make / have – with sentences from the farm.", url:"E_JGS9_AF_Lernwerkstatt.html#/s/G1"},
+      {name:"Snowball's plan", title:"Snowball's Plans – the whole windmill", text:"Open the whole Lernwerkstatt: all four sails, your marks and your code.", url:"E_JGS9_AF_Lernwerkstatt.html#/"}
+    ],
+    npcs: [
+      {x:4, y:2, spr:"pig", name:"Pig", say:[{who:"Pig", t:"I'm on sail R – reading the story again, chapter by chapter. First ★, then the plan check!"}]},
+      {x:15, y:2, spr:"clover", name:"Clover", say:[{who:"Clover", t:"Sail W: a summary. Simple present, no quotes, no opinion. I'm checking my introductory sentence."}]},
+      {x:15, y:9, spr:"hen", name:"Hen", say:[{who:"Hen", t:"Sail M: I'm explaining a German review in English. Only the important points!"}]},
+      {x:4, y:9, spr:"goat", name:"Muriel", say:[{who:"Muriel", t:"Sail G: reported speech. Boxer said, “I will work harder.” – Boxer said that he would work harder."}]},
+      {x:12, y:6, spr:"snowball", name:"Snowball", say:[{who:"Snowball", t:"(Snowball is drawing his windmill plans in chalk – like in chapter V. He does not look up.)"}]}
+    ],
+    plan: {x0:88, y0:24, x1:232, y1:168, cx:160, cy:82, r:50, tower:70,
+      sails:[{k:"R", ang:-135, n:4, col:"#2E6FD8"}, {k:"W", ang:-45, n:3, col:"#1E9E62"}, {k:"M", ang:45, n:3, col:"#E8740F", ct:"#1d2330"}, {k:"G", ang:135, n:4, col:"#8A4FD6"}]}
+  },
   lwsMap: [
     "WWWWWWWWWWWWWWWWWWWW",
     "W==================W",
@@ -843,13 +872,7 @@ window.PART = {
   help: C.help,
   backText: "Part 1 of the story is in the other file of the game.",
   endText: "You have reached the end of the Farm Chronicle. Hand in your work with 📤.",
-  lws: {
-    title: "The Workshop (Lernwerkstatt)", sub: "Part 2 · extra practice area",
-    map: C.lwsMap, start: [9,11], book: [9,3],
-    benches: [[3,5],[7,5],[12,5],[16,5],[3,9],[7,9],[12,9],[16,9]],
-    intro: ["Welcome to the workshop.", "Here you will find extra practice stations (Lernwerkstatt). Your teacher is going to add them soon.", "Go out through the door at the bottom to get back to the farm."],
-    slots: [] /* LWS-SCHNITTSTELLE: je Werkbank {title, text, url} ODER {st:"ID"} */
-  },
+  lws: Object.assign({}, C.lwsWorkshop, {sub: "Part 2 · extra practice area", map: C.lwsMap}),
   levels: [
   /* ---------------- LEVEL 5 ---------------- */
   { id:"L5", n:5, title:"The History Hall", sub:"Week 5 · T9–T10 · history and equality",
@@ -1362,7 +1385,8 @@ function loadWorld(which){ // which: Levelindex oder "lws"
 }
 function lwsEnts(){
   const ents = [{id:"lwsbook", x:P.lws.book[0], y:P.lws.book[1], obj:"book", name:"Workshop guide", kind:"lwsinfo"}];
-  P.lws.benches.forEach((b,i) => ents.push({id:"bench"+i, x:b[0], y:b[1], obj:"bench", name:"Workbench "+(i+1), kind:"bench", bi:i}));
+  P.lws.benches.forEach((b,i) => { const sl = (P.lws.slots||[])[i]; ents.push({id:"bench"+i, x:b[0], y:b[1], obj:b[2]||"bench", name:(sl&&sl.name)||("Workbench "+(i+1)), kind:"bench", bi:i}); });
+  (P.lws.npcs||[]).forEach((n,i) => ents.push(Object.assign({id:"lwsnpc"+i, kind:"npc"}, n)));
   return ents;
 }
 function stepTo(dx,dy){
@@ -2350,7 +2374,37 @@ function buildStatic(w){
   for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) if(m[y][x]==="T") treeCanopy(c,x*TS,y*TS,x,y,pal);
   // Requisiten (fest, nur Optik) aus amb.props, die auf dem Boden stehen
   (amb.props||[]).forEach(p => { if(!p.hang) propDraw(c,p,0); });
+  if(w.kind==="lws" && P.lws.plan) chalkPlan(c, P.lws.plan);
   return cv;
+}
+
+/* ---------- Werkstatt: Kreideplan der Windmühle auf dem Boden (Miniatur der Lernwerkstatt „Snowball's Plans“) ----------
+   Gleiche Anordnung wie im Modul: R oben links · W oben rechts · M unten rechts · G unten links; Abschnitte je Flügel = Stationen. */
+function chalkPlan(c, pl){
+  const cx=pl.cx, cy=pl.cy, chalk="rgba(241,236,224,.62)", faint="rgba(241,236,224,.28)";
+  c.save(); c.imageSmoothingEnabled=false; c.lineWidth=1;
+  // Tafelfläche (dunkler Kreideboden)
+  c.fillStyle="rgba(22,36,29,.55)"; c.fillRect(pl.x0, pl.y0, pl.x1-pl.x0, pl.y1-pl.y0);
+  c.strokeStyle=faint; c.setLineDash([3,3]); c.strokeRect(pl.x0+.5, pl.y0+.5, pl.x1-pl.x0-1, pl.y1-pl.y0-1);
+  c.beginPath(); c.arc(cx, cy, pl.r+6, 0, Math.PI*2); c.stroke(); c.setLineDash([]);
+  // Turm
+  c.strokeStyle=chalk; c.beginPath(); c.moveTo(cx-5,cy+4); c.lineTo(cx-13,cy+pl.tower); c.lineTo(cx+13,cy+pl.tower); c.lineTo(cx+5,cy+4); c.closePath(); c.stroke();
+  c.strokeRect(cx-3.5,cy+pl.tower-9,7,9);
+  // Flügel
+  pl.sails.forEach(sl => {
+    const a=sl.ang*Math.PI/180, ux=Math.cos(a), uy=Math.sin(a), px=-uy, py=ux, r0=7, r1=pl.r, n=sl.n;
+    const P2=(r,w)=>[cx+ux*r+px*w, cy+uy*r+py*w];
+    c.strokeStyle=chalk; c.beginPath(); c.moveTo(...P2(2,0)); c.lineTo(...P2(r1+3,0)); c.stroke();
+    for(let i=0;i<n;i++){ const ra=r0+(r1-r0)*i/n+1, rb=r0+(r1-r0)*(i+1)/n-1, w0=2+ (ra/r1)*9, w1=2+(rb/r1)*9;
+      const q=[P2(ra,-1),P2(rb,-1),P2(rb,w1),P2(ra,w0)];
+      c.fillStyle=sl.col; c.globalAlpha=.5; c.beginPath(); c.moveTo(...q[0]); q.slice(1).forEach(v=>c.lineTo(...v)); c.closePath(); c.fill();
+      c.globalAlpha=1; c.setLineDash([2,2]); c.strokeStyle=chalk; c.stroke(); c.setLineDash([]); }
+    const t=P2(r1+10,0); c.fillStyle=sl.col; c.beginPath(); c.arc(t[0],t[1],6,0,Math.PI*2); c.fill(); c.strokeStyle=chalk; c.stroke();
+    c.fillStyle=sl.ct||"#fff"; c.font="bold 9px Arial,sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(sl.k, t[0], t[1]+.5); c.textAlign="left"; c.textBaseline="alphabetic";
+  });
+  // Nabe
+  c.fillStyle="#16241D"; c.beginPath(); c.arc(cx,cy,4.5,0,Math.PI*2); c.fill(); c.strokeStyle="#E8C547"; c.stroke();
+  c.restore();
 }
 
 /* ---------- Requisiten ---------- */
