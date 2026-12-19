@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-zspBShlHt4G5hXqAPQI3tIfE1YZrcGF8ZCMADjsqxUA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-mMdD+1G9dEfWNmbGpyLz0Hxo5vxSgJj2vJTqHpLYr0c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
@@ -1204,12 +1204,7 @@ window.PART = {
     tasks:[
       {type:"info", id:"i", lines:["A summary tells readers who do not know a text what happens in it. Decide whether the following twenty statements are **dos** or **don'ts**."]},
       {type:"sort", id:"s", title:"Do or don't?", cats:["do","don't"], rows:[
-        {t:"Describe every little detail.", c:1},{t:"Tell the reader what you think of the story.", c:1},{t:"Divide the text into parts and find a key word for each part.", c:0},{t:"Use informal words like stuff or kinda.", c:1},
-        {t:"Leave out details that are not important.", c:0},{t:"Write in the simple past.", c:1},
-        {t:"Mark the key information while you read.", c:0},{t:"Start with one sentence that names the author, the title, the text type, the year and the topic.", c:0},
-        {t:"Connect your sentences with linking words like first, then or however.", c:0},{t:"Read the text only quickly and then start writing.", c:1},{t:"Write in the simple present.", c:0},{t:"Start without an introduction.", c:1},
-        {t:"Use your own words.", c:0},{t:"Copy whole sentences from the text.", c:1},{t:"Use quotation marks and the characters' exact words.", c:1},{t:"Keep your language neutral and formal.", c:0},{t:"Explain the author's style and stylistic devices.", c:1},
-        {t:"Make your summary as long as the original text.", c:1},{t:"Write in the present progressive.", c:1},{t:"Read the whole text carefully before you start writing.", c:0}]}
+        {t:"Mark the key information while you read.", c:0},{t:"Leave out details that are not important.", c:0},{t:"Explain the author's style and stylistic devices.", c:1},{t:"Make your summary much shorter than the original text.", c:0},{t:"Divide the text into parts and find a key word for each part.", c:0},{t:"Start without an introduction.", c:1},{t:"Use informal words like _stuff_ or _kinda_.", c:1},{t:"Copy whole sentences from the text.", c:1},{t:"Connect your sentences with linking words like _first_, _then_ or _however_.", c:0},{t:"Read the text only quickly and then start writing.", c:1},{t:"Use quotation marks and the characters' exact words.", c:1},{t:"Write in the simple present.", c:0},{t:"Read the whole text carefully before you start writing.", c:0},{t:"Describe every little detail.", c:1},{t:"Tell the reader what you think of the story.", c:1},{t:"Keep your language neutral and formal.", c:0},{t:"Use your own words.", c:0},{t:"Start with one sentence that names the author, the title, the text type, the year and the topic.", c:0},{t:"Write in the simple past.", c:1},{t:"Write in the present progressive (_is going_, _are working_).", c:1}]}
     ]},
   L3_sec: { id:"L3_sec", title:"Collaborative summary: our section", icon:"table", kind:"product", ref:"KV 3C–3G · T6 · Ch. II (pp. 14–21)",
     tasks:[
@@ -1223,7 +1218,7 @@ window.PART = {
       {q:"Old Major: “Every drop of it has gone down the throats of our enemies.” → Old Major said that every drop of it ___ down the throats of ___ enemies.", opts:[ok("had gone … their"),no("has gone … our"),no("had gone … our"),no("went … our")], ex:"has gone → had gone · our → their"},
       {q:"Old Major: “Why then do we continue in our miserable condition?” →", opts:[ok("Old Major asked why they continued in their miserable condition."),no("Old Major asked why did they continue in their miserable condition."),no("Old Major asked why do we continue in our miserable condition."),no("Old Major asked if why they continued in their miserable condition.")], ex:"asked + question word + normal word order"},
       {q:"Old Major: “He does not give milk.” → Old Major said that Man ___ give milk.", opts:[ok("did not"),no("does not"),no("didn't gave"),no("not gave")], ex:"does not → did not + infinitive"},
-      {q:"Which is a **do** for a summary?", opts:[ok("Write in the simple present."),no("Copy whole sentences from the text."),no("Tell the reader what you think of the story."),no("Use quotation marks and the characters' exact words.")], ex:"Write in the simple present."},
+      {q:"Which is a **do** for a summary?", opts:[ok("Write in the simple present."),no("Copy whole sentences from the text."),no("Tell the reader what you think of the story."),no("Use the characters' exact words.")], ex:"Write in the simple present."},
       {q:"A summary says: _In my opinion, Napoleon is the worst character._ What is the problem?", opts:[ok("A summary gives no personal opinion."),no("It is too short."),no("It should be in the simple past."),no("It needs a quote.")], ex:"No personal opinion in a summary."},
       {q:"What belongs in the introductory sentence?", opts:[ok("author, title, type of text, date of publication and the main idea"),no("your favourite scene and a quote"),no("a headline for every section"),no("the ending of the story")], ex:"author · title · type of text · date · main idea"},
       {q:"Who explains to the animals why the pigs need the milk and the apples?", opts:[ok("Squealer"),no("Old Major"),no("Boxer"),no("Clover")], ex:"Squealer explains it (p. 28)."}
