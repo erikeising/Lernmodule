@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-w/DK/pFbvsxlmiiwZIsHp2RTw5YyD+22AHwla6bVpfw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-iyiECfSzXyv2GeTs7YAgW+H+t6HpUagA5YBb3wmPmrY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
@@ -203,6 +203,8 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
   .toast{bottom:10px}
 }
 @media (orientation:portrait) and (pointer:coarse){ #game .status::after{content:" · 📱↻ Turn your phone for a bigger farm.";color:#cdbfa5} }
+.hint.proc{font-size:13px;opacity:.85;margin-top:4px}
+.btn.dim{opacity:.55}
 </style>
 </head>
 <body>
@@ -254,7 +256,10 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 </ul>
 <h3>Abgabe und Bewertung</h3>
 <ul>
-<li>„📤 Hand in“ erzeugt je Level (oder für den ganzen Teil) eine HTML-Datei mit Name, Gruppe, Rollen, allen Produkten im Wortlaut, Selbstcheck-Häkchen und bei automatisch geprüften Aufgaben dem Ergebnis im ersten Versuch. Upload in die Teams-Aufgabe. Die Datei hat eine eigene strenge CSP und enthält kein Skript; SuS-Abgaben bitte nur im Browser öffnen.</li>
+<li>„📤 Hand in“ erzeugt je Level (oder für den ganzen Teil) eine <b>Markdown-Datei (.md)</b> und auf Wunsch eine <b>CSV-Datei</b>. Die .md enthält einen maschinenlesbaren Kopf (Modul, Teil, Level, Gruppencode, Name, Mitgliedsnummer, Gruppengröße, Rollen, Datum, bestandene Level, Farm-Code, gefundene Geheimnisse, Postkarten, Erklärung), alle Produkte im Wortlaut, Selbstcheck-Häkchen, Ergebnisse automatisch geprüfter Aufgaben im ersten Versuch, einen Datenblock ohne Texte (<code>afrpg:data</code>) und die Farm-Postkarten als Bild. Die CSV hat eine Zeile je Aufgabe (Semikolon, Excel-sicher: Zellen mit = + − @ werden mit ' entschärft). „🖨 view“ öffnet zusätzlich den lesbaren HTML-Bericht mit Pixelbildern (eigene strenge CSP, kein Skript).</li>
+<li><b>Zusammenführen (Puzzle-Prinzip):</b> Übungen und Level checks erledigt jede Person selbst; die blauen Produkte sind nach Rollen verteilt. Laden Sie nach jeder Einheit die .md-Dateien einer Gruppe gemeinsam mit Claude ein; zusammengeführt wird über Gruppencode und Namen, die Gruppe erhält die gemeinsame Chronik zurück. Dieselben Dateien sind die Grundlage für das „Wrapped“-Handout zum Abschluss.</li>
+<li><b>Vorkehrungen gegen ungekennzeichnete KI-Nutzung:</b> Erklärung zur Eigenständigkeit (Pflicht vor dem Download) mit Angabe der Hilfsmittel (Wörterbuch, Übersetzer, KI-Chatbot, Hilfe einer Person); Prozessdaten je Textfeld (s. u.); eine Prüfsumme am Dateiende (<code>afrpg:check</code>) macht nachträgliches Bearbeiten der .md erkennbar (Abschreckung, kein Kopierschutz, da der Code offen liegt). Die Summary-Erstfassung bleibt handschriftlich.</li>
+<li><b>Prozessdaten (eingeschaltet, Zustimmung unter Vorbehalt der schulischen Datenschutzbeauftragten):</b> Je Textfeld speichert das Spiel nur vier Summenwerte: aktive Schreibzeit (Pausen über 2 min zählen nicht), Zahl der Schreibsitzungen (neue Sitzung nach ≥ 10 min ohne Änderung), Zahl der Einfügevorgänge und größter eingefügter Block in Zeichen. Keine Tastenprotokolle, keine Textverläufe, keine Zeitstempel im Export. Die SuS sehen den Hinweis an jedem Textfeld und in der Abgabe. Die Werte sind Gesprächsanlass, kein Beweis: Eingefügt wird auch aus eigenen Notizen, Schreibzeit sagt nichts über Qualität. Abgabedateien nach der Bewertung löschen. Abschalten: in <code>build.py</code> <code>PROCESS_DATA = False</code> setzen und neu bauen (ein Schalter).</li>
 <li>Automatische Prüfung nur bei geschlossenen Formaten (Zuordnen, Sortieren, Auswahl, kurze Lücken). Bei Schreibprodukten misst das Spiel nur Vollständigkeit (Wortzahl, Selbstcheck); die sprachliche Bewertung liegt bei Ihnen.</li>
 <li>Rückmeldung farbenblind-sicher: richtig blau mit Haken, falsch orange gestrichelt mit Kreuz, teilweise gelb mit Halbkreis. Abgleich getippter Antworten mit der Bibliothek v3 (tolerant bei Groß-/Kleinschreibung, Apostrophen, Satzzeichen; „Almost!“ bei einem Tippfehler).</li>
 </ul>
@@ -274,7 +279,7 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <li>Hinweis: Auch GitHub Pages erhält beim Aufruf die IP-Adresse. Ob das ohne Einverständnis zulässig ist, klärt die Schule.</li>
 </ul>
 <h3>Spielgestaltung (Leitplanken)</h3>
-<p>Keine Ranglisten, kein Zeitdruck, keine Zufallsbelohnungen. Ton gibt es nicht (Jg. 9). Rahmenerzählung „The Farm Chronicle“: Die Gruppe hält die wahre Geschichte fest, während auf der Farm die Gebote umgeschrieben werden. Die letzte Station fragt ausdrücklich, warum die SuS den Regeln des Spiels gefolgt sind (Transfer zur Reihenfrage).</p>
+<p>Keine Ranglisten, kein Zeitdruck, keine Zufallsbelohnungen. Ton (synthetisch, keine Dateien) ist standardmäßig aus (Jg. 9) und über 🔊 getrennt nach Effekten, Atmosphäre und Musik einschaltbar. Zwei Geheimnisse je Teil als Anspielungen auf den Text (Hinweise unter ❓), 📷 Farm-Postkarte und 🧠 Memory Lane (Wiederholung ohne Wertung) unter 🗺 Map. Rahmenerzählung „The Farm Chronicle“: Die Gruppe hält die wahre Geschichte fest, während auf der Farm die Gebote umgeschrieben werden. Die letzte Station fragt ausdrücklich, warum die SuS den Regeln des Spiels gefolgt sind (Transfer zur Reihenfrage).</p>
 <h3>Quellen, eigene Formulierungen, Korrekturen</h3>
 <table><tr><th>Station</th><th>Grundlage</th></tr>
 <tr><td>L1 Describe a picture</td><td>Useful phrases KV 1A–D; Pixel-Szene, Items und Rückmeldungen: eigene Formulierung</td></tr>
@@ -305,10 +310,14 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
     </div>
     <button id="tCheck" class="btn small" type="button">Prüfen</button>
     <p id="tOut" role="status"></p>
+    <h3>Abgabedateien prüfen (.md)</h3>
+    <p>Zeigt je Datei Name, Gruppe und ob die Datei nach dem Download verändert wurde. Nichts wird hochgeladen.</p>
+    <input id="tMd" type="file" accept=".md,text/markdown,text/plain" multiple>
+    <div id="tMdOut" role="status"></div>
   </details>
 
   <div id="lm-privacy">
-    <p>ⓘ Eingaben werden nur in diesem Browser auf diesem Gerät gespeichert, um später weiterarbeiten zu können. Es wird nichts übertragen. Auf gemeinsam genutzten Geräten nach der Arbeit löschen.</p>
+    <p>ⓘ Eingaben werden nur in diesem Browser auf diesem Gerät gespeichert, um später weiterarbeiten zu können. Es wird nichts übertragen. Auf gemeinsam genutzten Geräten nach der Arbeit löschen. Bei Schreibaufgaben zählt das Spiel nur Summen je Textfeld (Schreibzeit, Schreibsitzungen, Zahl und Größe eingefügter Textblöcke). Sie stehen in der Abgabedatei, die die Schülerin oder der Schüler selbst herunterlädt.</p>
     <button id="lmWipeBtn" class="btn small alt" type="button">Eingaben auf diesem Gerät löschen</button>
   </div>
   <footer class="src">Own game and exercises for George Orwell, <i>Animal Farm</i> (Cornelsen English Library) – tasks and solutions from the Cornelsen teacher's book (Vogeler 2023), sources on every quest. Pixel graphics: own design.</footer>
@@ -323,6 +332,7 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
       <button id="bTeam" type="button" aria-label="Team"><span class="i" aria-hidden="true">👥</span><span class="t"> Team</span></button>
       <button id="bCode" type="button" aria-label="Code"><span class="i" aria-hidden="true">🔑</span><span class="t"> Code</span></button>
       <button id="bHand" type="button" aria-label="Hand in"><span class="i" aria-hidden="true">📤</span><span class="t"> Hand in</span></button>
+      <button id="bSnd" type="button" aria-label="Sound"><span class="i" aria-hidden="true">🔊</span></button>
       <button id="bHelp" type="button" aria-label="Help"><span class="i" aria-hidden="true">❓</span></button>
       <button id="bFull" type="button" class="hidden" aria-label="Full screen"><span class="i" aria-hidden="true">⛶</span></button>
       <button id="bExit" type="button" aria-label="Leave the game"><span class="i" aria-hidden="true">⏏</span></button>
@@ -342,7 +352,8 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
   </div>
   <button type="button" class="act" id="actBtn">✋ Talk</button>
 </main>
-<script>/* Abgleich-Bibliothek v3 (mfs-html-lernmodule-selfcheck §3), unverändert */
+<script>const PROC_ON = true;
+/* Abgleich-Bibliothek v3 (mfs-html-lernmodule-selfcheck §3), unverändert */
 
 function norm(s){
   return String(s==null?"":s).normalize("NFC")
@@ -519,208 +530,225 @@ function accentOnly(input, answers){
   return false;
 }
 
-/* ===== Pixel-Sprites (eigene Gestaltung, 16x16, Systemfarben) =====
+/* ===== Pixel-Sprites (eigene Gestaltung, 16x16, Seitenansicht nach rechts, Systemfarben) =====
    Buchstaben = Palettenschlüssel, "." = transparent. Farben je Figur in SPR_COL. */
 const SPR = {
+pigup:[
+"................",
+".....kk..kk.....",
+"....kspkkpsk....",
+"....kppppppk....",
+"...kpepppepk....",
+"...kppnnnnppk...",
+"...kppnknknpk...",
+"....kppnnnppk...",
+".....kppppk.....",
+"....kppppppk....",
+"...kpkppppkpk...",
+"...kk.kpppk.kk..",
+"......kpppk.....",
+".....kpk.kpk....",
+".....khk.khk....",
+"................"],
 pig:[
 "................",
-"..kk........kk..",
-".kssk......kssk.",
-".kspkkkkkkkkpsk.",
-"..kppppppppppk..",
-".kppppppppppppk.",
-".kppeppppppeppk.",
-".kpppnnnnnnpppk.",
-".kpppnknnknpppk.",
-".kpppnnnnnnpppk.",
-"..kppppppppppk..",
-".ksppppppppppsk.",
-".kssppppppppssk.",
-".kkhhkkkkkkhhkk.",
-"..khk......khk..",
+"................",
+"................",
+"...........kk...",
+"..........kssk..",
+"...kkkkkkkkppkk.",
+"..kllllllllpppk.",
+".kppppppppppepnk",
+"kkpppppppppppnnk",
+"k.kpppppppppppnk",
+"..kspppppppppkk.",
+"..ksssssssssk...",
+"...khkkkkkhk....",
+"...khk...khk....",
+"....k.....k.....",
 "................"],
 horse:[
-"....kk....kk....",
-"....kpk..kpk....",
-"....kmmmmmmk....",
-"...kpmmmmmmpk...",
-"...kpeppppepk...",
-"...kpppllpppk...",
-"....kppllppk....",
-"....kppllppk....",
-"....kpllllpk....",
-".....kllllk.....",
-".....knllnk.....",
-"..kkkkkkkkkkkk..",
-".ksppppppppppsk.",
-".ksppppppppppsk.",
-".khhk......khhk.",
+"............kk..",
+"...........kmk..",
+"..........kmppk.",
+"..........kmpepk",
+".........kmppppk",
+".........kmpkllk",
+"..kkkkkkkkmpk.kk",
+".kmppppppppppk..",
+"km.ppppppppppk..",
+"km.ppppppppppk..",
+"k..pssssssssspk.",
+"...kpk.....kpk..",
+"...kpk.....kpk..",
+"...kpk.....kpk..",
+"...khk.....khk..",
 "................"],
 donkey:[
-"...kk......kk...",
-"...kpk....kpk...",
-"...kpk....kpk...",
-"...kpkkkkkkpk...",
-"..kppmmmmmmppk..",
-"..kpeppppppepk..",
-"...kppppppppk...",
-"...kppppppppk...",
-"....kppppppk....",
-"....kllllllk....",
-"....klnllnlk....",
-"..kkkllllllkkk..",
-".kspppkkkkpppsk.",
-".ksppppppppppsk.",
-".khhk......khhk.",
+"..........k.k...",
+"..........kpkpk.",
+"..........kpkpk.",
+"..........kmppk.",
+"..........kmpepk",
+".........kmppppk",
+".........kmplllk",
+"..kkkkkkkkmpkkk.",
+".kppppppppppk...",
+"kmppppppppppppk.",
+"k.kpppppppppppk.",
+"...kpssssssspk..",
+"...kpk.....kpk..",
+"...kpk.....kpk..",
+"...khk.....khk..",
 "................"],
 sheep:[
 "................",
-"....ww.ww.ww....",
-"...wwwwwwwwww...",
-"..wwwkkkkkkwww..",
-"..wwkffffffkww..",
-"..wwkfeffefkww..",
-"..wwkffffffkww..",
-"..wwkffnnffkww..",
-"..wwwkffffkwww..",
-".wwwwwkkkkwwwww.",
-".wwwwwwwwwwwwww.",
-".wwwwwwwwwwwwww.",
-".swwwwwwwwwwwws.",
-"..ssssssssssss..",
-"...kfk....kfk...",
+"................",
+"................",
+"....kkkkkkk.....",
+"...kwwwwwwwkkk..",
+"..kwswwswwwkffk.",
+"..kwwwwwwswkfefk",
+".kwswwwwwwwkfffk",
+".kwwwwswwwwwkfnk",
+".kwwswwwwswwkkk.",
+"..kwwwwwwwwwk...",
+"...kkskkkskk....",
+"....kfk..kfk....",
+"....kfk..kfk....",
+"....kkk..kkk....",
 "................"],
 goat:[
-"..hh........hh..",
-"...hh......hh...",
-"....hkkkkkkh....",
-"..kkkppppppkkk..",
-".kppkpeppepkppk.",
-"..kkkppppppkkk..",
-"....kppppppk....",
-"....kppnnppk....",
-".....kppppk.....",
-".....kwwwwk.....",
-"..kkkkwwwwkkkk..",
-".kspppkwwkpppsk.",
-".ksppppppppppsk.",
-".ksppppppppppsk.",
-".khhk......khhk.",
+"................",
+"...........h.h..",
+"...........kh.h.",
+"..........kppk..",
+"..........kpepk.",
+"..k.......kppnk.",
+".kpkkkkkkkpppkk.",
+"..kppppppppppk..",
+"..kppppppppppk..",
+"..kpppppppppppk.",
+"..kpssssssssspk.",
+"...kpk.....kph..",
+"...kpk.....kpk..",
+"...kpk.....kpk..",
+"...khk.....khk..",
 "................"],
 cow:[
-"..hh........hh..",
-"...hkkkkkkkkh...",
-"..kkppbbppppkk..",
-".kpkpbbppppbkpk.",
-"..kkppppppbbkk..",
-"...kpeppppepk...",
-"...kppppppppk...",
-"...knnnnnnnnk...",
-"...knknnnnknk...",
-"....knnnnnnk....",
-"..kkkkkkkkkkkk..",
-".kppbbppppppppk.",
-".kpbbbpppppbbpk.",
-".kpppppppppbbpk.",
-".khhk......khhk.",
+"................",
+"................",
+"...........h..h.",
+"..........kkkkk.",
+"..........kpbpk.",
+"..........kpepbk",
+"..kkkkkkkkkppppk",
+".kpppbbbpppkpnnk",
+"kkppbbbppppppkk.",
+"k.kppbpppppbbpk.",
+"..kpppppbbbbppk.",
+"..kpsssssssssspk",
+"...kpk..nn..kpk.",
+"...kpk.......kpk",
+"...khk......khk.",
 "................"],
 dog:[
 "................",
-"..kkk......kkk..",
-".kssk......kssk.",
-".kssppppppppssk.",
-".ksspppppppppsk.",
-"..kppeppppeppk..",
-"..kppppppppppk..",
-"..kpppkkkkpppk..",
-"...kppkkkkppk...",
-"....kpnnnnpk....",
-"...kkkpppppkkk..",
-"..kspppppppppsk.",
-"..kspppppppppsk.",
-"..kkhkkkkkkhkk..",
-"...khk....khk...",
+"................",
+"...........kk...",
+"..........kssk..",
+"..........kppkk.",
+".k........kpepk.",
+".kk.......kpppnk",
+"..kpkkkkkkkpppkk",
+"...kpppppppppk..",
+"...kpppppppppk..",
+"...kpppppppppk..",
+"...kpsssssssspk.",
+"...kpk.....kpk..",
+"...kpk.....kpk..",
+"...khk.....khk..",
 "................"],
 hen:[
 "................",
-"......rr........",
-".....rrrr.......",
-"....kwwwwk......",
-"...kwwewwwk.....",
-"..yywwwwwwk.....",
-"...kwwrwwwwk....",
-"....krwwwwwwk...",
-"....kwwwwwwwwk..",
-"...kwwwwwwwssk..",
-"...kwwwwwwssk...",
-"....kwwwwssk....",
-".....kkkkkk.....",
+"................",
+"..........rr....",
+".........krrk...",
+".........kwwk...",
+"........kwwewyy.",
+"..k.....kwwwky..",
+".kwk...kwwwwk...",
+".kwwkkkwwwwwk...",
+".kwswwwwwwwwk...",
+"..kwswwswwwwk...",
+"...kwssswwwk....",
+"....kkwwwkk.....",
+".......yy.......",
 "......y..y......",
-".....yy..yy.....",
 "................"],
 duck:[
 "................",
 "................",
-"......kkkk......",
-".....kwwwwk.....",
-"....kwwewwk.....",
-"..ooowwwwwk.....",
-"...kowwwwwk.....",
-"....kwwwwwkk....",
-"...kwwwwwwwwk...",
-"..kwwwwwwwwwsk..",
-"..kwwwwwwwwssk..",
-"...kwwwwwwssk...",
-"....kkkkkkkk....",
-".....oo..oo.....",
-"....ooo.ooo.....",
+"..........kkk...",
+".........kwwwk..",
+".........kwewkyy",
+".........kwwwkyy",
+"..k......kwwk...",
+".kwkkkkkkwwwk...",
+".kwwwwwwwwwwk...",
+".kwswwwswwwwk...",
+"..kwssswwwwk....",
+"...kkwwwwkk.....",
+"......kyk.......",
+".......yy.......",
+"................",
 "................"],
 raven:[
 "................",
 "................",
-"......kkkk......",
-".....kpppek.....",
-"....kpppppyy....",
-"....kppppk......",
-"...kppppppk.....",
-"..kppsppppk.....",
-".kppssspppk.....",
-".kpsssspppk.....",
-"..kpssppppk.....",
-"...kppppppk.....",
-"....kkkkkk......",
-".....y..y.......",
-"....yy..yy......",
+"................",
+"..........kkk...",
+".........kpppk..",
+".........kpepkyy",
+".........kpppkk.",
+"...kkkkkkppppk..",
+"..kssppppppppk..",
+".kssssppppppk...",
+"kss.kssppppk....",
+".....kkpppk.....",
+".......yy.......",
+"......y.y.......",
+"................",
 "................"],
 cat:[
 "................",
-"..k........k....",
-"..kk......kk....",
-"..kpkkkkkkpk....",
-"..kppppppppk....",
-"..kpeppppepk....",
-"..kppppnpppk....",
-"...kppppppk.....",
-"..kppppppppk....",
-"..kpsppppspk..k.",
-"..kpppppppppkpk.",
-"..kppppppppppk..",
-"..kspppppppsk...",
-"..khk.....khk...",
 "................",
+"...........k.k..",
+"..........kpkpk.",
+"..........kpppk.",
+".k........kepek.",
+"kpk.......kpnpk.",
+"kpk.kkkkkkkpppk.",
+".kpkpppppppppk..",
+"..kppppppppppk..",
+"..kpppppppppppk.",
+"..kpssssssssspk.",
+"...kpk....kpk...",
+"...kpk....kpk...",
+"...khk....khk...",
 "................"],
 human:[
 "................",
 ".....kkkkkk.....",
 "....kmmmmmmk....",
-"....kffffffk....",
-"....kfeffefk....",
+"....kmffffmk....",
+"....kfefefk.....",
 "....kffffffk....",
 ".....kffffk.....",
-"...kkppppppkk...",
-"..kpppppppppk...",
-"..kfkppppppkfk..",
-"..kfkppppppkfk..",
+"....kkppppkk....",
+"...kfppppppfk...",
+"...kfpppppppfk..",
+"....kpppppppk...",
 "....kbbbbbbk....",
 "....kbbkkbbk....",
 "....kbbk.kbbk...",
@@ -732,6 +760,7 @@ const BASE = {k:"#2a1f1a", e:"#141010", w:"#f7f4ee", y:"#f1b83a", r:"#d8402f", o
 const SPR_COL = {
   pig:      {spr:"pig",   p:"#f2a7b5", s:"#d77f93", n:"#e58aa0", h:"#6b3a3a"},
   major:    {spr:"pig",   p:"#efe6dc", s:"#c9bba9", n:"#e2b9b0", h:"#6b5a4a"},
+  napup:    {spr:"pigup", p:"#8d5d50", s:"#6a4237", n:"#b57c72", h:"#3a2420"}, // Ch. X: Napoleon auf zwei Beinen
   napoleon: {spr:"pig",   p:"#8d5d50", s:"#6a4237", n:"#b57c72", h:"#3a2420"},
   squealer: {spr:"pig",   p:"#f6b9c4", s:"#e08ea2", n:"#ef9fb1", h:"#6b3a3a"},
   snowball: {spr:"pig",   p:"#fbe2e6", s:"#e7b9c2", n:"#f0b2be", h:"#6b3a3a"},
@@ -757,15 +786,7 @@ const AVATARS = [
   {id:"henbrown", label:"brown hen"}, {id:"cat", label:"cat"}
 ];
 const _sprCache = {};
-function spriteCanvas(key){
-  if(_sprCache[key]) return _sprCache[key];
-  const c = SPR_COL[key] || SPR_COL.pig, rows = SPR[c.spr];
-  const cv = document.createElement("canvas"); cv.width = 16; cv.height = 16;
-  const x = cv.getContext("2d");
-  rows.forEach((r,yy)=>{ for(let xx=0; xx<16; xx++){ const ch=r[xx]; if(ch==="."||ch===undefined) continue;
-    const col = c[ch] || BASE[ch] || "#ff00ff"; x.fillStyle=col; x.fillRect(xx,yy,1,1); } });
-  _sprCache[key] = cv; return cv;
-}
+function spriteCanvas(key){ return spriteFrame(key, 0); } // schattierte Fassung aus gfx.js
 
 /* Gemeinsame Bausteine beider Teile (Rollenkarten, Hilfe, LWS-Areal) */
 window.AFC = {
@@ -1232,6 +1253,25 @@ window.PART = {
 };
 })();
 
+/* ---------- Ambiente je Level (nur Optik; Stimmung folgt dem Roman) ----------
+   L2: Ch. I – Treffen bei Nacht, Old Major "under a lantern which hung from a beam"; Ratten tauchen während der Rede auf.
+   L3: Ch. III – Sommer und Ernte. L4: Ch. VI – Novembersturm am Windmill Hill. */
+(function(){
+  const A = {
+    L1: {snd:"birds", time:"morning", pal:"day", clouds:true, fx:["butterflies","birds","chicks"],
+         props:[{t:"cart", x:16, y:10, w:2}, {t:"bucket", x:9, y:11}, {t:"barrel", x:1, y:9}]},
+    L2: {snd:"barn", time:"barnnight", fx:["moths","rats","pigeons"], ratY:11, perchY:12,
+         lights:[[10,1,95,4],[1,6,34,8],[18,6,34,8]],
+         props:[{t:"lantern", x:10, y:1, hang:true}, {t:"sacks", x:2, y:11}, {t:"pitchfork", x:17, y:1, hang:true}, {t:"barrel", x:1, y:1}]},
+    L3: {snd:"summer", time:"day", pal:"summer", clouds:true, fx:["butterflies","birds","chicks","smoke"], chimneys:[[2,0],[7,0]],
+         props:[{t:"cart", x:16, y:3, w:2}, {t:"barrel", x:3, y:9}, {t:"bucket", x:14, y:11}]},
+    L4: {snd:"wind", time:"overcast", pal:"autumn", wind:2.6, clouds:true, fx:["leaves","birds"],
+         props:[{t:"sacks", x:11, y:5}]}
+  };
+  window.PART.levels.forEach(L => { if(A[L.id]) L.amb = A[L.id]; });
+  window.PART.lws.amb = {snd:"workshop", time:"indoor", fx:["dust"], shafts:[4,13]};
+})();
+
 /* ===== Animal Farm RPG – Engine (eigene Programmierung) =====
    Eine Engine für beide Teile; Inhalte stehen in window.PART (data_part1.js / data_part2.js).
    Speichern: localStorage je Gruppe+Name (Abgabe-Charakter, mehrere Stunden), Löschknopf + Hinweis.
@@ -1239,6 +1279,8 @@ window.PART = {
 "use strict";
 const P = window.PART;
 const TS = 16, MW = 20, MH = 13;
+let _lastInput = 0;
+["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { _lastInput = performance.now(); }, true));
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- kleine Helfer ---------- */
@@ -1418,21 +1460,23 @@ function spriteIcon(key, size){
 let cv, ctx, world = null, me = {x:0,y:0,fx:0,fy:0,dir:1,moving:null,path:[]}, keys = {}, pendingInteract = null, uiOpen = false, dlg = null;
 function mapOf(i){ const L=P.levels[i]; return L ? L.map : P.lws.map; }
 function curMap(){ return world.map; }
+function propAt(x,y){ return ((world && world.amb && world.amb.props)||[]).some(p => !p.hang && !p.walk && x>=p.x && x<p.x+(p.w||1) && y===p.y); }
 function entAt(x,y){ return world.ents.find(e => x>=e.x && x<e.x+(e.w||1) && y>e.y-(e.h||1) && y<=e.y); }
 function solid(x,y){
   if(x<0||y<0||x>=MW||y>=MH) return true;
   const ch = curMap()[y][x];
   if(SOLID.has(ch)) return true;
+  if(propAt(x,y)) return true;
   return !!entAt(x,y);
 }
 function loadWorld(which){ // which: Levelindex oder "lws"
   if(dlg){ const b=$("#dialog"); b.classList.add("hidden"); b.onclick=null; dlg=null; }
-  if(which === "lws"){ world = {kind:"lws", map:P.lws.map, ents:lwsEnts(), name:P.lws.title}; }
-  else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title}; }
+  if(which === "lws"){ world = {kind:"lws", map:P.lws.map, ents:lwsEnts(), name:P.lws.title, amb:P.lws.amb||{time:"indoor", fx:["dust"]}}; }
+  else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title, amb:L.amb||{}}; }
   const key = which === "lws" ? "lws" : P.levels[which].id;
   const st = (S.pos[key]) || (which==="lws" ? P.lws.start : P.levels[which].start);
   me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = [];
-  save(); hud(); updatePrompt();
+  save(); hud(); updatePrompt(); SND.play("door"); SND.level(world.amb, P.id);
   if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); if(ch) setTimeout(()=>interact(ch), 250); }
 }
 function lwsEnts(){
@@ -1453,6 +1497,7 @@ function arrive(){
   const key = world.kind==="lws" ? "lws" : lvl().id;
   const ch = curMap()[me.y][me.x];
   S.pos[key] = [me.x, me.y];
+  SND.play("step", ch==="_" ? "straw" : (ch==="="||ch==="p") ? "wood" : ch===":" ? "dirt" : "grass");
   if(ch==="D"||ch==="d"||ch==="L"||ch==="l"){ me.path=[]; door(ch); return; }
   if(me.path.length){ const n = me.path.shift(); stepTo(n[0]-me.x, n[1]-me.y); }
   else if(pendingInteract){ const e = pendingInteract; pendingInteract=null; interact(e); }
@@ -1505,16 +1550,32 @@ function render(t){
   if(!world){ requestAnimationFrame(render); return; }
   if(me.moving){ const p = Math.min(1,(t-me.moving.t0)/150); me.fx = me.moving.fx+(me.moving.tx-me.moving.fx)*p; me.fy = me.moving.fy+(me.moving.ty-me.moving.fy)*p; if(p>=1) arrive(); }
   else if(!uiOpen){ const k = keys; const d = k.ArrowLeft||k.a ? [-1,0] : k.ArrowRight||k.d ? [1,0] : k.ArrowUp||k.w ? [0,-1] : k.ArrowDown||k.s ? [0,1] : null; if(d){ me.path=[]; pendingInteract=null; stepTo(d[0],d[1]); } }
-  const m = curMap();
-  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) drawTile(ctx, m[y][x], x, y);
+  if(!world.static) world.static = buildStatic(world);
+  if(!world.A) world.A = ambInit(world);
+  ctx.drawImage(world.static, 0, 0);
+  drawDynamicTiles(ctx, world, t);
+  drawParticles(ctx, world, world.A, t, "ground");
   // Objekte und Figuren nach y sortiert
   const list = world.ents.map(e => ({y:e.y, e})).concat([{y:me.fy+0.01, me:true}]).sort((a,b)=>a.y-b.y);
   for(const it of list){
-    if(it.me){ const bob = (!RM && me.moving) ? (Math.floor(t/90)%2) : 0; drawSprite(ctx, S.avatar, Math.round(me.fx*TS), Math.round(me.fy*TS)-bob-2, me.dir<0); continue; }
+    if(it.me){ const X=Math.round(me.fx*TS), Y=Math.round(me.fy*TS); const bob = (!RM && me.moving) ? (Math.floor(t/90)%2) : 0;
+      const f = (!RM && me.moving) ? 2+(Math.floor(t/110)%2) : ((!RM && (t%3900)<130) ? 1 : 0);
+      shadowAt(ctx, X+8, Y+12, 13); drawSpriteX(ctx, S.avatar, X, Y-bob-2, me.dir<0, f); continue; }
     const e = it.e;
-    if(e.spr){ const bob = RM ? 0 : (Math.floor((t+e.x*300)/700)%2); drawSprite(ctx, e.spr, e.x*TS, e.y*TS-bob-1, !!e.flip); }
-    else drawObj(ctx, e.obj, e.x, e.y, t);
-    // Markierung: offene Station
+    if(e.spr){ const bob = RM ? 0 : (Math.floor((t+e.x*300)/700)%2); const f = (!RM && ((t + e.x*997 + e.y*331) % 4300) < 140) ? 1 : 0;
+      shadowAt(ctx, e.x*TS+8, e.y*TS+13, 13); drawSpriteX(ctx, e.spr, e.x*TS, e.y*TS-bob-1, (e.face!=null ? e.face<0 : (Math.abs(me.fx-e.x)>0.4 ? me.fx<e.x : !!e.flip)), f); }
+    else { if(e.obj!=="windmill" && e.obj!=="frame") shadowAt(ctx, e.x*TS+8, e.y*TS+15, 13, .24); drawObj(ctx, e.obj, e.x, e.y, t); }
+  }
+  ((world.amb||{}).props||[]).forEach(p => { if(p.hang) propDraw(ctx, p, t); });
+  drawClouds(ctx, world, world.A, t);
+  drawFXL(ctx, t);
+  drawParticles(ctx, world, world.A, t, "air");
+  drawLighting(ctx, world, t, me.fx*TS, me.fy*TS);
+  drawParticles(ctx, world, world.A, t, "glow");
+  drawParticles(ctx, world, world.A, t, "sky");
+  drawVignette(ctx);
+  // Stationszeichen zuletzt: immer gleich gut sichtbar, unabhängig von Licht und Wetter
+  for(const e of (photoFrame ? [] : world.ents)){
     const st = e.st && P.st[e.st];
     e.mine = !!(st && st.grp && isMine(st));
     if(st && !isMine(st)){ ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+6,e.y*TS-6,5,5); ctx.fillStyle="#9a9a9a"; ctx.fillRect(e.x*TS+7,e.y*TS-5,3,3); }
@@ -1534,7 +1595,7 @@ function interact(e){
   if(e.kind === "chron"){ const L=lvl(); say(L.story.map(t => typeof t==="string" ? {who:"The Farm Chronicle", t} : t), () => questLog()); return; }
   if(e.kind === "lwsinfo"){ say(P.lws.intro.map(t=>({who:"Workshop", t}))); return; }
   if(e.kind === "bench"){ lwsBench(e.bi); return; }
-  if(e.kind === "npc"){ say(e.say); return; }
+  if(e.kind === "npc"){ if(eggOnTalk(e)) return; say(e.say); return; }
   if(e.st){ const st = P.st[e.st]; if(st.say && !getAns(st.id,"_met")){ setAns(st.id,"_met",1); say(st.say, () => openStation(st)); } else openStation(st); }
 }
 function say(lines, then){
@@ -1545,7 +1606,7 @@ function say(lines, then){
     box.appendChild(h("div",null, rich(L.t)));
     if(L.src) box.appendChild(h("div",{class:"src"}, L.src));
     box.appendChild(h("div",{class:"more"}, i<lines.length-1 ? "▶" : "■"));
-    box.classList.remove("hidden");
+    box.classList.remove("hidden"); SND.play("blip");
   };
   const next = () => { i++; if(i>=lines.length){ box.classList.add("hidden"); box.onclick=null; dlg=null; updatePrompt(); if(then) then(); } else show(); };
   box.onclick = next; dlg.next = next; show(); updatePrompt();
@@ -1566,7 +1627,7 @@ function overlay(title, icon, ref, body, onClose){
   x.focus({preventScroll:true});
   return panel;
 }
-function closeOverlay(){ const o=$("#ov"); if(o) o.remove(); uiOpen=false; hud(); updatePrompt(); }
+function closeOverlay(){ const o=$("#ov"); if(o){ o.remove(); SND.play("close"); } uiOpen=false; hud(); updatePrompt(); }
 
 function hud(){
   if(!world || !S) return;
@@ -1612,7 +1673,7 @@ function renderTask(st, t, w){
   const f = TASKS[t.type]; if(f) f(st,t,w); else w.appendChild(h("p",null,"(unknown task type)"));
 }
 function ctxBox(c){ const b = h("div",{class:"ctx"}, rich(c.t || c)); if(c.pg) b.appendChild(h("div",{class:"pg"}, c.pg)); return b; }
-function fb(cls, text){ return h("div",{class:"fb "+cls, role:"status"}, rich(text)); }
+function fb(cls, text){ if(performance.now()-_lastInput < 450) SND.play(cls==="g"?"ok":cls==="r"?"ko":"mid"); return h("div",{class:"fb "+cls, role:"status"}, rich(text)); }
 function rerender(st,t){ const w = document.getElementById("t_"+t.id); if(w) renderTask(st,t,w); refreshDeps(st,t); refreshDone(st); }
 
 const TASKS = {
@@ -1718,7 +1779,7 @@ const TASKS = {
     const cnt = h("div",{class:"counter"});
     const upd = () => { const n = words(ta.value); cnt.textContent = n+" words"+(t.min ? " (aim: "+t.min+(t.max?"–"+t.max:"+")+")" : ""); cnt.className = "counter"+(t.min && n>=t.min ? " okc" : ""); };
     ta.oninput = () => { a.v = ta.value; setAns(st.id,t.id,a); upd(); evalText(st,t,a); };
-    w.appendChild(ta); w.appendChild(cnt); upd();
+    w.appendChild(ta); w.appendChild(cnt); upd(); procTrack(ta, st.id+"/"+t.id); { const pn = procNote(); if(pn) w.appendChild(pn); }
     if(t.checklist){
       w.appendChild(h("p",{class:"hint"}, "Self-check – tick what is true for your text:"));
       t.checklist.forEach((c,i) => { const cb = h("input",{type:"checkbox", id:"c_"+t.id+i}); cb.checked = !!a.c[i]; cb.onchange = () => { a.c[i]=cb.checked; setAns(st.id,t.id,a); evalText(st,t,a); rerenderHead(st,t); };
@@ -1732,8 +1793,9 @@ const TASKS = {
       const inp = f.rows ? h("textarea",{class:"w", id, rows:f.rows, placeholder:f.ph||""}) : h("input",{class:"g", id, type:"text", placeholder:f.ph||"", style:"max-width:100%"});
       inp.value = a[f.id] || "";
       inp.oninput = () => { a[f.id] = inp.value; setAns(st.id,t.id,a); const need = t.need || t.fields.length; const filled = t.fields.filter(x => String(a[x.id]||"").trim().length>1).length; const done = filled >= need; const res = getRes(st.id,t.id)||{}; if(!!res.done !== done){ setRes(st.id,t.id,{done}); rerenderHead(st,t); } };
-      w.appendChild(h("div",{class:"field"}, h("label",{for:id}, rich(f.label)), inp));
+      w.appendChild(h("div",{class:"field"}, h("label",{for:id}, rich(f.label)), inp)); procTrack(inp, st.id+"/"+t.id+"/"+f.id);
     });
+    { const pn = procNote(); if(pn) w.appendChild(pn); }
   },
   scale(st,t,w){
     const a = getAns(st.id,t.id) || {p:null, why:""};
@@ -1742,7 +1804,7 @@ const TASKS = {
     w.appendChild(row);
     const ta = h("textarea",{class:"w", rows:4, placeholder:t.ph||"My reasons: …"}); ta.value = a.why;
     ta.oninput = () => { a.why = ta.value; setAns(st.id,t.id,a); ev(); };
-    w.appendChild(ta);
+    w.appendChild(ta); procTrack(ta, st.id+"/"+t.id+"/why"); { const pn = procNote(); if(pn) w.appendChild(pn); }
     const ev = () => { const done = a.p!=null && words(a.why) >= (t.min||15); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t); } };
   },
   pixel(st,t,w){ pixelTask(st,t,w); },
@@ -1814,8 +1876,9 @@ function rrTask(st,t,w){
     const id = "rr_"+t.id+j;
     const ta = h("textarea",{class:"w", id, rows:2, placeholder: role+": …"}); ta.value = a[j] || "";
     ta.oninput = () => { a[j] = ta.value; setAns(st.id,t.id,a); const filled = t.parts.filter((_,k)=>String(a[k]||"").trim().length>2).length; const done = filled >= (t.need||t.parts.length); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t);} };
-    w.appendChild(h("div",{class:"field"}, h("label",{for:id}, h("b",null,p.n+" "), "("+p.pg+") – your role: ", h("b",null, role)), ta));
+    w.appendChild(h("div",{class:"field"}, h("label",{for:id}, h("b",null,p.n+" "), "("+p.pg+") – your role: ", h("b",null, role)), ta)); procTrack(ta, st.id+"/"+t.id+"/"+j);
   });
+  { const pn = procNote(); if(pn) w.appendChild(pn); }
 }
 
 /* ---------- Storyboard: Pixelbilder (KV 10E, optional) ---------- */
@@ -1838,10 +1901,10 @@ function pixelTask(st,t,w){
     const stop = () => { if(down){ down=false; setAns(st.id,t.id,a); ev(); } };
     grid.addEventListener("pointerup", stop); grid.addEventListener("pointerleave", stop);
     const ta = h("textarea",{class:"w", rows:2, placeholder:"Scene "+(f+1)+": setting, characters, mood …", style:"min-height:60px"}); ta.value = a.d[f] || "";
-    ta.oninput = () => { a.d[f]=ta.value; setAns(st.id,t.id,a); ev(); };
+    ta.oninput = () => { a.d[f]=ta.value; setAns(st.id,t.id,a); ev(); }; procTrack(ta, st.id+"/"+t.id+"/d"+f);
     frames.appendChild(h("div",null, h("b",null,"Scene "+(f+1)), h("div",{style:"overflow-x:auto"}, grid), ta));
   }
-  w.appendChild(frames);
+  w.appendChild(frames); { const pn = procNote(); if(pn) w.appendChild(pn); }
   const ev = () => { const done = a.d.filter(x=>words(x)>=3).length >= (t.frames||4); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t);} };
 }
 function pixelPNG(arr, W, H){ const c = document.createElement("canvas"); c.width=W*8; c.height=H*8; const x=c.getContext("2d"); arr.forEach((v,i)=>{ x.fillStyle=PAL[v]; x.fillRect((i%W)*8, Math.floor(i/W)*8, 8, 8); }); return c.toDataURL("image/png"); }
@@ -1885,6 +1948,7 @@ function openGate(st){
     const pass = pct >= 80;
     const old = getRes(st.id,"gate") || {};
     setRes(st.id,"gate",{pass: pass || !!old.pass, pct: Math.max(pct, old.pct||0), tries:(old.tries||0)+1, last:pct});
+    if(pass) SND.play("pass");
     if(pass && S.k < li+1){ S.k = li+1; save(); }
     draw(true); out.textContent="";
     if(pass){ out.appendChild(fb("g", n+" / "+st.items.length+" ("+pct+" %). Level check passed!"+(li+1<P.levels.length ? " The gate to the next level is open now – but you need the password from your teacher." : " You have finished this part of the game!"))); out.appendChild(codeBlock()); }
@@ -1910,7 +1974,7 @@ function passwordPanel(i){
   const L = P.levels[i];
   const inp = h("input",{class:"g", type:"text", autocomplete:"off", autocapitalize:"off", "aria-label":"password"});
   const out = h("div");
-  const go = () => { if(pwOk(L, inp.value)){ S.opened[L.id]=1; save(); closeOverlay(); delete S.pos[L.id]; loadWorld(i); } else { out.textContent=""; out.appendChild(fb("r","That is not the password. Ask your teacher in the lesson.")); } };
+  const go = () => { if(pwOk(L, inp.value)){ S.opened[L.id]=1; save(); SND.play("unlock"); closeOverlay(); delete S.pos[L.id]; loadWorld(i); } else { out.textContent=""; out.appendChild(fb("r","That is not the password. Ask your teacher in the lesson.")); } };
   inp.onkeydown = ev => { if(ev.key==="Enter") go(); };
   const b = h("button",{type:"button", class:"btn"},"Open the gate"); b.onclick = go;
   overlay("Level "+L.n+": "+L.title, "lock", L.sub, h("div",null, h("p",null,"This level opens in class. Your teacher tells you the password in the lesson ("+L.sub+")."), h("div",{class:"actions"}, inp, b), out));
@@ -1942,7 +2006,9 @@ function mapPanel(){
   });
   const lw = h("button",{type:"button", class:"btn small"},"Visit"); lw.onclick = () => { closeOverlay(); loadWorld("lws"); };
   grid.appendChild(h("div",{class:"lvcard lws"}, h("h3",null,"🛠 "+P.lws.title), h("div",{class:"hint"}, P.lws.sub), lw));
-  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
+  const ph = h("button",{type:"button", class:"btn small"},"📷 Farm postcard"); ph.onclick = photoMode;
+  const ml = h("button",{type:"button", class:"btn small"},"🧠 Memory Lane"); ml.onclick = memoryLane;
+  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("div",{class:"task"}, h("h3",null,"More to do on the farm"), h("p",{class:"hint"},"Take a picture of the farm for your Chronicle – or practise questions from the Level checks you have passed."), h("div",{class:"actions"}, ph, ml)), h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
 }
 function teamPanel(){
   const L = world.kind==="lws" ? P.levels[S.cur] : lvl();
@@ -1966,13 +2032,30 @@ function codePanel(){
   const inp = h("input",{class:"g", type:"text", placeholder:"ABC-DEF", autocomplete:"off", "aria-label":"farm code"});
   const out = h("div");
   const b = h("button",{type:"button", class:"btn small"},"Use code");
-  b.onclick = () => { const k = decodeProgress(S.group, inp.value); out.textContent=""; if(k==null){ out.appendChild(fb("r","That didn't work. Check the code (there is no 0, O, 1 or I) and your group code.")); return; } if(k>S.k){ S.k=k; save(); } out.appendChild(fb("g","OK! Your group has passed "+S.k+" level(s).")); hud(); };
+  b.onclick = () => { if(eggList().some(e => e.phrase && normPhrase(inp.value)===e.phrase)){ const v=inp.value; closeOverlay(); eggTryText(v); return; } const k = decodeProgress(S.group, inp.value); out.textContent=""; if(k==null){ out.appendChild(fb("r","That didn't work. Check the code (there is no 0, O, 1 or I) and your group code.")); return; } if(k>S.k){ S.k=k; save(); } out.appendChild(fb("g","OK! Your group has passed "+S.k+" level(s).")); hud(); };
   body.appendChild(h("div",{class:"task"}, h("h3",null,"Got a newer code from your group?"), h("div",{class:"actions"}, inp, b), out));
   overlay("Farm code", "lock", "Group "+groupKey(S.group), body);
+}
+function soundPanel(){
+  const pr = SND.pref, row = (k, label, hint) => {
+    const cb = h("input",{type:"checkbox", id:"snd_"+k}); cb.checked = !!pr[k];
+    cb.onchange = () => SND.set(k, cb.checked);
+    return h("label",{class:"item", style:"display:flex;gap:10px;align-items:center;cursor:pointer"}, cb, h("span",null, h("b",null,label), h("br"), h("small",null,hint)));
+  };
+  const vol = h("input",{type:"range", min:"0", max:"1", step:"0.05", value:String(pr.vol), "aria-label":"Volume", style:"width:100%"});
+  vol.oninput = () => SND.set("vol", +vol.value);
+  overlay("Sound", null, "Headphones are best in class.", h("div",{class:"task"},
+    row("fx","Sound effects","Steps, doors, right and wrong answers"),
+    row("amb","Atmosphere","Birds, wind, rain, the barn at night"),
+    row("mus","Music","Quiet background music"),
+    h("p",null,h("b",null,"Volume")), vol,
+    h("p",{class:"hint"},"All sounds are made by your browser. Nothing is downloaded or sent.")));
 }
 function helpPanel(){
   overlay("How to play", "book", P.title, h("div",null,
     h("ul",null, P.help.map(l => h("li",null,rich(l)))),
+    h("div",{class:"task"}, h("h3",null,"✨ Secrets on the farm ("+eggList().filter(e=>eggFound(e.id)).length+" / "+eggList().length+")"),
+      h("ul",null, eggList().map(e => h("li",null, eggFound(e.id) ? h("span",null,h("b",null,e.title)," – ",e.src) : h("span",null,"??? ",h("i",null,e.hint)))))),
     h("p",{class:"hint"}, "Your answers are saved in this browser on this device only. Hand in each level with 📤.")));
 }
 function lwsBench(i){
@@ -1983,20 +2066,7 @@ function lwsBench(i){
 }
 
 /* ---------- Abgabe (HTML-Bericht mit eingebrannten Antworten, eigene strenge CSP) ---------- */
-function handinPanel(){
-  const body = h("div");
-  body.appendChild(h("p",null,"Hand in your answers as a file. Upload the file to your Teams assignment."));
-  P.levels.forEach((L,i) => {
-    if(!canEnter(i) && i>S.k) return;
-    const sts = myStations(L); const d = sts.filter(stationDone).length;
-    const b = h("button",{type:"button", class:"btn small"},"📤 Level "+L.n); b.onclick = () => exportReport([i]);
-    body.appendChild(h("div",{class:"task"}, h("b",null,"Level "+L.n+": "+L.title), h("div",{class:"hint"}, d+" / "+sts.length+" quests done"), h("div",{class:"actions"}, b)));
-  });
-  const all = h("button",{type:"button", class:"btn"},"📤 Everything in this part"); all.onclick = () => exportReport(P.levels.map((_,i)=>i).filter(i=>canEnter(i)||i<S.k));
-  body.appendChild(h("div",{class:"actions"}, all));
-  body.appendChild(h("p",{class:"hint"},"On a tablet or phone: after the download, open the Teams assignment and attach the file from “Downloads”/“Files”."));
-  overlay("Hand in", "board", "Group "+groupKey(S.group)+" · "+S.name, body);
-}
+/* handinPanel: siehe export.js (MD/CSV) */
 function reportHTML(idxs){
   const rows = [];
   const role = id => { const r = roleSet(id); return r ? r.label+": "+r.opts[roleIdx(id)] : ""; };
@@ -2100,6 +2170,7 @@ function begin(){
   cv.addEventListener("pointerdown", ev => {
     if(uiOpen) return; if(dlg){ dlg.next(); return; }
     const r = cv.getBoundingClientRect(); const x = Math.floor((ev.clientX-r.left)/r.width*MW), y = Math.floor((ev.clientY-r.top)/r.height*MH);
+    if(eggOnTap((ev.clientX-r.left)/r.width*MW*TS, (ev.clientY-r.top)/r.height*MH*TS)) return;
     const e = entAt(x,y) || entAt(x,y+1);
     if(e) walkTo(e.x,e.y,e); else { pendingInteract=null; walkTo(x,y); }
   });
@@ -2111,7 +2182,7 @@ function begin(){
     b.addEventListener("pointerdown", start); b.addEventListener("pointerup", stop); b.addEventListener("pointercancel", stop); b.addEventListener("pointerleave", stop);
   });
   $("#actBtn").addEventListener("click", () => { if(dlg){ dlg.next(); return; } const e = near(); if(e) interact(e); else toast("Walk next to a person or an object first."); });
-  $("#bQuest").onclick = questLog; $("#bMap").onclick = mapPanel; $("#bTeam").onclick = teamPanel; $("#bCode").onclick = codePanel; $("#bHand").onclick = handinPanel; $("#bHelp").onclick = helpPanel;
+  $("#bQuest").onclick = questLog; $("#bMap").onclick = mapPanel; $("#bTeam").onclick = teamPanel; $("#bCode").onclick = codePanel; $("#bHand").onclick = handinPanel; $("#bHelp").onclick = helpPanel; $("#bSnd").onclick = soundPanel;
   $("#bExit").onclick = () => { save(); location.reload(); };
   // Vollbild (Android/Chrome; iPhone-Safari kennt keine Element-Vollbilder → Knopf bleibt verborgen)
   const de = document.documentElement, fsOk = !!(document.fullscreenEnabled && de.requestFullscreen) && matchMedia("(pointer:coarse)").matches;
@@ -2127,6 +2198,882 @@ function begin(){
 /* ---------- Test-Hooks ---------- */
 window.__AF = { get S(){ return S; }, P, accepts, encodeProgress, decodeProgress, pwOk, stationDone, loadWorld:(i)=>loadWorld(i), openStation:(id)=>openStation(P.st[id]), roleIdxFor, reportHTML, walkTo, me };
 document.addEventListener("DOMContentLoaded", startUI);
+
+/* ===== Grafik-Ausbau (eigene Gestaltung): schattierte Sprites, Kachel-Details, Ambiente, Licht =====
+   Läuft nach engine.js im selben Skript. Alles wird auf dem 320×208-Canvas gezeichnet, keine Dateien.
+   Ambiente je Level in L.amb (time, fx, props, lights) – Stimmung folgt dem Roman (Barn bei Nacht mit Laterne,
+   Sommer im Farmyard, Novembersturm am Windmill Hill, Abend an der Barn Wall, Nacht am Farmhouse Window).
+   Stationszeichen werden NACH Licht und Effekten gezeichnet und bleiben dadurch immer gleich gut sichtbar. */
+
+/* ---------- Farbhelfer ---------- */
+function _rgb(hx){ hx=String(hx).replace("#",""); if(hx.length===3) hx=hx.split("").map(c=>c+c).join(""); const n=parseInt(hx,16); return [n>>16&255,n>>8&255,n&255]; }
+function _hex(a){ return "#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join(""); }
+function shade(hx,f){ const c=_rgb(hx); return f<0 ? _hex(c.map(v=>v*(1+f))) : _hex(c.map(v=>v+(255-v)*f)); }
+function rnd01(a,b,c){ return (hash2(a|0,b|0,c|0)%10000)/10000; }
+
+/* ---------- Sprites: Selektiver Umriss, Licht von oben, Blinzeln, Laufbilder ---------- */
+const _frameCache = {};
+function _sprGrid(key){
+  const c = SPR_COL[key] || SPR_COL.pig, rows = SPR[c.spr];
+  return rows.map(r => Array.from({length:16}, (_,x) => { const ch=r[x]; if(ch==="."||ch===undefined) return null;
+    const col = c[ch] || BASE[ch] || (ch==="l" && c.p ? shade(c.p,.28) : ch==="s" && c.p ? shade(c.p,-.2) : ch==="m" && c.p ? shade(c.p,-.45) : "#ff00ff"); return {ch, col}; }));
+}
+function _gridCanvas(g){
+  const cv = document.createElement("canvas"); cv.width=16; cv.height=16; const x=cv.getContext("2d");
+  const at = (xx,yy) => (yy<0||yy>15||xx<0||xx>15) ? null : g[yy][xx];
+  for(let y=0;y<16;y++) for(let xx=0;xx<16;xx++){
+    const cell=g[y][xx]; if(!cell) continue; let col=cell.col;
+    if(cell.ch==="k"){
+      const nb=[at(xx,y-1),at(xx,y+1),at(xx-1,y),at(xx+1,y)].find(n=>n && n.ch!=="k" && n.ch!=="e");
+      const outer=[at(xx,y-1),at(xx,y+1),at(xx-1,y),at(xx+1,y)].some(n=>!n);
+      if(nb) col = shade(nb.col, outer ? (at(xx,y+1) ? -0.66 : -0.78) : -0.5);
+    } else if(cell.ch!=="e"){
+      const up=at(xx,y-1), dn=at(xx,y+1), lf=at(xx-1,y);
+      if(!up || up.ch==="k") col = shade(col, 0.16);
+      else if(!dn || dn.ch==="k") col = shade(col, -0.14);
+      else if(!lf || lf.ch==="k") col = shade(col, 0.06);
+    }
+    x.fillStyle=col; x.fillRect(xx,y,1,1);
+  }
+  return cv;
+}
+function _copyGrid(g){ return g.map(r=>r.map(c=>c?Object.assign({},c):null)); }
+function spriteFrame(key, f){ // f: 0 Ruhe, 1 Blinzeln, 2/3 Laufen
+  const id=key+"|"+f; if(_frameCache[id]) return _frameCache[id];
+  let g=_sprGrid(key);
+  if(f===1){ g=_copyGrid(g); for(let y=0;y<16;y++) for(let x=0;x<16;x++){ const c=g[y][x]; if(c && c.ch==="e"){ const nb=(g[y-1]&&g[y-1][x])||c; c.col = shade(nb.ch==="k"?"#6b5a48":nb.col,-0.22); c.ch="p"; } } }
+  if(f===2||f===3){
+    const n=_copyGrid(g), half = f===2 ? [0,8] : [8,16];
+    for(let y=11;y<16;y++) for(let x=half[0];x<half[1];x++){ n[y-1][x] = g[y][x] || (y-1<11 ? g[y-1][x] : null); }
+    for(let x=half[0];x<half[1];x++) n[15][x]=null;
+    g=n;
+  }
+  return (_frameCache[id] = _gridCanvas(g));
+}
+function drawSpriteX(c, key, x, y, flip, f){
+  const cv = spriteFrame(key, f||0);
+  if(flip){ c.save(); c.translate(x+16,y); c.scale(-1,1); c.drawImage(cv,0,0); c.restore(); }
+  else c.drawImage(cv, x, y);
+}
+function shadowAt(c, cx, cy, w, a){ c.save(); c.globalAlpha=a==null?.28:a; c.fillStyle="#140c06"; c.beginPath(); c.ellipse(cx, cy, w/2, Math.max(1.5,w/5), 0, 0, Math.PI*2); c.fill(); c.restore(); }
+
+/* ---------- Kacheln mit Nachbarschaft ---------- */
+function mapAt(m,x,y){ return (y<0||y>=MH||x<0||x>=MW) ? "" : m[y][x]; }
+const _GROUND = new Set([".","\"",":","c"]);
+function isIndoor(m){ return m[0][0]==="W" && m[MH-1][0]==="W"; }
+function tileGrass(c,x,y,tx,ty,pal){
+  px(c,x,y,pal.g1,TS,TS);
+  for(let i=0;i<10;i++){ const q=hash2(tx,ty,i); px(c,x+(q%16),y+((q>>5)%16),(q>>9)&1?pal.g0:pal.g2,1,(q>>11)&1?2:1); }
+  const q=hash2(tx,ty,99); if(q%5===0){ const gx=x+3+(q>>4)%9, gy=y+4+(q>>8)%8; px(c,gx,gy,pal.g0,1,2); px(c,gx+2,gy,pal.g0,1,2); px(c,gx+1,gy-1,pal.g0,1,3); }
+}
+function tileDirt(c,m,x,y,tx,ty,pal){
+  px(c,x,y,"#c8a165",TS,TS);
+  for(let i=0;i<7;i++){ const q=hash2(tx,ty,i+60); px(c,x+(q%15),y+((q>>4)%15),(q>>8)&1?"#b08a52":"#d9b67a",2,1); }
+  const q=hash2(tx,ty,61); if(q%4===0){ px(c,x+(q>>3)%13,y+(q>>7)%13,"#8f7a5e",2,2); px(c,x+(q>>3)%13,y+(q>>7)%13,"#b9a68a",1,1); }
+  // Ränder zum Gras: unregelmäßige Grasbüschel und dunklerer Saum
+  const g = ch => _GROUND.has(ch) && ch!==":" || ch==="T" || ch==="#";
+  const N=g(mapAt(m,tx,ty-1)), S=g(mapAt(m,tx,ty+1)), Wt=g(mapAt(m,tx-1,ty)), E=g(mapAt(m,tx+1,ty));
+  for(let i=0;i<TS;i++){ const q=hash2(tx*31+i,ty,77), d=1+(q%3);
+    if(N){ px(c,x+i,y,pal.g1,1,d); px(c,x+i,y+d,"#a8824c",1,1); }
+    if(S){ px(c,x+i,y+TS-d,pal.g1,1,d); }
+    if(Wt){ px(c,x,y+i,pal.g1,d,1); }
+    if(E){ px(c,x+TS-d,y+i,pal.g1,d,1); } }
+}
+function tileWater(c,m,x,y,tx,ty){
+  px(c,x,y,"#2f6fb0",TS,TS); px(c,x,y+8,"#2a64a2",TS,8);
+  const w = ch => ch==="~";
+  if(!w(mapAt(m,tx,ty-1))){ px(c,x,y,"#7a5a36",TS,2); px(c,x,y+2,"#9fd0ff",TS,1); }
+  if(!w(mapAt(m,tx,ty+1))){ px(c,x,y+TS-2,"#cfe6f7",TS,1); px(c,x,y+TS-1,"#7a5a36",TS,1); }
+  if(!w(mapAt(m,tx-1,ty))){ px(c,x,y,"#7a5a36",1,TS); px(c,x+1,y,"#9fd0ff",1,TS); }
+  if(!w(mapAt(m,tx+1,ty))){ px(c,x+TS-1,y,"#7a5a36",1,TS); px(c,x+TS-2,y,"#9fd0ff",1,TS); }
+  const q=hash2(tx,ty,5); if(q%3===0){ px(c,x+4+(q>>3)%6,y+5+(q>>6)%6,"#3f8a3a",4,3); px(c,x+5+(q>>3)%6,y+6+(q>>6)%6,"#5fa84d",2,1); } // Seerosenblatt
+}
+function tileTreeBase(c,x,y,tx,ty,pal){ tileGrass(c,x,y,tx,ty,pal); px(c,x+6,y+8,"#3e2814",4,8); px(c,x+7,y+8,"#5a3a1e",2,8); px(c,x+5,y+14,"#3e2814",6,2); }
+function treeCanopy(c,x,y,tx,ty,pal){
+  const s = hash2(tx,ty,3), r = 8 + (s%2), cx = x+8+((s>>2)%3-1), cy = y+4;
+  c.fillStyle="#0f2410"; c.beginPath(); c.arc(cx,cy,r+1,0,Math.PI*2); c.fill();
+  c.fillStyle=pal.t0; c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fill();
+  c.fillStyle=pal.t1; c.beginPath(); c.arc(cx-1,cy-1,r-2,0,Math.PI*2); c.fill();
+  c.fillStyle=pal.t2; c.beginPath(); c.arc(cx-3,cy-3,r-5,0,Math.PI*2); c.fill();
+  for(let i=0;i<9;i++){ const q=hash2(tx,ty,i+200); const a=(q%628)/100, d=(q>>10)%r; px(c,Math.round(cx+Math.cos(a)*d),Math.round(cy+Math.sin(a)*d),(q>>4)&1?pal.t2:pal.t0,1,1); }
+  if(pal.fruit && s%3===0){ px(c,cx+3,cy+1,pal.fruit,2,2); px(c,cx-4,cy+3,pal.fruit,2,2); }
+}
+function tileFence(c,m,x,y,tx,ty,pal){
+  tileGrass(c,x,y,tx,ty,pal);
+  const f = ch => ch==="#";
+  const hz = f(mapAt(m,tx-1,ty))||f(mapAt(m,tx+1,ty)), vt = f(mapAt(m,tx,ty-1))||f(mapAt(m,tx,ty+1));
+  c.globalAlpha=.25; px(c,x+2,y+14,"#140c06",13,2); c.globalAlpha=1;
+  if(hz||!vt){ px(c,x,y+5,"#5e3a1e",TS,3); px(c,x,y+5,"#a8774a",TS,1); px(c,x,y+10,"#5e3a1e",TS,3); px(c,x,y+10,"#a8774a",TS,1); }
+  if(vt){ px(c,x+6,y,"#5e3a1e",3,TS); px(c,x+6,y,"#a8774a",1,TS); }
+  px(c,x+6,y+2,"#3e2814",4,13); px(c,x+7,y+2,"#8a5a33",2,12); px(c,x+6,y+1,"#c49562",4,2);
+}
+function tileWheat(c,x,y,tx,ty,pal,sway){
+  tileGrass(c,x,y,tx,ty,pal); px(c,x,y+12,"#8a6a2a",TS,4);
+  for(let i=0;i<4;i++){ const o = sway ? Math.round(Math.sin(sway+i+tx)*1) : 0; px(c,x+2+i*4,y+4,"#a98a2a",1,10); px(c,x+1+i*4+o,y+1,"#c9a227",3,5); px(c,x+2+i*4+o,y+1,"#f1d36a",1,3); }
+}
+function tileStraw(c,x,y,tx,ty){
+  px(c,x,y,"#d4b25a",TS,TS);
+  for(let i=0;i<10;i++){ const q=hash2(tx,ty,i+20); const hz=(q>>12)&1; px(c,x+(q%13),y+((q>>5)%15),(q>>9)&1?"#b8932f":"#ebcf7c",hz?4:1,hz?1:3); }
+}
+function tilePlanks(c,x,y,tx,ty,a,b){
+  px(c,x,y,a,TS,TS);
+  for(let j=0;j<TS;j+=4){ px(c,x,y+j,b,TS,1); const off=((hash2(tx,ty+j,9)%3)*5+(ty*3))%16; px(c,x+off,y+j,b,1,4); px(c,x+off+1,y+j+1,shade(a,.12),3,1); }
+  const q=hash2(tx,ty,8); if(q%4===0){ px(c,x+(q>>3)%12+2,y+(q>>7)%3*4+2,shade(b,-.2),2,1); }
+}
+function tileWallWood(c,m,x,y,tx,ty,outdoor){
+  const base = outdoor ? "#8c2f2a" : "#7a4a2a", dark = outdoor ? "#6a201c" : "#5e3820", lite = outdoor ? "#a8443c" : "#8f5a34";
+  px(c,x,y,base,TS,TS); for(let j=0;j<TS;j+=4){ px(c,x+j,y,dark,1,TS); px(c,x+j+1,y,lite,1,TS); }
+  const below = mapAt(m,tx,ty+1);
+  if(!["W","w","f","k","L","b"].includes(below)){ px(c,x,y+TS-3,shade(dark,-.3),TS,3); }
+  if(outdoor && hash2(tx,ty,4)%3===0){ px(c,x+3,y+6,"#e9e0d0",1,1); px(c,x+11,y+9,"#e9e0d0",1,1); }
+}
+function tileRoof(c,x,y,tx,ty,red){
+  const a = red ? "#7d2a26" : "#4b5263", b = red ? "#5c1d1a" : "#363c4b", l = red ? "#a3433b" : "#6a7387";
+  px(c,x,y,a,TS,TS);
+  for(let j=0;j<TS;j+=4){ px(c,x,y+j+3,b,TS,1); for(let i=((j/4)%2)*3;i<TS;i+=6) px(c,x+i,y+j,b,1,3); px(c,x,y+j,l,TS,1); }
+}
+function tileStone(c,m,x,y,tx,ty){
+  const B = ch => ch==="B"||ch==="w";
+  const single = !B(mapAt(m,tx-1,ty)) && !B(mapAt(m,tx+1,ty)) && !B(mapAt(m,tx,ty-1)) && !B(mapAt(m,tx,ty+1));
+  return single;
+}
+function tileBrick(c,x,y,tx,ty){
+  px(c,x,y,"#9a8f86",TS,TS);
+  for(let j=0;j<TS;j+=4){ px(c,x,y+j,"#6f665f",TS,1); const o=((j/4)+ty)%2?0:4; for(let i=o;i<TS;i+=8){ px(c,x+i,y+j,"#6f665f",1,4); } px(c,x+((hash2(tx,ty,j)%12)),y+j+1,"#b3a99f",3,1); }
+}
+function tileWindow(c,x,y,tx,ty,glow){
+  tileBrick(c,x,y,tx,ty);
+  px(c,x+2,y+2,"#3b2a1e",12,12); px(c,x+3,y+3,glow?"#f7d77a":"#5d7896",10,10);
+  if(glow){ px(c,x+3,y+3,"#fff0b8",4,3); } else { px(c,x+4,y+4,"#9fc0dd",3,2); }
+  px(c,x+7,y+3,"#3b2a1e",2,10); px(c,x+3,y+7,"#3b2a1e",10,2); px(c,x+1,y+13,"#6b5a48",14,2);
+}
+function boulder(c,x,y,tx,ty,pal){
+  tileGrass(c,x,y,tx,ty,pal); shadowAt(c,x+9,y+14,14,.3);
+  px(c,x+2,y+5,"#3c3a38",12,10); px(c,x+3,y+4,"#3c3a38",10,1); px(c,x+3,y+5,"#8a8784",10,8); px(c,x+4,y+5,"#a9a6a2",6,3); px(c,x+3,y+11,"#6f6c69",10,2); px(c,x+9,y+8,"#6f6c69",2,1);
+  if(hash2(tx,ty,2)%2) { px(c,x+4,y+5,"#6c8f4e",3,1); }
+}
+function hay(c,x,y,tx,ty,floor){
+  if(floor==="_") tileStraw(c,x,y,tx,ty); else tileGrass(c,x,y,tx,ty,GPAL.day);
+  shadowAt(c,x+8,y+15,15,.3);
+  px(c,x+1,y+3,"#5c4313",14,12); px(c,x+2,y+4,"#e2bf55",12,10); px(c,x+2,y+4,"#f2d77e",12,2);
+  for(let i=0;i<5;i++){ const q=hash2(tx,ty,i+30); px(c,x+3+(q%10),y+6+((q>>4)%6),"#b8962f",2,1); }
+  px(c,x+2,y+9,"#8a5d33",12,1); px(c,x+6,y+4,"#8a5d33",1,10); px(c,x+2,y+12,"#c9a33f",12,2);
+}
+function shelf(c,x,y,tx){
+  px(c,x,y,"#5e3820",TS,TS);
+  for(let j=1;j<TS;j+=5){ px(c,x+1,y+j+4,"#3a2414",14,1);
+    for(let q=0;q<6;q++){ const col=["#8c2f2f","#2f5f8c","#3f7a3a","#b0892a","#6a3f8c","#7a5a3a"][(q+tx*3+j)%6]; const hh=3+((q+tx+j)%2); px(c,x+1+q*2+ (q>2?1:0),y+j+4-hh,col,2,hh); px(c,x+1+q*2+(q>2?1:0),y+j+4-hh,shade(col,.3),1,1); } }
+}
+function doorTile(c,m,x,y,tx,ty,ch,pal,indoor){
+  if(indoor){ tilePlanks(c,x,y,tx,ty,"#a77544","#8a5d33"); px(c,x+1,y,"#3a2414",2,TS); px(c,x+13,y,"#3a2414",2,TS); px(c,x+3,y,"#1b120c",10,3); }
+  else tileDirt(c,m,x,y,tx,ty,pal);
+  // Pfeil als Pixel (kein Text)
+  const dir = (ch==="D") ? 1 : -1, cx=x+8, cy=y+8;
+  c.fillStyle="#2a1f1a"; for(let i=0;i<5;i++){ c.fillRect(cx-dir*2+dir*i-(dir<0?1:0), cy-i+2, 1, i*2+1-(i?0:0)); }
+  px(c,cx-5,cy+1,"#2a1f1a",6,3); c.fillStyle="#f4ead6"; for(let i=1;i<4;i++) c.fillRect(cx-dir*2+dir*i-(dir<0?1:0), cy-i+3, 1, i*2-1); px(c,cx-4,cy+2,"#f4ead6",5,1);
+}
+function lwsDoor(c,x,y,tx,ty,outdoorBarn){
+  px(c,x,y,outdoorBarn?"#8c2f2a":"#4d3a6b",TS,TS);
+  px(c,x+1,y+1,"#1b120c",14,15); px(c,x+2,y+2,"#7a5fa8",12,14); px(c,x+2,y+2,"#9277c4",12,1);
+  px(c,x+7,y+2,"#4d3a6b",2,14); px(c,x+3,y+6,"#4d3a6b",4,1); px(c,x+9,y+6,"#4d3a6b",4,1);
+  px(c,x+5,y+9,"#f3d77a",2,2); px(c,x+9,y+9,"#f3d77a",2,2);
+  // kleines Werkzeugschild
+  px(c,x+5,y-1,"#2a1f1a",6,4); px(c,x+6,y,"#f4ead6",4,2); px(c,x+7,y,"#7a5fa8",1,2);
+}
+function commandWall(c,x,y,tx,ty){
+  // Ch. II: Gebote in weißen Buchstaben auf der geteerten Stirnwand der großen Scheune
+  px(c,x,y,"#24201e",TS,TS); px(c,x,y,"#2e2926",TS,1);
+  for(let j=0;j<3;j++){ const q=hash2(tx,ty,j+50); const w=8+(q%5); px(c,x+2,y+3+j*4,"#efe9dd",w,1); if(q%3) px(c,x+3+w,y+3+j*4,"#efe9dd",2,1); }
+}
+const GPAL = {
+  day:   {g0:"#3f7a33", g1:"#5f9b45", g2:"#78b35a", t0:"#2c6a2e", t1:"#3d8a3a", t2:"#62a84c", fruit:null},
+  summer:{g0:"#4a8432", g1:"#6aa648", g2:"#8cc35f", t0:"#2f6f2b", t1:"#44913a", t2:"#6fb653", fruit:"#d8402f"},
+  autumn:{g0:"#6a7a35", g1:"#8a9446", g2:"#a8ab5c", t0:"#7a4a1e", t1:"#a5622a", t2:"#d08a3a", fruit:null},
+  dusk:  {g0:"#3f6f33", g1:"#5a8d42", g2:"#73a556", t0:"#2c5f2e", t1:"#3a7a38", t2:"#5c9a4a", fruit:null}
+};
+function palOf(amb){ return GPAL[(amb && amb.pal) || "day"] || GPAL.day; }
+
+function drawTileX(c, m, tx, ty, amb){
+  const ch=m[ty][tx], x=tx*TS, y=ty*TS, pal=palOf(amb), indoor=isIndoor(m);
+  const glow = amb && (amb.time==="night"||amb.time==="dusk");
+  switch(ch){
+    case ".": tileGrass(c,x,y,tx,ty,pal); break;
+    case "\"": tileGrass(c,x,y,tx,ty,pal); break; // Blumen dynamisch
+    case ":": tileDirt(c,m,x,y,tx,ty,pal); break;
+    case "=": tilePlanks(c,x,y,tx,ty,"#a77544","#86592f"); break;
+    case "_": tileStraw(c,x,y,tx,ty); break;
+    case "p": tilePlanks(c,x,y,tx,ty,"#c49562","#a3784a"); px(c,x,y+TS-3,"#6b4226",TS,3); px(c,x,y+TS-3,"#8a5a33",TS,1); break;
+    case "#": tileFence(c,m,x,y,tx,ty,pal); break;
+    case "W": {
+      const outdoor = !indoor;
+      const roof = outdoor && mapAt(m,tx,ty+1)==="W" && !["W","w","f"].includes(mapAt(m,tx,ty-1)) && !m[ty].includes("f");
+      if(roof) tileRoof(c,x,y,tx,ty,true); else tileWallWood(c,m,x,y,tx,ty,outdoor && !m.some(r=>r.includes("f")));
+      if(!outdoor && ty===0){ px(c,x,y+10,"#4a2c18",TS,2); px(c,x,y+12,"#6b4226",TS,1); }
+      break; }
+    case "w": { const inBrick = mapAt(m,tx-1,ty)==="B"||mapAt(m,tx+1,ty)==="B"; if(inBrick) tileWindow(c,x,y,tx,ty,glow); else { tileWallWood(c,m,x,y,tx,ty,false); px(c,x+3,y+3,"#2a1f1a",10,9); px(c,x+4,y+4,glow?"#f7d77a":"#9fc0dd",8,7); px(c,x+7,y+4,"#2a1f1a",1,7); px(c,x+4,y+7,"#2a1f1a",8,1);} break; }
+    case "B": {
+      const B = q => q==="B"||q==="w";
+      const single = !B(mapAt(m,tx-1,ty)) && !B(mapAt(m,tx+1,ty)) && !B(mapAt(m,tx,ty-1)) && !B(mapAt(m,tx,ty+1));
+      if(single){ boulder(c,x,y,tx,ty,pal); break; }
+      const roof = (ty===0 || !B(mapAt(m,tx,ty-1))) && B(mapAt(m,tx,ty+1)) && !m[ty].includes("w");
+      if(roof) tileRoof(c,x,y,tx,ty,false); else { tileBrick(c,x,y,tx,ty); if(!B(mapAt(m,tx,ty+1))) { px(c,x,y+TS-3,"#5a524c",TS,3); } }
+      break; }
+    case "X": px(c,x,y,"#2a1f1a",TS,TS); break;
+    case "T": tileTreeBase(c,x,y,tx,ty,pal); break;
+    case "~": tileWater(c,m,x,y,tx,ty); break;
+    case "h": hay(c,x,y,tx,ty, indoor ? "_" : "."); break;
+    case "c": tileWheat(c,x,y,tx,ty,pal,0); break;
+    case "r": boulder(c,x,y,tx,ty,pal); break;
+    case "b": shelf(c,x,y,tx); break;
+    case "k": tileWallWood(c,m,x,y,tx,ty,false); px(c,x+1,y+1,"#2a1f1a",14,13); px(c,x+2,y+2,"#efe4cc",12,11); for(let j=0;j<4;j++) px(c,x+4,y+4+j*2,"#6b5a48",8,1); break;
+    case "f": commandWall(c,x,y,tx,ty); break;
+    case "n": px(c,x,y,"#1a1a22",TS,TS); px(c,x,y+TS-2,"#3a3a46",TS,2); break;
+    case "D": case "d": doorTile(c,m,x,y,tx,ty,ch,pal,indoor); break;
+    case "L": lwsDoor(c,x,y,tx,ty,!indoor); break;
+    case "l": tilePlanks(c,x,y,tx,ty,"#a77544","#86592f"); px(c,x+1,y,"#4d3a6b",2,TS); px(c,x+13,y,"#4d3a6b",2,TS); doorTile(c,m,x,y,tx,ty,"d",pal,true); break;
+    default: tileGrass(c,x,y,tx,ty,pal);
+  }
+}
+
+/* ---------- Statische Ebene je Welt (einmal gerendert) ---------- */
+function buildStatic(w){
+  const m=w.map, amb=w.amb||{}, pal=palOf(amb);
+  const cv=document.createElement("canvas"); cv.width=MW*TS; cv.height=MH*TS; const c=cv.getContext("2d"); c.imageSmoothingEnabled=false;
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) drawTileX(c,m,x,y,amb);
+  const occupied = new Set(w.ents.map(e=>e.x+","+e.y));
+  // Streudekor auf freien Grasflächen (nur Optik, keine Hindernisse)
+  for(let y=1;y<MH-1;y++) for(let x=1;x<MW-1;x++){
+    if(occupied.has(x+","+y)) continue;
+    const ch=m[y][x], q=hash2(x,y,321), X=x*TS, Y=y*TS;
+    if(ch==="."){
+      const k=q%23;
+      if(k===0){ px(c,X+4,Y+9,"#e9e4d8",2,2); px(c,X+5,Y+11,pal.g0,1,2); px(c,X+10,Y+5,"#f1d36a",2,2); px(c,X+11,Y+7,pal.g0,1,2); }
+      else if(k===1){ px(c,X+6,Y+10,"#7d7a76",3,2); px(c,X+6,Y+10,"#a9a6a2",2,1); }
+      else if(k===2 && amb.pal!=="autumn"){ px(c,X+9,Y+8,"#e6dccb",3,1); px(c,X+8,Y+9,"#c63b2c",5,2); px(c,X+10,Y+11,"#e6dccb",1,2); px(c,X+9,Y+9,"#f4ead6",1,1); } // Pilz
+      else if(k===3){ px(c,X+3,Y+6,"#8fa0d8",2,2); px(c,X+4,Y+8,pal.g0,1,2); }
+      else if(k===4 && amb.pal==="autumn"){ px(c,X+(q>>5)%12,Y+(q>>9)%12,"#c46a2a",2,1); px(c,X+(q>>7)%12,Y+(q>>11)%12,"#a5622a",1,2); }
+    } else if(ch==="_" && q%9===0){ px(c,X+(q>>4)%12,Y+(q>>8)%12,"#f7f4ee",2,1); } // Feder im Stroh
+    else if(ch==="=" && q%17===0){ px(c,X+(q>>4)%10+2,Y+(q>>8)%10+2,"#86592f",3,3); px(c,X+(q>>4)%10+3,Y+(q>>8)%10+3,"#6b4226",1,1); }
+  }
+  // Schatten unter hohen Kacheln auf den Boden darunter
+  for(let y=0;y<MH-1;y++) for(let x=0;x<MW;x++){
+    const ch=m[y][x], below=m[y+1][x];
+    if(!["T","B","W","w","b","f","k","h"].includes(ch)) continue;
+    if(["T","B","W","w","b","f","k","~","X","L"].includes(below)) continue;
+    c.save(); c.globalAlpha = ch==="T" ? .22 : .28; c.fillStyle="#140c06";
+    if(ch==="T"){ c.beginPath(); c.ellipse(x*TS+10,(y+1)*TS+2,8,3,0,0,Math.PI*2); c.fill(); }
+    else c.fillRect(x*TS,(y+1)*TS,TS,ch==="h"?2:4);
+    c.restore();
+  }
+  // Baumkronen zeilenweise (untere überdecken obere)
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) if(m[y][x]==="T") treeCanopy(c,x*TS,y*TS,x,y,pal);
+  // Requisiten (fest, nur Optik) aus amb.props, die auf dem Boden stehen
+  (amb.props||[]).forEach(p => { if(!p.hang) propDraw(c,p,0); });
+  return cv;
+}
+
+/* ---------- Requisiten ---------- */
+function propDraw(c,p,t){
+  const x=p.x*TS, y=p.y*TS;
+  switch(p.t){
+    case "barrel": shadowAt(c,x+8,y+15,13,.3); px(c,x+3,y+3,"#2a1f1a",10,12); px(c,x+4,y+4,"#8a5a33",8,10); px(c,x+5,y+4,"#a77544",3,10); px(c,x+3,y+6,"#5a5650",10,1); px(c,x+3,y+11,"#5a5650",10,1); px(c,x+4,y+3,"#6b4226",8,1); break;
+    case "bucket": shadowAt(c,x+8,y+15,9,.28); px(c,x+5,y+9,"#2a1f1a",7,6); px(c,x+6,y+10,"#9a9aa0",5,4); px(c,x+6,y+10,"#c9c9cf",2,4); px(c,x+5,y+7,"#2a1f1a",1,2); px(c,x+11,y+7,"#2a1f1a",1,2); px(c,x+6,y+6,"#2a1f1a",5,1); break;
+    case "cart": shadowAt(c,x+16,y+15,26,.28); px(c,x+2,y+5,"#2a1f1a",26,7); px(c,x+3,y+6,"#a77544",24,5); px(c,x+3,y+6,"#c49562",24,1); for(const wx of [6,22]){ px(c,x+wx-3,y+9,"#2a1f1a",7,7); px(c,x+wx-2,y+10,"#6b4226",5,5); px(c,x+wx,y+12,"#2a1f1a",1,1); } px(c,x+28,y+7,"#6b4226",4,1); break;
+    case "pitchfork": px(c,x+8,y+1,"#8a5a33",1,14); px(c,x+6,y+1,"#9a9aa0",5,1); px(c,x+6,y-2,"#9a9aa0",1,3); px(c,x+8,y-2,"#9a9aa0",1,3); px(c,x+10,y-2,"#9a9aa0",1,3); break;
+    case "sacks": shadowAt(c,x+8,y+15,15,.28); for(const [sx,sy] of [[2,7],[8,7],[5,2]]){ px(c,x+sx,y+sy,"#5e4a32",7,8); px(c,x+sx+1,y+sy+1,"#d8c59a",5,6); px(c,x+sx+1,y+sy+1,"#e9dcb8",2,3); } break;
+    case "rug": c.save(); c.globalAlpha=.9; px(c,x,y+2,"#6a1f24",p.w*TS,p.h*TS-4); px(c,x+2,y+4,"#8c2f2f",p.w*TS-4,p.h*TS-8); for(let i=6;i<p.w*TS-6;i+=6) px(c,x+i,y+6,"#c49a3a",2,p.h*TS-12); c.restore(); break;
+    case "candle": shadowAt(c,x+8,y+15,8,.25); px(c,x+6,y+8,"#2a1f1a",4,7); px(c,x+7,y+9,"#f4ead6",2,6); break;
+    case "lantern": { // hängt an einem Balken (Ch. I: "under a lantern which hung from a beam")
+      px(c,x+7,y-16,"#3a2a1e",1,12); px(c,x+5,y-4,"#2a1f1a",6,9); px(c,x+6,y-3,"#f7d77a",4,6); px(c,x+6,y-3,"#fff6cf",2,3); px(c,x+5,y-5,"#2a1f1a",6,1); break; }
+    case "ladder": shadowAt(c,x+14,y+14,26,.22); for(let i=0;i<26;i+=5) px(c,x+i,y+9,"#6b4226",1,5); px(c,x,y+9,"#8a5a33",12,1); px(c,x+15,y+10,"#8a5a33",11,1); px(c,x,y+13,"#8a5a33",11,1); px(c,x+14,y+14,"#8a5a33",12,1); px(c,x+12,y+9,"#3a2414",3,6); break; // Ch. VIII: zerbrochene Leiter an der Stirnwand
+    case "paint": shadowAt(c,x+8,y+15,10,.25); px(c,x+4,y+8,"#2a1f1a",8,7); px(c,x+5,y+9,"#c9c9cf",6,5); px(c,x+5,y+8,"#f7f4ee",6,2); px(c,x+2,y+13,"#f7f4ee",3,2); px(c,x+10,y+12,"#8a5a33",5,1); px(c,x+14,y+11,"#f7f4ee",2,2); break; // Topf weißer Farbe und Pinsel
+    case "chimney": break;
+  }
+}
+
+/* ---------- Partikel und Kleintiere ---------- */
+function ambInit(w){
+  const amb=w.amb||{}, fx=amb.fx||[], A={parts:[], t0:performance.now(), cloudSeed:Math.random()*1000};
+  const R = (a,b)=>a+Math.random()*(b-a);
+  const W=MW*TS, H=MH*TS;
+  if(fx.includes("butterflies")) for(let i=0;i<4;i++) A.parts.push({k:"bfly", x:R(20,W-20), y:R(30,H-30), ph:R(0,6), col:["#f7f4ee","#f1d36a","#9fc6f0"][i%3], vx:R(-.2,.2), vy:R(-.1,.1)});
+  if(fx.includes("fireflies")) for(let i=0;i<12;i++) A.parts.push({k:"ffly", x:R(10,W-10), y:R(40,H-10), ph:R(0,6), sp:R(.6,1.3)});
+  if(fx.includes("dust")) for(let i=0;i<26;i++) A.parts.push({k:"dust", x:R(10,W-10), y:R(10,H-10), ph:R(0,6), sp:R(.05,.15)});
+  if(fx.includes("leaves")) for(let i=0;i<18;i++) A.parts.push({k:"leaf", x:R(0,W), y:R(0,H), ph:R(0,6), sp:R(.7,1.6), col:["#c46a2a","#a5622a","#d9a03a","#8a5a33"][i%4]});
+  if(fx.includes("rain")) for(let i=0;i<70;i++) A.parts.push({k:"rain", x:R(0,W), y:R(0,H), sp:R(3,4.5)});
+  if(fx.includes("snow")) for(let i=0;i<40;i++) A.parts.push({k:"snow", x:R(0,W), y:R(0,H), ph:R(0,6), sp:R(.2,.5)});
+  if(fx.includes("moths") && amb.lights) amb.lights.forEach(l=>{ for(let i=0;i<3;i++) A.parts.push({k:"moth", lx:l[0]*TS+8, ly:l[1]*TS-2, ph:R(0,6), r:R(5,11)}); });
+  if(fx.includes("chicks")) for(let i=0;i<3;i++){ const spot = freeTiles(w).sort(()=>Math.random()-.5)[0]; if(spot) A.parts.push({k:"chick", x:spot[0]*TS+R(2,12), y:spot[1]*TS+R(6,12), tx:0, ty:0, wait:R(0,3000), peck:0, dir:1}); }
+  if(fx.includes("rats")) A.parts.push({k:"rat", x:-20, y:(amb.ratY||11)*TS+12, next:performance.now()+R(4000,9000), run:false, dir:1});
+  if(fx.includes("pigeons")) for(let i=0;i<4;i++) A.parts.push({k:"pigeon", x:R(30,W-30), y:amb.perchY!=null?amb.perchY:10, ph:R(0,6), fly:0});
+  if(fx.includes("birds")) A.parts.push({k:"flock", next:performance.now()+R(3000,8000), run:false});
+  if(fx.includes("raven")) A.parts.push({k:"raven", next:performance.now()+R(6000,12000), run:false});
+  if(fx.includes("smoke") && amb.chimneys) amb.chimneys.forEach(ch=>{ for(let i=0;i<6;i++) A.parts.push({k:"smoke", cx:ch[0]*TS+8, cy:ch[1]*TS, age:i*700, life:4200}); });
+  return A;
+}
+function freeTiles(w){ const out=[]; for(let y=1;y<MH-1;y++) for(let x=1;x<MW-1;x++){ const ch=w.map[y][x]; if((ch==="."||ch==="\""||ch===":") && !w.ents.some(e=>e.x===x&&e.y===y)) out.push([x,y]); } return out; }
+
+function drawDynamicTiles(c, w, t){
+  const m=w.map, amb=w.amb||{}, pal=palOf(amb), wind=amb.wind||1;
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){
+    const ch=m[y][x], X=x*TS, Y=y*TS;
+    if(ch==="~" && !RM){ for(let i=0;i<2;i++){ const q=hash2(x,y,i+11), ph=(t/900+q%7)%4; px(c,X+2+((q>>3)%9)+Math.floor(ph),Y+4+i*6,"#6aa7e6",4,1); }
+      if((Math.floor(t/400)+x*7+y*3)%11===0) px(c,X+4+(hash2(x,y,13)%8),Y+3+(hash2(x,y,14)%9),"#e6f3ff",1,1); }
+    else if(ch==="\""){ const sw = RM?0:Math.round(Math.sin(t/(700/wind)+x+y)*1);
+      for(let i=0;i<3;i++){ const q=hash2(x,y,i+40), fx0=X+2+(q%11), fy=Y+3+((q>>4)%10); px(c,fx0,fy+2,pal.g0,1,3); px(c,fx0+sw,fy,(q>>8)&1?"#f6e05e":((q>>9)&1?"#fbfbf5":"#e58aa0"),2,2); px(c,fx0+sw,fy,"#fff8d8",1,1); } }
+    else if(ch==="c" && !RM){ tileWheat(c,X,Y,x,y,pal,t/(500/wind)); }
+  }
+}
+function drawParticles(c, w, A, t, layer){
+  const W=MW*TS, H=MH*TS, amb=w.amb||{}, wind=amb.wind||1;
+  for(const p of A.parts){
+    if(RM && p.k!=="ffly" && p.k!=="dust") continue;
+    switch(p.k){
+      case "bfly": if(layer!=="air") break; p.ph+=.25; p.vx+= (Math.random()-.5)*.06; p.vy+=(Math.random()-.5)*.06; p.vx=Math.max(-.5,Math.min(.5,p.vx)); p.vy=Math.max(-.4,Math.min(.4,p.vy)); p.x+=p.vx; p.y+=p.vy;
+        if(p.x<10||p.x>W-10) p.vx*=-1; if(p.y<20||p.y>H-20) p.vy*=-1;
+        { const o=Math.sin(p.ph)>0?1:0; px(c,Math.round(p.x)-1-o,Math.round(p.y),p.col,1+o,2); px(c,Math.round(p.x)+1,Math.round(p.y),p.col,1+o,2); px(c,Math.round(p.x),Math.round(p.y),"#2a1f1a",1,2); } break;
+      case "ffly": if(layer!=="glow") break; { const a=(Math.sin(t/400*p.sp+p.ph)+1)/2; p.x+=Math.sin(t/1700+p.ph)*.15; p.y+=Math.cos(t/2100+p.ph)*.1; if(a>.35){ c.globalAlpha=a*.35; px(c,Math.round(p.x)-1,Math.round(p.y)-1,"#e8ff8a",3,3); c.globalAlpha=a; px(c,Math.round(p.x),Math.round(p.y),"#f6ffb8",1,1); c.globalAlpha=1; } } break;
+      case "dust": if(layer!=="glow") break; { p.y-= p.sp*(RM?0:1); p.x+=Math.sin(t/1500+p.ph)*.08; if(p.y<4){ p.y=H-6; } c.globalAlpha=.35+.25*Math.sin(t/700+p.ph); px(c,Math.round(p.x),Math.round(p.y),"#fff3cf",1,1); c.globalAlpha=1; } break;
+      case "leaf": if(layer!=="air") break; p.x+= p.sp*wind*.9; p.y+= Math.sin(t/300+p.ph)*.4 + .25; p.ph+=.02; if(p.x>W+4){ p.x=-4; p.y=Math.random()*H; } if(p.y>H+4) p.y=-4;
+        { const r=Math.floor(t/120+p.ph)%2; px(c,Math.round(p.x),Math.round(p.y),p.col,r?2:1,r?1:2); } break;
+      case "rain": if(layer!=="air") break; p.y+=p.sp; p.x+=p.sp*.35; if(p.y>H){ p.y=-6; p.x=Math.random()*(W+40)-40; if(Math.random()<.5) A.parts.push({k:"splash", x:p.x+Math.random()*20, y:Math.random()*(H-40)+30, age:0}); }
+        c.globalAlpha=.55; px(c,Math.round(p.x),Math.round(p.y),"#a9c6e8",1,4); c.globalAlpha=1; break;
+      case "splash": if(layer!=="ground") break; p.age++; c.globalAlpha=Math.max(0,.6-p.age/20); c.strokeStyle="#cfe0f4"; c.lineWidth=1; c.strokeRect(Math.round(p.x)-p.age/6,Math.round(p.y),p.age/3+1,1); c.globalAlpha=1; if(p.age>12) p.dead=true; break;
+      case "snow": if(layer!=="air") break; p.y+=p.sp; p.x+=Math.sin(t/900+p.ph)*.3+.2*wind; if(p.y>H){ p.y=-3; p.x=Math.random()*W; } px(c,Math.round(p.x),Math.round(p.y),"#f4f8ff",1,1); break;
+      case "moth": if(layer!=="glow") break; { const a=t/260+p.ph; px(c,Math.round(p.lx+Math.cos(a)*p.r),Math.round(p.ly+Math.sin(a*1.3)*p.r*.6),"#efe4cc",1,1); } break;
+      case "chick": if(layer!=="ground") break;
+        if(p.wait>0){ p.wait-=16; p.peck=(Math.floor(t/200)%3===0)?1:0; }
+        else { if(!p.tx){ const fr=freeTiles(w); const s=fr[Math.floor(Math.random()*fr.length)]; const nx=p.x+(Math.random()-.5)*50, ny=p.y+(Math.random()-.5)*30; const okT = s && fr.some(f=>f[0]===Math.floor(nx/TS)&&f[1]===Math.floor(ny/TS)); if(okT){ p.tx=nx; p.ty=ny; } else p.wait=800; }
+          else { const dx=p.tx-p.x, dy=p.ty-p.y, d=Math.hypot(dx,dy); if(d<1){ p.tx=0; p.wait=1500+Math.random()*3000; } else { p.x+=dx/d*.35; p.y+=dy/d*.35; p.dir=dx<0?-1:1; } } }
+        { const X=Math.round(p.x), Y=Math.round(p.y); shadowAt(c,X+2,Y+4,5,.25); px(c,X,Y,"#f3d77a",4,3); px(c,X+(p.dir>0?3:-1),Y-1-p.peck*-2,"#f3d77a",2,2); px(c,X+(p.dir>0?5:-2),Y+p.peck,"#ef8a24",1,1); px(c,X+(p.dir>0?3:0),Y-1+p.peck*2,"#2a1f1a",1,1); px(c,X+1,Y+3,"#ef8a24",1,1); px(c,X+2,Y+3,"#ef8a24",1,1); } break;
+      case "rat": if(layer!=="ground") break;
+        if(!p.run && t>p.next){ p.run=true; p.dir=Math.random()<.5?1:-1; p.x=p.dir>0?-12:W+12; }
+        if(p.run){ p.x+=p.dir*2.2; if(p.x<-20||p.x>W+20){ p.run=false; p.next=t+8000+Math.random()*9000; } const X=Math.round(p.x), Y=p.y, f=Math.floor(t/60)%2;
+          px(c,X,Y,"#4a4040",7,3); px(c,X+(p.dir>0?6:-2),Y-1,"#4a4040",3,3); px(c,X+(p.dir>0?8:-2),Y,"#e39aa6",1,1); px(c,X+(p.dir>0?-5:7),Y+1,"#c48a8a",5,1); px(c,X+1+f,Y+3,"#2a1f1a",1,1); px(c,X+5-f,Y+3,"#2a1f1a",1,1); px(c,X+(p.dir>0?7:-1),Y-1,"#141010",1,1); } break;
+      case "pigeon": if(layer!=="air") break; { const X=Math.round(p.x), Y=p.y, bob=Math.floor(t/500+p.ph)%4===0?1:0; px(c,X,Y-bob,"#8a8f9a",5,3); px(c,X+4,Y-2-bob,"#9aa0ac",2,2); px(c,X+5,Y-2-bob,"#141010",1,1); px(c,X+6,Y-1-bob,"#e39a6a",1,1); px(c,X+1,Y-1-bob,"#6f7480",3,1); } break;
+      case "flock": if(layer!=="sky") break;
+        if(!p.run && t>p.next){ p.run=true; p.x=-30; p.y=20+Math.random()*(H-60); p.vy=(Math.random()-.5)*.3; }
+        if(p.run){ p.x+=1.1; p.y+=p.vy; for(let i=0;i<5;i++){ const bx=Math.round(p.x-(i%3)*9-i*3), by=Math.round(p.y+((i%2)?6:-4)+i), f=Math.floor(t/150+i)%2;
+            c.globalAlpha=.16; px(c,bx+6,by+26,"#140c06",4,1); c.globalAlpha=1; px(c,bx,by+(f?0:1),"#2a2a30",2,1); px(c,bx+2,by+1,"#2a2a30",1,1); px(c,bx+3,by+(f?0:1),"#2a2a30",2,1); }
+          if(p.x>W+60){ p.run=false; p.next=t+12000+Math.random()*12000; } } break;
+      case "raven": if(layer!=="sky") break; // Moses der Rabe (Ch. IX) zieht gelegentlich über die Farm
+        if(!p.run && t>p.next){ p.run=true; p.x=W+20; p.y=30+Math.random()*60; }
+        if(p.run){ p.x-=1.4; p.y+=Math.sin(t/300)*.3; const X=Math.round(p.x), Y=Math.round(p.y), f=Math.floor(t/160)%2; c.globalAlpha=.18; px(c,X,Y+40,"#140c06",7,2); c.globalAlpha=1;
+          px(c,X,Y,"#1a1a20",7,3); px(c,X-2,Y,"#1a1a20",2,2); px(c,X-3,Y+1,"#3a3a3a",1,1); px(c,X+2,Y+(f?-3:3),"#2b2b33",4,3); if(p.x<-30){ p.run=false; p.next=t+15000+Math.random()*15000; } } break;
+      case "smoke": if(layer!=="sky") break; { p.age+=16; if(p.age>p.life) p.age=0; const k=p.age/p.life; const X=p.cx+k*18*wind+Math.sin(k*6)*2, Y=p.cy-6-k*36; c.globalAlpha=(1-k)*.45; c.fillStyle="#d9d4cc"; c.beginPath(); c.arc(X,Y,1.5+k*5,0,Math.PI*2); c.fill(); c.globalAlpha=1; } break;
+    }
+  }
+  if(A.parts.some(p=>p.dead)) A.parts = A.parts.filter(p=>!p.dead);
+}
+function drawClouds(c, w, A, t){
+  const amb=w.amb||{}; if(!amb.clouds || RM) return; const W=MW*TS, H=MH*TS, sp=(amb.wind||1)*.012;
+  c.save(); c.fillStyle="#140c06";
+  for(let i=0;i<3;i++){ const x=((t*sp + i*170 + A.cloudSeed)%(W+180))-90, y=30+i*60+Math.sin(i*3.1)*15;
+    c.globalAlpha=.07; c.beginPath(); c.ellipse(x,y,44,16,0,0,Math.PI*2); c.ellipse(x+30,y+6,30,12,0,0,Math.PI*2); c.ellipse(x-28,y+5,26,11,0,0,Math.PI*2); c.fill(); }
+  c.restore();
+}
+
+/* ---------- Licht und Tageszeit ---------- */
+let _lightCv = null;
+function drawLighting(c, w, t, meX, meY){
+  const amb=w.amb||{}, W=MW*TS, H=MH*TS;
+  const tint = {overcast:["#8a93a8",.15,"multiply"], morning:["#ffd9a0",.10,"screen"], day:null, dusk:["#ff9a5a",.22,"multiply"], night:["#16203f",.0,"none"], indoor:["#ffe2b0",.08,"screen"], barnnight:["#120c08",0,"none"]}[amb.time||"day"];
+  if(tint && tint[2]!=="none"){ c.save(); c.globalCompositeOperation=tint[2]; c.globalAlpha=tint[1]*(tint[2]==="multiply"?3:1); c.fillStyle=tint[0]; c.fillRect(0,0,W,H); c.restore(); }
+  const dark = amb.time==="night" ? .58 : amb.time==="barnnight" ? .62 : amb.time==="dusk" ? .18 : 0;
+  if(dark>0){
+    if(!_lightCv){ _lightCv=document.createElement("canvas"); _lightCv.width=W; _lightCv.height=H; }
+    const l=_lightCv.getContext("2d"); l.globalCompositeOperation="source-over"; l.clearRect(0,0,W,H);
+    l.fillStyle = amb.time==="barnnight" ? "#0d0805" : "#0a1028"; l.globalAlpha=dark; l.fillRect(0,0,W,H); l.globalAlpha=1;
+    l.globalCompositeOperation="destination-out";
+    const cut=(x,y,r,a)=>{ const g=l.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,"rgba(0,0,0,"+a+")"); g.addColorStop(1,"rgba(0,0,0,0)"); l.fillStyle=g; l.beginPath(); l.arc(x,y,r,0,Math.PI*2); l.fill(); };
+    const fl = RM ? 1 : 1+Math.sin(t/90)*.03+Math.sin(t/37)*.02;
+    cut(meX+8, meY+8, 46, .85);
+    (amb.lights||[]).forEach(L=>cut(L[0]*TS+8, L[1]*TS+(L[3]||0), (L[2]||60)*fl, .95));
+    for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) if(w.map[y][x]==="w") cut(x*TS+8,y*TS+14,30,.7);
+    c.drawImage(_lightCv,0,0);
+    // warmer Schein
+    c.save(); c.globalCompositeOperation="lighter";
+    const glow=(x,y,r,col,a)=>{ const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,col); g.addColorStop(1,"rgba(0,0,0,0)"); c.globalAlpha=a; c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); };
+    (amb.lights||[]).forEach(L=>glow(L[0]*TS+8, L[1]*TS+(L[3]||0), (L[2]||60)*.55*fl, "rgba(255,190,90,1)", .22));
+    for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) if(w.map[y][x]==="w") glow(x*TS+8,y*TS+16,22,"rgba(255,200,110,1)",.18);
+    c.restore();
+  }
+  if(amb.shafts && !RM){ c.save(); c.globalCompositeOperation="screen"; c.globalAlpha=.10+.03*Math.sin(t/2000);
+    amb.shafts.forEach(s=>{ c.fillStyle="#fff1c4"; c.beginPath(); c.moveTo(s*TS,TS); c.lineTo(s*TS+20,TS); c.lineTo(s*TS+70,H); c.lineTo(s*TS+38,H); c.closePath(); c.fill(); }); c.restore(); }
+}
+function drawVignette(c){
+  const W=MW*TS, H=MH*TS; if(!drawVignette.g){ const g=c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.62); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(10,6,3,.38)"); drawVignette.g=g; }
+  c.fillStyle=drawVignette.g; c.fillRect(0,0,W,H);
+}
+
+/* ===== Klang (eigene Gestaltung): alles synthetisch über WebAudio, keine Dateien, keine Netzwerkanfragen =====
+   Drei getrennte Schalter: Effekte, Atmosphäre, Musik. Standard: AUS (Jg. 9 – Ton im Klassenraum stört eher,
+   vgl. Staffelung im Skill). Die Einstellung liegt im localStorage dieses Geräts (kein Personenbezug).
+   Atmosphäre je Level aus L.amb.snd: birds, barn, summer, wind, hall, dusk, rain. Musik: eigene Komposition. */
+const SND = (function(){
+  const KEY = "afrpg:sound";
+  let ac = null, master = null, bus = {}, noiseBuf = null, ambTimer = null, ambNodes = [], musTimer = null, musStep = 0, cur = null;
+  let pref = {fx:false, amb:false, mus:false, vol:0.7};
+  try{ Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || "{}")); }catch(e){}
+  const savePref = () => { try{ localStorage.setItem(KEY, JSON.stringify(pref)); }catch(e){} };
+  function ctx(){
+    if(!(window.AudioContext || window.webkitAudioContext)) return null;
+    if(!ac){
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = pref.vol; master.connect(ac.destination);
+      for(const [k,v] of [["fx",.75],["amb",.4],["mus",.22]]){ const g = ac.createGain(); g.gain.value = v; g.connect(master); bus[k] = g; }
+      noiseBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate); const d = noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    }
+    if(ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(peak,.0002), t+a); g.gain.exponentialRampToValueAtTime(0.0001, t+a+dec); }
+  function tone(f, dur, type, vol, when, b, f2){
+    const c = ctx(); if(!c) return; const t = c.currentTime + (when||0);
+    const o = c.createOscillator(), g = c.createGain(); o.type = type||"sine"; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t+dur);
+    env(g, t, Math.min(.02, dur/4), vol||.2, dur); o.connect(g); g.connect(bus[b||"fx"]); o.start(t); o.stop(t+dur+.05);
+  }
+  function noise(dur, freq, q, vol, when, b, type){
+    const c = ctx(); if(!c) return; const t = c.currentTime + (when||0);
+    const s = c.createBufferSource(); s.buffer = noiseBuf; const f = c.createBiquadFilter(); f.type = type||"bandpass"; f.frequency.value = freq; f.Q.value = q||1;
+    const g = c.createGain(); env(g, t, .005, vol||.2, dur); s.connect(f); f.connect(g); g.connect(bus[b||"fx"]); s.start(t, Math.random()); s.stop(t+dur+.05);
+  }
+  /* ---------- Effekte ---------- */
+  const FX = {
+    step: (surf) => { const f = {grass:900, straw:1500, wood:420, dirt:700}[surf] || 800; noise(.05, f, 1.4, .07); },
+    blip: () => tone(660, .05, "square", .035),
+    open: () => { noise(.12, 2400, .7, .06); tone(520, .08, "triangle", .05, .02); },
+    close:() => { noise(.08, 1800, .7, .05); },
+    ok:   () => { tone(660, .12, "triangle", .14); tone(990, .18, "triangle", .12, .09); },
+    ko:   () => { tone(260, .16, "triangle", .12); tone(220, .2, "triangle", .1, .1); },
+    mid:  () => { tone(520, .14, "triangle", .1); },
+    pass: () => { [523,659,784,1046].forEach((f,i)=>tone(f, .22, "triangle", .13, i*.11)); },
+    unlock:() => { tone(880, .06, "square", .05); tone(1320, .12, "square", .045, .07); noise(.15, 3000, 1, .05, .02); },
+    door: () => { noise(.25, 300, .8, .12); tone(140, .2, "sine", .08); },
+    egg:  () => { [784,988,1175,1568].forEach((f,i)=>tone(f, .16, "sine", .1, i*.08)); },
+    page: () => { noise(.18, 3500, .5, .08); noise(.12, 2200, .5, .05, .12); },
+    bleat:() => { tone(380, .35, "sawtooth", .05, 0, "fx", 330); tone(392, .3, "sawtooth", .04, .02, "fx", 340); },
+    caw:  () => { noise(.18, 900, 3, .12); tone(420, .18, "sawtooth", .04, 0, "fx", 300); },
+    snap: () => { noise(.06, 4000, .6, .15); tone(1800, .05, "square", .03, .03); }
+  };
+  function play(n, a){ if(!pref.fx) return; try{ FX[n] && FX[n](a); }catch(e){} }
+  /* ---------- Atmosphäre ---------- */
+  function stopAmb(){ clearInterval(ambTimer); ambTimer = null; ambNodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); ambNodes = []; }
+  function bed(freq, q, vol, type, lfo){ // durchgehendes Rauschen (Wind, Regen, Raum)
+    const c = ctx(); if(!c) return; const s = c.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    const f = c.createBiquadFilter(); f.type = type||"lowpass"; f.frequency.value = freq; f.Q.value = q||.7;
+    const g = c.createGain(); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(bus.amb); s.start(); ambNodes.push(s);
+    if(lfo){ const o = c.createOscillator(), og = c.createGain(); o.frequency.value = lfo; og.gain.value = vol*.8; o.connect(og); og.connect(g.gain); o.start(); ambNodes.push(o); }
+  }
+  const chirp = (b) => { const f = 2400+Math.random()*1800; const n = 2+Math.floor(Math.random()*4); for(let i=0;i<n;i++) tone(f*(1+Math.random()*.15), .07, "sine", .05, i*.1, b||"amb", f*1.3); };
+  const cricket = () => { for(let i=0;i<3;i++) tone(4300, .03, "square", .012, i*.06, "amb"); };
+  function startAmb(kind){
+    stopAmb(); if(!pref.amb || !kind) return; if(!ctx()) return;
+    const tick = {
+      birds:  () => { if(Math.random()<.35) chirp(); },
+      summer: () => { if(Math.random()<.3) chirp(); if(Math.random()<.25) noise(.6, 5200, 8, .01, 0, "amb"); },
+      barn:   () => { if(Math.random()<.4) cricket(); if(Math.random()<.05) noise(.4, 220, 4, .05, 0, "amb"); },
+      wind:   () => { if(Math.random()<.12) chirp(); },
+      hall:   () => { tone(1800, .02, "square", .01, 0, "amb"); },
+      dusk:   () => { if(Math.random()<.7) cricket(); if(Math.random()<.05) chirp(); },
+      rain:   () => { if(Math.random()<.6) noise(.03, 3000+Math.random()*2000, 2, .03, 0, "amb"); if(Math.random()<.5) cricket(); },
+      workshop:() => { if(Math.random()<.05) noise(.06, 1200, 2, .05, 0, "amb"); }
+    }[kind];
+    if(kind==="wind") bed(500, .8, .09, "lowpass", .15);
+    if(kind==="rain") bed(2600, .4, .05, "highpass");
+    if(kind==="barn"||kind==="hall"||kind==="workshop") bed(180, .6, .025, "lowpass");
+    if(kind==="summer"||kind==="birds") bed(1200, .3, .006, "bandpass");
+    ambTimer = setInterval(() => { try{ tick && tick(); }catch(e){} }, kind==="hall" ? 1000 : 500);
+  }
+  /* ---------- Musik (eigene Komposition: ruhige Pentatonik, je Teil eine Tonart) ---------- */
+  const SCALES = {t1:[0,2,4,7,9], t2:[0,3,5,7,10]};
+  function stopMus(){ clearInterval(musTimer); musTimer = null; }
+  function startMus(partId, mood){
+    stopMus(); if(!pref.mus || !ctx()) return;
+    const sc = SCALES[partId] || SCALES.t1, root = partId==="t2" ? 196 : 220, slow = mood==="night"||mood==="barnnight" ? 1.5 : 1;
+    let last = 2;
+    musTimer = setInterval(() => {
+      const s = musStep++;
+      if(s % 8 === 0) tone(root/2 * Math.pow(2, sc[[0,3,4,0][(s/8|0)%4]]/12), 1.6*slow, "triangle", .12, 0, "mus");
+      if(Math.random() < .62){ last = Math.max(0, Math.min(9, last + [-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])); const deg = sc[last%5] + (last>=5?12:0);
+        tone(root * Math.pow(2, deg/12), .45*slow, "sine", .09, 0, "mus"); }
+    }, 360*slow);
+  }
+  /* ---------- Steuerung ---------- */
+  function level(ambObj, partId){ cur = {amb:ambObj||{}, part:partId}; startAmb((ambObj||{}).snd); startMus(partId, (ambObj||{}).time); }
+  function set(k, v){ pref[k] = v; savePref(); if(v) ctx(); if(master && k==="vol") master.gain.value = v;
+    if(cur){ if(k==="amb") startAmb(v ? cur.amb.snd : null); if(k==="mus") (v ? startMus(cur.part, cur.amb.time) : stopMus()); }
+    if(k==="fx" && v) play("ok"); }
+  function suspend(on){ if(!ac) return; if(on) ac.suspend(); else ac.resume(); }
+  document.addEventListener("visibilitychange", () => suspend(document.hidden));
+  return {play, level, set, get pref(){ return Object.assign({}, pref); }, stopAll(){ stopAmb(); stopMus(); }};
+})();
+
+/* ===== Easter Eggs und Spielmodi (eigene Gestaltung) =====
+   Leitplanken (Skill html-vokabelquest §2 sinngemäß): keine Ranglisten, kein Tempo, keine Zufallsbelohnung.
+   Geheimnisse beziehen sich auf belegte Stellen des Romans (Kapitel genannt), Texte sonst als eigene Paraphrase.
+   Teil 1: Schafparole (Ch. III) · Boxers Motto (Ch. III). Teil 2: geänderte Schafparole (Ch. X) · Moses der Rabe (Ch. II/IX).
+   Modi: 📷 Farm-Postkarte (Bild ohne Stationszeichen) · 🧠 Memory Lane (Abrufübung aus bestandenen Level-Checks, ohne Wertung). */
+const EGGS = {
+  t1: [
+    {id:"sheep", hint:"The sheep have a favourite sentence. Type it on the farm – or in the farm-code box.",
+     phrase:"four legs good two legs bad", title:"Four legs good, two legs bad!", src:"The sheep's slogan, Chapter III."},
+    {id:"boxer", hint:"Boxer has a motto, too. Talk to him again and again.", title:"I will work harder!", src:"Boxer's motto, Chapter III."}
+  ],
+  t2: [
+    {id:"sheep2", hint:"At the end of the story, the sheep learn a new slogan. Type it on the farm – or in the farm-code box.",
+     phrase:"four legs good two legs better", title:"Four legs good, two legs better!", src:"The sheep's new slogan, Chapter X."},
+    {id:"moses", hint:"Sometimes a black bird flies over the farm. Tap it.", title:"Sugarcandy Mountain", src:"Moses the raven, Chapter II and IX."}
+  ]
+};
+const FXL = []; // laufende Effekte (Schafherde usw.)
+function eggList(){ return EGGS[P.id] || []; }
+function eggFound(id){ return !!(S && S.eggs && S.eggs[id]); }
+function eggAward(id, lines){
+  const eg = eggList().find(e => e.id===id); if(!eg) return;
+  const fresh = !eggFound(id);
+  S.eggs = S.eggs || {}; S.eggs[id] = 1; save(); SND.play("egg");
+  if(lines) say(lines);
+  if(fresh) toast("✨ **Secret found:** "+eg.title+" ("+Object.keys(S.eggs).length+" / "+eggList().length+")");
+}
+function normPhrase(s){ return String(s||"").toLowerCase().replace(/[^a-z]+/g," ").trim(); }
+function eggTryText(s){
+  const n = normPhrase(s); if(!n) return false;
+  const eg = eggList().find(e => e.phrase && n === e.phrase); if(!eg) return false;
+  stampede(eg.id==="sheep2"); eggAward(eg.id, [{who:"The sheep", t:"“"+eg.title+"”", src:eg.src}]); return true;
+}
+// Tippen auf der Farm (außerhalb von Eingabefeldern)
+let _typed = "";
+document.addEventListener("keydown", ev => {
+  if(!world || uiOpen) return; const t = ev.target; if(t && (t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT")) return;
+  if(ev.key.length===1){ _typed = (_typed + ev.key.toLowerCase()).slice(-40); const n = normPhrase(_typed);
+    for(const e of eggList()) if(e.phrase && n.endsWith(e.phrase)){ _typed=""; eggTryText(e.phrase); } }
+});
+function stampede(better){
+  if(RM){ return; }
+  SND.play("bleat"); setTimeout(()=>SND.play("bleat"), 400);
+  const rows = [3,5,7,9]; const now = performance.now();
+  rows.forEach((r,i) => { for(let k=0;k<4;k++) FXL.push({k:"sheep", x:-20 - k*22 - i*9, y:r*TS - 2 + (k%2)*4, t0:now, sp:2.2 + (i%2)*.4}); });
+  if(better) FXL.push({k:"upright", x:-60, y:6*TS-4, t0:now, sp:1.2});
+}
+function drawFXL(c, t){
+  for(const f of FXL){
+    if(f.k==="sheep"){ f.x += f.sp; const fr = 2 + (Math.floor(t/90)%2); shadowAt(c, f.x+8, f.y+13, 12); drawSpriteX(c, "sheep", Math.round(f.x), Math.round(f.y), false, fr); if(f.x > MW*TS+30) f.dead = true; }
+    if(f.k==="upright"){ // Ch. X: die Schweine gehen auf zwei Beinen – Napoleon aufrecht
+      f.x += f.sp; const X=Math.round(f.x), Y=Math.round(f.y), bob=Math.floor(t/140)%2;
+      shadowAt(c, X+8, Y+13, 10); drawSpriteX(c, "napup", X, Y-bob, false, 0);
+      if(f.x > MW*TS+30) f.dead = true; }
+  }
+  for(let i=FXL.length-1;i>=0;i--) if(FXL[i].dead) FXL.splice(i,1);
+}
+// Boxer: dreimal hintereinander ansprechen
+let _boxerTalks = 0;
+function eggOnTalk(e){
+  if(P.id==="t1" && (e.spr==="boxer")){ _boxerTalks++; if(_boxerTalks>=3){ _boxerTalks=0; eggAward("boxer", [{who:"Boxer", t:"“I will work harder!”", src:"Boxer's motto, Chapter III."}]); return true; } }
+  else _boxerTalks = 0;
+  return false;
+}
+// Moses: den vorbeifliegenden Raben antippen
+function eggOnTap(px_, py_){
+  if(!world || !world.A) return false;
+  const r = world.A.parts.find(p => p.k==="raven" && p.run && Math.abs(p.x+3-px_)<14 && Math.abs(p.y+1-py_)<12);
+  if(!r) return false;
+  r.run = false; r.next = performance.now()+20000; SND.play("caw");
+  eggAward("moses", [{who:"Moses the raven", t:"Moses is back on the farm. He talks about **Sugarcandy Mountain** – a happy country up in the sky where animals go when they die. There it is Sunday seven days a week, and there is clover all year round.", src:"Own summary of Chapter II and IX."},
+                     {who:"The Farm Chronicle", t:"The pigs say that Sugarcandy Mountain does not exist – but they let Moses stay on the farm. Why could that be useful for them?"}]);
+  return true;
+}
+
+/* ---------- 📷 Farm-Postkarte ---------- */
+let photoFrame = false;
+function photoMode(){
+  closeOverlay(); photoFrame = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const W=MW*TS, H=MH*TS, sc=2, pad=14, cap=52;
+    const out = document.createElement("canvas"); out.width = W*sc+pad*2; out.height = H*sc+pad*2+cap; const c = out.getContext("2d");
+    c.fillStyle="#fffaf0"; c.fillRect(0,0,out.width,out.height); c.imageSmoothingEnabled=false;
+    c.drawImage(cv, pad, pad, W*sc, H*sc); c.strokeStyle="#2a1f1a"; c.lineWidth=3; c.strokeRect(pad-1.5,pad-1.5,W*sc+3,H*sc+3);
+    c.fillStyle="#2a1f1a"; c.font="bold 17px 'Courier New',monospace"; c.fillText("The Farm Chronicle · "+(world.kind==="lws" ? P.lws.title : "Level "+lvl().n+": "+lvl().title), pad, H*sc+pad+24);
+    c.font="13px system-ui,sans-serif"; c.fillStyle="#5d6676"; const g="Group "+groupKey(S.group)+" · "+today(); c.fillText(g, pad, H*sc+pad+44);
+    photoFrame = false; SND.play("snap");
+    let url = ""; try{ url = out.toDataURL("image/png"); }catch(e){}
+    try{ const small = document.createElement("canvas"); small.width=W; small.height=H; small.getContext("2d").drawImage(cv,0,0); S.photos = S.photos || {}; S.photos[world.kind==="lws"?"lws":lvl().id] = small.toDataURL("image/jpeg", .8); save(); }catch(e){}
+    const img = h("img",{src:url, alt:"Postcard of the farm", style:"width:100%;image-rendering:pixelated;border:3px solid #2a1f1a"});
+    const dl = h("button",{type:"button", class:"btn"},"⬇ Save postcard");
+    dl.onclick = () => { const a = document.createElement("a"); a.href = url; a.download = P.short+"_Postcard_"+groupKey(S.group)+"_"+today()+".png"; document.body.appendChild(a); a.click(); a.remove(); };
+    overlay("Farm postcard", null, "A picture for your Farm Chronicle", h("div",{class:"task"}, img, h("p",{class:"hint"},"The last postcard of each level is kept in your hand-in file."), h("div",{class:"actions"}, dl)));
+  }));
+}
+
+/* ---------- 🧠 Memory Lane: Abrufübung aus bestandenen Level-Checks ---------- */
+function memoryLane(){
+  const pool = [];
+  P.levels.forEach((L,i) => { if(i >= S.k) return; L.ents.forEach(e => { const st = e.st && P.st[e.st]; if(st && st.kind==="gate") st.items.forEach(it => pool.push({it, L})); }); });
+  if(!pool.length){ overlay("Memory Lane", "book", "Remember what you know", h("div",{class:"task"}, fb("n","Memory Lane opens when your group has passed a Level check."))); return; }
+  const qs = shuffle(pool.slice()).slice(0, Math.min(6, pool.length)); let n = 0, right = 0;
+  const box = h("div");
+  const show = () => {
+    box.textContent = "";
+    if(n >= qs.length){ box.appendChild(fb("g", "Done! You remembered "+right+" of "+qs.length+" at the first try. Remembering again and again helps you to keep what you have learnt.")); const again=h("button",{type:"button",class:"btn"},"↺ New questions"); again.onclick=memoryLane; box.appendChild(h("div",{class:"actions"},again)); return; }
+    const {it, L} = qs[n]; let tries = 0;
+    const item = h("div",{class:"item"}, h("div",{class:"hint"},"Level "+L.n+" · "+L.title+" · question "+(n+1)+" / "+qs.length), h("div",null, rich(it.q)));
+    if(it.ctx) item.appendChild(ctxBox(it.ctx));
+    const opts = h("div",{class:"opts"}), out = h("div");
+    shuffle(it.opts.map((_,j)=>j)).forEach(j => { const o = it.opts[j];
+      const b = h("button",{type:"button", class:"opt"}, o.t);
+      b.onclick = () => { tries++; out.textContent="";
+        if(o.ok){ if(tries===1) right++; b.classList.add("ok"); opts.querySelectorAll("button").forEach(x=>x.disabled=true); out.appendChild(fb("g","Right!"+(it.ex ? " "+it.ex : ""))); const nx=h("button",{type:"button",class:"btn"},"Next ▶"); nx.onclick=()=>{ n++; show(); }; out.appendChild(h("div",{class:"actions"},nx)); }
+        else { b.classList.add("ko"); b.disabled = true; out.appendChild(fb("r", (o.fb || "Not quite.")+" Try again.")); } };
+      opts.appendChild(b); });
+    item.appendChild(opts); box.appendChild(item); box.appendChild(out);
+  };
+  show();
+  overlay("Memory Lane", "book", "Questions from the Level checks you have passed – no points, just practice", h("div",null, box));
+}
+
+/* =====================================================================
+   Abgabe als Markdown (.md) + CSV, Prozessdaten in Textfeldern
+   ---------------------------------------------------------------------
+   Prozessdaten: nur Summenwerte je Feld (aktive Schreibzeit, Zahl der
+   Einfügevorgänge, größter eingefügter Block in Zeichen, Zahl der
+   Schreibsitzungen). Keine Tastenprotokolle, keine Textverläufe, keine
+   Zeitstempel im Export. Alles bleibt lokal; Export nur durch SuS.
+   EIN Schalter: PROCESS_DATA in build.py (→ PROC_ON).
+   ===================================================================== */
+const PROC = (typeof PROC_ON !== "undefined") && !!PROC_ON;
+const PROC_IDLE = 120000;          // Pausen über 2 min zählen nicht als Schreibzeit
+const PROC_SESSION_GAP = 600000;   // neue Schreibsitzung nach ≥ 10 min ohne Änderung
+let _procCur = null;
+
+function procRec(key){ S.proc = S.proc || {}; return S.proc[key] = S.proc[key] || {ms:0, pastes:0, pmax:0, drafts:0}; }
+function procTrack(el, key){
+  if(!PROC || !el) return;
+  const st = {focused:false, last:0};
+  const tick = () => { if(!st.focused || document.hidden) return; const n = performance.now(); procRec(key).ms += Math.min(n - st.last, PROC_IDLE); st.last = n; };
+  st.tick = tick; st.reset = () => { st.last = performance.now(); };
+  el.addEventListener("focus", () => { st.focused = true; st.last = performance.now(); _procCur = st; });
+  el.addEventListener("blur", () => { tick(); st.focused = false; if(_procCur === st) _procCur = null; save(); });
+  el.addEventListener("keydown", tick);
+  el.addEventListener("input", () => {
+    tick(); const r = procRec(key), now = Date.now();
+    if(!r.le || now - r.le >= PROC_SESSION_GAP) r.drafts++;
+    r.le = now;                      // nur intern für die Sitzungszählung, wird nicht exportiert
+  });
+  const big = n => { const r = procRec(key); r.pastes++; r.pmax = Math.max(r.pmax, n); };
+  el.addEventListener("paste", e => { let n = 0; try{ n = (e.clipboardData.getData("text") || "").length; }catch(_){} big(n); });
+  el.addEventListener("drop", e => { let n = 0; try{ n = (e.dataTransfer.getData("text") || "").length; }catch(_){} if(n) big(n); });
+}
+document.addEventListener("visibilitychange", () => { if(!_procCur) return; if(document.hidden){ _procCur.tick(); save(); } else _procCur.reset(); });
+function procNote(){
+  if(!PROC) return null;
+  return h("p",{class:"hint proc"}, "ⓘ This box only counts totals: writing time, how often and how much text you paste, and your writing sessions. Your teacher sees these numbers in your hand-in file. Nothing is sent.");
+}
+function procFor(stId, tId, field){ const p = (S.proc||{})[stId+"/"+tId+(field!=null?"/"+field:"")]; return p || null; }
+function procSum(list){ const o = {ms:0, pastes:0, pmax:0, drafts:0}; list.filter(Boolean).forEach(p => { o.ms += p.ms||0; o.pastes += p.pastes||0; o.pmax = Math.max(o.pmax, p.pmax||0); o.drafts = Math.max(o.drafts, p.drafts||0); }); return o; }
+function procKeys(st, t){
+  if(t.type==="text") return [null];
+  if(t.type==="fields") return t.fields.map(f=>f.id);
+  if(t.type==="scale") return ["why"];
+  if(t.type==="rr") return t.parts.map((_,j)=>j);
+  if(t.type==="pixel") return Array.from({length:t.frames||4},(_,f)=>"d"+f);
+  return [];
+}
+function procLine(p){
+  if(!PROC) return "";
+  if(!p || (!p.ms && !p.pastes && !p.drafts)) return "";
+  return "\n_process: "+Math.round((p.ms||0)/60000*10)/10+" min writing · "+(p.drafts||0)+" session(s) · "+(p.pastes||0)+" paste(s)"+(p.pastes ? ", largest "+(p.pmax||0)+" characters" : "")+"_";
+}
+
+/* ---------- Eigenständigkeit und Hilfsmittel (Angabe der SuS) ---------- */
+const HELP_OPTS = ["none","dictionary (book or online)","online translator (e.g. DeepL)","AI chatbot","help from a person","other"];
+
+/* ---------- Markdown ---------- */
+function mdEsc(s){ return String(s==null?"":s).replace(/\r/g,"").replace(/<!--|-->/g,"").replace(/^(#{1,6}|---|```)/gm," $1"); }
+function mdQuote(s){ const v = mdEsc(s).trim(); return v ? v.split("\n").map(l => "> "+l).join("\n") : "> —"; }
+function yv(s){ return JSON.stringify(String(s==null?"":s)); }
+function taskMax(t){ return t.type==="mc"||t.type==="gap"||t.type==="order" ? t.items.length : t.type==="sort"||t.type==="match" ? t.rows.length : t.type==="puzzle" ? t.devs.length : null; }
+const AUTO = ["mc","match","sort","order","puzzle","gap"];
+const PRODUCT = ["text","fields","scale","rr","pixel"];
+
+function exportData(idxs){
+  // Eine Zeile je Aufgabe – Grundlage für CSV, Zusammenführung und das spätere „Wrapped“
+  const rows = [];
+  idxs.forEach(i => {
+    const L = P.levels[i];
+    stationsOf(L).forEach(st => {
+      const mine = isMine(st);
+      if(!mine && !stationStarted(st)) return;
+      if(st.kind==="gate"){ const r = getRes(st.id,"gate"); rows.push({L, st, t:{id:"gate", type:"gate", title:"Level check"}, done:!!(r&&r.pass), first:r?(+r.pct||0):"", max:100, tries:r?(+r.tries||0):"", words:"", p:null}); return; }
+      if(st.kind==="info") return;
+      (st.tasks||[]).forEach(t => {
+        if(!AUTO.includes(t.type) && !PRODUCT.includes(t.type)) return;
+        const a = getAns(st.id,t.id), r = getRes(st.id,t.id);
+        let w = "";
+        if(t.type==="text") w = words(a&&a.v);
+        else if(t.type==="fields") w = t.fields.reduce((s,f)=>s+words(a&&a[f.id]),0);
+        else if(t.type==="scale") w = words(a&&a.why);
+        else if(t.type==="rr") w = t.parts.reduce((s,_,j)=>s+words(a&&a[j]),0);
+        else if(t.type==="pixel") w = (a&&a.d||[]).reduce((s,x)=>s+words(x),0);
+        const ks = procKeys(st,t);
+        const p = ks.length ? procSum(ks.map(k => procFor(st.id,t.id,k))) : null;
+        rows.push({L, st, t, done:!!(r&&r.done), first: AUTO.includes(t.type) && r && r.first!=null ? r.first : "", max: taskMax(t)||"", tries:"", words:w, p, opt:!!t.opt, started:!!a});
+      });
+    });
+  });
+  return rows;
+}
+
+function rolesOf(idxs){ const out = []; idxs.forEach(i => (P.levels[i].roles||[]).forEach(r => out.push({id:r.id, label:r.label, role:r.opts[roleIdx(r.id)]}))); return out; }
+
+function buildMD(idxs, decl){
+  const rows = exportData(idxs);
+  const lv = idxs.map(i => P.levels[i].n);
+  const roles = rolesOf(idxs);
+  const eggs = Object.keys(S.eggs||{});
+  const photos = idxs.map(i => P.levels[i].id).filter(id => S.photos && S.photos[id]);
+  const head = [
+    "---",
+    "format: afrpg-md-1",
+    "module: "+yv(P.moduleKey),
+    "part: "+yv(P.id),
+    "levels: ["+lv.join(", ")+"]",
+    "group: "+yv(groupKey(S.group)),
+    "name: "+yv(cleanName(S.name)),
+    "member: "+(+S.member),
+    "group_size: "+(+S.size),
+    "date: "+today(),
+    "levels_passed: "+(+S.k),
+    "farm_code: "+yv(encodeProgress(S.group,S.k)),
+    "roles:"+(roles.length ? "" : " []"),
+    ...roles.map(r => "  "+r.id+": "+yv(r.role)),
+    "secrets: ["+eggs.map(yv).join(", ")+"]",
+    "postcards: ["+photos.map(yv).join(", ")+"]",
+    "process_data: "+(PROC ? "on" : "off"),
+    "own_work_declared: "+(decl.own ? "yes" : "no"),
+    "help_used: ["+decl.help.map(yv).join(", ")+"]",
+    "---", ""
+  ];
+  const md = [];
+  md.push("# The Farm Chronicle – "+mdEsc(P.title));
+  md.push("");
+  md.push("**"+mdEsc(cleanName(S.name))+"** · Group "+mdEsc(groupKey(S.group))+" · member "+(+S.member)+" of "+(+S.size)+" · "+today());
+  if(roles.length) md.push("", "Roles: "+roles.map(r => mdEsc(r.label)+" → **"+mdEsc(r.role)+"**").join(" · "));
+  idxs.forEach(i => {
+    const L = P.levels[i];
+    md.push("", "## Level "+L.n+": "+mdEsc(L.title), "_"+mdEsc(L.sub)+"_");
+    let lastSt = null;
+    rows.filter(r => r.L===L).forEach(r => {
+      const st = r.st, t = r.t;
+      if(st!==lastSt){ md.push("", "### "+(stationDone(st)?"✓ ":"○ ")+mdEsc(st.title)+(st.ref?" ("+mdEsc(st.ref)+")":"")); md.push("<!-- afrpg:station "+st.id+" -->"); lastSt = st; }
+      if(t.type==="gate"){ md.push("- Level check: best "+r.first+" %, tries "+r.tries+(r.done?" – passed":" – not passed yet")); return; }
+      const a = getAns(st.id,t.id);
+      if(AUTO.includes(t.type)){ md.push("- "+mdEsc(t.title||t.type)+": "+(r.first!=="" ? "first try "+r.first+" / "+r.max+(r.done?", solved":", not solved yet") : "not done yet")); return; }
+      md.push("", "#### "+(r.done?"✓ ":"○ ")+mdEsc(t.title||t.type)+(t.opt?" (optional)":"")+(r.words!==""?" – "+r.words+" words":""));
+      md.push("<!-- afrpg:task "+st.id+"/"+t.id+" -->");
+      if(t.type==="text"){ md.push(mdQuote(a&&a.v)); if(t.checklist) md.push("", "Self-check: "+t.checklist.map((c,k)=>(a&&a.c&&a.c[k]?"☑ ":"☐ ")+mdEsc(c.replace(/\*\*|_/g,""))).join(" · ")); md.push(procLine(procFor(st.id,t.id))); }
+      else if(t.type==="fields"){ t.fields.forEach(f => { md.push("", "**"+mdEsc(f.label.replace(/\*\*|_/g,""))+"**", mdQuote(a&&a[f.id]), procLine(procFor(st.id,t.id,f.id))); }); }
+      else if(t.type==="rr"){ const rs = roleSet(t.set), base = roleIdx(t.set); t.parts.forEach((p,j) => md.push("", "**"+mdEsc(p.n+" ("+p.pg+") – "+rs.opts[(base+j)%rs.opts.length])+"**", mdQuote(a&&a[j]), procLine(procFor(st.id,t.id,j)))); }
+      else if(t.type==="scale"){ md.push("Position: **"+mdEsc(a&&a.p!=null ? t.steps[a.p] : "—")+"**", mdQuote(a&&a.why), procLine(procFor(st.id,t.id,"why"))); }
+      else if(t.type==="pixel"){ for(let f=0; f<(t.frames||4); f++) md.push("", "Scene "+(f+1)+":", mdQuote(a&&a.d&&a.d[f]), procLine(procFor(st.id,t.id,"d"+f))); md.push("", "_(Pixel pictures: see the HTML report.)_"); }
+    });
+  });
+  md.push("", "## Declaration", (decl.own ? "☑" : "☐")+" I wrote the texts in this file myself.", "Help I used: "+(decl.help.length ? decl.help.map(mdEsc).join(", ") : "—")+(decl.note ? " – "+mdEsc(decl.note) : ""));
+  if(PROC) md.push("", "_Process data = totals per text box (writing time, writing sessions, pastes). They are a reason to talk, not proof._");
+  // Kompakter Datenblock ohne Texte (für Zusammenführung und „Wrapped“)
+  const data = rows.map(r => ({lv:r.L.n, st:r.st.id, t:r.t.id, ty:r.t.type, d:r.done?1:0, f:r.first, m:r.max, w:r.words, ms:r.p?Math.round(r.p.ms/1000):"", ps:r.p?r.p.pastes:"", pm:r.p?r.p.pmax:"", dr:r.p?r.p.drafts:""}));
+  md.push("", "<!-- afrpg:data", JSON.stringify(data).replace(/--/g,"- -"), "-->");
+  if(photos.length){ md.push("", "## Farm postcards"); photos.forEach(id => md.push("", "![Postcard "+id+"]("+S.photos[id]+")")); }
+  const body = head.join("\n") + md.join("\n").replace(/\n{3,}/g,"\n\n") + "\n";
+  // Prüfsumme: zeigt nachträgliches Bearbeiten der Datei an (Abschreckung, kein Kopierschutz)
+  return body + "\n<!-- afrpg:check "+(mix(fnv(P.moduleKey+"|MD|"+body))>>>0).toString(36).toUpperCase()+" -->\n";
+}
+
+/* ---------- CSV (eine Zeile je Aufgabe, Excel-sicher) ---------- */
+function csvSafe(v){ const s = String(v==null?"":v); return (/^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) ? "'"+s : s; }
+function csvCell(v){ const s = csvSafe(v); return /[;"\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function buildCSV(idxs, decl){
+  const cols = ["module","part","group","name","member","group_size","date","level","station","task","type","optional","done","first_try","max","level_check_tries","words","writing_min","sessions","pastes","largest_paste_chars","own_work_declared","help_used"];
+  const out = [cols.join(";")];
+  exportData(idxs).forEach(r => {
+    const p = PROC && r.p ? r.p : null;
+    out.push([P.moduleKey, P.id, groupKey(S.group), cleanName(S.name), +S.member, +S.size, today(), r.L.n, r.st.id, r.t.id, r.t.type, r.opt?1:0, r.done?1:0, r.first, r.max, r.tries, r.words,
+      p ? (Math.round(p.ms/6000)/10).toString().replace(".",",") : "", p ? p.drafts : "", p ? p.pastes : "", p ? p.pmax : "", decl.own?"yes":"no", decl.help.join(" | ")].map(csvCell).join(";"));
+  });
+  return "\ufeff" + out.join("\r\n") + "\r\n";
+}
+
+function fileStem(idxs){ return P.short+"_"+(idxs.length===1 ? "L"+P.levels[idxs[0]].n : "alle")+"_Gruppe-"+groupKey(S.group)+"_"+cleanName(S.name).replace(/[^A-Za-zÀ-ÿ0-9]+/g,"-")+"_"+today(); }
+function deliver(text, name, type){
+  const blob = new Blob([text], {type});
+  const touch = matchMedia("(pointer:coarse)").matches;
+  if(touch && navigator.canShare){ try{ const file = new File([blob], name, {type}); if(navigator.canShare({files:[file]})){ navigator.share({files:[file], title:name}).catch(()=>dl()); return; } }catch(e){} }
+  dl();
+  function dl(){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast("Downloaded: "+name); }
+}
+
+/* ---------- Abgabe-Panel ---------- */
+function handinPanel(){
+  const body = h("div");
+  body.appendChild(h("p",null,"Hand in your work as a ", h("b",null,".md file"), " (your texts and results) and, if your teacher asks for it, a ", h("b",null,".csv file"), " (a table of your results). Upload the files to your Teams assignment."));
+  S.decl = S.decl || {own:false, help:[], note:""};
+  const d = S.decl;
+  const decl = h("div",{class:"task"}, h("b",null,"✍️ Before you hand in"));
+  const own = h("input",{type:"checkbox", id:"declOwn"}); own.checked = !!d.own;
+  own.onchange = () => { d.own = own.checked; save(); upd(); };
+  decl.appendChild(h("div",{class:"check"}, own, h("label",{for:"declOwn"},"I wrote the texts myself. If I used help, I say which help below.")));
+  decl.appendChild(h("p",{class:"hint"},"Help I used (tick all that apply):"));
+  HELP_OPTS.forEach((o,i) => { const cb = h("input",{type:"checkbox", id:"declH"+i}); cb.checked = d.help.includes(o);
+    cb.onchange = () => { d.help = d.help.filter(x => x!==o); if(cb.checked) d.help.push(o); if(o==="none" && cb.checked) d.help = ["none"]; else if(cb.checked) d.help = d.help.filter(x=>x!=="none"); save(); handinPanel(); };
+    decl.appendChild(h("div",{class:"check"}, cb, h("label",{for:"declH"+i}, o))); });
+  const note = h("input",{type:"text", class:"g", placeholder:"What did you use it for? (optional)", "aria-label":"what for", style:"max-width:100%"}); note.value = d.note||"";
+  note.oninput = () => { d.note = note.value.slice(0,200); save(); };
+  decl.appendChild(note);
+  if(PROC) decl.appendChild(h("p",{class:"hint"},"ⓘ Your file also shows totals for each text box: writing time, writing sessions and pastes. They are a reason to talk, not proof."));
+  body.appendChild(decl);
+  const btns = [];
+  const mk = (label, idxs, kind) => { const b = h("button",{type:"button", class:"btn small"+(kind==="csv"||kind==="html"?" alt":"")}, label); btns.push(b);
+    b.onclick = () => { if(!d.own){ toast("Please tick the declaration first."); return; }
+      if(kind==="md") deliver(buildMD(idxs, d), fileStem(idxs)+".md", "text/markdown");
+      else if(kind==="csv") deliver(buildCSV(idxs, d), fileStem(idxs)+".csv", "text/csv");
+      else exportReport(idxs); };
+    return b; };
+  P.levels.forEach((L,i) => {
+    if(!canEnter(i) && i>S.k) return;
+    const sts = myStations(L); const dn = sts.filter(stationDone).length;
+    body.appendChild(h("div",{class:"task"}, h("b",null,"Level "+L.n+": "+L.title), h("div",{class:"hint"}, dn+" / "+sts.length+" quests done"),
+      h("div",{class:"actions"}, mk("📄 .md", [i], "md"), mk("📊 .csv", [i], "csv"), mk("🖨 view", [i], "html"))));
+  });
+  const all = P.levels.map((_,i)=>i).filter(i=>canEnter(i)||i<S.k);
+  body.appendChild(h("div",{class:"actions"}, mk("📄 Everything (.md)", all, "md"), mk("📊 Everything (.csv)", all, "csv")));
+  body.appendChild(h("p",{class:"hint"},"“🖨 view” opens a readable page with your pixel pictures (for printing). On a tablet or phone: after the download, open the Teams assignment and attach the file from “Downloads”/“Files”."));
+  const upd = () => btns.forEach(b => b.classList.toggle("dim", !d.own));
+  upd();
+  overlay("Hand in", "board", "Group "+groupKey(S.group)+" · "+S.name, body);
+}
+
+/* ---------- Lehrkraft: Prüfsumme von .md-Abgaben prüfen (Fremddaten: nur textContent) ---------- */
+function mdVerify(text){
+  const m = text.match(/\n<!-- afrpg:check ([0-9A-Z]+) -->\s*$/);
+  const fm = (k) => { const r = text.match(new RegExp("^"+k+": (.*)$","m")); if(!r) return ""; try{ return String(JSON.parse(r[1])); }catch(e){ return r[1]; } };
+  const info = {name: fm("name"), group: fm("group"), module: fm("module"), levels: fm("levels"), help: fm("help_used")};
+  if(!m) return Object.assign(info, {state:"no checksum"});
+  const body = text.slice(0, m.index + 1 - 1);
+  const want = (mix(fnv(info.module+"|MD|"+body))>>>0).toString(36).toUpperCase();
+  return Object.assign(info, {state: want===m[1] ? "ok" : "changed"});
+}
+(function(){
+  const inp = document.getElementById("tMd"), out = document.getElementById("tMdOut"); if(!inp) return;
+  inp.onchange = async () => {
+    out.textContent = "";
+    for(const f of Array.from(inp.files||[])){
+      let line;
+      try{ const r = mdVerify(await f.text());
+        line = f.name+" – "+(r.name||"?")+", Gruppe "+(r.group||"?")+", Level "+(r.levels||"?")+": "+(r.state==="ok" ? "unverändert ✓" : r.state==="changed" ? "nach dem Download verändert ✕" : "keine Prüfsumme gefunden")+(r.help ? " · Hilfsmittel: "+r.help : "");
+      }catch(e){ line = f.name+": nicht lesbar"; }
+      const p = document.createElement("p"); p.textContent = line; out.appendChild(p);
+    }
+  };
+})();
 </script>
 </body>
 </html>
