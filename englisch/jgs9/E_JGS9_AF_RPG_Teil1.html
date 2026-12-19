@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-NkJtcsT/S2U9Xigvgkn9Ih9nAhuJWyuivJBCKBI03f8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-w/DK/pFbvsxlmiiwZIsHp2RTw5YyD+22AHwla6bVpfw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
 <script>(()=>{const P=Storage.prototype,set=P.setItem,R='lm-keys:'+location.pathname;let off=0;P.setItem=function(k,v){if(off)return;k=String(k);if(k!==R)try{const a=JSON.parse(this.getItem(R)||'[]');if(!a.includes(k)){a.push(k);set.call(this,R,JSON.stringify(a))}}catch(e){}return set.call(this,k,v)};window.lmWipe=()=>{off=1;for(const s of[localStorage,sessionStorage])try{JSON.parse(s.getItem(R)||'[]').forEach(k=>s.removeItem(k));s.removeItem(R)}catch(e){}location.reload()}})();</script>
@@ -63,6 +63,7 @@ footer.src{color:#b9ab92;font-size:13px;margin-top:14px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#2a2119;border:3px solid #0f0b08;color:#f4ead6;padding:6px 8px}
 .hud .lv{font-family:var(--mono);font-weight:700;color:var(--straw);flex:1 1 220px;min-width:0}
 .hud .lv small{display:block;color:#e8dcc4;font-weight:400;font-family:system-ui,sans-serif}
+.hud .tools{display:flex;flex-wrap:wrap;gap:6px}
 .hud button{background:#4a3725;color:#fff;border:2px solid #0f0b08;border-radius:4px;padding:6px 9px;font-size:15px}
 .stage{position:relative;margin:6px auto 0;max-width:max(320px,calc((100vh - 150px) * 1.54));border:4px solid #0f0b08;background:#000;line-height:0}
 #world{width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:none}
@@ -176,6 +177,32 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
   .hud .lv{flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Smartphone quer: Bild füllt die Höhe, Steuerung halbtransparent im Bild, Knöpfe als Leiste rechts ---------- */
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
+  :root{--rail:calc(58px + env(safe-area-inset-right,0px))}
+  html,body{overflow:hidden;overscroll-behavior:none}
+  #game{max-width:none;padding:0;height:100vh;height:100dvh}
+  .hud{position:fixed;top:0;right:0;bottom:0;width:var(--rail);padding:4px env(safe-area-inset-right,0px) 4px 4px;border:0;border-left:3px solid #0f0b08;background:#2a2119;flex-direction:column;flex-wrap:nowrap;z-index:25}
+  .hud .tools{flex-direction:column;flex-wrap:nowrap;gap:4px;width:100%;height:100%}
+  .hud .tools button{flex:1 1 0;min-height:0;max-height:54px;width:100%;padding:0;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1}
+  .hud .tools .t{display:none}
+  .hud .lv{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));max-width:calc(100vw - var(--rail) - 20px);background:#1b1712b8;color:var(--straw);border:2px solid #0f0b08a0;border-radius:4px;padding:3px 8px;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:21;pointer-events:none}
+  .hud .lv small{display:none}
+  .stage{position:fixed;margin:0;border:0;top:50%;left:calc((100vw - var(--rail)) / 2);transform:translate(-50%,-50%);width:min(calc(100vw - var(--rail)),calc(100dvh * 1.5385));max-width:none}
+  @supports not (height:100dvh){ .stage{width:min(calc(100vw - var(--rail)),calc(100vh * 1.5385))} }
+  .status{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));margin:0;background:#1b1712b8;border-radius:4px;padding:1px 8px;font-size:12px;z-index:21;pointer-events:none}
+  .dialog{top:6px;bottom:auto;font-size:15px;line-height:1.35;padding:8px 10px 10px;max-height:62%;overflow-y:auto}
+  #game:has(.dialog:not(.hidden)) .lv,#game:has(.dialog:not(.hidden)) .status{visibility:hidden}
+  .pad{left:calc(8px + env(safe-area-inset-left,0px));bottom:8px;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px;opacity:1}
+  .pad button{background:#2a211959;border:2px solid #f4ead680;color:#f4ead6d9;font-size:20px;text-shadow:0 1px 2px #000}
+  .pad button:active{background:#e9c46a8c}
+  .act{right:calc(var(--rail) + 10px);bottom:12px;width:68px;height:68px;background:#e9c46a8c;border:3px solid #0f0b08a0;color:#1d140c;font-size:14px}
+  .act:active{background:#e9c46ae0}
+  .prompt{bottom:10px}
+  .toast{bottom:10px}
+}
+@media (orientation:portrait) and (pointer:coarse){ #game .status::after{content:" · 📱↻ Turn your phone for a bigger farm.";color:#cdbfa5} }
 </style>
 </head>
 <body>
@@ -290,13 +317,16 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <main id="game" class="hidden">
   <div class="hud">
     <div class="lv" id="hudLv"></div>
-    <button id="bQuest" type="button" title="Quests (Q)">📜 Quests</button>
-    <button id="bMap" type="button" title="Map (M)">🗺 Map</button>
-    <button id="bTeam" type="button">👥 Team</button>
-    <button id="bCode" type="button">🔑 Code</button>
-    <button id="bHand" type="button">📤 Hand in</button>
-    <button id="bHelp" type="button" aria-label="Help">❓</button>
-    <button id="bExit" type="button" aria-label="Leave the game">⏏</button>
+    <div class="tools">
+      <button id="bQuest" type="button" title="Quests (Q)" aria-label="Quests"><span class="i" aria-hidden="true">📜</span><span class="t"> Quests</span></button>
+      <button id="bMap" type="button" title="Map (M)" aria-label="Map"><span class="i" aria-hidden="true">🗺</span><span class="t"> Map</span></button>
+      <button id="bTeam" type="button" aria-label="Team"><span class="i" aria-hidden="true">👥</span><span class="t"> Team</span></button>
+      <button id="bCode" type="button" aria-label="Code"><span class="i" aria-hidden="true">🔑</span><span class="t"> Code</span></button>
+      <button id="bHand" type="button" aria-label="Hand in"><span class="i" aria-hidden="true">📤</span><span class="t"> Hand in</span></button>
+      <button id="bHelp" type="button" aria-label="Help"><span class="i" aria-hidden="true">❓</span></button>
+      <button id="bFull" type="button" class="hidden" aria-label="Full screen"><span class="i" aria-hidden="true">⛶</span></button>
+      <button id="bExit" type="button" aria-label="Leave the game"><span class="i" aria-hidden="true">⏏</span></button>
+    </div>
   </div>
   <div class="stage">
     <canvas id="world" aria-label="The farm. Use the quest list to reach every quest without the map."></canvas>
@@ -2083,6 +2113,15 @@ function begin(){
   $("#actBtn").addEventListener("click", () => { if(dlg){ dlg.next(); return; } const e = near(); if(e) interact(e); else toast("Walk next to a person or an object first."); });
   $("#bQuest").onclick = questLog; $("#bMap").onclick = mapPanel; $("#bTeam").onclick = teamPanel; $("#bCode").onclick = codePanel; $("#bHand").onclick = handinPanel; $("#bHelp").onclick = helpPanel;
   $("#bExit").onclick = () => { save(); location.reload(); };
+  // Vollbild (Android/Chrome; iPhone-Safari kennt keine Element-Vollbilder → Knopf bleibt verborgen)
+  const de = document.documentElement, fsOk = !!(document.fullscreenEnabled && de.requestFullscreen) && matchMedia("(pointer:coarse)").matches;
+  if(fsOk){
+    $("#bFull").classList.remove("hidden");
+    $("#bFull").onclick = () => {
+      if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); return; }
+      de.requestFullscreen({navigationUI:"hide"}).then(() => { try{ screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} }).catch(()=>{});
+    };
+  }
 }
 
 /* ---------- Test-Hooks ---------- */
