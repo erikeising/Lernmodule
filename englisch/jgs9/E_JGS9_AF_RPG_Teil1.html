@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-NkJtcsT/S2U9Xigvgkn9Ih9nAhuJWyuivJBCKBI03f8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Animal Farm RPG – Part 1 – The Rebellion</title>
+<script>(()=>{const P=Storage.prototype,set=P.setItem,R='lm-keys:'+location.pathname;let off=0;P.setItem=function(k,v){if(off)return;k=String(k);if(k!==R)try{const a=JSON.parse(this.getItem(R)||'[]');if(!a.includes(k)){a.push(k);set.call(this,R,JSON.stringify(a))}}catch(e){}return set.call(this,k,v)};window.lmWipe=()=>{off=1;for(const s of[localStorage,sessionStorage])try{JSON.parse(s.getItem(R)||'[]').forEach(k=>s.removeItem(k));s.removeItem(R)}catch(e){}location.reload()}})();</script>
+<style>:root{
+  --ink:#1d2330; --muted:#5d6676; --paper:#fffaf0; --card:#ffffff; --line:#2a1f1a;
+  --wood:#6b4226; --wood2:#8a5a33; --straw:#e9c46a; --grass:#4f8a3a; --sky:#20283a;
+  --ok:#0b57a4; --okbg:#e3eefa; --oktx:#0b3d6e;
+  --ko:#d35f0b; --kobg:#fdebdf; --kotx:#a4410a;
+  --warn:#e8b100; --warnbg:#fff5d1; --warntx:#5c4300;
+  --ic-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%230b57a4'/%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-ko:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23d35f0b'/%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ic-mid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='white' stroke='%23e8b100' stroke-width='2'/%3E%3Cpath d='M10 1.5a8.5 8.5 0 0 1 0 17z' fill='%23e8b100'/%3E%3C/svg%3E");
+  --mono:"Courier New",Courier,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1b1712;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{min-height:100vh}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+.hidden{display:none!important}
+.px{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+
+/* ---------- start ---------- */
+#start{max-width:760px;margin:0 auto;padding:18px 14px 40px;color:#f4ead6}
+.title-card{background:#2a2119;border:4px solid #0f0b08;box-shadow:0 0 0 4px #7a5230 inset;padding:18px;text-align:center;image-rendering:pixelated}
+.title-card h1{margin:.2em 0;font-family:var(--mono);font-size:clamp(24px,6vw,40px);letter-spacing:.06em;color:var(--straw);text-shadow:3px 3px 0 #0f0b08}
+.title-card .sub{color:#e8dcc4;margin:0}
+#titleCanvas{width:100%;max-width:480px;height:auto;image-rendering:pixelated;display:block;margin:10px auto 4px;border:3px solid #0f0b08}
+.form-card{background:var(--paper);color:var(--ink);border:4px solid #0f0b08;box-shadow:0 0 0 3px #b98a55 inset;padding:16px;margin-top:16px}
+.form-card h2{font-family:var(--mono);margin:.1em 0 .4em;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.row>label{flex:1 1 200px;display:flex;flex-direction:column;gap:4px;font-weight:600}
+.row input,.row select{padding:9px 10px;border:2px solid #6b5a48;border-radius:4px;background:#fff;color:var(--ink)}
+.hint{color:var(--muted);font-size:14px;margin:.3em 0}
+.avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin:8px 0}
+.avatars button{background:#f3e6cc;border:3px solid #6b5a48;border-radius:6px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.avatars button[aria-pressed="true"]{border-color:var(--wood);background:var(--straw);box-shadow:0 0 0 3px #0f0b08 inset}
+.avatars canvas{width:48px;height:48px;image-rendering:pixelated}
+.btn{background:var(--wood);color:#fff;border:3px solid #0f0b08;border-radius:4px;padding:10px 16px;font-weight:700;box-shadow:0 3px 0 #0f0b08}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f0b08}
+.btn.alt{background:#efe2c6;color:var(--ink)}
+.btn.small{padding:6px 10px;font-size:15px}
+.btn.big{width:100%;font-size:18px;padding:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.err{background:var(--kobg);color:var(--kotx);border:2px dashed var(--ko);padding:8px 10px;border-radius:4px;margin:8px 0}
+details.teacher{background:#f6f1e7;color:var(--ink);border:3px solid #0f0b08;margin-top:16px;padding:10px 14px}
+details.teacher summary{font-weight:700;cursor:pointer}
+details.teacher h3{margin:1em 0 .3em;font-size:17px}
+details.teacher table{border-collapse:collapse;width:100%;font-size:14px}
+details.teacher td,details.teacher th{border:1px solid #c9bda6;padding:4px 6px;vertical-align:top;text-align:left}
+#lm-privacy{margin-top:16px;color:#e8dcc4;font-size:14px;border-top:1px solid #5a4a38;padding-top:10px}
+#lm-privacy button{margin-top:6px}
+footer.src{color:#b9ab92;font-size:13px;margin-top:14px}
+
+/* ---------- game ---------- */
+#game{max-width:1000px;margin:0 auto;padding:6px 6px 120px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#2a2119;border:3px solid #0f0b08;color:#f4ead6;padding:6px 8px}
+.hud .lv{font-family:var(--mono);font-weight:700;color:var(--straw);flex:1 1 220px;min-width:0}
+.hud .lv small{display:block;color:#e8dcc4;font-weight:400;font-family:system-ui,sans-serif}
+.hud button{background:#4a3725;color:#fff;border:2px solid #0f0b08;border-radius:4px;padding:6px 9px;font-size:15px}
+.stage{position:relative;margin:6px auto 0;max-width:max(320px,calc((100vh - 150px) * 1.54));border:4px solid #0f0b08;background:#000;line-height:0}
+#world{width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:none}
+.prompt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);line-height:1.3}
+.prompt button{background:var(--straw);color:#1d140c;border:3px solid #0f0b08;font-weight:800;padding:8px 14px;border-radius:4px;box-shadow:0 3px 0 #0f0b08}
+.dialog{position:absolute;left:8px;right:8px;bottom:8px;background:#1f1812f2;color:#fff;border:4px solid #f4ead6;outline:3px solid #0f0b08;padding:10px 12px 12px;line-height:1.45;font-size:17px;cursor:pointer}
+.dialog .who{font-family:var(--mono);color:var(--straw);font-weight:700;margin-bottom:2px}
+.dialog .more{position:absolute;right:10px;bottom:6px;font-family:var(--mono);color:var(--straw)}
+.dialog .src{color:#cdbfa5;font-size:14px}
+.status{color:#e8dcc4;font-size:14px;margin:6px 2px}
+/* touch pad */
+.pad{position:fixed;left:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:4px;z-index:20;opacity:.92}
+.pad button{background:#2a2119;border:3px solid #0f0b08;color:var(--straw);font-size:22px;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .r{grid-column:3;grid-row:2}.pad .d{grid-column:2;grid-row:3}
+.act{position:fixed;right:14px;bottom:30px;z-index:20;width:76px;height:76px;border-radius:50%;background:var(--straw);border:4px solid #0f0b08;font-weight:800;font-size:15px;color:#1d140c;touch-action:none}
+@media (hover:hover) and (pointer:fine){.pad,.act{display:none}}
+
+/* ---------- panel ---------- */
+.overlay{position:fixed;inset:0;background:#0d0a07cc;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 8px 40px}
+.panel{max-width:820px;margin:0 auto;background:var(--paper);border:4px solid #0f0b08;box-shadow:0 0 0 3px #b98a55 inset;padding:0 0 14px}
+.panel-head{display:flex;gap:10px;align-items:center;background:#2a2119;color:#f4ead6;padding:10px 12px;border-bottom:4px solid #0f0b08;position:sticky;top:-12px;z-index:2}
+.panel-head canvas{width:40px;height:40px;image-rendering:pixelated;flex:0 0 auto;background:#3a2d20;border:2px solid #0f0b08}
+.panel-head h2{margin:0;font-family:var(--mono);font-size:19px;color:var(--straw);line-height:1.2}
+.panel-head .ref{font-size:13px;color:#d7c9ad}
+.panel-head .x{margin-left:auto;background:#4a3725;color:#fff;border:2px solid #0f0b08;border-radius:4px;padding:6px 10px;white-space:nowrap}
+.panel-body{padding:4px 14px}
+.task{background:var(--card);border:2px solid #cdbfa5;border-radius:6px;padding:12px;margin:12px 0}
+.task h3{margin:0 0 6px;font-size:17px}
+.task .q{margin:0 0 8px}
+.task .ctx{background:#f6f1e7;border-left:5px solid var(--wood2);padding:8px 10px;margin:6px 0 10px;font-style:italic}
+.task .ctx .pg{font-style:normal;color:var(--muted);font-size:14px}
+.rolecard{background:#f3ead7;border:2px solid var(--wood2);border-radius:6px;padding:8px 10px;margin:6px 0}
+.rolecard b{font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:#efe2c6;border:2px solid #b98a55;border-radius:14px;padding:2px 10px;font-size:14px}
+.item{position:relative;padding:8px 36px 8px 8px;border:2px solid #e6dccb;border-radius:6px;margin:6px 0;background:#fff}
+.item.ok{border-color:var(--ok);background-color:var(--okbg)}
+.item.ko{border:2px dashed var(--ko);background-color:var(--kobg)}
+.item.mid{border-color:var(--warn);background-color:var(--warnbg)}
+.item.ok::after,.item.ko::after,.item.mid::after{content:"";position:absolute;right:8px;top:9px;width:20px;height:20px;background-size:20px 20px}
+.item.ok::after{background-image:var(--ic-ok)}.item.ko::after{background-image:var(--ic-ko)}.item.mid::after{background-image:var(--ic-mid)}
+.opts{display:grid;gap:6px;margin-top:6px}
+.opt{text-align:left;background:#fff;border:2px solid #8f826f;border-radius:6px;padding:8px 36px 8px 10px;position:relative;color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--wood);background-color:#fbefd6;box-shadow:0 0 0 2px var(--wood) inset}
+.opt.ok{border-color:var(--ok);background-color:var(--okbg);color:var(--oktx)}
+.opt.ko{border:2px dashed var(--ko);background-color:var(--kobg);color:var(--kotx)}
+.opt.ok::after,.opt.ko::after{content:"";position:absolute;right:8px;top:50%;margin-top:-10px;width:20px;height:20px;background-size:20px 20px}
+.opt.ok::after{background-image:var(--ic-ok)}.opt.ko::after{background-image:var(--ic-ko)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{background:#fff;border:2px solid #8f826f;border-radius:16px;padding:4px 12px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--straw);border-color:var(--wood);font-weight:700}
+.fb{margin:8px 0 0;padding:8px 10px 8px 36px;border-radius:6px;position:relative}
+.fb::before{content:"";position:absolute;left:9px;top:9px;width:20px;height:20px;background-size:20px 20px}
+.fb.g{background:var(--okbg);color:var(--oktx);border:2px solid var(--ok)}.fb.g::before{background-image:var(--ic-ok)}
+.fb.y{background:var(--warnbg);color:var(--warntx);border:2px solid var(--warn)}.fb.y::before{background-image:var(--ic-mid)}
+.fb.r{background:var(--kobg);color:var(--kotx);border:2px dashed var(--ko)}.fb.r::before{background-image:var(--ic-ko)}
+.fb.n{background:#f3ead7;border:2px solid #b98a55;padding-left:10px}
+select.m{max-width:100%;width:100%;padding:7px 8px;border:2px solid #8f826f;border-radius:4px;background:#fff;color:var(--ink);margin-top:4px}
+select.m.ok-mark{border-color:var(--ok)!important}
+select.m.ko-mark{border:2px dashed var(--ko)!important}
+input.g,textarea.w{width:100%;border:2px solid #8f826f;border-radius:4px;padding:8px 10px;background-color:#fff;color:var(--ink)}
+input.g{max-width:340px}
+textarea.w{min-height:96px;resize:vertical;line-height:1.45}
+input.g.ok-mark{border-color:var(--ok)!important;background:var(--ic-ok) no-repeat right 8px center/18px,#fff!important;padding-right:32px}
+input.g.ko-mark{border:2px dashed var(--ko)!important;background:var(--ic-ko) no-repeat right 8px center/18px,#fff!important;padding-right:32px}
+input.g.mid-mark{border-color:var(--warn)!important;background:var(--ic-mid) no-repeat right 8px center/18px,#fff!important;padding-right:32px}
+.field{margin:8px 0}
+.field label{display:block;font-weight:600;margin-bottom:3px}
+.counter{font-size:14px;color:var(--muted);margin-top:3px}
+.counter.okc{color:var(--oktx)}
+.check{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.check input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.bank{background:#f6f1e7;border:1px dashed #b98a55;padding:6px 10px;border-radius:6px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.order-list{list-style:none;padding:0;margin:6px 0}
+.order-list li{display:flex;gap:6px;align-items:center}
+.order-list li .item{flex:1}
+.order-list button{background:#efe2c6;border:2px solid #8f826f;border-radius:4px;width:40px;height:40px}
+.donebar{display:flex;align-items:center;gap:8px;background:#2a2119;color:#f4ead6;padding:8px 12px;margin:12px 14px 0;border:3px solid #0f0b08}
+.codebox{display:inline-block;background:#fff;border:3px dashed #2a1f1a;padding:8px 14px;font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.12em;white-space:nowrap;color:var(--ink)}
+.questlist{list-style:none;padding:0;margin:0}
+.questlist li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e0d4bd;padding:8px 2px}
+.questlist .st{font-family:var(--mono);font-weight:700;width:30px;text-align:center}
+.questlist .nm{flex:1}
+.questlist .nm small{display:block;color:var(--muted)}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.lvcard{border:3px solid #0f0b08;background:#fff;padding:10px;border-radius:4px}
+.lvcard.lock{background:#e9e4da;color:#6b6457}
+.lvcard.pass{box-shadow:0 0 0 3px var(--straw) inset}
+.lvcard h3{margin:.1em 0;font-family:var(--mono);font-size:16px}
+.lvcard.lws{background:#efe7f7;border-style:dashed}
+table.roles{border-collapse:collapse;width:100%;font-size:15px}
+table.roles td,table.roles th{border:1px solid #cdbfa5;padding:5px 6px;text-align:left;vertical-align:top}
+table.roles tr.me{background:#fbefd6;font-weight:700}
+.pixgrid{display:grid;gap:1px;background:#bfb3a0;border:2px solid #2a1f1a;width:max-content;max-width:100%;touch-action:none}
+.pixgrid div{width:18px;height:18px}
+.palette{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.palette button{width:34px;height:34px;border:3px solid #fff;outline:2px solid #2a1f1a;border-radius:4px}
+.palette button[aria-pressed="true"]{outline:3px solid var(--wood);border-color:#000}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.scale{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.scale button{flex:1 1 80px;background:#fff;border:2px solid #8f826f;border-radius:4px;padding:8px 4px;font-size:14px;color:var(--ink)}
+.scale button[aria-pressed="true"]{background:var(--straw);border-color:var(--wood);font-weight:700}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(94vw,380px);background:#2a2119;color:#f4ead6;border:3px solid #0f0b08;outline:3px solid var(--straw);padding:10px 14px;z-index:60;font-size:15px}
+.toast b{color:var(--straw);font-family:var(--mono)}
+.scene{width:100%;max-width:480px;image-rendering:pixelated;border:3px solid #2a1f1a;display:block;margin:6px 0}
+@media (max-width:520px){
+  .questlist canvas{display:none}
+  .panel-body{padding:2px 8px}.task{padding:10px}
+  .codebox{font-size:22px}
+  .hud .lv{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="start">
+  <div class="title-card">
+    <h1>ANIMAL FARM</h1>
+    <p class="sub px">THE FARM CHRONICLE</p>
+    <canvas id="titleCanvas" width="320" height="208" aria-hidden="true"></canvas>
+    <p class="sub"><b id="partTitle"></b><br><span id="partSub"></span></p>
+  </div>
+
+  <section class="form-card" aria-labelledby="hStart">
+    <h2 id="hStart">Join your group</h2>
+    <div class="row">
+      <label>Group code <input id="gcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. FARM7"></label>
+      <label>Your name <input id="pname" type="text" autocomplete="off" placeholder="first name and surname"></label>
+    </div>
+    <div class="row">
+      <label>Members in your group <select id="gsize"><option value="3">3</option><option value="4" selected>4</option></select></label>
+      <label>You are member number <select id="gmember"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <p class="hint">Your teacher gives every group a code. Everybody in the group types the <b>same group code</b> and chooses a <b>different member number</b> – then the game gives you different roles. Write your name the same way every time.</p>
+    <p><b>Choose your animal:</b></p>
+    <div class="avatars" id="avatars"></div>
+    <div class="row">
+      <label>🔑 Farm code from your group (optional) <input id="fcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF"></label>
+    </div>
+    <p class="hint">Only if your group has already passed a level on another device. On this device your answers are saved automatically.</p>
+    <div id="startMsg" class="err hidden" role="alert"></div>
+    <button id="enter" class="btn big" type="button">Enter the farm ▶</button>
+  </section>
+
+  <details class="teacher">
+    <summary>Für die Lehrkraft</summary>
+    <h3>Wozu und wann</h3>
+<p>Pixel-Art-Rollenspiel zur Sequenz „Animal Farm“ (Englisch Jg. 9, 7 Wochen, T1–T14). Jedes Level entspricht einer Unterrichtswoche und bündelt deren Produkte und Übungen; die Erarbeitung selbst bleibt im Unterricht (Placemat, reziprokes Lesen, Gruppenpuzzle, buzz presentation, Filmausschnitte). Das Spiel ist Begleit-, Sicherungs- und Abgabeort, kein Ersatz für die Stunde.</p>
+<p><b>Teil 1 – The Rebellion (Wochen 1–4, T1–T8):</b> L1 The Gate of Manor Farm (T1–T2, pre-reading) · L2 The Big Barn (T3–T4, Old Major's speech) · L3 The Farmyard (T5–T6, reported speech, summary dos and don'ts, Expertenphase) · L4 Windmill Hill (T7–T8, Gruppenpuzzle, eigene summary). Teil 2 ist eine eigene Datei.</p>
+<h3>Gruppen und Rollen</h3>
+<ul>
+<li>Jede Gruppe erhält einen frei wählbaren <b>Gruppencode</b> (z. B. FARM1 … FARM8; mind. 3 Zeichen, Groß-/Kleinschreibung egal). Alle Mitglieder geben denselben Code ein und wählen eine <b>unterschiedliche Mitgliedsnummer</b> (1–4; Gruppengröße 3 oder 4).</li>
+<li>Aus Gruppencode und Mitgliedsnummer verteilt das Spiel die Rollen deterministisch und überschneidungsfrei (reziprokes Lesen KV 2C mit Rotation je Abschnitt, Partner A/B, Expertenkarten ♣♠♥♦, Zitatgruppen A/B/C, Abschnitt KV 3C–3G für die ganze Gruppe). Weicht die Einteilung im Unterricht ab (z. B. Spielkarten in T10), stellen die SuS ihre Rolle unter 👥 Team um.</li>
+<li>Gemeinsam erkunden heißt hier: Jedes Mitglied spielt am eigenen Gerät dieselbe Welt mit komplementären Aufträgen; der Austausch geschieht im Raum. Eine Live-Synchronisation zwischen Geräten gibt es bewusst nicht (dafür wäre ein Server nötig; Datenschutz).</li>
+</ul>
+<h3>Freischaltung</h3>
+<ul>
+<li>Ein Level öffnet sich, wenn (1) der <b>Level check</b> des vorigen Levels mit mind. 80 % bestanden ist und (2) die SuS das <b>Passwort</b> eingeben, das Sie in der Stunde nennen. So bleibt das Spiel im Takt des Leseplans (keine Inhalte späterer Kapitel vor dem Lesen). Die Passwörter stehen im Begleitdokument, nicht in dieser Oberfläche; im Quelltext liegen sie nur als Prüfsumme.</li>
+<li>Nach bestandenem Level check zeigt das Spiel einen 6-stelligen <b>Farm-Code</b> (an den Gruppencode gebunden, enthält nur die Zahl bestandener Level). Damit setzen andere Gruppenmitglieder oder ein anderes Gerät den Stand fort. Codes ohne passenden Gruppencode sind wertlos. Prüfwerkzeug unten.</li>
+<li>Die Sperre ist eine didaktische Schranke, kein Sicherheitsmechanismus.</li>
+</ul>
+<h3>Abgabe und Bewertung</h3>
+<ul>
+<li>„📤 Hand in“ erzeugt je Level (oder für den ganzen Teil) eine HTML-Datei mit Name, Gruppe, Rollen, allen Produkten im Wortlaut, Selbstcheck-Häkchen und bei automatisch geprüften Aufgaben dem Ergebnis im ersten Versuch. Upload in die Teams-Aufgabe. Die Datei hat eine eigene strenge CSP und enthält kein Skript; SuS-Abgaben bitte nur im Browser öffnen.</li>
+<li>Automatische Prüfung nur bei geschlossenen Formaten (Zuordnen, Sortieren, Auswahl, kurze Lücken). Bei Schreibprodukten misst das Spiel nur Vollständigkeit (Wortzahl, Selbstcheck); die sprachliche Bewertung liegt bei Ihnen.</li>
+<li>Rückmeldung farbenblind-sicher: richtig blau mit Haken, falsch orange gestrichelt mit Kreuz, teilweise gelb mit Halbkreis. Abgleich getippter Antworten mit der Bibliothek v3 (tolerant bei Groß-/Kleinschreibung, Apostrophen, Satzzeichen; „Almost!“ bei einem Tippfehler).</li>
+</ul>
+<h3>Bewusst nicht im Spiel</h3>
+<ul>
+<li><b>Reading Quiz (T8) und Klassenarbeit (T13):</b> keine Items daraus, damit die Leistungsüberprüfungen unverbraucht bleiben. Die Wiederholungsfragen („Previously on the farm“) sind eigene Items auf Basis der Synopsis (Handreichung S. 6 f.).</li>
+<li><b>Fotos KV 1A–D und Cartoon KV 3A:</b> nicht eingebettet (Bildrechte; Beutelsbacher Konsens bei den Fotos). Stattdessen übt Level 1 die Useful phrases an einer eigenen Pixel-Szene; die Fotos bleiben im Unterricht.</li>
+<li><b>Deutsche Rezension (T12):</b> liegt im Projekt nicht vor; das Spiel verweist auf Ihr Papierexemplar.</li>
+<li><b>Schreibprozess:</b> Die Summary-Erstfassung bleibt handschriftlich und KI-frei; das Spiel nimmt erst die überarbeitete Endfassung auf und zeigt die Musterlösung erst danach.</li>
+</ul>
+<h3>Lernwerkstatt-Areale (LWS)</h3>
+<p>Jeder Teil hat ein eigenes Areal „The Workshop“ mit acht leeren Werkbänken (Teil 1: Tür im Farmyard, Level 3; Teil 2: Tür in der History Hall, Level 5; außerdem über 🗺 Map erreichbar). Einbau später im Quelltext unter <code>lws.slots</code>: je Werkbank entweder <code>{title, text, url}</code> (Link auf das Lernwerkstatt-Modul) oder <code>{st:"ID"}</code> (Station im selben Datenformat wie die übrigen Quests). Danach das Build-Skript erneut ausführen (CSP-Hashes).</p>
+<h3>Speichern und Datenschutz</h3>
+<ul>
+<li>Antworten liegen nur im <code>localStorage</code> dieses Browsers, getrennt nach Gruppencode und Name (Abgabecharakter über mehrere Stunden). Knopf „Eingaben auf diesem Gerät löschen“ am Seitenende löscht nur die Schlüssel dieses Spiels. Auf geteilten Geräten nach der Stunde löschen lassen.</li>
+<li>Keine Netzwerkanfragen, keine Webfonts, keine externen Ressourcen; Content-Security-Policy mit Skript-Hashes; <code>noindex</code>.</li>
+<li>Hinweis: Auch GitHub Pages erhält beim Aufruf die IP-Adresse. Ob das ohne Einverständnis zulässig ist, klärt die Schule.</li>
+</ul>
+<h3>Spielgestaltung (Leitplanken)</h3>
+<p>Keine Ranglisten, kein Zeitdruck, keine Zufallsbelohnungen. Ton gibt es nicht (Jg. 9). Rahmenerzählung „The Farm Chronicle“: Die Gruppe hält die wahre Geschichte fest, während auf der Farm die Gebote umgeschrieben werden. Die letzte Station fragt ausdrücklich, warum die SuS den Regeln des Spiels gefolgt sind (Transfer zur Reihenfrage).</p>
+<h3>Quellen, eigene Formulierungen, Korrekturen</h3>
+<table><tr><th>Station</th><th>Grundlage</th></tr>
+<tr><td>L1 Describe a picture</td><td>Useful phrases KV 1A–D; Pixel-Szene, Items und Rückmeldungen: eigene Formulierung</td></tr>
+<tr><td>L1 Placemat</td><td>KV 1E/F (Auftrag wörtlich); Vergleichsideen: Lösungshinweise S. 16</td></tr>
+<tr><td>L1 Revolution words</td><td>Wortbank Sequenzplan §4 (W1–2); Erklärungen in einfachem Englisch: eigene Formulierung</td></tr>
+<tr><td>L1 Five rules, Reading Journal</td><td>Consignes Verlaufsplan W1 (T2)</td></tr>
+<tr><td>L2 Recap Ch. I, L3 Recap II–V, L4 Recap VI–VIII</td><td>eigene Items nach der Synopsis (Handreichung S. 6 f.), nicht aus dem Reading Quiz</td></tr>
+<tr><td>L2 Reciprocal reading</td><td>KV 2A–2C; Überschriften und Antworten: Lösungshinweise S. 28</td></tr>
+<tr><td>L2 Devices</td><td>KV 2D–2G (Definitionen und Beispiele wörtlich)</td></tr>
+<tr><td>L2 MAJOR/MANOR</td><td>KV 2H/2I; Lösung nach Lösungshinweisen S. 28: A = MAJOR, B = MANOR (auf den gedruckten KV vertauscht)</td></tr>
+<tr><td>L3 Reported speech</td><td>Romanzitate aus KV 2 und KV 7; Auswahlaufgaben mit Fehlerbild-Rückmeldung und Regelkarte: eigene Formulierung</td></tr>
+<tr><td>L3 Dos and don'ts</td><td>KV 3B; Schlüssel Lösungshinweise S. 44 (dos: 3, 5, 7, 8, 9, 11, 13, 16, 20)</td></tr>
+<tr><td>L3 Abschnitte Kap. II</td><td>KV 3C–3G; Gruppe 1 auf S. 14, Z. 1 – S. 15, Z. 24 gesetzt (auf den KV doppelt mit Gruppe 3) – bitte mit Ihrer T6-Zuteilung abgleichen</td></tr>
+<tr><td>L4 Summary, Introductory sentence</td><td>KV 3I (Kriterien als Selbstcheck), Mustersummary S. 44</td></tr>
+</table>
+<p><b>Korrekturen gegenüber der Vorlage (bitte prüfen):</b></p>
+<ul>
+<li>KV 2D, „use of we“: Das Romanzitat lautet „Man is the only real <b>enemy</b> we have“; auf der KV steht „animal“.</li>
+<li>KV 2E, generalization: Die KV nennt „p. 15, l. 28“; die Rede steht auf S. 7–10. Im Spiel steht deshalb nur „p. 7“ – bitte Zeile im Buch nachsehen.</li>
+<li>Mustersummary und Einleitungssatz: Die Handreichung nennt 1946 als Erscheinungsjahr. Erstausgabe ist 1945 (London, Secker &amp; Warburg); 1946 erschien die US-Ausgabe. Im Spiel steht 1945.</li>
+</ul>
+<p><b>Urheberrecht:</b> Das Spiel enthält Aufgaben- und Lösungstexte der Cornelsen-Handreichung (für den eigenen Unterrichtsgebrauch freigegeben). Bitte nur im geschützten Kurskontext verteilen (Teams oder nicht verlinkte Seite).</p>
+
+    <h3>Farm-Code prüfen</h3>
+    <div class="row">
+      <label>Gruppencode <input id="tGroup" type="text" autocomplete="off"></label>
+      <label>Farm-Code <input id="tCode" type="text" autocomplete="off" placeholder="ABC-DEF"></label>
+    </div>
+    <button id="tCheck" class="btn small" type="button">Prüfen</button>
+    <p id="tOut" role="status"></p>
+  </details>
+
+  <div id="lm-privacy">
+    <p>ⓘ Eingaben werden nur in diesem Browser auf diesem Gerät gespeichert, um später weiterarbeiten zu können. Es wird nichts übertragen. Auf gemeinsam genutzten Geräten nach der Arbeit löschen.</p>
+    <button id="lmWipeBtn" class="btn small alt" type="button">Eingaben auf diesem Gerät löschen</button>
+  </div>
+  <footer class="src">Own game and exercises for George Orwell, <i>Animal Farm</i> (Cornelsen English Library) – tasks and solutions from the Cornelsen teacher's book (Vogeler 2023), sources on every quest. Pixel graphics: own design.</footer>
+</main>
+
+<main id="game" class="hidden">
+  <div class="hud">
+    <div class="lv" id="hudLv"></div>
+    <button id="bQuest" type="button" title="Quests (Q)">📜 Quests</button>
+    <button id="bMap" type="button" title="Map (M)">🗺 Map</button>
+    <button id="bTeam" type="button">👥 Team</button>
+    <button id="bCode" type="button">🔑 Code</button>
+    <button id="bHand" type="button">📤 Hand in</button>
+    <button id="bHelp" type="button" aria-label="Help">❓</button>
+    <button id="bExit" type="button" aria-label="Leave the game">⏏</button>
+  </div>
+  <div class="stage">
+    <canvas id="world" aria-label="The farm. Use the quest list to reach every quest without the map."></canvas>
+    <div class="prompt" id="prompt"></div>
+    <div class="dialog hidden" id="dialog" role="status" aria-live="polite"></div>
+  </div>
+  <p class="status" id="status"></p>
+  <div class="pad" aria-label="Move">
+    <button type="button" class="u" data-k="ArrowUp" aria-label="up">▲</button>
+    <button type="button" class="l" data-k="ArrowLeft" aria-label="left">◀</button>
+    <button type="button" class="r" data-k="ArrowRight" aria-label="right">▶</button>
+    <button type="button" class="d" data-k="ArrowDown" aria-label="down">▼</button>
+  </div>
+  <button type="button" class="act" id="actBtn">✋ Talk</button>
+</main>
+<script>/* Abgleich-Bibliothek v3 (mfs-html-lernmodule-selfcheck §3), unverändert */
+
+function norm(s){
+  return String(s==null?"":s).normalize("NFC")
+    .replace(/[’‘´`ʼ]/g,"'")
+    .replace(/[«»“”"]/g," ")
+    .toLowerCase()
+    .replace(/\s*'\s*/g,"'")
+    .replace(/\s*\/\s*/g,"/")
+    .replace(/\s+[-–—]\s+/g," ")
+    .replace(/[.!?¡¿;:,…]/g," ")   // ¡ ¿ (ES) wie andere Satzzeichen
+    .replace(/\s+/g," ").trim();
+}
+
+// Platzhalter, die in einer SuS-Antwort fehlen dürfen (FR/ES/EN/DE)
+const _PH = /^(qn|qc|algn|algo|alguien|sb|sth|s\.o\.|s\.th\.|someone|something|jdn|jdm|jds|jmd|jmdn|jmdm|etw)(\/(qn|qc|algn|algo|alguien|sb|sth|jdn|jdm|jds|jmd|jmdn|jmdm|etw))*$/;
+function _stripPH(s){
+  const t = (" "+s+" ")
+    .replace(/ quelque chose /g," ").replace(/ quelqu'un /g," ")
+    .replace(/ algo /g," ").replace(/ alguien /g," ")
+    .replace(/ something /g," ").replace(/ someone /g," ")
+    .trim().split(" ").filter(w=>!_PH.test(w));
+  return t.join(" ");
+}
+
+// Klammern direkt am Wort = Wortbestandteil: "(Schuss)waffe", "zu(aller)erst", "seul(e)", "forward(s)", "Sicherheit(s-)"
+const _LET = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+function _expandGlued(s){
+  let out=[s];
+  for(let g=0; g<6; g++){
+    let changed=false; const next=[];
+    out.forEach(t=>{
+      const re=/(\S?)\(([^()]*)\)(\S?)/g; let m, hit=null;
+      while((m=re.exec(t))){ if(_LET.test(m[1])||_LET.test(m[3])){ hit=m; break; } re.lastIndex=m.index+1; }
+      if(hit){ const inner=hit[2].replace(/-$/,""), pre=t.slice(0,hit.index)+hit[1], post=hit[3]+t.slice(hit.index+hit[0].length);
+        next.push(pre+inner+post, pre+post); changed=true; }
+      else next.push(t);
+    });
+    out=next; if(!changed) break;
+  }
+  return out;
+}
+
+// Klammern mit Leerzeichen davor = optionaler Teil: "rendre qc (à qn)" → ["rendre qc à qn", "rendre qc"]
+function _expandParens(s, depth){
+  depth = depth||0;
+  const m = s.match(/\(([^()]*)\)/);
+  if(!m || depth>4) return [s.replace(/[()]/g," ")];
+  const pre = s.slice(0,m.index), post = s.slice(m.index+m[0].length);
+  return _expandParens(pre+" "+m[1]+" "+post, depth+1)
+    .concat(_expandParens(pre+" "+post, depth+1));
+}
+
+const _ART = ["le","la","l'","les","un","une","el","la","los","las","un","una","the","a","an","der","die","das","den","dem","ein","eine"];
+
+// löst Schrägstrich-Varianten auf: "seul/seule" → ["seul","seule"]; "Streber/in" → ["Streber","Streberin"]
+function _expandSlashes(s){
+  let combos = [""];
+  s.split(" ").forEach(tok=>{
+    let alts = [tok];
+    if(tok.indexOf("/")>0){
+      const p = tok.split("/").filter(Boolean);
+      alts = [tok];
+      p.forEach((a,i)=>{
+        // „alumno/-a“ → alumna (Endvokal ersetzt), „profesor/-a“ → profesora (angehängt)
+        if(i>0 && /^-[a-zà-ÿ]{1,3}$/.test(a)){
+          const suf=a.slice(1);
+          alts.push(/[aeiou]$/.test(p[0]) && /^[aeiou]/.test(suf) ? p[0].slice(0,-1)+suf : p[0]+suf);
+        }
+        else if(i>0 && a.length<=2 && _ART.indexOf(a)<0) alts.push(p[0]+a);
+        else alts.push(a);
+      });
+    }
+    const next = [];
+    combos.forEach(c=>alts.forEach(a=>{ if(next.length<64) next.push(c? c+" "+a : a); }));
+    combos = next;
+  });
+  return combos;
+}
+
+function _dropArticle(s){
+  return s.replace(/^(der|die|das|den|dem|ein|eine|le|la|les|l'|un|une|el|los|las|the|an) /,"");
+}
+
+// de:true → deutscher Artikel darf fehlen (Standardfall bei Wortschatz-Abfragen Zielsprache→Deutsch)
+function answerKeys(ans, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  _expandGlued(String(ans==null?"":ans)).forEach(g=>{
+    _expandParens(g.replace(/(\S)-(?=\s|$)/g,"$1")).forEach(p=>{   // "Lebensmittel-" → "Lebensmittel"
+      const b = norm(p);
+      [b].concat(_expandSlashes(b), b.split("/")).forEach(e=>{
+        add(e); add(_stripPH(e));
+        if(de){ add(_dropArticle(e)); add(_dropArticle(_stripPH(e))); }
+      });
+    });
+  });
+  return out;
+}
+
+function inputKeys(inp, de){
+  const out = new Set();
+  const add = x => { x = (x||"").replace(/\s+/g," ").trim(); if(x) out.add(x); };
+  const raw = String(inp==null?"":inp), forms = [];
+  [raw].concat(_expandGlued(raw)).forEach(v=>{
+    v = v.replace(/(\S)-(?=\s|$)/g,"$1");
+    forms.push(norm(v), norm(v.replace(/[()]/g," ")));
+  });
+  forms.forEach(x=>{
+    add(x); add(_stripPH(x));
+    if(de){ add(_dropArticle(x)); add(_dropArticle(_stripPH(x))); }
+  });
+  return out;
+}
+
+function _deaccentFirst(s){
+  return s ? s.charAt(0).normalize("NFD").replace(/[̀-ͯ]/g,"") + s.slice(1) : s;
+}
+
+function accepts(input, answers, opt){
+  const de = !!(opt && opt.de);
+  const ins = inputKeys(input, de);
+  if(ins.size===0) return false;
+  const capStart = /^[A-ZÀÉÈÊÂÎÔÛÇÑÁÍÓÚÜ]/.test(String(input||"").trim());
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list){
+    for(const k of answerKeys(a, de)){
+      if(ins.has(k)) return true;
+      if(capStart){ const kk=_deaccentFirst(k); if(ins.has(kk)) return true; }
+    }
+  }
+  return false;
+}
+
+/* Bedeutungsliste aus einem Wortlisten-Eintrag: "in Verbindung bringen, hier: Kontakt haben/halten"
+   → ["in Verbindung bringen, hier: …", "in Verbindung bringen", "Kontakt haben/halten"] (jede Bedeutung einzeln richtig).
+   Kommas in Klammern trennen nicht ("ältere(r, s)"); "(auch:)", "(hier:)", "hier AE:" werden entfernt. */
+function splitMeanings(s){
+  const raw=[]; let cur="", d=0;
+  for(const ch of String(s)){
+    if(ch==="(") d++; if(ch===")") d=Math.max(0,d-1);
+    if((ch===","||ch===";") && !d){ raw.push(cur); cur=""; } else cur+=ch;
+  }
+  raw.push(cur);
+  const parts = raw.map(x=>x.replace(/^\s*(\(?(hier|auch)\)?( AE| BE)?|fig\.|ugs\.)\s*:?\)?\s*/i,"").trim()).filter(Boolean);
+  return [String(s)].concat(parts);
+}
+
+/* Fast richtig? Genau ein Zeichen Abstand (Levenshtein) ab 4 Zeichen. Nie als richtig werten, wenn
+   die Zielsprache abgefragt wird – nur als „Almost“ mit zweitem Versuch. Akzentfehler (ecole/école) fallen hierunter. */
+function _lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+  return p[n]; }
+function nearMiss(input, answers, opt){
+  const ins = inputKeys(input, opt && opt.de);
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a, opt && opt.de)) for(const i of ins)
+    if(k.length>=4 && _lev(i,k)<=1) return true;
+  return false;
+}
+
+/* Nur Akzentfehler? Erkennt fehlende oder vertauschte Akzente an Stellen, an denen die Lösung einen hat.
+   Ein zusätzlicher Akzent (révise → révisé) ist ein Formfehler, kein Akzentfehler. */
+function deacc(s){ return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe"); }
+function _baseCh(c){ return c.normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function accentOnly(input, answers){
+  const raw=norm(input); const i=deacc(input); if(!i) return false;
+  const list = Array.isArray(answers) ? answers : [answers];
+  for(const a of list) for(const k of answerKeys(a,false)){
+    if(deacc(k)!==i || k===raw) continue;
+    const A=Array.from(raw), K=Array.from(k); if(A.length!==K.length) continue;
+    if(A.every((c,j)=>c===K[j] || (_baseCh(K[j])!==K[j] && (_baseCh(K[j])===c || _baseCh(c)===_baseCh(K[j]))))) return true;
+  }
+  return false;
+}
+
+/* ===== Pixel-Sprites (eigene Gestaltung, 16x16, Systemfarben) =====
+   Buchstaben = Palettenschlüssel, "." = transparent. Farben je Figur in SPR_COL. */
+const SPR = {
+pig:[
+"................",
+"..kk........kk..",
+".kssk......kssk.",
+".kspkkkkkkkkpsk.",
+"..kppppppppppk..",
+".kppppppppppppk.",
+".kppeppppppeppk.",
+".kpppnnnnnnpppk.",
+".kpppnknnknpppk.",
+".kpppnnnnnnpppk.",
+"..kppppppppppk..",
+".ksppppppppppsk.",
+".kssppppppppssk.",
+".kkhhkkkkkkhhkk.",
+"..khk......khk..",
+"................"],
+horse:[
+"....kk....kk....",
+"....kpk..kpk....",
+"....kmmmmmmk....",
+"...kpmmmmmmpk...",
+"...kpeppppepk...",
+"...kpppllpppk...",
+"....kppllppk....",
+"....kppllppk....",
+"....kpllllpk....",
+".....kllllk.....",
+".....knllnk.....",
+"..kkkkkkkkkkkk..",
+".ksppppppppppsk.",
+".ksppppppppppsk.",
+".khhk......khhk.",
+"................"],
+donkey:[
+"...kk......kk...",
+"...kpk....kpk...",
+"...kpk....kpk...",
+"...kpkkkkkkpk...",
+"..kppmmmmmmppk..",
+"..kpeppppppepk..",
+"...kppppppppk...",
+"...kppppppppk...",
+"....kppppppk....",
+"....kllllllk....",
+"....klnllnlk....",
+"..kkkllllllkkk..",
+".kspppkkkkpppsk.",
+".ksppppppppppsk.",
+".khhk......khhk.",
+"................"],
+sheep:[
+"................",
+"....ww.ww.ww....",
+"...wwwwwwwwww...",
+"..wwwkkkkkkwww..",
+"..wwkffffffkww..",
+"..wwkfeffefkww..",
+"..wwkffffffkww..",
+"..wwkffnnffkww..",
+"..wwwkffffkwww..",
+".wwwwwkkkkwwwww.",
+".wwwwwwwwwwwwww.",
+".wwwwwwwwwwwwww.",
+".swwwwwwwwwwwws.",
+"..ssssssssssss..",
+"...kfk....kfk...",
+"................"],
+goat:[
+"..hh........hh..",
+"...hh......hh...",
+"....hkkkkkkh....",
+"..kkkppppppkkk..",
+".kppkpeppepkppk.",
+"..kkkppppppkkk..",
+"....kppppppk....",
+"....kppnnppk....",
+".....kppppk.....",
+".....kwwwwk.....",
+"..kkkkwwwwkkkk..",
+".kspppkwwkpppsk.",
+".ksppppppppppsk.",
+".ksppppppppppsk.",
+".khhk......khhk.",
+"................"],
+cow:[
+"..hh........hh..",
+"...hkkkkkkkkh...",
+"..kkppbbppppkk..",
+".kpkpbbppppbkpk.",
+"..kkppppppbbkk..",
+"...kpeppppepk...",
+"...kppppppppk...",
+"...knnnnnnnnk...",
+"...knknnnnknk...",
+"....knnnnnnk....",
+"..kkkkkkkkkkkk..",
+".kppbbppppppppk.",
+".kpbbbpppppbbpk.",
+".kpppppppppbbpk.",
+".khhk......khhk.",
+"................"],
+dog:[
+"................",
+"..kkk......kkk..",
+".kssk......kssk.",
+".kssppppppppssk.",
+".ksspppppppppsk.",
+"..kppeppppeppk..",
+"..kppppppppppk..",
+"..kpppkkkkpppk..",
+"...kppkkkkppk...",
+"....kpnnnnpk....",
+"...kkkpppppkkk..",
+"..kspppppppppsk.",
+"..kspppppppppsk.",
+"..kkhkkkkkkhkk..",
+"...khk....khk...",
+"................"],
+hen:[
+"................",
+"......rr........",
+".....rrrr.......",
+"....kwwwwk......",
+"...kwwewwwk.....",
+"..yywwwwwwk.....",
+"...kwwrwwwwk....",
+"....krwwwwwwk...",
+"....kwwwwwwwwk..",
+"...kwwwwwwwssk..",
+"...kwwwwwwssk...",
+"....kwwwwssk....",
+".....kkkkkk.....",
+"......y..y......",
+".....yy..yy.....",
+"................"],
+duck:[
+"................",
+"................",
+"......kkkk......",
+".....kwwwwk.....",
+"....kwwewwk.....",
+"..ooowwwwwk.....",
+"...kowwwwwk.....",
+"....kwwwwwkk....",
+"...kwwwwwwwwk...",
+"..kwwwwwwwwwsk..",
+"..kwwwwwwwwssk..",
+"...kwwwwwwssk...",
+"....kkkkkkkk....",
+".....oo..oo.....",
+"....ooo.ooo.....",
+"................"],
+raven:[
+"................",
+"................",
+"......kkkk......",
+".....kpppek.....",
+"....kpppppyy....",
+"....kppppk......",
+"...kppppppk.....",
+"..kppsppppk.....",
+".kppssspppk.....",
+".kpsssspppk.....",
+"..kpssppppk.....",
+"...kppppppk.....",
+"....kkkkkk......",
+".....y..y.......",
+"....yy..yy......",
+"................"],
+cat:[
+"................",
+"..k........k....",
+"..kk......kk....",
+"..kpkkkkkkpk....",
+"..kppppppppk....",
+"..kpeppppepk....",
+"..kppppnpppk....",
+"...kppppppk.....",
+"..kppppppppk....",
+"..kpsppppspk..k.",
+"..kpppppppppkpk.",
+"..kppppppppppk..",
+"..kspppppppsk...",
+"..khk.....khk...",
+"................",
+"................"],
+human:[
+"................",
+".....kkkkkk.....",
+"....kmmmmmmk....",
+"....kffffffk....",
+"....kfeffefk....",
+"....kffffffk....",
+".....kffffk.....",
+"...kkppppppkk...",
+"..kpppppppppk...",
+"..kfkppppppkfk..",
+"..kfkppppppkfk..",
+"....kbbbbbbk....",
+"....kbbkkbbk....",
+"....kbbk.kbbk...",
+"....khhk.khhk...",
+"................"]
+};
+// Farbpaletten: k Umriss, p Körper, s Schatten, l hell, w weiß, e Auge, n Nase/Schnauze, h Huf/Horn, m Mähne/Haar, y Schnabel/Fuß, r Kamm, o orange, f Gesicht, b Flecken/Hose
+const BASE = {k:"#2a1f1a", e:"#141010", w:"#f7f4ee", y:"#f1b83a", r:"#d8402f", o:"#ef8a24"};
+const SPR_COL = {
+  pig:      {spr:"pig",   p:"#f2a7b5", s:"#d77f93", n:"#e58aa0", h:"#6b3a3a"},
+  major:    {spr:"pig",   p:"#efe6dc", s:"#c9bba9", n:"#e2b9b0", h:"#6b5a4a"},
+  napoleon: {spr:"pig",   p:"#8d5d50", s:"#6a4237", n:"#b57c72", h:"#3a2420"},
+  squealer: {spr:"pig",   p:"#f6b9c4", s:"#e08ea2", n:"#ef9fb1", h:"#6b3a3a"},
+  snowball: {spr:"pig",   p:"#fbe2e6", s:"#e7b9c2", n:"#f0b2be", h:"#6b3a3a"},
+  horse:    {spr:"horse", p:"#a0602e", s:"#7c4520", m:"#3b2414", l:"#d8b48a", n:"#3b2414", h:"#3b2414"},
+  boxer:    {spr:"horse", p:"#7a4a26", s:"#5a3418", m:"#2b1a0e", l:"#e9e2d6", n:"#2b1a0e", h:"#2b1a0e"},
+  clover:   {spr:"horse", p:"#b07a4a", s:"#8c5a32", m:"#5a3a22", l:"#e6cfb0", n:"#4a2e1a", h:"#4a2e1a"},
+  mollie:   {spr:"horse", p:"#f1ece4", s:"#cfc6b8", m:"#9b8f80", l:"#fbf8f2", n:"#6b6258", h:"#6b6258"},
+  donkey:   {spr:"donkey",p:"#8d8a86", s:"#6d6a66", m:"#4a4744", l:"#d6d2cc", n:"#2f2d2b", h:"#2f2d2b"},
+  sheep:    {spr:"sheep", f:"#3a302a", n:"#c48a8a", s:"#cfc8bd"},
+  goat:     {spr:"goat",  p:"#efe9df", s:"#c9c0b2", n:"#d79c9c", h:"#8a7a66"},
+  cow:      {spr:"cow",   p:"#f4efe6", b:"#2f2a26", n:"#e9a9a2", h:"#cbb58f"},
+  dog:      {spr:"dog",   p:"#6b4a2e", s:"#3f2a19", n:"#1e1612", h:"#1e1612"},
+  hen:      {spr:"hen",   s:"#d7cdbd"},
+  henbrown: {spr:"hen",   w:"#b86a32", s:"#8e4c20"},
+  duck:     {spr:"duck",  s:"#d8d2c6"},
+  raven:    {spr:"raven", p:"#2b2b33", s:"#1a1a20", y:"#3a3a3a"},
+  cat:      {spr:"cat",   p:"#9a9aa0", s:"#77777e", n:"#e39aa6", h:"#4a4a50"},
+  jones:    {spr:"human", m:"#6b4a2e", f:"#e6b896", p:"#5a6e3a", b:"#3e4a6a", h:"#2a1f1a"}
+};
+const AVATARS = [
+  {id:"horse", label:"horse"}, {id:"sheep", label:"sheep"}, {id:"goat", label:"goat"},
+  {id:"cow", label:"cow"}, {id:"hen", label:"hen"}, {id:"duck", label:"duck"},
+  {id:"henbrown", label:"brown hen"}, {id:"cat", label:"cat"}
+];
+const _sprCache = {};
+function spriteCanvas(key){
+  if(_sprCache[key]) return _sprCache[key];
+  const c = SPR_COL[key] || SPR_COL.pig, rows = SPR[c.spr];
+  const cv = document.createElement("canvas"); cv.width = 16; cv.height = 16;
+  const x = cv.getContext("2d");
+  rows.forEach((r,yy)=>{ for(let xx=0; xx<16; xx++){ const ch=r[xx]; if(ch==="."||ch===undefined) continue;
+    const col = c[ch] || BASE[ch] || "#ff00ff"; x.fillStyle=col; x.fillRect(xx,yy,1,1); } });
+  _sprCache[key] = cv; return cv;
+}
+
+/* Gemeinsame Bausteine beider Teile (Rollenkarten, Hilfe, LWS-Areal) */
+window.AFC = {
+  help: [
+    "**Move:** arrow keys or W A S D · on a tablet: the arrows at the bottom · or tap/click a place on the farm.",
+    "**Talk / open:** walk next to a person or object and press **E**, **Enter** or the yellow button ✋.",
+    "A small sign above a person or object means: there is a quest. **White** = practice, **blue** = product to hand in, **yellow** = Level check. A yellow square means: done.",
+    "📜 **Quests**: all quests of this level, with 🚶 Go.  🗺 **Map**: travel between levels.  👥 **Team**: the roles in your group.",
+    "Your group uses **one group code**. Every member plays on their own device and gets a different role, so you can share the work and talk about your results.",
+    "🔒 **Level check**: 80 % opens the gate. Then you get a **farm code** for your group. In class your teacher gives you the **password** for the next level.",
+    "📤 **Hand in**: download your answers of a level as a file and upload it to the Teams assignment."
+  ],
+  rrCards: [
+    {lines:["**Role card A – Questioner.** Ask your group questions about the text. Did they understand the content?","_What does he say about …? · What is the meaning of …? · What does he mean by … ? · Why does he say that … ?_"]},
+    {lines:["**Role card B – Summarizer.** Summarize the text that you have read. Come up with a headline for that part.","_The part is about … · The part shows … · In this part, Old Major criticizes … · In this part, Old Major depicts the problem of …_"]},
+    {lines:["**Role card C – Clarifier.** Make sure that everybody understood the language. Ask questions about difficult words and sentences. Look them up in a dictionary if necessary.","_I'm not quite sure what the sentence in line … means. Can you help me? · What is really meant by … ? · When he talks about …, does he mean … ?_"]},
+    {lines:["**Role card D – Speculator.** Speculate about the text and how it might continue.","_As I see it, he is going to … · I believe he will talk about … · I suppose that he …_"]}
+  ],
+  phrases: "**Useful phrases (KV 1, KV 3A, KV 10A):** In the picture I can _see_ … · In the **foreground** / **background** you can _see_ … · On the **left** / **right** there is/are … · In the **middle** I can _identify_ … · **At the bottom** I can _make out_ … · **At the top** I can _recognize_ …",
+  lwsMap: [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "W==================W",
+    "WWWWWWWWWlWWWWWWWWWW"
+  ]
+};
+
+/* ===== Teil 1: Wochen 1–4 (T1–T8) – "The Rebellion" =====
+   Quellen: Cornelsen English Library, Animal Farm, Handreichungen (Vogeler 2023): KV 1–3, Lösungshinweise S. 15–16, 28–29, 44;
+   Sequenzplan und Wochenverläufe W1–W4 des Projekts. Eigene Formulierungen sind im Lehrkraftbereich ausgewiesen.
+   Passwörter werden beim Bauen als Hash eingesetzt (@@PW_…@@), Klartext nur im Begleitdokument. */
+(function(){
+const C = window.AFC;
+const ok = t => ({t, ok:true});
+const no = (t, fb) => ({t, fb});
+window.PART = {
+  id: "t1", short: "AF_T1", moduleKey: "EN9-AF-RPG-T1-v1",
+  title: "Part 1 – The Rebellion", sub: "Weeks 1–4 · Lessons 1–8 · Chapters I–X",
+  help: C.help,
+  backText: "This is where the story begins. The way forward is on the right.",
+  endText: "This is the end of Part 1. Your teacher will give you Part 2 of the game.",
+  lws: {
+    title: "The Workshop (Lernwerkstatt)", sub: "Part 1 · extra practice area",
+    map: C.lwsMap, start: [9,11], book: [9,3],
+    benches: [[3,5],[7,5],[12,5],[16,5],[3,9],[7,9],[12,9],[16,9]],
+    intro: ["Welcome to the workshop.", "Here you will find extra practice stations (Lernwerkstatt). Your teacher is going to add them soon.", "Go out through the door at the bottom to get back to the farm."],
+    slots: [] /* LWS-SCHNITTSTELLE: je Werkbank {title, text, url} (Link auf das Lernwerkstatt-Modul) ODER {st:"ID"} (Station in PART.st) */
+  },
+  levels: [
+  /* ---------------- LEVEL 1 ---------------- */
+  { id:"L1", n:1, title:"The Gate of Manor Farm", sub:"Week 1 · T1–T2 · pre-reading",
+    goal:"Pre-reading: Why do the many follow the few? Describe pictures, find reasons, talk about revolution – then start reading Chapter I.",
+    roles:[{id:"pic", label:"Photo for Think-Pair-Share (KV 1A–1D)", opts:["Picture A","Picture B","Picture C","Picture D"], note:"In T1 every member of a group of four gets a different photo."}],
+    story:[
+      "This is the Farm Chronicle. It keeps the true story of this farm – whatever happens.",
+      "Your group has just arrived at **Manor Farm**, England. The farmer here is **Mr Jones**.",
+      "Before you read the book, think about one big question: **Why do the many follow the few?**",
+      "Talk to people and look at objects on the farm. Each sign above them is a quest. The 🔒 Level check next to the gate opens the way to the big barn."
+    ],
+    map:[
+      "TTTTTTTTTTTTTTTTTTTT",
+      "T\"..T....\"....T...\"T",
+      "T....::::::::::....T",
+      "T.\"..:........:..\".T",
+      "T....:..####..:....T",
+      "T....:..#cc#..:....T",
+      "::::::..#cc#..:::::D",
+      "T....:..####..:....T",
+      "T.\"..:........:....T",
+      "T....::::::::::..\".T",
+      "T..\"...........\"...T",
+      "T....~~~....T......T",
+      "TTTTTTTTTTTTTTTTTTTT"],
+    start:[1,6],
+    ents:[
+      {id:"chron1", x:2, y:4, obj:"book", name:"The Farm Chronicle", kind:"chron"},
+      {id:"e_pics", x:7, y:3, obj:"board", name:"Picture board", st:"L1_pics"},
+      {id:"e_place", x:11, y:3, obj:"table", name:"Placemat table", st:"L1_place"},
+      {id:"e_words", x:16, y:4, obj:"sign", name:"Word sign", st:"L1_words"},
+      {id:"e_rules", x:4, y:10, obj:"board", name:"Poster wall", st:"L1_rules"},
+      {id:"e_journal", x:11, y:10, obj:"table", name:"Reading desk", st:"L1_journal"},
+      {id:"e_gate1", x:18, y:5, obj:"lock", name:"Level check", st:"L1_gate"},
+      {id:"n_sheep1", x:16, y:8, spr:"sheep", name:"Sheep", kind:"npc", say:[{who:"Sheep", t:"(The sheep looks at you and goes on eating.)"}]},
+      {id:"n_hen1", x:3, y:8, spr:"henbrown", name:"Hen", kind:"npc", say:[{who:"Hen", t:"(The hen is busy and does not look up.)"}]}
+    ]},
+  /* ---------------- LEVEL 2 ---------------- */
+  { id:"L2", n:2, title:"The Big Barn", sub:"Week 2 · T3–T4 · Chapter I", pw:"3d72fed2",
+    goal:"Old Major's speech (pp. 7–10): read it in your group with role cards, then find out how his language convinces the animals.",
+    roles:[
+      {id:"rr", label:"Starting role in reciprocal reading (KV 2C)", opts:["Questioner","Summarizer","Clarifier","Speculator"], note:"After each part you pass your role card to the left – the game does this for you."},
+      {id:"ab", label:"Partner puzzle (KV 2H/2I)", opts:["Partner A (stylistic devices)","Partner B (rhetorical devices)"]}],
+    story:[
+      "The big barn. Tonight all the animals are here – the meeting has been called by **Old Major**.",
+      "Look where everybody is sitting. Remember it – you will need it later.",
+      "Your quests: read Old Major's speech with your role cards and find out **how his speech convinces the animals**."
+    ],
+    map:[
+      "WWWWWWWWWWWWWWWWWWWW",
+      "W____hh__pppp__hh__W",
+      "W________pppp______W",
+      "W__________________W",
+      "W__________________W",
+      "W__________________W",
+      "d__________________D",
+      "W__________________W",
+      "W__________________W",
+      "W__________________W",
+      "W____h________h____W",
+      "W__________________W",
+      "WWWWWWWWWWWWWWWWWWWW"],
+    start:[1,6],
+    ents:[
+      {id:"chron2", x:2, y:3, obj:"book", name:"The Farm Chronicle", kind:"chron"},
+      {id:"e_major", x:10, y:2, spr:"major", name:"Old Major", st:"L2_dev"},
+      {id:"d_p1", x:8, y:4, spr:"pig", kind:"npc", name:"Pig", say:[{who:"Pig", t:"(The pigs sit right in front of the platform.)"}]},
+      {id:"d_p2", x:9, y:4, spr:"napoleon", kind:"npc", name:"Pig", say:[{who:"Pig", t:"(A big pig listens carefully.)"}]},
+      {id:"d_d1", x:12, y:4, spr:"dog", kind:"npc", name:"Dog", say:[{who:"Dog", t:"(The dogs sit in the first row, too.)"}]},
+      {id:"d_s1", x:8, y:6, spr:"sheep", kind:"npc", name:"Sheep", say:[{who:"Sheep", t:"(The sheep sit in the second row.)"}]},
+      {id:"d_c1", x:12, y:6, spr:"cow", kind:"npc", name:"Cow", say:[{who:"Cow", t:"(The cows sit in the second row.)"}]},
+      {id:"d_h1", x:8, y:8, spr:"boxer", kind:"npc", name:"Horse", say:[{who:"Horse", t:"(The horses are in the third row.)"}]},
+      {id:"d_h2", x:12, y:8, spr:"clover", kind:"npc", name:"Horse", say:[{who:"Horse", t:"(The horses are in the third row.)"}]},
+      {id:"d_g1", x:8, y:10, spr:"goat", kind:"npc", name:"Goat", say:[{who:"Goat", t:"(The goat sits in the last row.)"}]},
+      {id:"d_dk", x:12, y:10, spr:"donkey", kind:"npc", name:"Donkey", say:[{who:"Donkey", t:"(The donkey sits in the last row.)"}]},
+      {id:"e_recap2", x:5, y:2, obj:"frame", name:"Memory frame", st:"L2_recap"},
+      {id:"e_rr", x:3, y:9, obj:"table", name:"Reading table", st:"L2_rr"},
+      {id:"e_puzzle", x:16, y:9, obj:"table", name:"Puzzle table", st:"L2_puz"},
+      {id:"e_pee", x:16, y:3, obj:"board", name:"Answer board", st:"L2_pee"},
+      {id:"e_gate2", x:18, y:5, obj:"lock", name:"Level check", st:"L2_gate"}
+    ]},
+  /* ---------------- LEVEL 3 ---------------- */
+  { id:"L3", n:3, title:"The Farmyard", sub:"Week 3 · T5–T6 · Chapters II–V", pw:"717f5e6a",
+    goal:"Report what the animals and the pigs said (reported speech) and learn the dos and don'ts of a summary.",
+    roles:[{id:"sec", per:"group", label:"Section of Chapter II (KV 3C–3G)", opts:["Section 1: p. 14, l. 1 – p. 15, l. 24","Section 2: p. 15, l. 25 – p. 16, l. 24","Section 3: p. 16, l. 25 – p. 18, l. 15","Section 4: p. 18, l. 16 – p. 19, l. 29","Section 5: p. 20, l. 1 – p. 21, l. 29"], note:"Your whole group works on one section. If your teacher gives you a different one, change it here."}],
+    story:[
+      "The farm has a new name now. But not everything is the same for all animals.",
+      "Near the farmhouse, a pig called **Squealer** explains things to the others. Listen carefully – and report what he said.",
+      "The purple house is the **Workshop**. Extra practice will be there soon."
+    ],
+    map:[
+      "BBBBBBBBBTTTTTTTTTTT",
+      "BwBBwBBwBT..\"...T..T",
+      "BBBBBBBBB..........T",
+      "T...:..........\"...T",
+      "T...:::::::::::....T",
+      "T.\"........:.......T",
+      "d::::::::::::::::::D",
+      "T.....\"....:....\"..T",
+      "T..........:.......T",
+      "T...WWWWW..:...~~~.T",
+      "T...WWLWW..:...~~~.T",
+      "T...........\"......T",
+      "TTTTTTTTTTTTTTTTTTTT"],
+    start:[1,6],
+    ents:[
+      {id:"chron3", x:2, y:7, obj:"book", name:"The Farm Chronicle", kind:"chron"},
+      {id:"e_squealer", x:9, y:3, spr:"squealer", name:"Squealer", st:"L3_rep"},
+      {id:"e_recap3", x:13, y:2, obj:"frame", name:"Memory frame", st:"L3_recap"},
+      {id:"e_news", x:2, y:4, obj:"board", name:"News board", st:"L3_news"},
+      {id:"e_dos", x:14, y:8, obj:"table", name:"Summary table", st:"L3_dos"},
+      {id:"e_sec", x:8, y:7, obj:"table", name:"Expert table", st:"L3_sec"},
+      {id:"e_gate3", x:18, y:5, obj:"lock", name:"Level check", st:"L3_gate"},
+      {id:"d_pig3", x:6, y:3, spr:"pig", kind:"npc", name:"Pig", say:[{who:"Pig", t:"(The pig walks into the farmhouse.)"}]},
+      {id:"d_hen3", x:16, y:11, spr:"hen", kind:"npc", name:"Hen", say:[{who:"Hen", t:"(The hen walks around the pond.)"}]}
+    ]},
+  /* ---------------- LEVEL 4 ---------------- */
+  { id:"L4", n:4, title:"Windmill Hill", sub:"Week 4 · T7–T8 · Chapters VI–X", pw:"5d4565b3",
+    goal:"Put Chapter II together in a jigsaw, write your own summary and get ready for the Reading Quiz.",
+    roles:[],
+    story:[
+      "Windmill Hill. The animals work very hard here.",
+      "Your quests: put the sections of Chapter II together, build a good introductory sentence and type the final version of **your summary**.",
+      "The Reading Quiz (T8) is on paper in class – not in this game."
+    ],
+    map:[
+      "TTTTTTTTTTTTTTTTTTTT",
+      "T..\"....rr.....\"...T",
+      "T.......r..........T",
+      "T..............r...T",
+      "T..cccc.....:......T",
+      "T..cccc.....:...\"..T",
+      "d::::::::::::::::::D",
+      "T.....:............T",
+      "T.....:...\"....cc..T",
+      "T..\"..:........cc..T",
+      "T.....::::::.......T",
+      "T....r......\"..r...T",
+      "TTTTTTTTTTTTTTTTTTTT"],
+    start:[1,6],
+    ents:[
+      {id:"chron4", x:2, y:7, obj:"book", name:"The Farm Chronicle", kind:"chron"},
+      {id:"d_mill", x:9, y:4, w:2, h:3, obj:"windmill", kind:"npc", name:"Windmill", say:[{who:"Windmill", t:"(The windmill is not finished yet.)"}]},
+      {id:"d_boxer4", x:12, y:3, spr:"boxer", kind:"npc", name:"Boxer", say:[{who:"Boxer", t:"(Boxer is pulling stones up the hill.)"}]},
+      {id:"e_recap4", x:5, y:2, obj:"frame", name:"Memory frame", st:"L4_recap"},
+      {id:"e_jig", x:14, y:3, obj:"table", name:"Jigsaw table", st:"L4_jig"},
+      {id:"e_intro", x:8, y:9, obj:"board", name:"Sentence board", st:"L4_intro"},
+      {id:"e_sum", x:12, y:9, obj:"table", name:"Writing desk", st:"L4_sum"},
+      {id:"e_quiz", x:3, y:10, obj:"sign", name:"Quiz sign", st:"L4_quiz"},
+      {id:"e_gate4", x:18, y:5, obj:"lock", name:"Level check", st:"L4_gate"}
+    ]}
+  ],
+  /* ======================= STATIONEN ======================= */
+  st: {
+  /* ---- L1 ---- */
+  L1_pics: { id:"L1_pics", title:"Describe a picture", icon:"board", kind:"practice", ref:"KV 1A–1D · Useful phrases · T1",
+    tasks:[
+      {type:"info", id:"i", lines:["In class you look at four photos (KV 1A–1D). Here you practise the **useful phrases** with a farm picture first."]},
+      {type:"scene", id:"sc", scene:"rally"},
+      {type:"mc", id:"pos", title:"Where is it? Complete with a useful phrase.", items:[
+        {q:"___ there is a speaker on a box.", opts:[ok("On the left"), no("On the right","On the right there is a tree."), no("In the background","The barn is in the background – far away."), no("In the foreground","The sheep are in the foreground – close to us.")], ex:"The speaker stands on a box on the left."},
+        {q:"___ you can see a big crowd of sheep.", opts:[ok("In the foreground"), no("In the background","The background is far away – there is the barn."), no("On the left","On the left there is the speaker."), no("On the right","On the right there is a tree.")], ex:"The sheep are close to us: in the foreground."},
+        {q:"___ you can see a red barn.", opts:[ok("In the background"), no("In the foreground","The foreground is close to us – there are the sheep."), no("On the left","On the left there is the speaker."), no("On the right","On the right there is a tree.")], ex:"The barn is far away: in the background."},
+        {q:"___ there is a tree.", opts:[ok("On the right"), no("On the left","On the left there is the speaker."), no("In the foreground","In the foreground you can see the sheep."), no("In the background","In the background there is the barn.")], ex:"The tree is on the right."}
+      ]},
+      {type:"text", id:"desc", title:"What does the picture tell you about the speaker and the crowd?", min:25, rows:5, bank:C.phrases,
+        checklist:["I used at least two useful phrases (e.g. _in the foreground_, _on the left_).","I described the speaker **and** the crowd.","I said what the picture tells me (e.g. _It seems that … / The crowd probably …_)."]},
+      {type:"role", id:"r", set:"pic"},
+      {type:"fields", id:"photo", title:"My notes on my photo in class (KV 1A–1D)", fields:[{id:"n", label:"THINK: Describe your photo. What does it tell you about the person and the people in it?", rows:4}]}
+    ]},
+  L1_place: { id:"L1_place", title:"Placemat: Why do the many follow the few?", icon:"table", kind:"product", ref:"KV 1E–1F · T1",
+    tasks:[
+      {type:"info", id:"i", list:["**Think:** Take a look at the pictures. Why do the many follow the few? Think about reasons. Give examples. Write down your ideas in your group member box. _No talking!_","**Exchange:** Talk to your group and exchange your ideas. Decide on the three most important reasons and rank them (1 = most important).","**Present:** Everyone in your group must be able to present the results to the class."]},
+      {type:"fields", id:"mine", title:"My group member box", fields:[{id:"m", label:"My reasons and examples (at least three)", rows:5}]},
+      {type:"fields", id:"group", title:"Group box – our top three", need:3, fields:[{id:"g1", label:"1 (most important):"},{id:"g2", label:"2:"},{id:"g3", label:"3:"},{id:"why", label:"Why is number 1 the most important reason?", rows:3}]},
+      {type:"reveal", id:"rv", after:"group", lines:["Compare with ideas from the teacher's book. Which of them did you have? Which are new?"],
+        list:["they trust the few (e.g. on the basis of a track record, charisma …)","they believe in them","they don't have any power","they feel pressured by the group","they are uneducated and easily manipulated","they think it is easier and more comfortable to follow","they gain something from following","they feel unity and the group offers a direction","they all share the same opinion","they believe in an institution","they believe in a common enemy"], src:"Cornelsen-Handreichung, Lösungshinweise Unit 1, S. 16"}
+    ]},
+  L1_words: { id:"L1_words", title:"Revolution words", icon:"sign", kind:"practice", ref:"Word bank weeks 1–2 · T2",
+    tasks:[
+      {type:"match", id:"m", title:"Which word matches the explanation?", rows:[
+        {l:"a person who guides or controls a group", r:"leader"},
+        {l:"a person who supports a leader and does what they say", r:"follower"},
+        {l:"a large group of people in one place", r:"crowd"},
+        {l:"a large public meeting to support a person or an idea", r:"rally"},
+        {l:"a big change: people remove a government or system and start a new one", r:"revolution"},
+        {l:"to remove a leader or a government from power by force", r:"to overthrow"},
+        {l:"to believe that somebody is honest and will not hurt you", r:"to trust sb."},
+        {l:"to control somebody in a clever and unfair way", r:"to manipulate"},
+        {l:"the feeling of being together as one group", r:"unity"},
+        {l:"someone that a whole group is against", r:"a common enemy"}
+      ], ex:"These words will help you to talk about the book."}
+    ]},
+  L1_rules: { id:"L1_rules", title:"Five revolutionary rules", icon:"board", kind:"product", ref:"T2 · Revolution at school · future and modals",
+    tasks:[
+      {type:"info", id:"i", lines:["Come together in groups of four and decide on **five revolutionary rules** for your school. Write them on a poster and get ready to present them to the class.","Language help: _From now on, students **will** … · Teachers **won't** … · Everybody **must** … · Nobody **must** … · Students **can** … · There **will be** …_"]},
+      {type:"fields", id:"r", title:"Our five rules", need:5, fields:[1,2,3,4,5].map(i=>({id:"r"+i, label:"Rule "+i, ph:"From now on, …"}))}
+    ]},
+  L1_journal: { id:"L1_journal", title:"Reading Journal 1 (Chapter I)", icon:"table", kind:"product", ref:"Homework after T2 · Ch. I (pp. 5–13)",
+    tasks:[
+      {type:"info", id:"i", lines:["Read chapter I (pp. 5–13) for next lesson. Take notes in your Reading Journal: new words, one question, one prediction."]},
+      {type:"fields", id:"rj", title:"My Reading Journal", need:3, fields:[{id:"w", label:"New words (word – meaning)", rows:3},{id:"q", label:"One question I have", rows:2},{id:"p", label:"One prediction: What will happen next? (_I think … will …_)", rows:2}]}
+    ]},
+  L1_gate: { id:"L1_gate", title:"Level check 1", kind:"gate", ref:"Week 1",
+    items:[
+      {q:"Which word fits? _a large public meeting to support a person or an idea_", opts:[ok("rally"),no("crowd"),no("unity"),no("revolution")], ex:"rally = a large public meeting"},
+      {q:"Which word fits? _to remove a leader from power by force_", opts:[ok("to overthrow"),no("to trust sb."),no("to manipulate"),no("to follow")], ex:"to overthrow a leader"},
+      {q:"Which word fits? _to control somebody in a clever and unfair way_", opts:[ok("to manipulate"),no("to overthrow"),no("to trust sb."),no("to lead")], ex:"to manipulate = to control in a clever, unfair way"},
+      {q:"Which word fits? _the feeling of being together as one group_", opts:[ok("unity"),no("enemy"),no("crowd"),no("rally")], ex:"unity"},
+      {q:"Which word fits? _someone that a whole group is against_", opts:[ok("a common enemy"),no("a leader"),no("a follower"),no("a crowd")], ex:"a common enemy"},
+      {q:"The barn is far away, behind everything else. → ___ you can see a barn.", opts:[ok("In the background"),no("In the foreground"),no("At the bottom"),no("On the left")], ex:"far away = in the background"},
+      {q:"Which sentence is correct?", opts:[ok("In the middle I can identify a speaker."),no("In the middle I identify can a speaker."),no("In middle I can identify a speaker."),no("In the middle I can identifies a speaker.")], ex:"In the middle I can identify …"},
+      {q:"What is the big question of our unit?", opts:[ok("Why do the many follow the few?"),no("Why do the few follow the many?"),no("Who is the best leader?"),no("Why do animals live on farms?")], ex:"Why do the many follow the few?"}
+    ]},
+  /* ---- L2 ---- */
+  L2_recap: { id:"L2_recap", title:"Previously on the farm: Chapter I", icon:"frame", kind:"practice", ref:"Ch. I (pp. 5–13)",
+    tasks:[{type:"mc", id:"m", title:"What happened in Chapter I?", items:[
+      {q:"Who calls the animals to a meeting in the big barn?", opts:[ok("Old Major"),no("Napoleon","Napoleon is a pig on the farm, but he does not call this meeting."),no("Boxer","Boxer is a horse – he comes to the meeting, too."),no("Mr Jones","Mr Jones must not know about the meeting!")], ex:"Old Major, an old boar, calls the meeting."},
+      {q:"What does Old Major talk about?", opts:[ok("the animals' hard life and the need for a rebellion against Man"),no("how to get more food from Mr Jones by working harder","No – he does not want the animals to work more for Man."),no("why the animals should trust Mr Jones","No – he calls Man their enemy."),no("a trip to another farm","No – look at his speech on pp. 7–10 again.")], ex:"He talks about their miserable life and calls for a rebellion."},
+      {q:"At the end of his speech, Old Major tells the animals about …", opts:[ok("a dream."),no("a letter."),no("a map."),no("a film.")], ex:"He tells them about his dream."},
+      {q:"Which song do the animals sing together?", opts:[ok("“Beasts of England”"),no("“Manor Farm”"),no("“Old Major's Dream”"),no("“Good Old England”")], ex:"They sing “Beasts of England”."},
+      {q:"Why does the meeting end?", opts:[ok("Mr Jones wakes up and fires his gun."),no("The animals are tired and fall asleep.","No – something scares them."),no("Old Major dies.","Old Major dies later, not during the meeting."),no("It starts to rain.","No – look at the end of Chapter I.")], ex:"The singing wakes Mr Jones; he fires his gun."}
+    ]}]},
+  L2_rr: { id:"L2_rr", title:"Reciprocal reading: Old Major's speech", icon:"table", kind:"product", ref:"KV 2A–2C · T3 · pp. 7–10",
+    tasks:[
+      {type:"info", id:"i", lines:["**a)** On your own: read the part of Old Major's speech in your book. **b)** In your group: use your role card, follow its instructions and complete the table. Then exchange your role card with the group member on your left. Repeat for all parts."]},
+      {type:"role", id:"r", set:"rr", cards:C.rrCards},
+      {type:"rr", id:"notes", set:"rr", title:"My notes for each part", need:5, cards:C.rrCards, parts:[
+        {n:"Part 1", pg:"p. 7, ll. 12–20"},{n:"Part 2", pg:"p. 7, ll. 21–29"},{n:"Part 3", pg:"p. 8, ll. 1–14"},{n:"Part 4", pg:"p. 8, l. 15 – p. 9, l. 3"},
+        {n:"Part 5", pg:"p. 9, ll. 4–16"},{n:"Part 6", pg:"p. 9, ll. 17–28"},{n:"Part 7", pg:"p. 9, l. 29 – p. 10, l. 5 + p. 10, ll. 20–30"}]},
+      {type:"match", id:"hl", title:"Check: which headline fits which part?", keepOrder:true, rows:[
+        {l:"Part 1 (p. 7, ll. 12–20)", r:"Old Major's dream"},
+        {l:"Part 2 (p. 7, ll. 21–29)", r:"The truth about animal life"},
+        {l:"Part 3 (p. 8, ll. 1–14)", r:"The reason for this miserable life"},
+        {l:"Part 4 (p. 8, l. 15 – p. 9, l. 3)", r:"How humans take advantage of animals"},
+        {l:"Part 5 (p. 9, ll. 4–16)", r:"Humans are cruel to the animals"},
+        {l:"Part 6 (p. 9, ll. 17–28)", r:"Revolution against men is the solution"},
+        {l:"Part 7 (p. 9, l. 29 – p. 10, l. 5 + ll. 20–30)", r:"The new rules of Animalism"}], ex:"These are the headlines from the teacher's book."},
+      {type:"fields", id:"q3", title:"The three questions of the lesson", need:3, fields:[{id:"a", label:"What is the situation of the animals?", rows:2},{id:"b", label:"What is the reason for their situation?", rows:2},{id:"c", label:"How do they want to change it?", rows:2}]},
+      {type:"reveal", id:"rv", after:"q3", lines:["**Compare (teacher's book):**","_Situation:_ According to Old Major animal life on Manor Farm is very bad. Animals don't know happiness, leisure or freedom but are merely miserable slaves to Mr Jones.","_Reason:_ Old Major blames man for the situation because he takes everything from the animals' produce but does not produce anything on his own.","_Change:_ Old Major is calling for a revolution against man. “Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.” (p. 8, ll. 13 f.)"], src:"Cornelsen-Handreichung, Lösungshinweise Unit 2, S. 28"}
+    ]},
+  L2_dev: { id:"L2_dev", title:"How does Old Major convince the animals?", icon:"major", kind:"practice", ref:"KV 2D–2G · T4 · devices",
+    say:[{who:"Old Major", t:"“Man is the only real enemy we have.”", src:"p. 8, l. 12"},{who:"Old Major", t:"“Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.”", src:"p. 8, ll. 13 f."}],
+    tasks:[
+      {type:"match", id:"sd", title:"Stylistic devices: name → definition", rows:[
+        {l:"A question that the speaker does not expect an answer to. It engages the listener because it seems like he or she is being asked for his/her opinion.", r:"rhetorical question"},
+        {l:"A word or phrase that has been said is repeated.", r:"repetition"},
+        {l:"A list of words or phrases is presented to intensify its meaning.", r:"enumeration"},
+        {l:"A command that has to be followed and suggests that it is of great importance.", r:"imperatives"},
+        {l:"Use of the first-person pronoun plural in order to create a group feeling and engage the listener.", r:"use of “we”"}]},
+      {type:"match", id:"se", title:"Stylistic devices: example → name", rows:[
+        {l:"“**Is it not** crystal clear (…) that all evils of this life of ours spring from the tyranny of human beings?” (p. 9, ll. 17 f.)", r:"rhetorical question"},
+        {l:"“**He does not** give milk, **he does not** lay eggs (…)” (p. 8, ll. 15 f.)", r:"repetition"},
+        {l:"“No animal must ever live **in a house, or sleep in a bed, or wear clothes, or drink alcohol, or smoke tobacco, or touch money, or engage in trade.**” (p. 10, ll. 25–27)", r:"enumeration"},
+        {l:"“**Never listen** when they tell you that Man and the animals have a common interest (…).” (p. 9, l. 30 – p. 10, l. 1)", r:"imperatives"},
+        {l:"“Man is the only real enemy **we have**.” (p. 8, l. 12)", r:"use of “we”"}]},
+      {type:"match", id:"rd", title:"Rhetorical devices: name → definition", rows:[
+        {l:"A statement that somebody makes and believes it to be true in every case. This statement is often not entirely true.", r:"generalization"},
+        {l:"A statement that portrays something as better or worse than it is in reality.", r:"exaggeration"},
+        {l:"A statement that makes something simpler or easier to understand but also less precise.", r:"simplification"},
+        {l:"A statement that tries to create emotional feedback from the listener.", r:"emotional appeal"},
+        {l:"A conclusion that only seems to be reasonable but does not follow any logic.", r:"illogical conclusion"}]},
+      {type:"match", id:"re", title:"Rhetorical devices: example → name", rows:[
+        {l:"“**No animal in England** knows the meaning of happiness (…)” (Old Major's speech, p. 7)", r:"generalization"},
+        {l:"“**Every drop** of it has gone down the throats of our enemies.” (p. 8, ll. 25 f.)", r:"exaggeration"},
+        {l:"“**Man** is the only creature that consumes without producing.” (p. 8, l. 15)", r:"simplification"},
+        {l:"“**And you, Clover**, where are those four foals you bore (…)?” (p. 8, ll. 28 f.)", r:"emotional appeal"},
+        {l:"“**Remove Man** from the scene, and the root cause of hunger and overwork **is abolished for ever**.” (p. 8, ll. 13 f.)", r:"illogical conclusion"}]}
+    ]},
+  L2_puz: { id:"L2_puz", title:"Partner puzzle: MAJOR or MANOR?", icon:"table", kind:"practice", ref:"KV 2H / 2I · T4",
+    tasks:[
+      {type:"role", id:"r", set:"ab"},
+      {type:"puzzle", id:"pa", title:"Partner A – stylistic devices: which example fits?", q:"Choose the letter of the example for each device. The letters make a word.",
+        devs:["1 rhetorical question","2 repetition","3 use of “we”","4 enumeration","5 imperatives"],
+        ex:[{L:"A", t:"**We are** born …, **we are** slaughtered … (p. 7, ll. 22 f.)"},{L:"R", t:"… **pass** on this message (p. 9, ll. 26 f.) … never **falter** (p. 9, l. 29)"},{L:"M", t:"**Why** then do we continue in our miserable condition**?** (p. 8, l. 9)"},{L:"J", t:"… **our** lives are miserable, laborious, and short. (p. 7, l. 22)"},{L:"O", t:"To that horror we all must come – **cows, pigs, hens, sheep, everyone**. (p. 9, ll. 10 f.)"}],
+        key:["M","A","J","O","R"], ex2:""},
+      {type:"puzzle", id:"pb", title:"Partner B – rhetorical devices: which example fits?", q:"Choose the letter of the example for each device. The letters make a word.",
+        devs:["1 generalization","2 exaggeration","3 simplification","4 illogical conclusions","5 emotional appeal"],
+        ex:[{L:"A", t:"This single farm would support **a dozen** horses, **twenty** cows, **hundreds** of sheep … (p. 8, ll. 6–7)"},{L:"R", t:"**And you hens**, how many eggs have you laid (…), and how many of those eggs ever hatched into chickens? (p. 8, ll. 25 f.)"},{L:"M", t:"**No animal in England** is free. (p. 7, l. 28)"},{L:"N", t:"**Only** get rid of Man **and** the produce of our labour would be our own. (p. 9, ll. 18 f.)"},{L:"O", t:"**Almost overnight we could** become rich and free. (p. 9, ll. 19 f.)"}],
+        key:["M","A","N","O","R"]}
+    ]},
+  L2_pee: { id:"L2_pee", title:"Answer the question with P-E-E", icon:"board", kind:"product", ref:"T4 · P-E-E",
+    tasks:[
+      {type:"info", id:"i", lines:["**How does Old Major's speech convince the animals?** Answer with P-E-E:","**P**oint – your statement · **E**vidence – a quote with page and line · **E**xplanation – how the quote works on the animals."]},
+      {type:"fields", id:"pee", title:"My answer", need:3, fields:[{id:"p", label:"Point", rows:2, ph:"Old Major convinces the animals because he …"},{id:"e", label:"Evidence (quote + page/line)", rows:2, ph:"“…” (p. …, l. …)"},{id:"x", label:"Explanation", rows:3, ph:"This shows / makes the animals …"}]},
+      {type:"reveal", id:"rv", after:"pee", lines:["Ideas from the teacher's book: _He convinced them. – as a result of his speech · They trust him. – as a result of his speech · They have nothing to lose. – as a result of the situation they are in._"], src:"Cornelsen-Handreichung, Lösungshinweise Unit 2, S. 28"}
+    ]},
+  L2_gate: { id:"L2_gate", title:"Level check 2", kind:"gate", ref:"Week 2",
+    items:[
+      {q:"“Why then do we continue in our miserable condition?” (p. 8, l. 9) – which device?", opts:[ok("rhetorical question"),no("repetition"),no("imperatives"),no("enumeration")], ex:"Old Major does not expect an answer: rhetorical question."},
+      {q:"“Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.” – which device?", opts:[ok("illogical conclusion"),no("rhetorical question"),no("enumeration"),no("emotional appeal")], ex:"It only seems logical: illogical conclusion."},
+      {q:"“No animal in England is free.” – which device?", opts:[ok("generalization"),no("rhetorical question"),no("imperatives"),no("repetition")], ex:"“No animal in England” = generalization."},
+      {q:"_A question that the speaker does not expect an answer to._", opts:[ok("rhetorical question"),no("imperatives"),no("generalization"),no("repetition")], ex:"rhetorical question"},
+      {q:"_Use of the first-person pronoun plural in order to create a group feeling._", opts:[ok("use of “we”"),no("enumeration"),no("simplification"),no("exaggeration")], ex:"use of “we”"},
+      {q:"“And you, Clover, where are those four foals you bore (…)?” – which device?", opts:[ok("emotional appeal"),no("enumeration"),no("simplification"),no("generalization")], ex:"He wants Clover to feel sad: emotional appeal."},
+      {q:"In reciprocal reading, what does the **summarizer** do?", opts:[ok("sums up the part and finds a headline"),no("asks the group questions about the content"),no("explains difficult words and sentences"),no("guesses how the text will continue")], ex:"The summarizer sums up and finds a headline."},
+      {q:"According to Old Major, who is the animals' only real enemy?", opts:[ok("Man"),no("the dogs"),no("the pigs"),no("the other farms")], ex:"“Man is the only real enemy we have.”"}
+    ]},
+  /* ---- L3 ---- */
+  L3_recap: { id:"L3_recap", title:"Previously on the farm: Chapters II–V", icon:"frame", kind:"practice", ref:"Ch. II–V (pp. 14–44)",
+    tasks:[{type:"mc", id:"m", title:"What happened?", items:[
+      {q:"Why do the animals break into the store-shed?", opts:[ok("Mr Jones is drunk and forgets to feed them – they are hungry."),no("They want to find Mr Jones's money."),no("Old Major told them to do it that night.","Old Major is dead when the rebellion happens."),no("The pigs order them to steal the tools.")], ex:"They are hungry because Jones forgets to feed them."},
+      {q:"What new name do the animals give the farm?", opts:[ok("Animal Farm"),no("Free Farm"),no("Old Major Farm"),no("Comrade Farm")], ex:"Manor Farm becomes Animal Farm."},
+      {q:"What do the pigs write on the wall of the big barn?", opts:[ok("the Seven Commandments"),no("the words of “Beasts of England”"),no("the names of all the animals"),no("the story of Old Major's dream")], ex:"The Seven Commandments of Animalism."},
+      {q:"Who gets the milk and the apples?", opts:[ok("the pigs"),no("all animals in equal parts","That is what the other animals expect – but it does not happen."),no("the horses"),no("Mr Jones")], ex:"The pigs keep the milk and the apples for themselves."},
+      {q:"How does the news of the rebellion spread across the countryside?", opts:[ok("Pigeons carry it."),no("Mr Jones writes letters."),no("The dogs run to other farms."),no("The sheep sing about it.")], ex:"Pigeons carry the news."},
+      {q:"How does Snowball leave the farm?", opts:[ok("Napoleon's dogs chase him away."),no("He sells the farm and leaves."),no("He goes to live with Mr Jones."),no("The animals vote him out peacefully.")], ex:"The dogs attack him and he escapes."}
+    ]}]},
+  L3_rep: { id:"L3_rep", title:"Reporting what they said", icon:"squealer", kind:"practice", ref:"T5 · reported speech (revision) · p. 28",
+    say:[{who:"Squealer", t:"“Do you know what would happen if we pigs failed in our duty? Jones would come back! Yes, Jones would come back!”", src:"p. 28, ll. 12–14"}],
+    tasks:[
+      {type:"info", id:"i", lines:["In class you turned Squealer's words into reported speech: _Squealer explained that if the pigs failed in their duty, Jones would come back._","Now find out what changes. Choose the correct reported sentence."]},
+      {type:"mc", id:"m", title:"Which reported sentence is correct?", items:[
+        {q:"Old Major: “Man is the only real enemy we have.” (p. 8, l. 12)", opts:[ok("Old Major told the animals that Man was the only real enemy they had."),no("Old Major told the animals that Man is the only real enemy we have.","Who is “we”? In reported speech the pronoun changes: we → they. And the tense goes one step back: is → was."),no("Old Major told the animals that Man was the only real enemy we had.","The tense is right, but “we” must change to “they”."),no("Old Major told the animals that Man had been the only real enemy they had had.","Too far back: “is” becomes “was”, not “had been”.")], ex:"is → was · we → they · have → had"},
+        {q:"Squealer: “Jones would come back!” (p. 28)", opts:[ok("Squealer warned that Jones would come back."),no("Squealer warned that Jones will come back.","In Squealer's words it is already “would” – it stays “would”, it does not become “will”."),no("Squealer warned that Jones would came back.","After “would” you need the infinitive: would come."),no("Squealer warned that Jones would have come back.","That changes the meaning: Jones would have come back (in the past).")], ex:"would stays would."},
+        {q:"Squealer: “Do you know what would happen if we pigs failed in our duty?” (p. 28)", opts:[ok("Squealer asked the animals if they knew what would happen if the pigs failed in their duty."),no("Squealer asked the animals do they know what would happen if the pigs failed in their duty.","A reported question has no “do” and normal word order: if they knew …"),no("Squealer asked the animals if did they know what would happen if the pigs failed in their duty.","No “did” in a reported question: if they knew …"),no("Squealer asked the animals if they know what will happen if we pigs fail in our duty.","Backshift and pronouns: know → knew, will → would, we pigs → the pigs, our → their.")], ex:"Yes/no question → asked + if + normal word order."},
+        {q:"Boxer: “I do not understand it.” (p. 62)", opts:[ok("Boxer said that he did not understand it."),no("Boxer said that I did not understand it.","“I” is Boxer – in reported speech: he."),no("Boxer said that he didn't understood it.","After did/didn't you need the infinitive: didn't understand."),no("Boxer said that he not understood it.","The negative in the past: did not understand.")], ex:"do not → did not · I → he"},
+        {q:"Old Major: “Never listen when they tell you that Man and the animals have a common interest.” (p. 9 f.)", opts:[ok("Old Major told the animals never to listen when they told them that Man and the animals had a common interest."),no("Old Major told the animals that never listen when …","A reported command: told sb (not/never) **to** + verb."),no("Old Major told the animals never to listened when …","After “to” you need the infinitive: to listen."),no("Old Major said the animals never to listen when …","With “say” you cannot say “said the animals”. Use “told the animals”.")], ex:"Commands → told sb (never/not) to + verb."}
+      ]},
+      {type:"info", id:"rule", title:"Rule card: reported speech", list:["Reporting verb in the past (_said, told, explained, claimed, warned, asked_) → the tense goes **one step back**: _is → was · do → did · will → would · can → could · has gone → had gone_.","**Pronouns** change: _I → he/she · we → they · our → their_.","**Questions:** _asked + if/whether_ or _asked + question word_, normal word order (no _do/did_).","**Commands:** _told sb (not) to + verb_."]},
+      {type:"gap", id:"g", title:"Your turn: complete the reported speech", items:[
+        {pre:"Boxer: “I do not understand it.” → Boxer said that he", post:"understand it.", ans:["did not","didn't"]},
+        {pre:"Old Major: “Man is the only real enemy we have.” → Old Major said that Man", post:"the only real enemy they had.", ans:["was"]},
+        {pre:"Squealer: “Jones would come back!” → Squealer warned that Jones", post:"come back.", ans:["would"]},
+        {pre:"Boxer: “If Comrade Napoleon says it, it must be right.” (p. 43) → Boxer said that if Comrade Napoleon", post:"it, it must be right.", ans:["said"]}
+      ]}
+    ]},
+  L3_news: { id:"L3_news", title:"News report: What Squealer told the animals", icon:"board", kind:"product", ref:"T5 · writing · p. 28",
+    tasks:[
+      {type:"text", id:"news", title:"Write a short news report (60–80 words) about what Squealer told the animals about the milk and apples. Use reported speech.", min:60, max:80, rows:7,
+        bank:"**Reporting verbs:** said · explained · claimed · told (the animals) · warned · asked",
+        checklist:["I used reporting verbs (_said, explained, claimed, warned, told, asked_).","I changed the tenses (backshift).","I changed the pronouns (_we pigs → the pigs, our → their_).","My report has 60–80 words."]}
+    ]},
+  L3_dos: { id:"L3_dos", title:"Dos and don'ts for summary writing", icon:"table", kind:"practice", ref:"KV 3B · T5",
+    tasks:[
+      {type:"info", id:"i", lines:["A summary tells readers who do not know a text what happens in it. Decide whether the following twenty statements are **dos** or **don'ts**."]},
+      {type:"sort", id:"s", title:"Do or don't?", cats:["do","don't"], rows:[
+        {t:"Describe every little detail.", c:1},{t:"Tell the reader what you think of the story.", c:1},{t:"Divide the text into parts and find a key word for each part.", c:0},{t:"Use informal words like stuff or kinda.", c:1},
+        {t:"Leave out details that are not important.", c:0},{t:"Write in the simple past.", c:1},
+        {t:"Mark the key information while you read.", c:0},{t:"Start with one sentence that names the author, the title, the text type, the year and the topic.", c:0},
+        {t:"Connect your sentences with linking words like first, then or however.", c:0},{t:"Read the text only quickly and then start writing.", c:1},{t:"Write in the simple present.", c:0},{t:"Start without an introduction.", c:1},
+        {t:"Use your own words.", c:0},{t:"Copy whole sentences from the text.", c:1},{t:"Use quotation marks and the characters' exact words.", c:1},{t:"Keep your language neutral and formal.", c:0},{t:"Explain the author's style and stylistic devices.", c:1},
+        {t:"Make your summary as long as the original text.", c:1},{t:"Write in the present progressive.", c:1},{t:"Read the whole text carefully before you start writing.", c:0}]}
+    ]},
+  L3_sec: { id:"L3_sec", title:"Collaborative summary: our section", icon:"table", kind:"product", ref:"KV 3C–3G · T6 · Ch. II (pp. 14–21)",
+    tasks:[
+      {type:"role", id:"r", set:"sec"},
+      {type:"info", id:"i", list:["**Step 1 – on your own:** Read chapter 2 (pp. 14–21) of _Animal Farm_.","**Step 2 – pair up:** Summarize the section that you have been given in 2–3 sentences.","**Step 3 – group work:** Compare your summaries in your group. Prepare to present it to the other groups."]},
+      {type:"text", id:"s", title:"Our section in 2–3 sentences", min:25, rows:5, checklist:["I used the present tense.","I used my own words – no quotes.","I only wrote the most important information.","I did not give my opinion."]}
+    ]},
+  L3_gate: { id:"L3_gate", title:"Level check 3", kind:"gate", ref:"Week 3",
+    items:[
+      {q:"Old Major: “Never listen …” → Old Major told the animals ___ when they told them that Man and the animals had a common interest.", opts:[ok("never to listen"),no("never listen"),no("never to listened"),no("to never listening")], ex:"told sb never to + verb"},
+      {q:"Old Major: “Every drop of it has gone down the throats of our enemies.” → Old Major said that every drop of it ___ down the throats of ___ enemies.", opts:[ok("had gone … their"),no("has gone … our"),no("had gone … our"),no("went … our")], ex:"has gone → had gone · our → their"},
+      {q:"Old Major: “Why then do we continue in our miserable condition?” →", opts:[ok("Old Major asked why they continued in their miserable condition."),no("Old Major asked why did they continue in their miserable condition."),no("Old Major asked why do we continue in our miserable condition."),no("Old Major asked if why they continued in their miserable condition.")], ex:"asked + question word + normal word order"},
+      {q:"Old Major: “He does not give milk.” → Old Major said that Man ___ give milk.", opts:[ok("did not"),no("does not"),no("didn't gave"),no("not gave")], ex:"does not → did not + infinitive"},
+      {q:"Which is a **do** for a summary?", opts:[ok("Write in the simple present."),no("Copy whole sentences from the text."),no("Tell the reader what you think of the story."),no("Use quotation marks and the characters' exact words.")], ex:"Write in the simple present."},
+      {q:"A summary says: _In my opinion, Napoleon is the worst character._ What is the problem?", opts:[ok("A summary gives no personal opinion."),no("It is too short."),no("It should be in the simple past."),no("It needs a quote.")], ex:"No personal opinion in a summary."},
+      {q:"What belongs in the introductory sentence?", opts:[ok("author, title, type of text, date of publication and the main idea"),no("your favourite scene and a quote"),no("a headline for every section"),no("the ending of the story")], ex:"author · title · type of text · date · main idea"},
+      {q:"Who explains to the animals why the pigs need the milk and the apples?", opts:[ok("Squealer"),no("Old Major"),no("Boxer"),no("Clover")], ex:"Squealer explains it (p. 28)."}
+    ]},
+  /* ---- L4 ---- */
+  L4_recap: { id:"L4_recap", title:"Previously on the farm: Chapters VI–VIII", icon:"frame", kind:"practice", ref:"Ch. VI–VIII (pp. 45–78)",
+    tasks:[{type:"mc", id:"m", title:"What happened?", items:[
+      {q:"What happens to the windmill on a stormy night in November?", opts:[ok("It falls down in the storm."),no("The humans buy it."),no("It is finished and starts to work."),no("Boxer pulls it down.")], ex:"It is toppled in the storm – and Napoleon blames Snowball."},
+      {q:"Where do the pigs start to live and sleep?", opts:[ok("in the farmhouse, in beds"),no("in the barn, in the straw"),no("in the windmill"),no("on Mr Pilkington's farm")], ex:"They move into the farmhouse and sleep in beds."},
+      {q:"What does Napoleon do to the hens who do not want to give away their eggs?", opts:[ok("He orders their rations to be stopped."),no("He gives them more corn."),no("He sends them to Mr Jones."),no("Nothing – he lets them keep the eggs.")], ex:"“He ordered the hens' rations to be stopped (…).” (p. 56)"},
+      {q:"How does Frederick pay for the timber?", opts:[ok("with forged banknotes"),no("with gold"),no("with grain"),no("He does not buy any timber.")], ex:"The banknotes are forged – Napoleon is tricked."},
+      {q:"What do Frederick and his men do to the windmill?", opts:[ok("They blow it up."),no("They finish building it."),no("They buy it."),no("They paint it white.")], ex:"They blow up the windmill."}
+    ]}]},
+  L4_jig: { id:"L4_jig", title:"Jigsaw: Chapter II section by section", icon:"table", kind:"product", ref:"KV 3H · T7",
+    tasks:[
+      {type:"info", id:"i", lines:["Present your section's summary to your new group. Listen closely and note down the most important information for each section in the table. Use bullet points."]},
+      {type:"fields", id:"t", title:"My table", need:5, fields:[1,2,3,4,5].map(i=>({id:"s"+i, label:"Section "+i, rows:2, ph:"• …"}))}
+    ]},
+  L4_intro: { id:"L4_intro", title:"Building an introductory sentence", icon:"board", kind:"practice", ref:"KV 3B / 3I · T7",
+    tasks:[
+      {type:"info", id:"i", lines:["Model: _Chapter two of George Orwell's novel Animal Farm, published in 1945, deals with the rebellion of the farm animals on Manor Farm._"]},
+      {type:"sort", id:"s", title:"What is what?", cats:["author","title","type of text","date of publication","main idea"], rows:[
+        {t:"George Orwell", c:0},{t:"Animal Farm", c:1},{t:"novel", c:2},{t:"published in 1945", c:3},{t:"deals with the rebellion of the farm animals on Manor Farm", c:4}]}
+    ]},
+  L4_sum: { id:"L4_sum", title:"My summary of Chapter II", icon:"table", kind:"product", ref:"T7–T8 · Unit 3 · KV 3I",
+    tasks:[
+      {type:"info", id:"i", lines:["Write your **first version by hand** in class (no AI). Then revise it with the feedback from fiete.ai / fellofish. Type your **final version** here (80–100 words)."]},
+      {type:"text", id:"sum", title:"My final summary", min:80, max:100, rows:10,
+        checklist:["I have written an introductory sentence with the author's name, the text type, the title and the year of publication.","I have stated the overall idea of the text.","I have focused on the most important information.","I have used my own words and did not copy any words from the text.","I have not used any quotes.","I have not given my personal opinion or interpretation.","I have used neutral language.","I have used paragraphs and linking words.","I have checked my spelling."]},
+      {type:"order", id:"o", after:"sum", title:"After your summary: put the model summary in order", items:[
+        "Chapter two of George Orwell's novel _Animal Farm_, published in 1945, deals with the rebellion of the farm animals on Manor Farm.",
+        "After old Major's death, the animals wait and plan for the rebellion. The pigs are in charge of educating the other animals on Animalism, which is the name that they give to the ideas that old Major talked about in his speech. The two most prominent pigs are Snowball and Napoleon who take the lead.",
+        "The farm animals carry out the rebellion when farmer Jones is drunk and forgets to feed the animals, who break into the store-shed in search for food. Jones and his men attack the animals but are soon attacked themselves by the animals and driven off the farm.",
+        "The successful animals destroy the traces of Jones' rule. Snowball changes the name of “Manor Farm” to “Animal Farm” and paints the Seven Commandments of Animalism on the wall of the barn."], ex:"Compare: What did the model do that you did, too? (Model summary: Cornelsen-Handreichung, S. 44)"}
+    ]},
+  L4_quiz: { id:"L4_quiz", title:"Reading Quiz day (T8)", icon:"sign", kind:"info", ref:"T8 · Reading Quiz Ch. II–X (paper)",
+    tasks:[{type:"info", id:"i", lines:["In T8 you write the **Reading Quiz** (chapters II–X) on paper in class. Make sure you have read chapters IX and X!","After the quiz you correct it with a partner using the answer key."]}]},
+  L4_gate: { id:"L4_gate", title:"Level check 4", kind:"gate", ref:"Week 4",
+    items:[
+      {q:"Which tense do you use in a summary?", opts:[ok("the present tense"),no("the simple past"),no("the present progressive"),no("the will-future")], ex:"present tense"},
+      {q:"Which sentence is good for a summary?", opts:[ok("The animals drive Mr Jones off the farm."),no("The animals drove Mr Jones off the farm."),no("I think the animals are very brave when they drive Mr Jones off the farm."),no("Old Major says: “Man is the only real enemy we have.”")], ex:"present tense, no opinion, no quote"},
+      {q:"“_Animal Farm_, published in 1945, deals with a rebellion on a farm.” What is missing in this introductory sentence?", opts:[ok("the author"),no("the title"),no("the date of publication"),no("the main idea")], ex:"The author (George Orwell) is missing – and the type of text."},
+      {q:"Why do you write a summary?", opts:[ok("to tell readers who do not know the text what happens in it"),no("to show your opinion of the text"),no("to analyse the stylistic devices"),no("to retell every detail")], ex:"KV 3B"},
+      {q:"Which one is a linking word?", opts:[ok("furthermore"),no("farmhouse"),no("slaughtered"),no("comrade")], ex:"furthermore"},
+      {q:"What happens to the first windmill on a stormy November night?", opts:[ok("It falls down."),no("It is finished."),no("Frederick buys it."),no("Boxer repairs it.")], ex:"It falls down in the storm."},
+      {q:"How does Frederick pay Napoleon for the timber?", opts:[ok("with forged banknotes"),no("with real gold"),no("with eggs"),no("with apples")], ex:"forged banknotes"},
+      {q:"Where do the pigs sleep in Chapter VI?", opts:[ok("in beds in the farmhouse"),no("in the straw in the barn"),no("in the windmill"),no("outside in the field")], ex:"in beds in the farmhouse"}
+    ]}
+  }
+};
+})();
+
+/* ===== Animal Farm RPG – Engine (eigene Programmierung) =====
+   Eine Engine für beide Teile; Inhalte stehen in window.PART (data_part1.js / data_part2.js).
+   Speichern: localStorage je Gruppe+Name (Abgabe-Charakter, mehrere Stunden), Löschknopf + Hinweis.
+   Levelstand zusätzlich als 6-stelliger Farm-Code, gebunden an den Gruppencode. Keine Netzwerkzugriffe. */
+"use strict";
+const P = window.PART;
+const TS = 16, MW = 20, MH = 13;
+const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- kleine Helfer ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if(attrs) for(const k in attrs){
+    const v = attrs[k];
+    if(v == null || v === false) continue;
+    if(k === "class") e.className = v;
+    else if(k === "text") e.textContent = v;
+    else if(k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  kids.flat().forEach(c => { if(c == null || c === false) return; e.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c); });
+  return e;
+}
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function words(s){ return String(s||"").trim().split(/\s+/).filter(w => /[A-Za-zÀ-ÿ0-9]/.test(w)).length; }
+function rnd(n){ return Math.floor(Math.random()*n); }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+/* Text mit **fett** und _kursiv_ sicher als Knoten (kein innerHTML für Daten) */
+function rich(s){
+  const out = document.createDocumentFragment();
+  String(s).split(/(\*\*[^*]+\*\*|_[^_]+_)/).forEach(p => {
+    if(!p) return;
+    if(p.startsWith("**")) out.appendChild(h("b", null, p.slice(2,-2)));
+    else if(p.startsWith("_") && p.endsWith("_") && p.length>2) out.appendChild(h("i", null, p.slice(1,-1)));
+    else out.appendChild(document.createTextNode(p));
+  });
+  return out;
+}
+
+/* ---------- Codes (Schema nach selfcheck §5.2, gebunden an den Gruppencode statt an einen Namen) ---------- */
+const ALPH = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+function fnv(s){ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; }
+function mix(h){ h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16; return h>>>0; }
+function nameKey(s){
+  return String(s||"").normalize("NFC").toLowerCase().replace(/ß/g,"ss")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u")
+    .replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").filter(Boolean).sort().join(" ");
+}
+function groupKey(s){ return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
+function cleanName(s){ return String(s||"").normalize("NFC").replace(/[’‘´`ʼ]/g,"'").replace(/[<>]/g,"").replace(/\s+/g," ").trim().slice(0,40); }
+function codeHash(g,k){ return mix(fnv(P.moduleKey+"|"+groupKey(g)+"|"+k)) & 0x3FFFFFF; }
+function keyMask(){ return mix(fnv("KEY|"+P.moduleKey)) & 0x3FFFFFFF; }
+function encodeProgress(g,k){
+  const hh=codeHash(g,k), v=((((k^(hh&15))&15)<<26)|hh) ^ keyMask();
+  let c=""; for(let i=5;i>=0;i--) c+=ALPH[(v>>>(i*5))&31];
+  return c.slice(0,3)+"-"+c.slice(3);
+}
+function decodeProgress(g,code){
+  const c=String(code||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
+  if(c.length!==6 || !groupKey(g)) return null;
+  let v=0; for(const ch of c){ const i=ALPH.indexOf(ch); if(i<0) return null; v=v*32+i; }
+  v=(v ^ keyMask())>>>0;
+  const hh=v & 0x3FFFFFF, k=((v>>>26)&15) ^ (hh&15);
+  if(k<1 || k>P.levels.length) return null;
+  return codeHash(g,k)===hh ? k : null;
+}
+function pwOk(level, input){
+  if(!level.pw) return true;
+  const n = norm(input).replace(/[^a-z0-9 ]/g,"").trim();
+  return (mix(fnv("PW|"+n))>>>0).toString(16) === level.pw;
+}
+
+/* ---------- Zustand ---------- */
+const LS = "afrpg:"+P.id+":";
+let S = null;
+function sKey(g,n){ return LS + groupKey(g) + "|" + nameKey(n); }
+function save(){ if(!S) return; try{ localStorage.setItem(sKey(S.group,S.name), JSON.stringify(S)); }catch(e){} }
+function loadState(g,n){ try{ return JSON.parse(localStorage.getItem(sKey(g,n))||"null"); }catch(e){ return null; } }
+function fresh(g,n){ return {v:1, group:g, name:n, size:4, member:1, avatar:"horse", k:0, opened:{}, cur:0, pos:{}, ans:{}, res:{}, roles:{}, seen:{}}; }
+function A(st,t){ S.ans[st] = S.ans[st] || {}; return S.ans[st]; }
+function getAns(st,t){ return (S.ans[st]||{})[t]; }
+function setAns(st,t,v){ A(st)[t]=v; save(); }
+function getRes(st,t){ return S.res[st+"/"+t]; }
+function setRes(st,t,v){ S.res[st+"/"+t]=v; save(); }
+
+/* ---------- Rollen ---------- */
+function roleSet(id){ for(const L of P.levels) for(const r of (L.roles||[])) if(r.id===id) return r; return null; }
+function roleIdx(id){
+  const r = roleSet(id); if(!r) return 0;
+  if(S.roles[id] != null) return S.roles[id];
+  const off = fnv(groupKey(S.group)+"|"+id) % r.opts.length;
+  return r.per === "group" ? off : (S.member-1+off) % r.opts.length;
+}
+function roleIdxFor(id, member){
+  const r = roleSet(id); const off = fnv(groupKey(S.group)+"|"+id) % r.opts.length;
+  return r.per === "group" ? off : (member-1+off) % r.opts.length;
+}
+function roleName(id){ const r=roleSet(id); return r ? r.opts[roleIdx(id)] : ""; }
+
+/* ---------- Level-Zugang ---------- */
+function canEnter(i){ return i===0 || i < S.k || (i === S.k && S.opened[P.levels[i].id]); }
+function lvl(){ return P.levels[S.cur]; }
+function stationsOf(L){ return (L.ents||[]).filter(e => e.st).map(e => P.st[e.st]).filter(Boolean); }
+function isMine(st){ return !st.grp || roleName(st.grpSet) === "Group "+st.grp; }
+function myStations(L){ return stationsOf(L).filter(isMine); }
+
+/* ===================================================================== */
+/* ---------- Grafik: Kacheln und Objekte ---------- */
+function hash2(x,y,s){ return mix((x*73856093) ^ (y*19349663) ^ (s||0)) ; }
+function px(c,x,y,col,w,hh){ c.fillStyle=col; c.fillRect(x,y,w||1,hh||1); }
+const SOLID = new Set(["#","B","W","T","~","h","c","r","X","b","w","k","f","n"]);
+function drawTile(c, ch, tx, ty){
+  const x=tx*TS, y=ty*TS, r=hash2(tx,ty,7);
+  const grass = () => { px(c,x,y,"#5f9b45",TS,TS); for(let i=0;i<7;i++){ const q=hash2(tx,ty,i); px(c,x+(q%15),y+((q>>5)%15),(q>>9)&1?"#4f8a3a":"#74b157",1,2);} };
+  const straw = () => { px(c,x,y,"#d9b860",TS,TS); for(let i=0;i<6;i++){ const q=hash2(tx,ty,i+20); px(c,x+(q%13),y+((q>>5)%15),"#c49e45",3,1);} };
+  const planks = (a,b) => { px(c,x,y,a,TS,TS); for(let j=0;j<TS;j+=4) px(c,x,y+j,b,TS,1); px(c,x+((r>>3)%12)+2,y+((r>>8)%3)*4+1,b,1,3); };
+  switch(ch){
+    case ".": grass(); break;
+    case "\"": grass(); for(let i=0;i<3;i++){ const q=hash2(tx,ty,i+40); px(c,x+2+(q%11),y+2+((q>>4)%11),(q>>8)&1?"#f6e05e":"#fbfbf5",2,2);} break;
+    case ":": px(c,x,y,"#c8a165",TS,TS); for(let i=0;i<5;i++){ const q=hash2(tx,ty,i+60); px(c,x+(q%15),y+((q>>4)%15),"#b08a52",2,1);} break;
+    case "=": planks("#a77544","#8a5d33"); break;
+    case "_": straw(); break;
+    case "p": planks("#c49562","#a3784a"); px(c,x,y+TS-2,"#6b4226",TS,2); break;
+    case "#": grass(); px(c,x,y+5,"#8a5a33",TS,2); px(c,x,y+10,"#8a5a33",TS,2); px(c,x+2,y+2,"#6b4226",3,13); px(c,x+11,y+2,"#6b4226",3,13); break;
+    case "W": px(c,x,y,"#7a4a2a",TS,TS); for(let j=0;j<TS;j+=4) px(c,x+j,y,"#5e3820",1,TS); px(c,x,y+TS-3,"#4a2c18",TS,3); break;
+    case "w": px(c,x,y,"#7a4a2a",TS,TS); for(let j=0;j<TS;j+=4) px(c,x+j,y,"#5e3820",1,TS); px(c,x+3,y+3,"#2a1f1a",10,9); px(c,x+4,y+4,"#f3d77a",8,7); px(c,x+7,y+4,"#2a1f1a",1,7); px(c,x+4,y+7,"#2a1f1a",8,1); break;
+    case "B": px(c,x,y,"#8a8f98",TS,TS); for(let j=0;j<TS;j+=5){ px(c,x,y+j,"#6c717a",TS,1); px(c,x+((j/5)%2?4:10),y+j,"#6c717a",1,5);} break;
+    case "X": px(c,x,y,"#2a1f1a",TS,TS); break;
+    case "T": grass(); px(c,x+6,y+10,"#5a3a1e",4,6); px(c,x+2,y+1,"#2f6b2f",12,10); px(c,x+1,y+3,"#2f6b2f",14,6); px(c,x+4,y+2,"#3f8a3a",6,4); px(c,x+3,y+4,"#3f8a3a",3,3); break;
+    case "~": px(c,x,y,"#3d7fc1",TS,TS); px(c,x+((r>>2)%8),y+4,"#6aa7e6",5,1); px(c,x+((r>>6)%8)+3,y+11,"#6aa7e6",5,1); break;
+    case "h": straw(); px(c,x+1,y+3,"#2a1f1a",14,12); px(c,x+2,y+4,"#e8c75a",12,10); px(c,x+2,y+8,"#b8962f",12,1); px(c,x+6,y+4,"#b8962f",1,10); break;
+    case "c": grass(); for(let i=0;i<4;i++){ px(c,x+2+i*4,y+3,"#c9a227",2,10); px(c,x+1+i*4,y+2,"#e6c34a",4,3);} break;
+    case "r": grass(); px(c,x+2,y+5,"#2a1f1a",12,9); px(c,x+3,y+6,"#9a9a9a",10,7); px(c,x+4,y+6,"#bdbdbd",5,2); break;
+    case "b": px(c,x,y,"#5e3820",TS,TS); for(let j=1;j<TS;j+=5){ px(c,x+1,y+j,"#3a2414",14,1); for(let q=0;q<5;q++) px(c,x+2+q*3,y+j+1,["#8c2f2f","#2f5f8c","#3f7a3a","#b0892a","#6a3f8c"][(q+tx+j)%5],2,3);} break;
+    case "k": px(c,x,y,"#7a4a2a",TS,TS); px(c,x+1,y+1,"#2a1f1a",14,13); px(c,x+2,y+2,"#efe4cc",12,11); for(let j=0;j<4;j++) px(c,x+4,y+4+j*2,"#6b5a48",8,1); break; // Plakat an der Wand
+    case "f": px(c,x,y,"#7a4a2a",TS,TS); px(c,x+1,y+2,"#2a1f1a",14,10); px(c,x+2,y+3,"#f4ead6",12,8); for(let j=0;j<3;j++) px(c,x+3,y+4+j*2,"#3b2f28",10,1); break; // Gebote-Wand
+    case "n": px(c,x,y,"#1a1a22",TS,TS); px(c,x,y+TS-2,"#3a3a46",TS,2); break; // Kinoleinwand dunkel
+    case "D": case "d": px(c,x,y,"#c8a165",TS,TS); px(c,x+1,y,"#5e3820",2,TS); px(c,x+13,y,"#5e3820",2,TS); px(c,x+3,y+1,"#8a5a33",10,2);
+      c.fillStyle="#f4ead6"; c.font="bold 9px monospace"; c.fillText(ch==="D"?"→":"←", x+4, y+12); break;
+    case "L": px(c,x,y,"#4d3a6b",TS,TS); px(c,x+2,y+2,"#2a1f1a",12,14); px(c,x+3,y+3,"#7a5fa8",10,13); px(c,x+10,y+9,"#f3d77a",2,2); break;
+    case "l": px(c,x,y,"#c8a165",TS,TS); px(c,x+1,y,"#4d3a6b",2,TS); px(c,x+13,y,"#4d3a6b",2,TS); c.fillStyle="#2a1f1a"; c.font="bold 9px monospace"; c.fillText("←", x+4, y+12); break;
+    default: grass();
+  }
+}
+function drawObj(c, type, tx, ty, t){
+  const x=tx*TS, y=ty*TS;
+  switch(type){
+    case "book": px(c,x+5,y+8,"#5e3820",6,8); px(c,x+2,y+4,"#2a1f1a",12,6); px(c,x+3,y+4,"#f4ead6",5,5); px(c,x+8,y+4,"#efe2c6",5,5); px(c,x+7,y+4,"#8c2f2f",1,6);
+      if(!RM){ const g = (Math.sin(t/400)+1)/2; c.globalAlpha=.35+.35*g; px(c,x+6,y+1,"#f3d77a",4,2); c.globalAlpha=1; } break;
+    case "board": px(c,x+2,y+12,"#5e3820",2,4); px(c,x+12,y+12,"#5e3820",2,4); px(c,x+1,y+2,"#2a1f1a",14,11); px(c,x+2,y+3,"#b98a55",12,9); px(c,x+3,y+4,"#f7f4ee",4,4); px(c,x+8,y+5,"#f3d77a",4,3); px(c,x+4,y+9,"#cfe0f4",5,2); break;
+    case "table": px(c,x+1,y+6,"#2a1f1a",14,8); px(c,x+2,y+7,"#a77544",12,6); px(c,x+4,y+8,"#f7f4ee",8,4); px(c,x+3,y+14,"#5e3820",2,2); px(c,x+11,y+14,"#5e3820",2,2); break;
+    case "lock": px(c,x+3,y+3,"#2a1f1a",10,12); px(c,x+4,y+4,"#e9c46a",8,10); px(c,x+5,y+1,"#2a1f1a",6,3); px(c,x+6,y+2,"#e9c46a",4,2); px(c,x+7,y+8,"#2a1f1a",2,4); break;
+    case "sign": px(c,x+7,y+8,"#5e3820",2,8); px(c,x+2,y+2,"#2a1f1a",12,8); px(c,x+3,y+3,"#c49562",10,6); px(c,x+4,y+5,"#5e3820",8,1); break;
+    case "bench": px(c,x+1,y+7,"#2a1f1a",14,6); px(c,x+2,y+8,"#7a5fa8",12,4); px(c,x+3,y+13,"#4d3a6b",2,3); px(c,x+11,y+13,"#4d3a6b",2,3); px(c,x+5,y+4,"#f3d77a",6,3); break;
+    case "screen": px(c,x,y+2,"#2a1f1a",TS,11); px(c,x+1,y+3,"#e6eef7",14,9); px(c,x+3,y+5,"#9db6d6",10,5); px(c,x+7,y+13,"#2a1f1a",2,3); break;
+    case "crate": px(c,x+2,y+4,"#2a1f1a",12,11); px(c,x+3,y+5,"#a77544",10,9); px(c,x+3,y+9,"#8a5d33",10,1); px(c,x+8,y+5,"#8a5d33",1,9); break;
+    case "frame": px(c,x+1,y+1,"#2a1f1a",14,12); px(c,x+2,y+2,"#b0892a",12,10); px(c,x+3,y+3,"#d9c9a6",10,8); px(c,x+5,y+5,"#6b5a48",6,4); break;
+    case "well": px(c,x+2,y+5,"#2a1f1a",12,10); px(c,x+3,y+6,"#8a8f98",10,8); px(c,x+5,y+7,"#1e3550",6,5); px(c,x+2,y+1,"#5e3820",12,2); break;
+    case "windmill": // 2x3 Kacheln, Anker unten links
+      px(c,x+4,y-24,"#2a1f1a",24,40); px(c,x+5,y-23,"#b9a07a",22,38); px(c,x+12,y+4,"#5e3820",8,12);
+      { const a = RM ? 0.5 : t/1200; c.save(); c.translate(x+16,y-24); c.rotate(a); c.fillStyle="#efe4cc"; for(let i=0;i<4;i++){ c.rotate(Math.PI/2); c.fillRect(-2,0,4,20); c.fillRect(-5,8,10,10);} c.restore(); px(c,x+14,y-26,"#2a1f1a",4,4); }
+      break;
+  }
+}
+function drawSprite(c, key, x, y, flip){
+  const cv = spriteCanvas(key);
+  if(flip){ c.save(); c.translate(x+16,y); c.scale(-1,1); c.drawImage(cv,0,0); c.restore(); }
+  else c.drawImage(cv, x, y);
+}
+function spriteIcon(key, size){
+  const cv = h("canvas", {width:16, height:16});
+  const c = cv.getContext("2d");
+  if(SPR_COL[key]) c.drawImage(spriteCanvas(key),0,0);
+  else { c.save(); drawObj(c, key, 0, 0, 0); c.restore(); }
+  if(size) cv.style.width = cv.style.height = size+"px";
+  return cv;
+}
+
+/* ===================================================================== */
+/* ---------- Welt ---------- */
+let cv, ctx, world = null, me = {x:0,y:0,fx:0,fy:0,dir:1,moving:null,path:[]}, keys = {}, pendingInteract = null, uiOpen = false, dlg = null;
+function mapOf(i){ const L=P.levels[i]; return L ? L.map : P.lws.map; }
+function curMap(){ return world.map; }
+function entAt(x,y){ return world.ents.find(e => x>=e.x && x<e.x+(e.w||1) && y>e.y-(e.h||1) && y<=e.y); }
+function solid(x,y){
+  if(x<0||y<0||x>=MW||y>=MH) return true;
+  const ch = curMap()[y][x];
+  if(SOLID.has(ch)) return true;
+  return !!entAt(x,y);
+}
+function loadWorld(which){ // which: Levelindex oder "lws"
+  if(dlg){ const b=$("#dialog"); b.classList.add("hidden"); b.onclick=null; dlg=null; }
+  if(which === "lws"){ world = {kind:"lws", map:P.lws.map, ents:lwsEnts(), name:P.lws.title}; }
+  else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title}; }
+  const key = which === "lws" ? "lws" : P.levels[which].id;
+  const st = (S.pos[key]) || (which==="lws" ? P.lws.start : P.levels[which].start);
+  me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = [];
+  save(); hud(); updatePrompt();
+  if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); if(ch) setTimeout(()=>interact(ch), 250); }
+}
+function lwsEnts(){
+  const ents = [{id:"lwsbook", x:P.lws.book[0], y:P.lws.book[1], obj:"book", name:"Workshop guide", kind:"lwsinfo"}];
+  P.lws.benches.forEach((b,i) => ents.push({id:"bench"+i, x:b[0], y:b[1], obj:"bench", name:"Workbench "+(i+1), kind:"bench", bi:i}));
+  return ents;
+}
+function stepTo(dx,dy){
+  if(me.moving || uiOpen) return;
+  if(dx) me.dir = dx>0 ? 1 : -1;
+  const nx=me.x+dx, ny=me.y+dy;
+  me.face = [dx,dy];
+  if(solid(nx,ny)){ updatePrompt(); return; }
+  me.moving = {fx:me.x, fy:me.y, tx:nx, ty:ny, t0:performance.now()};
+}
+function arrive(){
+  me.x = me.moving.tx; me.y = me.moving.ty; me.fx=me.x; me.fy=me.y; me.moving=null;
+  const key = world.kind==="lws" ? "lws" : lvl().id;
+  const ch = curMap()[me.y][me.x];
+  S.pos[key] = [me.x, me.y];
+  if(ch==="D"||ch==="d"||ch==="L"||ch==="l"){ me.path=[]; door(ch); return; }
+  if(me.path.length){ const n = me.path.shift(); stepTo(n[0]-me.x, n[1]-me.y); }
+  else if(pendingInteract){ const e = pendingInteract; pendingInteract=null; interact(e); }
+  updatePrompt();
+}
+function bfs(tx,ty){
+  const seen = new Map(), q=[[me.x,me.y]]; seen.set(me.x+","+me.y,null);
+  while(q.length){ const [x,y]=q.shift(); if(x===tx&&y===ty) break;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy, k=nx+","+ny;
+      if(seen.has(k) || (solid(nx,ny))) continue; seen.set(k,[x,y]); q.push([nx,ny]); } }
+  if(!seen.has(tx+","+ty)) return null;
+  const path=[]; let cur=[tx,ty]; while(cur && !(cur[0]===me.x&&cur[1]===me.y)){ path.unshift(cur); cur=seen.get(cur[0]+","+cur[1]); }
+  return path;
+}
+function walkTo(tx,ty, ent){
+  if(uiOpen) return;
+  let path = null;
+  if(ent){ // freies Nachbarfeld suchen
+    let best=null;
+    for(let yy=ent.y-(ent.h||1)+1; yy<=ent.y; yy++) for(let xx=ent.x; xx<ent.x+(ent.w||1); xx++)
+      for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){ const nx=xx+dx, ny=yy+dy; if(nx===me.x&&ny===me.y){ best=[]; break; } if(solid(nx,ny)) continue; const p=bfs(nx,ny); if(p && (!best || p.length<best.length)) best=p; }
+    if(best===null){ toast("This place is hard to reach. Use the quest list (📜)."); return; }
+    path = best; pendingInteract = ent;
+    if(!path.length){ pendingInteract=null; interact(ent); return; }
+  } else { path = bfs(tx,ty); if(!path) return; }
+  me.path = path; const n = me.path.shift(); stepTo(n[0]-me.x, n[1]-me.y);
+}
+function near(){
+  let best=null;
+  for(const e of world.ents){
+    for(let yy=e.y-(e.h||1)+1; yy<=e.y; yy++) for(let xx=e.x; xx<e.x+(e.w||1); xx++){
+      const d = Math.abs(xx-me.x)+Math.abs(yy-me.y); if(d===1 && !best) best=e; }
+  }
+  return best;
+}
+function door(ch){
+  if(world.kind==="lws"){ if(ch==="l") { loadWorld(S.cur); } return; }
+  const i = world.idx;
+  if(ch==="L"){ loadWorld("lws"); return; }
+  if(ch==="d"){ if(i>0) { S.pos[P.levels[i-1].id] = P.levels[i-1].exitBack || null; delete S.pos[P.levels[i-1].id]; loadWorld(i-1); } else say([{who:"Signpost", t:P.backText || "This is the beginning of the story."}]); return; }
+  if(ch==="D"){
+    if(i+1 >= P.levels.length){ say([{who:"Signpost", t:P.endText}]); return; }
+    if(i >= S.k){ say([{who:"Gate", t:"The gate is still closed. Pass the Level check (🔒) here first."}]); return; }
+    if(!canEnter(i+1)){ passwordPanel(i+1); return; }
+    delete S.pos[P.levels[i+1].id]; loadWorld(i+1);
+  }
+}
+/* ---------- Zeichnen ---------- */
+function render(t){
+  if(!world){ requestAnimationFrame(render); return; }
+  if(me.moving){ const p = Math.min(1,(t-me.moving.t0)/150); me.fx = me.moving.fx+(me.moving.tx-me.moving.fx)*p; me.fy = me.moving.fy+(me.moving.ty-me.moving.fy)*p; if(p>=1) arrive(); }
+  else if(!uiOpen){ const k = keys; const d = k.ArrowLeft||k.a ? [-1,0] : k.ArrowRight||k.d ? [1,0] : k.ArrowUp||k.w ? [0,-1] : k.ArrowDown||k.s ? [0,1] : null; if(d){ me.path=[]; pendingInteract=null; stepTo(d[0],d[1]); } }
+  const m = curMap();
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) drawTile(ctx, m[y][x], x, y);
+  // Objekte und Figuren nach y sortiert
+  const list = world.ents.map(e => ({y:e.y, e})).concat([{y:me.fy+0.01, me:true}]).sort((a,b)=>a.y-b.y);
+  for(const it of list){
+    if(it.me){ const bob = (!RM && me.moving) ? (Math.floor(t/90)%2) : 0; drawSprite(ctx, S.avatar, Math.round(me.fx*TS), Math.round(me.fy*TS)-bob-2, me.dir<0); continue; }
+    const e = it.e;
+    if(e.spr){ const bob = RM ? 0 : (Math.floor((t+e.x*300)/700)%2); drawSprite(ctx, e.spr, e.x*TS, e.y*TS-bob-1, !!e.flip); }
+    else drawObj(ctx, e.obj, e.x, e.y, t);
+    // Markierung: offene Station
+    const st = e.st && P.st[e.st];
+    e.mine = !!(st && st.grp && isMine(st));
+    if(st && !isMine(st)){ ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+6,e.y*TS-6,5,5); ctx.fillStyle="#9a9a9a"; ctx.fillRect(e.x*TS+7,e.y*TS-5,3,3); }
+    else if(st){ const done = stationDone(st); if(!done){ const yy = e.y*TS-((e.h||1)-1)*TS-7 + (RM?0:Math.round(Math.sin(t/300)*1.5)); ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,yy,6,7); ctx.fillStyle = st.kind==="gate" ? "#f3d77a" : (st.kind==="product" ? "#9fd0ff" : "#ffffff"); ctx.fillRect(e.x*TS+6,yy+1,4,3); ctx.fillRect(e.x*TS+7,yy+5,2,1);} else { ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,e.y*TS-((e.h||1)-1)*TS-6,7,6); ctx.fillStyle="#f3d77a"; ctx.fillRect(e.x*TS+6,e.y*TS-((e.h||1)-1)*TS-5,5,4);} }
+    if(e.mine){ ctx.strokeStyle="#f3d77a"; ctx.lineWidth=1; ctx.strokeRect(e.x*TS+.5, e.y*TS+.5, 15, 15); }
+  }
+  requestAnimationFrame(render);
+}
+/* ---------- Interaktion ---------- */
+function updatePrompt(){
+  const p = $("#prompt"); if(!p || !world) return;
+  const e = near(); p.textContent = "";
+  if(e && !uiOpen && !dlg){ p.appendChild(h("button", {type:"button", onclick:()=>interact(e)}, "✋ "+(e.name||"Look"))); }
+}
+function interact(e){
+  if(uiOpen) return;
+  if(e.kind === "chron"){ const L=lvl(); say(L.story.map(t => typeof t==="string" ? {who:"The Farm Chronicle", t} : t), () => questLog()); return; }
+  if(e.kind === "lwsinfo"){ say(P.lws.intro.map(t=>({who:"Workshop", t}))); return; }
+  if(e.kind === "bench"){ lwsBench(e.bi); return; }
+  if(e.kind === "npc"){ say(e.say); return; }
+  if(e.st){ const st = P.st[e.st]; if(st.say && !getAns(st.id,"_met")){ setAns(st.id,"_met",1); say(st.say, () => openStation(st)); } else openStation(st); }
+}
+function say(lines, then){
+  const box = $("#dialog"); let i = 0; dlg = {lines, then};
+  const show = () => {
+    const L = lines[i]; box.textContent = "";
+    box.appendChild(h("div",{class:"who"}, L.who || ""));
+    box.appendChild(h("div",null, rich(L.t)));
+    if(L.src) box.appendChild(h("div",{class:"src"}, L.src));
+    box.appendChild(h("div",{class:"more"}, i<lines.length-1 ? "▶" : "■"));
+    box.classList.remove("hidden");
+  };
+  const next = () => { i++; if(i>=lines.length){ box.classList.add("hidden"); box.onclick=null; dlg=null; updatePrompt(); if(then) then(); } else show(); };
+  box.onclick = next; dlg.next = next; show(); updatePrompt();
+}
+
+/* ===================================================================== */
+/* ---------- Overlay / Panels ---------- */
+function overlay(title, icon, ref, body, onClose){
+  closeOverlay();
+  uiOpen = true; keys = {};
+  const ov = h("div", {class:"overlay", id:"ov", role:"dialog", "aria-modal":"true", "aria-label":title});
+  const x = h("button", {class:"x", type:"button"}, "← Back to the farm");
+  const head = h("div", {class:"panel-head"}, icon ? spriteIcon(icon) : null, h("div", null, h("h2", null, title), ref ? h("div",{class:"ref"}, ref) : null), x);
+  const panel = h("div", {class:"panel"}, head, h("div",{class:"panel-body"}, body));
+  ov.appendChild(panel); document.body.appendChild(ov);
+  x.onclick = () => { closeOverlay(); if(onClose) onClose(); };
+  ov.addEventListener("click", ev => { if(ev.target===ov){ closeOverlay(); if(onClose) onClose(); } });
+  x.focus({preventScroll:true});
+  return panel;
+}
+function closeOverlay(){ const o=$("#ov"); if(o) o.remove(); uiOpen=false; hud(); updatePrompt(); }
+
+function hud(){
+  if(!world || !S) return;
+  const L = world.kind==="lws" ? null : lvl();
+  $("#hudLv").textContent = "";
+  $("#hudLv").appendChild(document.createTextNode(world.kind==="lws" ? P.lws.title : ("Level "+L.n+" · "+L.title)));
+  $("#hudLv").appendChild(h("small",null, (world.kind==="lws" ? P.lws.sub : L.sub) + " · Group "+groupKey(S.group)+" · "+S.name));
+  const doneN = L ? myStations(L).filter(stationDone).length : 0, all = L ? myStations(L).length : 0;
+  $("#status").textContent = L ? ("Quests done: "+doneN+" / "+all+(S.k>world.idx ? " · Level check passed ✓" : "")) : "Workshop area";
+}
+
+/* ---------- Station ---------- */
+function stationDone(st){
+  if(st.kind==="gate") return !!getRes(st.id,"gate") && getRes(st.id,"gate").pass;
+  if(st.kind==="info") return !!getAns(st.id,"_met") || !!getAns(st.id,"_open");
+  return st.tasks.filter(isReq).every(t => taskDone(st,t));
+}
+function stationStarted(st){ return !!S.ans[st.id] && Object.keys(S.ans[st.id]).some(k => k[0]!=="_"); }
+function isReq(t){ return !t.opt && ["mc","match","sort","order","puzzle","gap","text","fields","scale","pixel","rr"].includes(t.type); }
+function taskDone(st,t){ const r = getRes(st.id,t.id); return !!(r && r.done); }
+
+function openStation(st){
+  setAns(st.id,"_open",1);
+  if(st.kind==="gate"){ openGate(st); return; }
+  const body = h("div");
+  if(st.intro) body.appendChild(h("p", null, rich(st.intro)));
+  st.tasks.forEach(t => { const w = h("div",{class:"task", id:"t_"+t.id}); body.appendChild(w); renderTask(st,t,w); });
+  const bar = h("div",{class:"donebar", id:"donebar"}); body.appendChild(bar);
+  const upd = () => { bar.textContent = stationDone(st) ? "✓ Quest complete. It is saved on this device. Hand in your work with 📤 in the menu bar." : "○ Quest not complete yet: finish the tasks marked with ●."; hud(); };
+  st._upd = upd; upd();
+  overlay(st.title, st.icon, st.ref, body);
+}
+function refreshDone(st){ if(st._upd) st._upd(); }
+
+/* ---------- Aufgaben ---------- */
+function renderTask(st, t, w){
+  w.textContent = "";
+  const req = isReq(t);
+  if(t.title) w.appendChild(h("h3", null, (req ? (taskDone(st,t) ? "✓ " : "● ") : "")+t.title));
+  if(t.q) w.appendChild(h("p",{class:"q"}, rich(t.q)));
+  if(t.ctx) w.appendChild(ctxBox(t.ctx));
+  if(t.after && t.type!=="reveal"){ const af = st.tasks.find(x => x.id===t.after); if(af && !taskDone(st,af)){ w.appendChild(h("p",{class:"hint"}, "🔒 This opens when you have finished the task above.")); return; } }
+  const f = TASKS[t.type]; if(f) f(st,t,w); else w.appendChild(h("p",null,"(unknown task type)"));
+}
+function ctxBox(c){ const b = h("div",{class:"ctx"}, rich(c.t || c)); if(c.pg) b.appendChild(h("div",{class:"pg"}, c.pg)); return b; }
+function fb(cls, text){ return h("div",{class:"fb "+cls, role:"status"}, rich(text)); }
+function rerender(st,t){ const w = document.getElementById("t_"+t.id); if(w) renderTask(st,t,w); refreshDeps(st,t); refreshDone(st); }
+
+const TASKS = {
+  info(st,t,w){
+    (t.lines||[]).forEach(l => w.appendChild(h("p",null,rich(l))));
+    if(t.list) w.appendChild(h("ul",null, t.list.map(l => h("li",null,rich(l)))));
+    if(t.chips) w.appendChild(h("div",{class:"chips"}, t.chips.map(c => h("span",{class:"chip"}, c))));
+  },
+  role(st,t,w){
+    const r = roleSet(t.set), idx = roleIdx(t.set), name = r.opts[idx];
+    w.appendChild(h("p",null, "Your ", h("b",null, r.label), ": ", h("b",null, name), "  ", h("span",{class:"hint"}, "(change it in 👥 Team if your teacher gave you a different one)")));
+    const card = t.cards && t.cards[idx];
+    if(card) w.appendChild(h("div",{class:"rolecard"}, (card.lines||[]).map(l => h("div",null,rich(l)))));
+  },
+  reveal(st,t,w){
+    const after = st.tasks.find(x => x.id===t.after);
+    if(after && !taskDone(st,after)){ w.appendChild(h("p",{class:"hint"}, "🔒 "+(t.lockText || "This opens when you have finished the task above."))); return; }
+    (t.lines||[]).forEach(l => w.appendChild(h("p",null,rich(l))));
+    if(t.list) w.appendChild(h("ul",null, t.list.map(l => h("li",null,rich(l)))));
+    if(t.src) w.appendChild(h("p",{class:"hint"}, t.src));
+  },
+  scene(st,t,w){ const c = h("canvas",{class:"scene", width:240, height:144}); w.appendChild(c); SCENES[t.scene](c.getContext("2d")); },
+  recall(st,t,w){
+    let val = null;
+    try{ const o = JSON.parse(localStorage.getItem("afrpg:"+t.part+":"+groupKey(S.group)+"|"+nameKey(S.name))||"null"); val = o && o.ans && o.ans[t.st] && o.ans[t.st][t.task]; }catch(e){}
+    if(val && typeof val === "object"){ const ul = h("ul"); Object.keys(val).forEach(k => { if(String(val[k]).trim()) ul.appendChild(h("li",null,String(val[k]))); }); w.appendChild(h("p",{class:"hint"}, "Your group box from Level 1 (saved on this device):")); w.appendChild(ul); }
+    else w.appendChild(h("p",{class:"hint"}, t.none));
+  },
+  /* Multiple Choice, sofortige Rückmeldung, zweiter Versuch (Hinge-Prinzip: Ablenker-Rückmeldung) */
+  mc(st,t,w){
+    const a = getAns(st.id,t.id) || {}; // a[i] = {order:[...], pick:[...], first:bool|null}
+    t.items.forEach((it,i) => {
+      const s = a[i] || (a[i] = {order: shuffle(it.opts.map((_,j)=>j)), pick:[], first:null});
+      const box = h("div",{class:"item"+(s.first!==null && s.pick.length && it.opts[s.pick[s.pick.length-1]].ok ? " ok" : "")});
+      box.appendChild(h("div",null, h("b",null,(i+1)+". "), rich(it.q)));
+      if(it.ctx) box.appendChild(ctxBox(it.ctx));
+      const solved = s.pick.some(p => it.opts[p].ok);
+      const opts = h("div",{class:"opts"});
+      s.order.forEach(j => {
+        const o = it.opts[j];
+        const cls = s.pick.includes(j) ? (o.ok ? " ok" : " ko") : "";
+        const b = h("button",{type:"button", class:"opt"+cls, disabled: solved || s.pick.includes(j) ? true : null}, o.t);
+        b.onclick = () => { s.pick.push(j); if(s.first===null) s.first = !!o.ok; a[i]=s; setAns(st.id,t.id,a); checkMcDone(st,t,a); rerender(st,t); };
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      const last = s.pick.length ? it.opts[s.pick[s.pick.length-1]] : null;
+      if(last && last.ok) box.appendChild(fb("g", "Right! "+(it.ex||"")));
+      else if(last) box.appendChild(fb("r", (last.fb || "Not quite.")+" Try again."));
+      w.appendChild(box);
+    });
+    const r = getRes(st.id,t.id); if(r && r.done) w.appendChild(fb("n", "First try: "+r.first+" / "+t.items.length+" correct."));
+  },
+  match(st,t,w){ choiceTable(st,t,w,"match"); },
+  sort(st,t,w){ choiceTable(st,t,w,"sort"); },
+  puzzle(st,t,w){ choiceTable(st,t,w,"puzzle"); },
+  order(st,t,w){
+    let a = getAns(st.id,t.id); if(!a){ let o; do{ o = shuffle(t.items.map((_,i)=>i)); }while(o.every((v,i)=>v===i) && t.items.length>1); a = {order:o, checked:0}; }
+    const r = getRes(st.id,t.id);
+    const ul = h("ol",{class:"order-list"});
+    a.order.forEach((idx,pos) => {
+      const ok = a.checked ? idx===pos : null;
+      const up = h("button",{type:"button","aria-label":"move up", disabled: pos===0||(r&&r.done)?true:null},"↑");
+      const dn = h("button",{type:"button","aria-label":"move down", disabled: pos===a.order.length-1||(r&&r.done)?true:null},"↓");
+      up.onclick = () => { [a.order[pos-1],a.order[pos]]=[a.order[pos],a.order[pos-1]]; a.checked=0; setAns(st.id,t.id,a); rerender(st,t); };
+      dn.onclick = () => { [a.order[pos+1],a.order[pos]]=[a.order[pos],a.order[pos+1]]; a.checked=0; setAns(st.id,t.id,a); rerender(st,t); };
+      ul.appendChild(h("li",null, h("div",{class:"item"+(ok===true?" ok":ok===false?" ko":"")}, rich(t.items[idx])), up, dn));
+    });
+    w.appendChild(ul);
+    const btn = h("button",{type:"button", class:"btn small", disabled:(r&&r.done)?true:null},"✔ Check");
+    btn.onclick = () => { a.checked=1; const n = a.order.filter((v,i)=>v===i).length; const res = getRes(st.id,t.id) || {first:null}; if(res.first===null) res.first = n; res.done = n===t.items.length; setAns(st.id,t.id,a); setRes(st.id,t.id,res); rerender(st,t); };
+    w.appendChild(h("div",{class:"actions"},btn));
+    if(a.checked){ const n = a.order.filter((v,i)=>v===i).length; w.appendChild(n===t.items.length ? fb("g","All in the right order! "+(t.ex||"")) : fb("r", n+" of "+t.items.length+" are in the right place. Move the marked lines.")); }
+  },
+  gap(st,t,w){
+    const a = getAns(st.id,t.id) || {v:{}, st:{}, tries:{}};
+    const r = getRes(st.id,t.id);
+    t.items.forEach((it,i) => {
+      const inp = h("input",{class:"g"+(a.st[i]==="ok"?" ok-mark":a.st[i]==="ko"?" ko-mark":a.st[i]==="mid"?" mid-mark":""), type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"answer "+(i+1)});
+      inp.value = a.v[i] || "";
+      inp.oninput = () => { a.v[i]=inp.value; setAns(st.id,t.id,a); };
+      inp.onkeydown = ev => { if(ev.key==="Enter"){ ev.preventDefault(); check(); } };
+      const row = h("div",{class:"item"+(a.st[i]==="ok"?" ok":a.st[i]==="ko"?" ko":a.st[i]==="mid"?" mid":"")}, h("b",null,(i+1)+". "), rich(it.pre||""), " ", inp, " ", rich(it.post||""));
+      if(a.st[i]==="mid") row.appendChild(fb("y","Almost! Check your spelling."));
+      if(a.st[i]==="ko" && (a.tries[i]||0)>=2) row.appendChild(fb("n","Solution: "+it.ans[0]));
+      w.appendChild(row);
+    });
+    const check = () => {
+      let n=0;
+      t.items.forEach((it,i) => { const v=a.v[i]||""; a.tries[i]=(a.tries[i]||0)+ (a.st[i]==="ok"?0:1);
+        if(accepts(v,it.ans)) { a.st[i]="ok"; n++; } else if(nearMiss(v,it.ans) && a.st[i]!=="mid") a.st[i]="mid"; else a.st[i]="ko"; });
+      const res = getRes(st.id,t.id) || {first:null}; if(res.first===null) res.first=n; res.done = n===t.items.length; setRes(st.id,t.id,res); setAns(st.id,t.id,a); rerender(st,t);
+    };
+    if(t.bank) w.appendChild(h("div",{class:"bank"}, "Word box: ", t.bank.join(" · ")));
+    const btn = h("button",{type:"button", class:"btn small"},"✔ Check"); btn.onclick = check;
+    w.appendChild(h("div",{class:"actions"},btn));
+    if(r && r.done) w.appendChild(fb("g","All correct!"));
+  },
+  text(st,t,w){
+    const a = getAns(st.id,t.id) || {v:"", c:{}};
+    if(t.bank) w.appendChild(h("div",{class:"bank"}, rich(t.bank)));
+    const ta = h("textarea",{class:"w", rows:t.rows||6, placeholder:t.ph||"", "aria-label":t.title||"text"}); ta.value = a.v;
+    const cnt = h("div",{class:"counter"});
+    const upd = () => { const n = words(ta.value); cnt.textContent = n+" words"+(t.min ? " (aim: "+t.min+(t.max?"–"+t.max:"+")+")" : ""); cnt.className = "counter"+(t.min && n>=t.min ? " okc" : ""); };
+    ta.oninput = () => { a.v = ta.value; setAns(st.id,t.id,a); upd(); evalText(st,t,a); };
+    w.appendChild(ta); w.appendChild(cnt); upd();
+    if(t.checklist){
+      w.appendChild(h("p",{class:"hint"}, "Self-check – tick what is true for your text:"));
+      t.checklist.forEach((c,i) => { const cb = h("input",{type:"checkbox", id:"c_"+t.id+i}); cb.checked = !!a.c[i]; cb.onchange = () => { a.c[i]=cb.checked; setAns(st.id,t.id,a); evalText(st,t,a); rerenderHead(st,t); };
+        w.appendChild(h("div",{class:"check"}, cb, h("label",{for:"c_"+t.id+i}, rich(c)))); });
+    }
+  },
+  fields(st,t,w){
+    const a = getAns(st.id,t.id) || {};
+    t.fields.forEach(f => {
+      const id = "f_"+t.id+"_"+f.id;
+      const inp = f.rows ? h("textarea",{class:"w", id, rows:f.rows, placeholder:f.ph||""}) : h("input",{class:"g", id, type:"text", placeholder:f.ph||"", style:"max-width:100%"});
+      inp.value = a[f.id] || "";
+      inp.oninput = () => { a[f.id] = inp.value; setAns(st.id,t.id,a); const need = t.need || t.fields.length; const filled = t.fields.filter(x => String(a[x.id]||"").trim().length>1).length; const done = filled >= need; const res = getRes(st.id,t.id)||{}; if(!!res.done !== done){ setRes(st.id,t.id,{done}); rerenderHead(st,t); } };
+      w.appendChild(h("div",{class:"field"}, h("label",{for:id}, rich(f.label)), inp));
+    });
+  },
+  scale(st,t,w){
+    const a = getAns(st.id,t.id) || {p:null, why:""};
+    const row = h("div",{class:"scale"});
+    t.steps.forEach((s,i) => { const b = h("button",{type:"button","aria-pressed":a.p===i?"true":"false"}, s); b.onclick = () => { a.p=i; setAns(st.id,t.id,a); ev(); rerender(st,t); }; row.appendChild(b); });
+    w.appendChild(row);
+    const ta = h("textarea",{class:"w", rows:4, placeholder:t.ph||"My reasons: …"}); ta.value = a.why;
+    ta.oninput = () => { a.why = ta.value; setAns(st.id,t.id,a); ev(); };
+    w.appendChild(ta);
+    const ev = () => { const done = a.p!=null && words(a.why) >= (t.min||15); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t); } };
+  },
+  pixel(st,t,w){ pixelTask(st,t,w); },
+  rr(st,t,w){ rrTask(st,t,w); }
+};
+function rerenderHead(st,t){ const w=document.getElementById("t_"+t.id); if(w){ const hd=w.querySelector("h3"); if(hd) hd.textContent=(taskDone(st,t)?"✓ ":"● ")+t.title; } refreshDeps(st,t); refreshDone(st); }
+function refreshDeps(st,t){ (st.tasks||[]).filter(x => x.after===t.id).forEach(x => { const w=document.getElementById("t_"+x.id); if(w) renderTask(st,x,w); }); }
+function evalText(st,t,a){
+  const okW = !t.min || words(a.v) >= t.min;
+  const okC = !t.checklist || t.checklist.every((_,i)=>a.c[i]);
+  const done = okW && okC && words(a.v)>0;
+  const r = getRes(st.id,t.id)||{}; if(!!r.done !== done){ setRes(st.id,t.id,{done}); rerenderHead(st,t); }
+}
+function checkMcDone(st,t,a){
+  const all = t.items.every((it,i) => a[i] && a[i].pick.some(p => it.opts[p].ok));
+  const first = t.items.filter((it,i) => a[i] && a[i].first).length;
+  setRes(st.id,t.id,{done:all, first});
+}
+/* Zuordnen (Select), Sortieren (Knöpfe), Buchstabenrätsel (Select mit Buchstaben) */
+function choiceTable(st,t,w,kind){
+  const rows = kind==="sort" ? t.rows.map(r=>({l:r.t, key:t.cats[r.c]})) : kind==="puzzle" ? t.devs.map((d,i)=>({l:d, key:t.key[i]})) : t.rows.map(r=>({l:r.l, key:r.r}));
+  let a = getAns(st.id,t.id);
+  if(!a){ a = {v:{}, st:{}, checked:0, rowOrder: t.keepOrder ? rows.map((_,i)=>i) : shuffle(rows.map((_,i)=>i))};
+    if(kind==="match"){ const opts = Array.from(new Set(t.rows.map(r=>r.r).concat(t.extra||[]))); a.opts = shuffle(opts); } }
+  const r = getRes(st.id,t.id);
+  if(kind==="puzzle"){ w.appendChild(h("div",{class:"bank"}, t.ex.map(e => h("div",null, h("b",null,e.L+": "), rich(e.t))))); }
+  a.rowOrder.forEach(i => {
+    const row = rows[i], s = a.st[i];
+    const box = h("div",{class:"item"+(s==="ok"?" ok":s==="ko"?" ko":"")}, h("div",null, rich(row.l)));
+    if(kind==="sort"){
+      const seg = h("div",{class:"seg"});
+      t.cats.forEach(cname => { const b = h("button",{type:"button","aria-pressed":a.v[i]===cname?"true":"false", disabled: s==="ok"?true:null}, cname);
+        b.onclick = () => { a.v[i]=cname; if(a.st[i]==="ko") a.st[i]=null; setAns(st.id,t.id,a); rerender(st,t); }; seg.appendChild(b); });
+      box.appendChild(seg);
+    } else {
+      const options = kind==="puzzle" ? t.ex.map(e=>e.L) : a.opts;
+      const sel = h("select",{class:"m"+(s==="ok"?" ok-mark":s==="ko"?" ko-mark":""), "aria-label":"choose", disabled: s==="ok"?true:null}, h("option",{value:""},"– choose –"), options.map(o => h("option",{value:o}, kind==="puzzle" ? o : o)));
+      sel.value = a.v[i] || "";
+      sel.onchange = () => { a.v[i]=sel.value; if(a.st[i]==="ko") a.st[i]=null; setAns(st.id,t.id,a); };
+      box.appendChild(sel);
+    }
+    w.appendChild(box);
+  });
+  const btn = h("button",{type:"button", class:"btn small", disabled:(r&&r.done)?true:null},"✔ Check");
+  btn.onclick = () => {
+    let n=0, empty=0; rows.forEach((row,i) => { if(!a.v[i]){ empty++; a.st[i]=null; return; } if(a.v[i]===row.key){ a.st[i]="ok"; n++; } else a.st[i]="ko"; });
+    if(empty){ setAns(st.id,t.id,a); rerender(st,t); const ww=document.getElementById("t_"+t.id); ww.appendChild(fb("y","Please answer all lines first ("+empty+" missing).")); return; }
+    const res = getRes(st.id,t.id) || {first:null}; if(res.first===null) res.first=n; res.done = n===rows.length; a.checked=1;
+    setAns(st.id,t.id,a); setRes(st.id,t.id,res); rerender(st,t);
+  };
+  w.appendChild(h("div",{class:"actions"},btn));
+  if(a.checked){
+    const n = rows.filter((row,i)=>a.st[i]==="ok").length;
+    if(n===rows.length){ w.appendChild(fb("g","All correct! "+(typeof t.ex==="string" ? t.ex : "")));
+      if(kind==="puzzle") w.appendChild(h("p",null,"Solution word: ", h("span",{class:"codebox", style:"font-size:20px"}, t.key.join(" – ")))); }
+    else w.appendChild(fb("r", n+" of "+rows.length+" correct. Change the lines marked with ✕ and check again."));
+    if(r && r.first!=null && r.done) w.appendChild(fb("n","First check: "+r.first+" / "+rows.length));
+  }
+}
+
+/* ---------- Reziprokes Lesen: Rollen rotieren je Abschnitt (KV 2C) ---------- */
+function rrTask(st,t,w){
+  const a = getAns(st.id,t.id) || {};
+  const base = roleIdx(t.set), rs = roleSet(t.set);
+  const card = h("details",null, h("summary",null,"Role cards (KV 2C) – useful phrases"), t.cards.map(c => h("div",{class:"rolecard"}, (c.lines||[]).map(l=>h("div",null,rich(l))))));
+  w.appendChild(card);
+  t.parts.forEach((p,j) => {
+    const role = rs.opts[(base + j) % rs.opts.length];
+    const id = "rr_"+t.id+j;
+    const ta = h("textarea",{class:"w", id, rows:2, placeholder: role+": …"}); ta.value = a[j] || "";
+    ta.oninput = () => { a[j] = ta.value; setAns(st.id,t.id,a); const filled = t.parts.filter((_,k)=>String(a[k]||"").trim().length>2).length; const done = filled >= (t.need||t.parts.length); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t);} };
+    w.appendChild(h("div",{class:"field"}, h("label",{for:id}, h("b",null,p.n+" "), "("+p.pg+") – your role: ", h("b",null, role)), ta));
+  });
+}
+
+/* ---------- Storyboard: Pixelbilder (KV 10E, optional) ---------- */
+const PAL = ["#f7f4ee","#2a1f1a","#c0392b","#e9c46a","#5f9b45","#3d7fc1","#a0602e","#f2a7b5","#8a8f98"];
+function pixelTask(st,t,w){
+  const a = getAns(st.id,t.id) || {f:[], d:[], col:1};
+  const W = t.w||16, H = t.h||10;
+  const palette = h("div",{class:"palette"});
+  PAL.forEach((c,i) => { const b = h("button",{type:"button","aria-label":"colour "+(i+1),"aria-pressed":a.col===i?"true":"false", style:"background:"+c}); b.onclick=()=>{ a.col=i; setAns(st.id,t.id,a); palette.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",k===i?"true":"false")); }; palette.appendChild(b); });
+  w.appendChild(palette);
+  const frames = h("div",{class:"frames"});
+  for(let f=0; f<(t.frames||4); f++){
+    a.f[f] = a.f[f] || Array(W*H).fill(0);
+    const grid = h("div",{class:"pixgrid", style:"grid-template-columns:repeat("+W+",18px)"});
+    let down=false;
+    const paint = (cell) => { const i = +cell.dataset.i; a.f[f][i]=a.col; cell.style.background=PAL[a.col]; };
+    for(let i=0;i<W*H;i++){ const d = h("div",{"data-i":i, style:"background:"+PAL[a.f[f][i]]}); grid.appendChild(d); }
+    grid.addEventListener("pointerdown", e => { down=true; if(e.target.dataset.i!=null) paint(e.target); grid.setPointerCapture && grid.releasePointerCapture && 0; });
+    grid.addEventListener("pointermove", e => { if(!down) return; const el = document.elementFromPoint(e.clientX,e.clientY); if(el && el.parentNode===grid && el.dataset.i!=null) paint(el); });
+    const stop = () => { if(down){ down=false; setAns(st.id,t.id,a); ev(); } };
+    grid.addEventListener("pointerup", stop); grid.addEventListener("pointerleave", stop);
+    const ta = h("textarea",{class:"w", rows:2, placeholder:"Scene "+(f+1)+": setting, characters, mood …", style:"min-height:60px"}); ta.value = a.d[f] || "";
+    ta.oninput = () => { a.d[f]=ta.value; setAns(st.id,t.id,a); ev(); };
+    frames.appendChild(h("div",null, h("b",null,"Scene "+(f+1)), h("div",{style:"overflow-x:auto"}, grid), ta));
+  }
+  w.appendChild(frames);
+  const ev = () => { const done = a.d.filter(x=>words(x)>=3).length >= (t.frames||4); const r=getRes(st.id,t.id)||{}; if(!!r.done!==done){ setRes(st.id,t.id,{done}); rerenderHead(st,t);} };
+}
+function pixelPNG(arr, W, H){ const c = document.createElement("canvas"); c.width=W*8; c.height=H*8; const x=c.getContext("2d"); arr.forEach((v,i)=>{ x.fillStyle=PAL[v]; x.fillRect((i%W)*8, Math.floor(i/W)*8, 8, 8); }); return c.toDataURL("image/png"); }
+
+/* ---------- Level check (Gate) ---------- */
+function openGate(st){
+  const L = P.levels.find(l => l.ents.some(e => e.st===st.id));
+  const li = P.levels.indexOf(L);
+  const body = h("div");
+  const res = getRes(st.id,"gate");
+  body.appendChild(h("p",null, rich(st.intro || "Answer all questions. Then check. You need 80 % to pass. You can try again as often as you like.")));
+  if(res && res.pass){ body.appendChild(fb("g","You passed this Level check ("+res.pct+" %).")); body.appendChild(codeBlock()); }
+  let order = st.items.map((it,i)=>({i, o: shuffle(it.opts.map((_,j)=>j))}));
+  const picks = {};
+  const form = h("div");
+  const draw = (checked) => {
+    form.textContent="";
+    order.forEach((q,n) => {
+      const it = st.items[q.i]; const p = picks[q.i];
+      const ok = checked ? (p!=null && it.opts[p].ok) : null;
+      const box = h("div",{class:"item"+(ok===true?" ok":ok===false?" ko":"")}, h("div",null,h("b",null,(n+1)+". "), rich(it.q)));
+      if(it.ctx) box.appendChild(ctxBox(it.ctx));
+      const opts = h("div",{class:"opts"});
+      q.o.forEach(j => { const o = it.opts[j]; const sel = p===j;
+        const b = h("button",{type:"button", class:"opt"+(checked && sel ? (o.ok?" ok":" ko") : ""), "aria-pressed": sel?"true":"false", disabled: checked?true:null}, o.t);
+        b.onclick = () => { picks[q.i]=j; draw(false); }; opts.appendChild(b); });
+      box.appendChild(opts);
+      if(checked && !ok && it.ex) box.appendChild(fb("n", it.ex));
+      form.appendChild(box);
+    });
+  };
+  draw(false);
+  body.appendChild(form);
+  const out = h("div");
+  const btn = h("button",{type:"button", class:"btn"},"✔ Check my answers");
+  btn.onclick = () => {
+    const missing = st.items.filter((_,i)=>picks[i]==null).length;
+    if(missing){ out.textContent=""; out.appendChild(fb("y","Please answer all questions first ("+missing+" missing).")); return; }
+    const n = st.items.filter((it,i)=>it.opts[picks[i]].ok).length;
+    const pct = Math.round(100*n/st.items.length);
+    const pass = pct >= 80;
+    const old = getRes(st.id,"gate") || {};
+    setRes(st.id,"gate",{pass: pass || !!old.pass, pct: Math.max(pct, old.pct||0), tries:(old.tries||0)+1, last:pct});
+    if(pass && S.k < li+1){ S.k = li+1; save(); }
+    draw(true); out.textContent="";
+    if(pass){ out.appendChild(fb("g", n+" / "+st.items.length+" ("+pct+" %). Level check passed!"+(li+1<P.levels.length ? " The gate to the next level is open now – but you need the password from your teacher." : " You have finished this part of the game!"))); out.appendChild(codeBlock()); }
+    else { out.appendChild(fb("r", n+" / "+st.items.length+" ("+pct+" %). You need 80 %. Read the notes, go back to the quests and try again."));
+      const again = h("button",{type:"button", class:"btn alt"},"↺ Try again"); again.onclick = () => { order = st.items.map((it,i)=>({i, o: shuffle(it.opts.map((_,j)=>j))})); for(const k in picks) delete picks[k]; out.textContent=""; draw(false); btn.disabled=false; form.scrollIntoView({behavior:RM?"auto":"smooth"}); };
+      out.appendChild(h("div",{class:"actions"},again)); }
+    btn.disabled = true; hud();
+  };
+  body.appendChild(h("div",{class:"actions"},btn)); body.appendChild(out);
+  overlay(st.title, "lock", st.ref, body);
+}
+function codeBlock(){
+  const code = encodeProgress(S.group, S.k);
+  const copy = h("button",{type:"button", class:"btn small alt"},"📋 Copy");
+  copy.onclick = () => { try{ navigator.clipboard.writeText(code).then(()=>toast("Copied.")); }catch(e){ toast("Select the code and copy it."); } };
+  return h("div",{class:"task"}, h("p",null, h("b",null,"🔑 Your group's farm code"), " (Group "+groupKey(S.group)+", "+S.k+" level"+(S.k===1?"":"s")+" passed):"),
+    h("div",{class:"actions"}, h("span",{class:"codebox"}, code), copy),
+    h("p",{class:"hint"}, "✍️ Write the code in your exercise book. Everybody in your group can use it on their own device together with your group code."));
+}
+
+/* ---------- Passwort für das nächste Level ---------- */
+function passwordPanel(i){
+  const L = P.levels[i];
+  const inp = h("input",{class:"g", type:"text", autocomplete:"off", autocapitalize:"off", "aria-label":"password"});
+  const out = h("div");
+  const go = () => { if(pwOk(L, inp.value)){ S.opened[L.id]=1; save(); closeOverlay(); delete S.pos[L.id]; loadWorld(i); } else { out.textContent=""; out.appendChild(fb("r","That is not the password. Ask your teacher in the lesson.")); } };
+  inp.onkeydown = ev => { if(ev.key==="Enter") go(); };
+  const b = h("button",{type:"button", class:"btn"},"Open the gate"); b.onclick = go;
+  overlay("Level "+L.n+": "+L.title, "lock", L.sub, h("div",null, h("p",null,"This level opens in class. Your teacher tells you the password in the lesson ("+L.sub+")."), h("div",{class:"actions"}, inp, b), out));
+  inp.focus();
+}
+
+/* ---------- Questliste, Karte, Team, Code, Abgabe, Hilfe ---------- */
+function questLog(){
+  if(world.kind==="lws"){ mapPanel(); return; }
+  const L = lvl(), ul = h("ul",{class:"questlist"});
+  L.ents.filter(e=>e.st).forEach(e => {
+    const st = P.st[e.st]; const d = stationDone(st), s = stationStarted(st);
+    const go = h("button",{type:"button", class:"btn small alt"},"🚶 Go"); go.onclick = () => { closeOverlay(); walkTo(e.x,e.y,e); };
+    const op = h("button",{type:"button", class:"btn small"},"Open"); op.onclick = () => { closeOverlay(); openStation(st); };
+    const other = !isMine(st);
+    ul.appendChild(h("li",null, h("span",{class:"st", title: d?"done":s?"started":"not started"}, other?"–":d?"✓":s?"◐":"○"), spriteIcon(e.spr||e.obj, 28), h("span",{class:"nm"}, st.title+(other?" (other group – optional)":(st.grp?" (your group)":"")), h("small",null, (st.kind==="product"?"📝 product · ":st.kind==="gate"?"🔒 level check · ":st.kind==="info"?"ℹ️ info · ":"🎯 practice · ")+(st.ref||""))), go, op));
+  });
+  overlay("Quests – Level "+L.n, "book", L.title+" · "+L.sub, h("div",null, h("p",{class:"hint"}, L.goal || ""), ul,
+    h("p",{class:"hint"}, "○ not started · ◐ started · ✓ done. Tap a person or object on the farm, or use 🚶 Go.")));
+}
+function mapPanel(){
+  const grid = h("div",{class:"lvgrid"});
+  P.levels.forEach((L,i) => {
+    const open = canEnter(i), pass = i < S.k;
+    const b = h("button",{type:"button", class:"btn small"+(open?"":" alt")}, open ? "Travel" : (i<=S.k ? "Enter password" : "🔒 locked"));
+    if(!open && i>S.k) b.disabled = true;
+    b.onclick = () => { if(open){ closeOverlay(); loadWorld(i); } else passwordPanel(i); };
+    grid.appendChild(h("div",{class:"lvcard"+(open?"":" lock")+(pass?" pass":"")}, h("h3",null,"Level "+L.n+(pass?" ✓":"")), h("div",null,L.title), h("div",{class:"hint"},L.sub), b));
+  });
+  const lw = h("button",{type:"button", class:"btn small"},"Visit"); lw.onclick = () => { closeOverlay(); loadWorld("lws"); };
+  grid.appendChild(h("div",{class:"lvcard lws"}, h("h3",null,"🛠 "+P.lws.title), h("div",{class:"hint"}, P.lws.sub), lw));
+  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
+}
+function teamPanel(){
+  const L = world.kind==="lws" ? P.levels[S.cur] : lvl();
+  const body = h("div");
+  body.appendChild(h("p",null, "Group ", h("b",null, groupKey(S.group)), " · ", S.size, " members · You are member ", h("b",null, S.member), " (", S.name, ")."));
+  body.appendChild(h("p",{class:"hint"}, "Everybody in your group uses the same group code. The game gives each member a different role, so your group can share the work. If your teacher gives you other roles in class, change yours here."));
+  const sets = L.roles || [];
+  if(!sets.length) body.appendChild(h("p",null,"No special roles in this level – work together."));
+  sets.forEach(r => {
+    const tb = h("table",{class:"roles"}, h("tr",null, h("th",null,"Member"), h("th",null, r.label)));
+    for(let m=1; m<=S.size; m++){ const idx = m===S.member ? roleIdx(r.id) : roleIdxFor(r.id,m); tb.appendChild(h("tr",{class:m===S.member?"me":""}, h("td",null, m===S.member?("You ("+m+")"):("Member "+m)), h("td",null, r.opts[idx]))); }
+    const sel = h("select",{class:"m","aria-label":"my "+r.label}, r.opts.map((o,i)=>h("option",{value:i},o))); sel.value = roleIdx(r.id);
+    sel.onchange = () => { S.roles[r.id] = +sel.value; save(); toast("Saved: "+r.opts[+sel.value]); };
+    body.appendChild(h("div",{class:"task"}, h("h3",null, r.label), r.note ? h("p",{class:"hint"}, r.note) : null, tb, h("label",null,"My "+r.label+": ", sel)));
+  });
+  overlay("Team", S.avatar, "Level "+L.n+" · "+L.title, body);
+}
+function codePanel(){
+  const body = h("div");
+  body.appendChild(codeBlock());
+  const inp = h("input",{class:"g", type:"text", placeholder:"ABC-DEF", autocomplete:"off", "aria-label":"farm code"});
+  const out = h("div");
+  const b = h("button",{type:"button", class:"btn small"},"Use code");
+  b.onclick = () => { const k = decodeProgress(S.group, inp.value); out.textContent=""; if(k==null){ out.appendChild(fb("r","That didn't work. Check the code (there is no 0, O, 1 or I) and your group code.")); return; } if(k>S.k){ S.k=k; save(); } out.appendChild(fb("g","OK! Your group has passed "+S.k+" level(s).")); hud(); };
+  body.appendChild(h("div",{class:"task"}, h("h3",null,"Got a newer code from your group?"), h("div",{class:"actions"}, inp, b), out));
+  overlay("Farm code", "lock", "Group "+groupKey(S.group), body);
+}
+function helpPanel(){
+  overlay("How to play", "book", P.title, h("div",null,
+    h("ul",null, P.help.map(l => h("li",null,rich(l)))),
+    h("p",{class:"hint"}, "Your answers are saved in this browser on this device only. Hand in each level with 📤.")));
+}
+function lwsBench(i){
+  const b = P.lws.slots[i];
+  if(b && b.url){ overlay(b.title, "bench", P.lws.title, h("div",null, h("p",null, b.text || ""), h("p",null, h("a",{href:b.url, target:"_blank", rel:"noopener", class:"btn"}, "Open the workshop module ↗")))); return; }
+  if(b && b.st && P.st[b.st]){ openStation(P.st[b.st]); return; }
+  say([{who:"Workbench "+(i+1), t:"This workbench is still empty. Your teacher will add the workshop (Lernwerkstatt) here later."}]);
+}
+
+/* ---------- Abgabe (HTML-Bericht mit eingebrannten Antworten, eigene strenge CSP) ---------- */
+function handinPanel(){
+  const body = h("div");
+  body.appendChild(h("p",null,"Hand in your answers as a file. Upload the file to your Teams assignment."));
+  P.levels.forEach((L,i) => {
+    if(!canEnter(i) && i>S.k) return;
+    const sts = myStations(L); const d = sts.filter(stationDone).length;
+    const b = h("button",{type:"button", class:"btn small"},"📤 Level "+L.n); b.onclick = () => exportReport([i]);
+    body.appendChild(h("div",{class:"task"}, h("b",null,"Level "+L.n+": "+L.title), h("div",{class:"hint"}, d+" / "+sts.length+" quests done"), h("div",{class:"actions"}, b)));
+  });
+  const all = h("button",{type:"button", class:"btn"},"📤 Everything in this part"); all.onclick = () => exportReport(P.levels.map((_,i)=>i).filter(i=>canEnter(i)||i<S.k));
+  body.appendChild(h("div",{class:"actions"}, all));
+  body.appendChild(h("p",{class:"hint"},"On a tablet or phone: after the download, open the Teams assignment and attach the file from “Downloads”/“Files”."));
+  overlay("Hand in", "board", "Group "+groupKey(S.group)+" · "+S.name, body);
+}
+function reportHTML(idxs){
+  const rows = [];
+  const role = id => { const r = roleSet(id); return r ? r.label+": "+r.opts[roleIdx(id)] : ""; };
+  idxs.forEach(i => {
+    const L = P.levels[i];
+    rows.push("<h2>Level "+L.n+": "+esc(L.title)+" <small>("+esc(L.sub)+")</small></h2>");
+    const rl = (L.roles||[]).map(r=>esc(role(r.id))).join(" · "); if(rl) rows.push("<p class='meta'>Rollen: "+rl+"</p>");
+    stationsOf(L).forEach(st => {
+      if(!isMine(st) && !stationStarted(st)) return;
+      rows.push("<h3>"+(stationDone(st)?"✓ ":"○ ")+esc(st.title)+" <small>"+esc(st.ref||"")+"</small></h3>");
+      if(st.kind==="gate"){ const r=getRes(st.id,"gate"); rows.push("<p>"+(r ? "Level check: bester Wert "+(+r.pct||0)+" %, Versuche: "+(+r.tries||0)+(r.pass?" – bestanden":" – noch nicht bestanden") : "nicht bearbeitet")+"</p>"); return; }
+      (st.tasks||[]).forEach(t => {
+        const a = getAns(st.id,t.id), r = getRes(st.id,t.id);
+        const auto = ["mc","match","sort","order","puzzle","gap"].includes(t.type);
+        if(auto){ const n = t.type==="mc"||t.type==="gap" ? t.items.length : t.type==="sort" ? t.rows.length : t.type==="puzzle" ? t.devs.length : t.type==="order" ? t.items.length : t.rows.length;
+          rows.push("<p class='auto'>"+esc(t.title||t.type)+": "+(r ? ("erster Versuch "+(+r.first||0)+" / "+n+(r.done?", vollständig gelöst":", noch nicht vollständig")) : "nicht bearbeitet")+"</p>"); return; }
+        if(t.type==="text"){ rows.push("<div class='prod'><b>"+esc(t.title)+"</b> ("+words(a&&a.v)+" Wörter)<div class='ans'>"+esc(a&&a.v||"—")+"</div>"+(t.checklist?"<p class='meta'>Selbstcheck: "+t.checklist.map((c,k)=>(a&&a.c&&a.c[k]?"☑ ":"☐ ")+esc(c.replace(/\*\*|_/g,""))).join(" · ")+"</p>":"")+"</div>"); return; }
+        if(t.type==="fields"){ rows.push("<div class='prod'><b>"+esc(t.title)+"</b>"+t.fields.map(f=>"<div class='lab'>"+esc(f.label.replace(/\*\*|_/g,""))+"</div><div class='ans'>"+esc(a&&a[f.id]||"—")+"</div>").join("")+"</div>"); return; }
+        if(t.type==="rr"){ const rs=roleSet(t.set), base=roleIdx(t.set); rows.push("<div class='prod'><b>"+esc(t.title)+"</b>"+t.parts.map((p,j)=>"<div class='lab'>"+esc(p.n+" ("+p.pg+") – "+rs.opts[(base+j)%rs.opts.length])+"</div><div class='ans'>"+esc(a&&a[j]||"—")+"</div>").join("")+"</div>"); return; }
+        if(t.type==="scale"){ rows.push("<div class='prod'><b>"+esc(t.title)+"</b><div class='lab'>Position: "+esc(a&&a.p!=null?t.steps[a.p]:"—")+"</div><div class='ans'>"+esc(a&&a.why||"—")+"</div></div>"); return; }
+        if(t.type==="pixel"){ const W=t.w||16,H=t.h||10; rows.push("<div class='prod'><b>"+esc(t.title)+"</b><div class='frames'>"+Array.from({length:t.frames||4},(_,f)=>"<figure><img alt='Scene "+(f+1)+"' src='"+(a&&a.f&&a.f[f]?pixelPNG(a.f[f],W,H):"")+"'><figcaption>"+esc(a&&a.d&&a.d[f]||"—")+"</figcaption></figure>").join("")+"</div></div>"); return; }
+      });
+    });
+  });
+  const css = "body{font:15px/1.5 system-ui,Arial,sans-serif;max-width:820px;margin:20px auto;padding:0 14px;color:#1d2330}h1{font-size:22px;margin:0}h2{border-bottom:3px solid #6b4226;padding-bottom:2px;margin-top:28px}h3{font-size:16px;margin:16px 0 4px}small{color:#5d6676;font-weight:400}.head{background:#f6f1e7;border:2px solid #2a1f1a;padding:10px 14px}.meta{color:#5d6676;font-size:13px}.prod{border:1px solid #cdbfa5;border-radius:6px;padding:8px 10px;margin:6px 0;background:#fffdf8}.lab{font-weight:600;margin-top:6px;font-size:14px}.ans{white-space:pre-wrap;background:#fff;border-left:4px solid #6b4226;padding:4px 8px;margin-top:2px}.auto{margin:2px 0}.frames{display:flex;flex-wrap:wrap;gap:10px}figure{margin:0;width:180px}img{width:100%;image-rendering:pixelated;border:1px solid #2a1f1a}";
+  return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:\"><meta name='robots' content='noindex, nofollow'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Abgabe "+esc(P.short)+" "+esc(groupKey(S.group))+" "+esc(S.name)+"</title><style>"+css+"</style></head><body>"+
+    "<div class='head'><h1>Animal Farm RPG – "+esc(P.title)+" – Abgabe</h1><p>Name: <b>"+esc(S.name)+"</b> · Gruppe: <b>"+esc(groupKey(S.group))+"</b> (Mitglied "+(+S.member)+" von "+(+S.size)+") · Datum: "+today()+"<br>Farm-Code: "+esc(encodeProgress(S.group,S.k))+" ("+(+S.k)+" Level bestanden)</p><p class='meta'>Automatisch geprüfte Aufgaben: Punkte im ersten Versuch. Produkte (Texte) im Wortlaut zur Bewertung durch die Lehrkraft. Selbstcheck = Angabe der Schülerin/des Schülers.</p></div>"+
+    rows.join("")+"<p class='meta'>Erstellt mit dem Animal-Farm-RPG (eigenes Lernmodul zur Cornelsen-Handreichung, Fundstellen je Station).</p></body></html>";
+}
+function exportReport(idxs){
+  const html = reportHTML(idxs);
+  const nm = (P.short+"_"+(idxs.length===1?"L"+P.levels[idxs[0]].n:"alle")+"_Gruppe-"+groupKey(S.group)+"_"+cleanName(S.name).replace(/[^A-Za-zÀ-ÿ0-9]+/g,"-")+"_"+today()+".html");
+  const blob = new Blob([html], {type:"text/html"});
+  const touch = matchMedia("(pointer:coarse)").matches;
+  if(touch && navigator.canShare){ try{ const file = new File([blob], nm, {type:"text/html"}); if(navigator.canShare({files:[file]})){ navigator.share({files:[file], title:nm}).catch(()=>dl()); return; } }catch(e){} }
+  dl();
+  function dl(){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast("Downloaded: "+nm); }
+}
+let _toastT = null;
+function toast(msg){ let t=$("#toast"); if(!t){ t=h("div",{id:"toast", class:"toast", role:"status","aria-live":"polite"}); document.body.appendChild(t); } t.textContent=""; t.appendChild(rich(msg)); t.classList.remove("hidden"); clearTimeout(_toastT); _toastT=setTimeout(()=>t.classList.add("hidden"), 4000); }
+
+/* ---------- Szenen (eigene Pixelgrafik) ---------- */
+const SCENES = {
+  rally(c){ // Hintergrund Scheune, links Sprecher auf Kiste, rechts Baum, vorne Schafe
+    c.imageSmoothingEnabled=false; c.fillStyle="#9fc6e8"; c.fillRect(0,0,240,144); c.fillStyle="#5f9b45"; c.fillRect(0,60,240,84);
+    c.fillStyle="#2a1f1a"; c.fillRect(96,14,52,48); c.fillStyle="#a8322a"; c.fillRect(98,30,48,32); c.fillStyle="#7a2018"; c.beginPath(); c.moveTo(94,32); c.lineTo(122,10); c.lineTo(150,32); c.fill(); c.fillStyle="#f4ead6"; c.fillRect(114,40,16,22); c.fillStyle="#2a1f1a"; c.fillRect(121,40,2,22);
+    c.fillStyle="#5a3a1e"; c.fillRect(206,56,8,40); c.fillStyle="#2f6b2f"; c.fillRect(188,22,44,40); c.fillStyle="#3f8a3a"; c.fillRect(194,26,20,14);
+    c.fillStyle="#2a1f1a"; c.fillRect(14,78,40,22); c.fillStyle="#a77544"; c.fillRect(16,80,36,18);
+    c.save(); c.scale(2,2); c.drawImage(spriteCanvas("pig"), 9, 24); c.restore();
+    for(let i=0;i<7;i++){ c.save(); c.scale(2,2); c.drawImage(spriteCanvas("sheep"), 18+i*13, 52 + (i%2)*2); c.restore(); }
+  }
+};
+
+/* ===================================================================== */
+/* ---------- Start ---------- */
+function startUI(){
+  // Titelbild
+  const tc = $("#titleCanvas"); const t = tc.getContext("2d"); t.imageSmoothingEnabled=false;
+  const tm = P.levels[0].map; for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) drawTile(t, tm[y][x], x, y);
+  P.levels[0].ents.forEach(e => { if(e.spr) t.drawImage(spriteCanvas(e.spr), e.x*TS, e.y*TS); else drawObj(t, e.obj, e.x, e.y, 0); });
+  $("#partTitle").textContent = P.title; $("#partSub").textContent = P.sub;
+  // Avatare
+  let avatar = "horse";
+  const av = $("#avatars");
+  AVATARS.forEach(a => { const b = h("button",{type:"button","aria-pressed":a.id===avatar?"true":"false"}, spriteIcon(a.id,48), a.label); b.onclick = () => { avatar=a.id; av.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); }; av.appendChild(b); });
+  const msg = $("#startMsg");
+  $("#enter").onclick = () => {
+    const g = groupKey($("#gcode").value), n = cleanName($("#pname").value), code = $("#fcode").value.trim();
+    msg.textContent = ""; msg.classList.add("hidden");
+    const err = m => { msg.textContent = m; msg.classList.remove("hidden"); };
+    if(g.length < 3) return err("Please type your group code (at least 3 letters or numbers).");
+    if(n.length < 2) return err("Please type your name.");
+    const size = +$("#gsize").value, member = +$("#gmember").value;
+    if(member > size) return err("Your member number must be between 1 and "+size+".");
+    let st = loadState(g,n) || fresh(g,n);
+    st.group = g; st.name = n; st.size = size; st.member = member; st.avatar = avatar;
+    if(code){ const k = decodeProgress(g, code); if(k==null) return err("That didn't work. Check the farm code (there is no 0, O, 1 or I) and your group code."); if(k > st.k) st.k = k; }
+    S = st; save(); begin();
+  };
+  $("#lmWipeBtn").onclick = () => { if(confirm("Delete all answers of this game on this device?")) window.lmWipe(); };
+  // Lehrkraft: Code prüfen
+  $("#tCheck").onclick = () => { const k = decodeProgress($("#tGroup").value, $("#tCode").value); $("#tOut").textContent = k==null ? "Ungültig (oder falscher Gruppencode)." : ("Gültig für Gruppe "+groupKey($("#tGroup").value)+": "+k+" Level bestanden ("+P.levels.slice(0,k).map(l=>"L"+l.n).join(", ")+")."); };
+}
+function begin(){
+  $("#start").classList.add("hidden"); $("#game").classList.remove("hidden"); window.scrollTo(0,0);
+  cv = $("#world"); cv.width = MW*TS; cv.height = MH*TS; ctx = cv.getContext("2d"); ctx.imageSmoothingEnabled=false;
+  const i = Math.min(S.cur||0, P.levels.length-1);
+  loadWorld(canEnter(i) ? i : 0);
+  requestAnimationFrame(render);
+  // Eingabe
+  window.addEventListener("keydown", ev => {
+    if(uiOpen){ if(ev.key==="Escape"){ closeOverlay(); } return; }
+    const k = ev.key.length===1 ? ev.key.toLowerCase() : ev.key;
+    if(dlg){ if(["Enter"," ","e","Escape"].includes(k)){ ev.preventDefault(); dlg.next(); } return; }
+    if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)){ ev.preventDefault(); keys[k]=true; }
+    if(k==="e"||k==="Enter"||k===" "){ ev.preventDefault(); const e = near(); if(e) interact(e); }
+    if(k==="q") questLog(); if(k==="m") mapPanel();
+  });
+  window.addEventListener("keyup", ev => { const k = ev.key.length===1 ? ev.key.toLowerCase() : ev.key; delete keys[k]; });
+  window.addEventListener("blur", () => { keys = {}; });
+  cv.addEventListener("pointerdown", ev => {
+    if(uiOpen) return; if(dlg){ dlg.next(); return; }
+    const r = cv.getBoundingClientRect(); const x = Math.floor((ev.clientX-r.left)/r.width*MW), y = Math.floor((ev.clientY-r.top)/r.height*MH);
+    const e = entAt(x,y) || entAt(x,y+1);
+    if(e) walkTo(e.x,e.y,e); else { pendingInteract=null; walkTo(x,y); }
+  });
+  // Touch-Steuerkreuz
+  document.querySelectorAll(".pad button").forEach(b => {
+    const d = b.dataset.k; let iv=null;
+    const start = ev => { ev.preventDefault(); if(dlg){ dlg.next(); return; } keys[d]=true; };
+    const stop = () => { delete keys[d]; };
+    b.addEventListener("pointerdown", start); b.addEventListener("pointerup", stop); b.addEventListener("pointercancel", stop); b.addEventListener("pointerleave", stop);
+  });
+  $("#actBtn").addEventListener("click", () => { if(dlg){ dlg.next(); return; } const e = near(); if(e) interact(e); else toast("Walk next to a person or an object first."); });
+  $("#bQuest").onclick = questLog; $("#bMap").onclick = mapPanel; $("#bTeam").onclick = teamPanel; $("#bCode").onclick = codePanel; $("#bHand").onclick = handinPanel; $("#bHelp").onclick = helpPanel;
+  $("#bExit").onclick = () => { save(); location.reload(); };
+}
+
+/* ---------- Test-Hooks ---------- */
+window.__AF = { get S(){ return S; }, P, accepts, encodeProgress, decodeProgress, pwOk, stationDone, loadWorld:(i)=>loadWorld(i), openStation:(id)=>openStation(P.st[id]), roleIdxFor, reportHTML, walkTo, me };
+document.addEventListener("DOMContentLoaded", startUI);
+</script>
+</body>
+</html>
