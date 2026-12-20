@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-Z6hpzR6uJ5+EIR6khjFF/27zrXEPa2NYDlIFhOn5V6Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-ohYSRt21tBW2gnxBA1J0F1NcpQ6IWPznYid51REJBCs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
@@ -227,6 +227,26 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 .mgnote{background:#f7f4ee;border:4px solid #2a1f1a;box-shadow:0 0 0 3px #a77544 inset;border-radius:0}
 .mgnote .who{color:var(--wood)}
 @media (max-height:520px){ .mgq{display:none} .mgq,.mgsay{font-size:15px;padding:4px 10px;margin:4px 3px} .mgq b{font-size:16px} .mgq .who,.mgsay .who{font-size:12px} .mghdr{width:min(100%,520px)} }
+/* ---------- Start: Titelkarte lebendig, Dia-Animation beim Spielstart ---------- */
+.title-card h1{animation:ttlIn .9s cubic-bezier(.2,1.4,.4,1) both}
+.title-card .sub.px{animation:ttlFade 1s .5s both}
+#titleCanvas{animation:ttlFade 1.2s .2s both}
+@keyframes ttlIn{from{transform:translateY(-40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes ttlFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro{position:fixed;inset:0;z-index:60;background:#0f0b08;overflow:hidden;cursor:pointer;transition:opacity .45s}
+.intro.out{opacity:0}
+.intro .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+  background:#2a2119;box-shadow:0 0 0 6px #7a5230 inset,0 0 0 10px #0f0b08 inset;transform:translateX(110%);animation:slideIO 1.4s calc(var(--i)*1.05s) cubic-bezier(.6,0,.3,1) both}
+.intro .slide:nth-child(2){background:#1f2a1a}
+.intro .slide:nth-child(3){background:#1f1812;animation-name:slideIn}
+.intro .slt{font-family:var(--mono);font-weight:700;color:var(--straw);font-size:clamp(24px,6vw,46px);letter-spacing:.06em;text-shadow:3px 3px 0 #0f0b08}
+.intro .sls{color:#e8dcc4;font-size:clamp(15px,2.6vw,20px)}
+.intro .skip{position:absolute;right:14px;bottom:10px;color:#9a8c78;font-size:13px;font-family:var(--mono)}
+@keyframes slideIO{0%{transform:translateX(110%)}25%,75%{transform:translateX(0)}100%{transform:translateX(-110%)}}
+@keyframes slideIn{0%{transform:translateX(110%)}35%,100%{transform:translateX(0)}}
+.intro.rm .slide{animation:none;transform:none;opacity:0}
+.intro.rm .slide:nth-child(3){opacity:1}
+@media (prefers-reduced-motion:reduce){ .title-card h1,.title-card .sub.px,#titleCanvas{animation:none} }
 </style>
 </head>
 <body>
@@ -315,6 +335,7 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <p>Die Hinrichtungen (Kap. VII) und Boxers Ende (Kap. IX) werden weder gezeigt noch erwähnt. Wörtliche Romanstellen sind am gemeinfreien Text (Project Gutenberg Australia) geprüft, die übrigen Figurensätze sind eigene Paraphrasen.</p>
 <h3>Minispiele</h3>
 <p>Vier Minispiele aus „Read the Wall“, grafisch angepasst, erscheinen in einem Level, sobald dessen Level check bestanden ist (Figur mit grüner Note; Übersicht unter 🗺 Map): Teil 1 Word Fishing (L1, Teich), Speech Beat (L2), Pigeon Post (L3), Spot the Change (L4); Teil 2 Speech Beat (L5), Spot the Change und Word Fishing (L6), Pigeon Post (L7). Sie nutzen den Wortschatz der Vokabel-Quest der Reihe, und zwar nur Wörter bis zur Woche des zuletzt bestandenen Levels. Die Redesätze in Speech Beat sind eigene Formulierungen. Wer ein Spielziel zum ersten Mal erreicht, erhält ein festes Andenken (🏅, 4 je Teil). Die Ergebnisse zählen nirgends und erscheinen nicht in der Abgabe.</p>
+<p><b>Outro:</b> Wer alle vier Andenken eines Teils gesammelt hat, sieht einmalig die Szene „The Keeper's Evening“ (Scheune bei Laternenlicht, die vier Andenken auf dem Tisch, Clover und Benjamin deuten sie mit Blick auf das Vergessen im Roman). Danach steht „Chronicle Keeper“ in der Kopfleiste und das Chronicle-Buch jedes Levels trägt ein goldenes Band; die Szene ist über die Karte wiederholbar. Kein Spielvorteil, keine Wertung.</p>
 <h3>Quellen, eigene Formulierungen, Korrekturen</h3>
 <table><tr><th>Station</th><th>Grundlage</th></tr>
 <tr><td>L1 Describe a picture</td><td>Useful phrases KV 1A–D; Pixel-Szene, Items und Rückmeldungen: eigene Formulierung</td></tr>
@@ -1745,6 +1766,7 @@ function render(t){
     if(st && !isMine(st)){ ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+6,e.y*TS-6,5,5); ctx.fillStyle="#9a9a9a"; ctx.fillRect(e.x*TS+7,e.y*TS-5,3,3); }
     else if(st){ const done = stationDone(st); if(!done){ const yy = e.y*TS-((e.h||1)-1)*TS-7 + (RM?0:Math.round(Math.sin(t/300)*1.5)); ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,yy,6,7); ctx.fillStyle = st.kind==="gate" ? "#f3d77a" : (st.kind==="product" ? "#9fd0ff" : "#ffffff"); ctx.fillRect(e.x*TS+6,yy+1,4,3); ctx.fillRect(e.x*TS+7,yy+5,2,1);} else drawDoneMark(ctx, e, t); }
     if(e.kind==="mini") drawMiniMark(ctx, e, t);
+    if(e.kind==="chron" && S.keeper) drawKeeperMark(ctx, e, t);
     if(e.mine){ ctx.strokeStyle="#f3d77a"; ctx.lineWidth=1; ctx.strokeRect(e.x*TS+.5, e.y*TS+.5, 15, 15); }
   }
   requestAnimationFrame(render);
@@ -1801,7 +1823,7 @@ function hud(){
   const L = world.kind==="lws" ? null : lvl();
   $("#hudLv").textContent = "";
   $("#hudLv").appendChild(document.createTextNode(world.kind==="lws" ? P.lws.title : ("Level "+L.n+" · "+L.title)));
-  $("#hudLv").appendChild(h("small",null, (world.kind==="lws" ? P.lws.sub : L.sub) + " · Group "+groupKey(S.group)+" · "+S.name));
+  $("#hudLv").appendChild(h("small",null, (world.kind==="lws" ? P.lws.sub : L.sub) + " · Group "+groupKey(S.group)+" · "+S.name+(S.keeper?" · 🏅 Chronicle Keeper":"")));
   const doneN = L ? myStations(L).filter(stationDone).length : 0, all = L ? myStations(L).length : 0;
   $("#status").textContent = L ? ("Quests done: "+doneN+" / "+all+(S.k>world.idx ? " · Level check passed ✓" : "")) : "Workshop area";
 }
@@ -3193,6 +3215,7 @@ function openMini(id){
     body.textContent = "";
     body.appendChild(fb(score>=M.goal?"g":"n", line+(isBest ? " · new best!" : " · best: "+st.best)));
     if(souv){ body.appendChild(h("div",{class:"task"}, h("h3",null,"🏅 A souvenir for your Chronicle: "+souv.t), h("p",null, souv.d))); toast("🏅 **Souvenir:** "+souv.t+" ("+Object.keys(S.souv).length+" / 4)"); }
+    if(keeperCheck()){ const k = h("button",{type:"button", class:"btn big"},"✨ All four souvenirs! Something is happening in the big barn …"); k.onclick = keeperOutro; body.appendChild(h("div",{class:"actions"}, k)); setTimeout(()=>k.focus(),40); return; }
     body.appendChild(h("p",{class:"hint"}, "Mini-games are extra practice. Nothing here counts for your level checks."));
     const a = h("button",{type:"button", class:"btn"},"↺ Play again"); a.onclick = run;
     const b = h("button",{type:"button", class:"btn alt"},"Back to the farm"); b.onclick = () => closeOverlay();
@@ -3433,9 +3456,96 @@ function miniSection(){
       h("span",{class:"nm"}, MINI[m.id].name, h("small",null, "Level "+L.n+" · "+L.title+" · "+(open ? "best: "+st.best : "opens when you pass Level check "+L.n))), go));
   });
   box.appendChild(ul);
+  if(S.keeper){ const r = h("button",{type:"button", class:"btn small"},"✨ The Keeper's Evening again"); r.onclick = keeperOutro; box.appendChild(h("div",{class:"actions"}, r)); }
+  else box.appendChild(h("p",{class:"hint"}, "When you have all four souvenirs, something special happens in the big barn."));
   box.appendChild(h("p",{class:"hint"}, "🏅 Souvenirs: "+Object.keys(S.souv||{}).length+" / 4. Places you have finished also change when your teacher opens the next level – go back and look!"));
   return box;
 }
+
+/* ---------- Outro: alle 4 Andenken eines Teils → „The Keeper's Evening“ (Wunsch Ema 20.12.) ----------
+   Feste, einmalige Belohnung ohne Spielvorteil: kurze Szene in der Scheune, Titel „Chronicle Keeper“ in der Kopfleiste,
+   goldenes Band am Chronicle-Buch jedes Levels, Szene über die Karte wiederholbar. Rückbindung an das Werk:
+   Im Roman verlieren die Tiere ihre Erinnerung – die Gruppe hat sie bewahrt und kann sie erklären. */
+function souvCount(){ return Object.keys(S.souv||{}).length; }
+function souvPix(g, id, x, y){ // die vier Andenken als Pixelbilder (logische Koordinaten)
+  if(id==="fish"){ px(g,x,y+3,"#2a1f1a",14,7); px(g,x+1,y+4,"#a77544",12,5); px(g,x+1,y+4,"#c49562",12,1); px(g,x+3,y+6,"#2a1f1a",8,1); }
+  if(id==="speech"){ px(g,x+6,y-2,"#3a2a1e",1,3); px(g,x+3,y+1,"#2a1f1a",8,10); px(g,x+4,y+2,"#f7d77a",6,7); px(g,x+5,y+3,"#fff6cf",2,3); px(g,x+3,y+11,"#2a1f1a",8,1); }
+  if(id==="spot"){ px(g,x+2,y+1,"#2a1f1a",8,8); px(g,x+3,y+2,"#cfe6f7",6,6); px(g,x+4,y+3,"#fff",2,2); px(g,x+9,y+8,"#5e3820",2,2); px(g,x+10,y+9,"#5e3820",3,3); }
+  if(id==="pigeon"){ px(g,x+6,y,"#2a1f1a",3,12); px(g,x+7,y+1,"#f4ead6",1,10); px(g,x+3,y+2,"#c9c7c2",3,7); px(g,x+9,y+3,"#c9c7c2",3,6); px(g,x+7,y+11,"#8a5a33",1,2); }
+}
+function keeperOutro(){
+  const ids = ["fish","speech","spot","pigeon"];
+  const map = ["WWWWWWWWWWWWWWWWWWWW","W____hh_______hh___W","W__________________W","W__________________W","W__________________W","W__________________W","W__________________W",
+               "W__________________W","W__________________W","W__________________W","W__________________W","W__________________W","WWWWWWWWWWWWWWWWWWWW"];
+  const w = mgWorld(map, {time:"barnnight", fx:["moths","pigeons"], perchY:12, lights:[[10,3,110,4]], props:[{t:"lantern", x:10, y:3, hang:true}, {t:"sacks", x:2, y:10}]});
+  const body = h("div",{class:"mg"});
+  const [cv,g] = mgCanvas("The big barn at night. The four souvenirs lie on a table under the lantern.");
+  const say = h("div",{class:"mgsay"}), nav = h("div",{class:"actions"});
+  body.append(cv, say, nav);
+  const cast = [["clover",7,7],["donkey",13,7],["goat",6,9],["sheep",14,9],["hen",8,10],["duck",12,10]];
+  const t0 = performance.now(); let raf = 0;
+  const frame = now => { const t = now-t0;
+    g.save(); g.scale(2,2); mgBase(g,w,now);
+    px(g,8*TS-2,5*TS+4,"#2a1f1a",4*TS+4,12); px(g,8*TS-1,5*TS+5,"#a77544",4*TS+2,10); px(g,8*TS-1,5*TS+5,"#c49562",4*TS+2,2); px(g,8*TS+1,5*TS+15,"#5e3820",2,6); px(g,12*TS-3,5*TS+15,"#5e3820",2,6);
+    ids.forEach((id,k) => { const at = 700+k*700; if(RM || t>at){ const gx = 8*TS+2+k*16, gy = 5*TS-8;
+      if(!RM && t<at+700){ g.save(); g.globalAlpha = 1-(t-at)/700; px(g,gx+6,gy-6,"#fff6cf",2,22); px(g,gx-2,gy+4,"#fff6cf",18,2); g.restore(); }
+      souvPix(g, id, gx, gy); } });
+    cast.forEach(a => sprAt(g, a[0], a[1], a[2], now, a[1]>10));
+    sprAt(g, S.avatar, 10, 8, now);
+    mgTop(g,w,now);
+    if(!RM && t>3600){ g.save(); g.globalCompositeOperation="screen"; g.globalAlpha=.18+.08*Math.sin(t/400); g.fillStyle="#f3d77a"; g.beginPath(); g.arc(10*TS+8,5*TS,70,0,Math.PI*2); g.fill(); g.restore(); }
+    g.restore();
+    raf = requestAnimationFrame(frame); };
+  const lines = [
+    {who:"Clover", t:"Look at the table: a word board, a lantern, a magnifying glass and a pigeon feather. You found all four."},
+    {who:"Clover", t:"In our story, the animals slowly forgot what really happened. Nobody could check what was true."},
+    {who:"Benjamin", t:"You remembered the words. You noticed every change. And you explained it to others. That is what the Chronicle needs."},
+    {who:"The Farm Chronicle", t:"From today, your group's Chronicle has a golden ribbon. Your title: **Chronicle Keeper**."}];
+  let i = 0;
+  const show = () => { say.textContent = ""; say.append(h("span",{class:"who"}, lines[i].who), rich(lines[i].t)); nav.textContent = "";
+    const b = h("button",{type:"button", class:"btn"}, i<lines.length-1 ? "Next ▶" : "🏅 Close the Chronicle"); b.onclick = () => { if(i<lines.length-1){ i++; show(); } else closeOverlay(); };
+    nav.appendChild(b); setTimeout(()=>b.focus({preventScroll:true}),30); };
+  overlay("The Keeper's Evening", "book", "All four souvenirs · "+P.title, body);
+  MG = {stop:() => cancelAnimationFrame(raf)};
+  raf = requestAnimationFrame(frame); show(); SND.play("egg");
+}
+function keeperCheck(){ if(souvCount()>=4 && !S.keeper){ S.keeper = 1; save(); hud(); return true; } return false; }
+function drawKeeperMark(c, e, t){ // goldenes Band am Chronicle-Buch
+  const x=e.x*TS, y=e.y*TS; px(c,x+7,y+9,"#e9b93a",2,7); px(c,x+6,y+15,"#e9b93a",1,1); px(c,x+9,y+15,"#e9b93a",1,1);
+  if(!RM && (Math.floor(t/350)%6)===0){ px(c,x+13,y+2,"#fff6cf",1,3); px(c,x+12,y+3,"#fff6cf",3,1); }
+}
+
+/* ---------- Startbildschirm: lebendige Titelkarte + kurze Dia-Animation beim Spielstart ---------- */
+let _titleRaf = 0;
+function titleAnim(){
+  const tc = $("#titleCanvas"); if(!tc) return; const g = tc.getContext("2d"); g.imageSmoothingEnabled=false;
+  const L = P.levels[0], w = mgWorld(L.map, L.amb||{}), ents = L.ents.slice();
+  const row = L.start[1], t0 = performance.now();
+  const loop = now => { const t = now-t0;
+    mgBase(g,w,now);
+    ents.forEach(e => { if(e.spr) sprAt(g, e.spr, e.x, e.y, now, e.x>10); else drawObj(g, e.obj, e.x, e.y, now); });
+    const sel = document.querySelector('#avatars [aria-pressed="true"]'), av = (sel && AVATARS[[...sel.parentNode.children].indexOf(sel)]) ? AVATARS[[...sel.parentNode.children].indexOf(sel)].id : "horse";
+    const span = (MW+2)*TS, ax = RM ? 3*TS : ((t*0.035) % span) - TS;
+    shadowAt(g, ax+8, row*TS+12, 13); drawSpriteX(g, av, Math.round(ax), row*TS-2-(RM?0:Math.floor(t/90)%2), false, RM?0:2+(Math.floor(t/110)%2));
+    drawClouds(g, w, w.A, now); mgTop(g,w,now);
+    _titleRaf = requestAnimationFrame(loop); };
+  _titleRaf = requestAnimationFrame(loop);
+}
+function playIntro(){
+  cancelAnimationFrame(_titleRaf);
+  const L = lvl ? P.levels[Math.min(S.cur||0, P.levels.length-1)] : P.levels[0];
+  const slides = [["ANIMAL FARM","The Farm Chronicle"],[P.title, P.sub],["Level "+L.n+" · "+L.title, "Group "+groupKey(S.group)+" · "+S.name]];
+  const box = h("div",{id:"intro", class:"intro"+(RM?" rm":""), role:"presentation"});
+  slides.forEach((s,i) => box.appendChild(h("div",{class:"slide", style:"--i:"+i}, h("div",{class:"slt"}, s[0]), h("div",{class:"sls"}, s[1]))));
+  box.appendChild(h("div",{class:"skip"},"tap to skip"));
+  document.body.appendChild(box); uiOpen = true;
+  let done = false; const end = () => { if(done) return; done = true; box.classList.add("out"); uiOpen = !!document.querySelector("#ov"); setTimeout(()=>box.remove(), RM ? 10 : 450); updatePrompt(); };
+  box.onclick = end; const k = ev => { if(["Enter"," ","Escape"].includes(ev.key)){ ev.preventDefault(); end(); document.removeEventListener("keydown",k,true); } }; document.addEventListener("keydown", k, true);
+  setTimeout(() => { end(); document.removeEventListener("keydown",k,true); }, RM ? 1200 : 3300);
+}
+const _beginBase = begin;
+begin = function(){ _beginBase(); playIntro(); };
+window.addEventListener("load", () => { try{ titleAnim(); }catch(e){} });
 
 /* =====================================================================
    Abgabe als Markdown (.md) + CSV, Prozessdaten in Textfeldern
