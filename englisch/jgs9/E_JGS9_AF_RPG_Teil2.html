@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-VHQWWOmCL7BIM5vJ9+baGscDoFbAYfrbHa+1QmbwGVI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-ZiziZkSPpHzwXgFdJI1g3H95mkEU4N5CRTAyPmo3nO8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 2 – Beyond the Barn</title>
@@ -205,6 +205,21 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 @media (orientation:portrait) and (pointer:coarse){ #game .status::after{content:" · 📱↻ Turn your phone for a bigger farm.";color:#cdbfa5} }
 .hint.proc{font-size:13px;opacity:.85;margin-top:4px}
 .btn.dim{opacity:.55}
+/* ---------- Minispiele (chronicle.js) ---------- */
+.mghead{display:flex;gap:16px;justify-content:flex-end;font-weight:700;font-size:17px;min-height:1.4em}
+.mgcv{display:block;width:min(100%,640px,104vh);margin:6px auto;border:3px solid #0f0b08;border-radius:4px;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer;background:#2c5f8a}
+.mgq{font-size:19px;font-weight:700;text-align:center;margin:6px 0;background:var(--card);border:2px solid #cdbfa5;border-radius:6px;padding:8px}
+.mgspeech{display:flex;gap:12px;align-items:center;margin:8px 0}
+.mgspeech canvas{image-rendering:pixelated;flex:none}
+.mgbubble{background:#fff;border:3px solid #0f0b08;border-radius:10px;padding:10px 14px;font-size:18px;position:relative}
+.mgbar{height:10px;background:#e3d7bf;border:2px solid #0f0b08;border-radius:3px;margin:6px 0 10px;overflow:hidden}
+.mgbar i{display:block;height:100%;width:100%;background:var(--wood)}
+.mgopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.mgnote{background:#f7f4ee;border:2px solid #8f826f;border-left:6px solid var(--wood);border-radius:4px;padding:10px 12px;font-size:18px;line-height:1.7}
+.mgnote.tok button{font:inherit;background:#fff;border:2px solid #cdbfa5;border-radius:4px;padding:0 4px;margin:2px 0;color:var(--ink)}
+.mgnote.tok button:focus-visible{outline:3px solid var(--wood)}
+.mgnote.tok button.hitw{background:#fbefd6;border:2px solid var(--wood);font-weight:700}
+.mgfb .actions{margin-top:6px}
 </style>
 </head>
 <body>
@@ -279,7 +294,20 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <li>Hinweis: Auch GitHub Pages erhält beim Aufruf die IP-Adresse. Ob das ohne Einverständnis zulässig ist, klärt die Schule.</li>
 </ul>
 <h3>Spielgestaltung (Leitplanken)</h3>
-<p>Keine Ranglisten, kein Zeitdruck, keine Zufallsbelohnungen. Ton (synthetisch, keine Dateien) ist standardmäßig aus (Jg. 9) und über 🔊 getrennt nach Effekten, Atmosphäre und Musik einschaltbar. Zwei Geheimnisse je Teil als Anspielungen auf den Text (Hinweise unter ❓), 📷 Farm-Postkarte und 🧠 Memory Lane (Wiederholung ohne Wertung) unter 🗺 Map. Rahmenerzählung „The Farm Chronicle“: Die Gruppe hält die wahre Geschichte fest, während auf der Farm die Gebote umgeschrieben werden. Die letzte Station fragt ausdrücklich, warum die SuS den Regeln des Spiels gefolgt sind (Transfer zur Reihenfrage).</p>
+<p>Keine Ranglisten, keine Zufallsbelohnungen; Zeitdruck nur in den freiwilligen Minispielen. Ton (synthetisch, keine Dateien) ist standardmäßig aus (Jg. 9) und über 🔊 getrennt nach Effekten, Atmosphäre und Musik einschaltbar. Zwei Geheimnisse je Teil als Anspielungen auf den Text (Hinweise unter ❓), 📷 Farm-Postkarte und 🧠 Memory Lane (Wiederholung ohne Wertung) unter 🗺 Map. Rahmenerzählung „The Farm Chronicle“: Die Gruppe hält die wahre Geschichte fest, während auf der Farm die Gebote umgeschrieben werden. Die letzte Station fragt ausdrücklich, warum die SuS den Regeln des Spiels gefolgt sind (Transfer zur Reihenfrage).</p>
+<h3>Die Farm altert mit dem Roman (Wiederspielwert)</h3>
+<p>Bestandene Level verändern sich, sobald Sie das Passwort eines späteren Levels freigeben (Passwort = Lesestand). Neue Figuren kommentieren dann die Handlung bis zum aktuellen Lesestand, das Chronicle-Buch des Levels stellt „Then – now“ gegenüber. Eine Aufgabe ist damit nicht verbunden; die Questen eines Levels bleiben unverändert. Beim letzten Level eines Teils (L4, L7) gibt es kein späteres Passwort: Dort löst der bestandene Abschluss-Check die Verwandlung aus.</p>
+<ul>
+<li><b>L1</b> nach Passwort L2: Gespräche über Old Majors Rede (Kap. I) · nach L3: Torschild ANIMAL FARM, Fahne mit Huf und Horn, Asche der Peitschen, Mollie ist fort (Kap. II–V) · nach L4: Herbst, Mr Whymper kommt montags, Napoleon mit Hunden und Hahn (Kap. VI–VIII)</li>
+<li><b>L2</b> nach L3: Scheune bei Tag, Old Major gestorben, Napoleon und Hunde auf dem Podest, keine Debatten mehr (Kap. II–V) · nach L4: neues Lied statt „Beasts of England“, Napoleon-Porträt, Muriel liest „with sheets“ und „to excess“ (Kap. VI–VIII)</li>
+<li><b>L3</b> nach L4: Abend, Licht im Farmhaus, Squealers Bett-Erklärung, Benjamin (Kap. V–VI)</li>
+<li><b>L4</b> nach Level check 4: Winter, Windmühle in Trümmern, Wiederaufbau mit dickeren Mauern (Kap. VI)</li>
+<li><b>L5</b> nach L6: Napoleon-Porträt mit Titeln, Clover zweifelt an ihrer Erinnerung an Snowball (Kap. IV, VII, VIII) · nach L7: THE MANOR FARM, Jahre später (Kap. X)</li>
+<li><b>L6</b> nach L7: nur noch ein Gebot, Clover und Benjamin an der Wand, schlichte grüne Fahne (Kap. X) · <b>L7</b> nach dem Final check: Morgen nach dem Regen (Epilog, eigene Gestaltung)</li>
+</ul>
+<p>Die Hinrichtungen (Kap. VII) und Boxers Ende (Kap. IX) werden weder gezeigt noch erwähnt. Wörtliche Romanstellen sind am gemeinfreien Text (Project Gutenberg Australia) geprüft, die übrigen Figurensätze sind eigene Paraphrasen.</p>
+<h3>Minispiele</h3>
+<p>Vier Minispiele aus „Read the Wall“, grafisch angepasst, erscheinen in einem Level, sobald dessen Level check bestanden ist (Figur mit grüner Note; Übersicht unter 🗺 Map): Teil 1 Word Fishing (L1, Teich), Speech Beat (L2), Pigeon Post (L3), Spot the Change (L4); Teil 2 Speech Beat (L5), Spot the Change und Word Fishing (L6), Pigeon Post (L7). Sie nutzen den Wortschatz der Vokabel-Quest der Reihe, und zwar nur Wörter bis zur Woche des zuletzt bestandenen Levels. Die Redesätze in Speech Beat sind eigene Formulierungen. Wer ein Spielziel zum ersten Mal erreicht, erhält ein festes Andenken (🏅, 4 je Teil). Die Ergebnisse zählen nirgends und erscheinen nicht in der Abgabe.</p>
 <h3>Quellen, eigene Formulierungen, Korrekturen</h3>
 <table><tr><th>Station</th><th>Grundlage</th></tr>
 <tr><td>L5 Recap Ch. IX–X, L7 Book ending</td><td>eigene Items nach der Synopsis (Handreichung S. 6 f.)</td></tr>
@@ -769,6 +797,7 @@ const SPR_COL = {
   duck:     {spr:"duck",  s:"#d8d2c6"},
   raven:    {spr:"raven", p:"#2b2b33", s:"#1a1a20", y:"#3a3a3a"},
   cat:      {spr:"cat",   p:"#9a9aa0", s:"#77777e", n:"#e39aa6", h:"#4a4a50"},
+  whymper:  {spr:"human", m:"#3a2a1e", f:"#e6b896", p:"#2f2f38", b:"#26262c", h:"#1a1a1e"},
   jones:    {spr:"human", m:"#6b4a2e", f:"#e6b896", p:"#5a6e3a", b:"#3e4a6a", h:"#2a1f1a"}
 };
 const AVATARS = [
@@ -843,6 +872,11 @@ window.AFC = {
     "WWWWWWWWWlWWWWWWWWWW"
   ]
 };
+
+/* Wortschatz der Sequenz (aus AF_Vokabel_Quest_Scheunenwand, unverändert übernommen): nur für die Minispiele.
+   wk = erste Woche laut Wortliste; same = Erklärungen in einfachem Englisch (Pigeon Post). */
+window.AFW = {main:[{"w": "leader", "de": "Anführer/in, Leiter/in, Führungsperson", "pos": "n", "wk": 1, "ex": "Napoleon does not want to share power: he wants to be the only leader of the farm.", "bl": "leader", "bi": 63}, {"w": "follower", "de": "Anhänger/in, Mitläufer/in", "pos": "n", "wk": 1, "ex": "The sheep are loyal followers: they repeat the slogans of the pigs.", "bl": "followers", "bi": 20}, {"w": "crowd", "de": "Menschenmenge, Menge", "pos": "n", "wk": 1, "ex": "In the big barn, a huge crowd of animals listens to Old Major.", "bl": "crowd", "bi": 24}, {"w": "rally", "de": "Kundgebung, Massenveranstaltung", "pos": "n", "wk": 1, "ex": "Thousands of people came to the rally to hear the speaker.", "bl": "rally", "bi": 32}, {"w": "revolution", "de": "Revolution, Umsturz", "pos": "n", "wk": 1, "ex": "The revolution begins when Mr Jones is too drunk to feed the animals.", "bl": "revolution", "bi": 4}, {"w": "uprising", "de": "Aufstand", "pos": "n", "wk": 1, "ex": "The uprising of the animals is a success: Mr Jones has to leave his farm.", "bl": "uprising", "bi": 4}, {"w": "rebellion", "de": "Rebellion, Aufstand", "pos": "n", "wk": 1, "ex": "Old Major tells the animals that a rebellion against the humans will come one day.", "bl": "rebellion", "bi": 35}, {"w": "to overthrow", "de": "stürzen, absetzen", "pos": "v", "wk": 1, "ex": "The animals overthrow Mr Jones and drive him off the farm.", "bl": "overthrow", "bi": 12}, {"w": "to trust sb.", "de": "jdm. vertrauen", "pos": "v", "wk": 1, "ex": "Many animals trust Napoleon: “If Comrade Napoleon says it, it must be right.”", "bl": "trust", "bi": 13}, {"w": "to manipulate", "de": "manipulieren, beeinflussen", "pos": "v", "wk": 1, "ex": "Squealer uses clever words to manipulate the other animals.", "bl": "manipulate", "bi": 30}, {"w": "unity", "de": "Einheit, Einigkeit, Geschlossenheit", "pos": "n", "wk": 1, "ex": "After the rebellion, the animals work together in perfect unity.", "bl": "unity", "bi": 58}, {"w": "common enemy", "de": "gemeinsamer Feind", "pos": "n", "wk": 1, "ex": "Farmer Jones and the other humans are a common enemy for all the animals.", "bl": "common enemy", "bi": 40}, {"w": "to be easily manipulated", "de": "leicht zu manipulieren sein, leicht beeinflussbar sein", "pos": "other", "wk": 1, "ex": "Animals that cannot read are easily manipulated by clever speakers.", "bl": "are easily manipulated", "bi": 25}, {"w": "to gather", "de": "sich versammeln, zusammenkommen", "pos": "v", "wk": 1, "ex": "In the evening, all the animals gather in the big barn.", "bl": "gather", "bi": 32}, {"w": "powerful", "de": "mächtig, einflussreich", "pos": "adj", "wk": 1, "ex": "The pigs become more and more powerful on Animal Farm.", "bl": "powerful", "bi": 30}, {"w": "to support sb.", "de": "jdn. unterstützen", "pos": "v", "wk": 1, "ex": "Some animals support Snowball, and others stand by Napoleon.", "bl": "support", "bi": 13}, {"w": "to look up to sb.", "de": "zu jdm. aufschauen, jdn. bewundern", "pos": "v", "wk": 1, "ex": "The young animals look up to Old Major because he is wise and experienced.", "bl": "look up to", "bi": 18}, {"w": "complete change", "de": "völliger Umbruch, vollständige Veränderung", "pos": "n", "wk": 1, "ex": "The animals do not want a few small improvements; they want a complete change of their lives.", "bl": "complete change", "bi": 62}, {"w": "to demand sth.", "de": "etw. fordern, etw. verlangen", "pos": "v", "wk": 1, "ex": "The animals demand more food and a better life.", "bl": "demand", "bi": 12}, {"w": "rhetorical question", "de": "rhetorische Frage", "pos": "n", "wk": 2, "ex": "Old Major asks a rhetorical question and does not expect an answer.", "bl": "rhetorical question", "bi": 17}, {"w": "repetition", "de": "Wiederholung", "pos": "n", "wk": 2, "ex": "The sheep repeat the same slogan again and again; this repetition makes it easy to remember.", "bl": "repetition", "bi": 55}, {"w": "enumeration", "de": "Aufzählung", "pos": "n", "wk": 2, "ex": "“Horses, cows, sheep, hens, ducks” is an enumeration because it names many things one after another.", "bl": "enumeration", "bi": 41}, {"w": "imperative", "de": "Imperativ, Befehlsform", "pos": "n", "wk": 2, "ex": "“Remember this, comrades!” is an imperative: it tells the listeners what to do.", "bl": "imperative", "bi": 33}, {"w": "use of “we”", "de": "Verwendung von „wir“, Wir-Form", "pos": "n", "wk": 2, "ex": "The use of “we” makes the listeners feel that they all belong to the same group.", "bl": "use of “we”", "bi": 4}, {"w": "generalization", "de": "Verallgemeinerung, Pauschalisierung", "pos": "n", "wk": 2, "ex": "When someone says that all humans are bad, this is a generalization because it ignores that people are different.", "bl": "generalization", "bi": 53}, {"w": "exaggeration", "de": "Übertreibung", "pos": "n", "wk": 2, "ex": "To claim that a plan will solve every problem forever is an exaggeration.", "bl": "exaggeration", "bi": 60}, {"w": "simplification", "de": "Vereinfachung", "pos": "n", "wk": 2, "ex": "The slogan “Four legs good, two legs bad” is a simplification: a complicated question becomes one easy sentence.", "bl": "simplification", "bi": 47}, {"w": "emotional appeal", "de": "emotionaler Appell, Appell an die Gefühle", "pos": "n", "wk": 2, "ex": "When Squealer warns the animals that Jones would come back, he makes them afraid: this is an emotional appeal.", "bl": "emotional appeal", "bi": 93}, {"w": "illogical conclusion", "de": "unlogische Schlussfolgerung, Fehlschluss", "pos": "n", "wk": 2, "ex": "“Pigs are clever, so pigs must rule” is an illogical conclusion: the second part does not follow from the first.", "bl": "illogical conclusion", "bi": 43}, {"w": "to convince", "de": "überzeugen", "pos": "v", "wk": 2, "ex": "Old Major wants to convince the animals that they must rise against the humans.", "bl": "convince", "bi": 19}, {"w": "to persuade", "de": "überreden, überzeugen", "pos": "v", "wk": 2, "ex": "Squealer is so good at talking that he can persuade the animals of almost anything.", "bl": "persuade", "bi": 43}, {"w": "tyranny", "de": "Tyrannei, Gewaltherrschaft", "pos": "n", "wk": 2, "ex": "Old Major says that the animals suffer under the tyranny of human beings.", "bl": "tyranny", "bi": 49}, {"w": "exploitation", "de": "Ausbeutung", "pos": "n", "wk": 2, "ex": "Old Major says that humans take all the milk and eggs and give almost nothing back: this is exploitation.", "bl": "exploitation", "bi": 92}, {"w": "miserable", "de": "elend, erbärmlich, unglücklich", "pos": "adj", "wk": 2, "ex": "Old Major says that a farm animal's life is miserable: there is too little food and too much work.", "bl": "miserable", "bi": 44}, {"w": "laborious", "de": "mühsam, beschwerlich", "pos": "adj", "wk": 2, "ex": "Working in the fields from morning until night is laborious.", "bl": "laborious", "bi": 50}, {"w": "to be slaughtered", "de": "geschlachtet werden", "pos": "other", "wk": 2, "ex": "Old Major says that farm animals are slaughtered as soon as they are no longer useful.", "bl": "are slaughtered", "bi": 33}, {"w": "comrade", "de": "Genosse/Genossin, Kamerad/in", "pos": "n", "wk": 2, "ex": "Old Major begins his speech with the word “comrades”.", "bl": "comrades", "bi": 43}, {"w": "produce", "de": "landwirtschaftliche Erzeugnisse (Nomen)", "pos": "n", "wk": 2, "ex": "After the rebellion, the produce of the farm belongs to the animals, not to Mr Jones.", "bl": "produce", "bi": 25}, {"w": "labour", "de": "Arbeit, Arbeitskraft", "pos": "n", "wk": 2, "ex": "Boxer's labour is enormous: he works harder than any other animal.", "bl": "labour", "bi": 8}, {"w": "to abolish", "de": "abschaffen", "pos": "v", "wk": 2, "ex": "The animals decide to abolish the cruel rule of Mr Jones.", "bl": "abolish", "bi": 22}, {"w": "to falter", "de": "wanken, nachlassen, zögern", "pos": "v", "wk": 2, "ex": "Even when he is very tired, Boxer does not falter.", "bl": "falter", "bi": 43}, {"w": "duty", "de": "Pflicht, Aufgabe", "pos": "n", "wk": 2, "ex": "Squealer says that the pigs drink the milk and eat the apples to do their duty for the farm.", "bl": "duty", "bi": 74}, {"w": "to summarize", "de": "zusammenfassen", "pos": "v", "wk": 3, "ex": "After reading chapter two, you summarize the most important events.", "bl": "summarize", "bi": 31}, {"w": "introductory sentence", "de": "Einleitungssatz", "pos": "n", "wk": 3, "ex": "The introductory sentence of a summary names the author, the title and the topic.", "bl": "introductory sentence", "bi": 4}, {"w": "keyword", "de": "Schlüsselwort, Stichwort", "pos": "n", "wk": 3, "ex": "Mark all the keywords in the text with a highlighter.", "bl": "keywords", "bi": 13}, {"w": "linking word", "de": "Bindewort, Verknüpfungswort", "pos": "n", "wk": 3, "ex": "“However” and “because” are linking words: they connect ideas.", "bl": "linking words", "bi": 28}, {"w": "section", "de": "Abschnitt", "pos": "n", "wk": 3, "ex": "Divide the text into sections and write a headline for each one.", "bl": "sections", "bi": 21}, {"w": "in your own words", "de": "mit eigenen Worten", "pos": "other", "wk": 3, "ex": "A summary must be written in your own words, not copied from the text.", "bl": "in your own words", "bi": 26}, {"w": "neutral language", "de": "neutrale Sprache", "pos": "n", "wk": 3, "ex": "A summary does not give your opinion, so you use neutral language.", "bl": "neutral language", "bi": 49}, {"w": "present tense", "de": "Präsens, Gegenwart", "pos": "n", "wk": 3, "ex": "A summary is written in the present tense: “Old Major makes a speech.”", "bl": "present tense", "bi": 28}, {"w": "to skim", "de": "überfliegen", "pos": "v", "wk": 3, "ex": "First skim the text quickly to get a general idea.", "bl": "skim", "bi": 6}, {"w": "to highlight", "de": "hervorheben, markieren", "pos": "v", "wk": 3, "ex": "Use a marker to highlight the important sentences in the text.", "bl": "highlight", "bi": 16}, {"w": "furthermore", "de": "außerdem, darüber hinaus, ferner", "pos": "adv", "wk": 3, "ex": "The pigs take the milk. Furthermore, they keep all the apples for themselves.", "bl": "Furthermore", "bi": 24}, {"w": "in addition", "de": "zusätzlich, außerdem", "pos": "other", "wk": 3, "ex": "Boxer gets up earlier than the others. In addition, he works alone in the evenings.", "bl": "In addition", "bi": 39}, {"w": "overall", "de": "insgesamt, alles in allem", "pos": "adv", "wk": 3, "ex": "Overall, the animals work harder than ever but are not better fed than under Mr Jones.", "bl": "Overall", "bi": 0}, {"w": "to conclude", "de": "schlussfolgern, abschließend sagen, zum Schluss kommen", "pos": "v", "wk": 3, "ex": "To conclude, the pigs behave just like the humans at the end of the book.", "bl": "conclude", "bi": 3}, {"w": "tsar", "de": "Zar", "pos": "n", "wk": 5, "ex": "Before the revolution of 1917, a tsar ruled Russia.", "bl": "tsar", "bi": 33}, {"w": "peasant", "de": "Kleinbauer, Bauer", "pos": "n", "wk": 5, "ex": "Most people in Russia were peasants and lived in bad conditions.", "bl": "peasants", "bi": 27}, {"w": "aristocrat", "de": "Adlige/r, Aristokrat/in", "pos": "n", "wk": 5, "ex": "An aristocrat belongs to a rich and powerful old family.", "bl": "aristocrat", "bi": 3}, {"w": "Bolshevik", "de": "Bolschewik, Bolschewist", "pos": "n", "wk": 5, "ex": "Lenin was the leader of the Bolsheviks.", "bl": "Bolsheviks", "bi": 28}, {"w": "provisional government", "de": "Übergangsregierung, provisorische Regierung", "pos": "n", "wk": 5, "ex": "In October 1917, the Bolsheviks overthrew the provisional government.", "bl": "provisional government", "bi": 46}, {"w": "civil war", "de": "Bürgerkrieg", "pos": "n", "wk": 5, "ex": "The civil war in Russia began after the revolution and lasted until the early 1920s.", "bl": "civil war", "bi": 4}, {"w": "collectivization", "de": "Kollektivierung", "pos": "n", "wk": 5, "ex": "During collectivization, farmers had to give up their land to the government.", "bl": "collectivization", "bi": 7}, {"w": "famine", "de": "Hungersnot", "pos": "n", "wk": 5, "ex": "Collectivization was a failure and led to a terrible famine.", "bl": "famine", "bi": 53}, {"w": "show trial", "de": "Schauprozess", "pos": "n", "wk": 5, "ex": "Stalin's enemies had to admit to crimes that they had not committed in public show trials.", "bl": "show trials", "bi": 78}, {"w": "cult of personality", "de": "Personenkult", "pos": "n", "wk": 5, "ex": "Pictures, songs and posters praised Stalin all the time; this is called a cult of personality.", "bl": "cult of personality", "bi": 74}, {"w": "treaty", "de": "Vertrag, Abkommen", "pos": "n", "wk": 5, "ex": "In 1939, Germany and the Soviet Union signed a treaty of non-aggression.", "bl": "treaty", "bi": 47}, {"w": "scapegoat", "de": "Sündenbock", "pos": "n", "wk": 5, "ex": "Napoleon blames Snowball for everything that goes wrong: Snowball is the scapegoat.", "bl": "scapegoat", "bi": 73}, {"w": "propaganda", "de": "Propaganda", "pos": "n", "wk": 5, "ex": "Squealer spreads propaganda to make the animals believe that Napoleon only cares for them.", "bl": "propaganda", "bi": 17}, {"w": "equality", "de": "Gleichheit, Gleichberechtigung", "pos": "n", "wk": 5, "ex": "The animals dream of a farm with equality for everyone.", "bl": "equality", "bi": 33}, {"w": "hierarchy", "de": "Hierarchie, Rangordnung", "pos": "n", "wk": 5, "ex": "In the new hierarchy of Animal Farm, the pigs are at the top.", "bl": "hierarchy", "bi": 11}, {"w": "privilege", "de": "Privileg, Vorrecht", "pos": "n", "wk": 5, "ex": "The pigs get special privileges: they live in the farmhouse and sleep in beds.", "bl": "privileges", "bi": 21}, {"w": "seating order", "de": "Sitzordnung", "pos": "n", "wk": 5, "ex": "In Old Major's meeting, the seating order shows who is important: the pigs sit at the front.", "bl": "seating order", "bi": 28}, {"w": "literate", "de": "lese- und schreibkundig, alphabetisiert", "pos": "adj", "wk": 5, "ex": "The pigs are literate: they can read and write.", "bl": "literate", "bi": 13}, {"w": "obedience", "de": "Gehorsam", "pos": "n", "wk": 5, "ex": "The dogs make sure that the animals show complete obedience to Napoleon.", "bl": "obedience", "bi": 50}, {"w": "rations", "de": "Rationen", "pos": "n", "wk": 5, "ex": "In winter, the rations of food are reduced again, but not for the pigs and the dogs.", "bl": "rations", "bi": 15}, {"w": "to starve", "de": "verhungern, hungern", "pos": "v", "wk": 5, "ex": "In winter, the animals are so short of food that some of them almost starve.", "bl": "starve", "bi": 69}, {"w": "to confess", "de": "gestehen, zugeben", "pos": "v", "wk": 5, "ex": "In a dictatorship, people are sometimes forced to confess to crimes they have not committed.", "bl": "confess", "bi": 50}, {"w": "execution", "de": "Hinrichtung", "pos": "n", "wk": 5, "ex": "In an execution, a person is killed as an official punishment.", "bl": "execution", "bi": 6}, {"w": "rumour", "de": "Gerücht", "pos": "n", "wk": 5, "ex": "A rumour goes round that Snowball has put poison into Napoleon's food.", "bl": "rumour", "bi": 2}, {"w": "to bleat sth. down", "de": "etw. niederblöken, durch Blöken übertönen", "pos": "v", "wk": 5, "ex": "At important moments, the sheep bleat down Snowball's speeches with their slogan.", "bl": "bleat down", "bi": 32}, {"w": "to claim sth. for oneself", "de": "etw. für sich beanspruchen", "pos": "v", "wk": 5, "ex": "The pigs claim the milk and the apples for themselves.", "bl": "claim", "bi": 9}, {"w": "review", "de": "Rezension, Kritik, Besprechung", "pos": "n", "wk": 6, "ex": "Before you read a book, you can read a review to find out what other people think.", "bl": "review", "bi": 39}, {"w": "plot", "de": "Handlung, Plot", "pos": "n", "wk": 6, "ex": "In the plot of Animal Farm, the animals chase out their farmer, but then the pigs take over.", "bl": "plot", "bi": 7}, {"w": "setting", "de": "Schauplatz, Ort und Zeit der Handlung", "pos": "n", "wk": 6, "ex": "The setting of the story is a farm in England.", "bl": "setting", "bi": 4}, {"w": "mood", "de": "Stimmung", "pos": "n", "wk": 6, "ex": "Dark colours and slow music create a sad mood in a film.", "bl": "mood", "bi": 41}, {"w": "tone", "de": "Ton, Tonfall", "pos": "n", "wk": 6, "ex": "The tone of the book is ironic: it sounds serious, but it makes fun of those in power.", "bl": "tone", "bi": 4}, {"w": "ending", "de": "Ende, Schluss", "pos": "n", "wk": 6, "ex": "In the ending of the book, the animals cannot tell the pigs from the humans any more.", "bl": "ending", "bi": 7}, {"w": "adaptation", "de": "Verfilmung, Bearbeitung, Adaption", "pos": "n", "wk": 6, "ex": "The film of 1954 is an adaptation of the book, not the original.", "bl": "adaptation", "bi": 23}, {"w": "to speculate", "de": "spekulieren, Vermutungen anstellen", "pos": "v", "wk": 6, "ex": "Before you read the last chapter, you can speculate about the ending.", "bl": "speculate", "bi": 42}, {"w": "similarities and differences", "de": "Gemeinsamkeiten und Unterschiede", "pos": "other", "wk": 6, "ex": "Compare the film ending with the book ending and write down the similarities and differences.", "bl": "similarities and differences", "bi": 64}, {"w": "storyboard", "de": "Storyboard", "pos": "n", "wk": 6, "ex": "Before shooting a film, directors draw a storyboard with a picture of each scene.", "bl": "storyboard", "bi": 41}, {"w": "to recommend", "de": "empfehlen", "pos": "v", "wk": 6, "ex": "I would recommend this book to everyone who likes short, clever stories.", "bl": "recommend", "bi": 8}, {"w": "worth reading", "de": "lesenswert", "pos": "other", "wk": 6, "ex": "The novel is short, but it is worth reading because it makes you think.", "bl": "worth reading", "bi": 30}, {"w": "to mediate", "de": "vermitteln, sprachmitteln", "pos": "v", "wk": 6, "ex": "In a mediation task, you mediate the main ideas of a German text for a reader who speaks English.", "bl": "mediate", "bi": 25}, {"w": "target audience", "de": "Zielgruppe", "pos": "n", "wk": 6, "ex": "A review is written for a target audience: the people who might read the book.", "bl": "target audience", "bi": 26}, {"w": "to differ from", "de": "sich unterscheiden von, abweichen von", "pos": "v", "wk": 6, "ex": "A film can differ from the book it is based on.", "bl": "differ from", "bi": 11}, {"w": "in contrast to", "de": "im Gegensatz zu", "pos": "other", "wk": 6, "ex": "In contrast to a book, a film shows a story in pictures and sounds.", "bl": "In contrast to", "bi": 0}, {"w": "in my opinion", "de": "meiner Meinung nach", "pos": "other", "wk": 6, "ex": "In my opinion, the story is still important today.", "bl": "In my opinion", "bi": 0}],
+same:{"leader": "A person who is in charge of a group and shows the others the way.", "follower": "A person who goes with a leader and does what the leader says.", "crowd": "A large number of people or animals in one place.", "rally": "A big meeting where people listen to speakers and show their support.", "revolution": "A big change when people take power away from a ruler, often by force.", "unity": "When people stand together and want the same thing.", "rhetorical question": "A question that you ask, but you do not want an answer.", "repetition": "Saying or writing the same word or phrase again and again.", "enumeration": "A list of things, one after another, in one sentence.", "imperative": "The form of a verb that gives an order, for example “Come here!”", "use of “we”": "Saying “we” and “our” so that the listeners feel they are part of the group.", "generalization": "A statement that says something is true for everyone, but it is not.", "exaggeration": "Saying that something is much bigger, better or worse than it really is.", "simplification": "Making a difficult idea look very easy, often too easy.", "emotional appeal": "Words that make people feel afraid, angry or proud, so that they agree.", "illogical conclusion": "An idea that does not follow from the facts before it.", "tyranny": "A very cruel and unfair rule by one person or a small group.", "exploitation": "Using other people's work without paying them fairly.", "comrade": "A friend or partner in a group with the same aim; in the book, the animals use this word for each other.", "produce": "The things that a farm grows or makes, for example milk, eggs and vegetables.", "labour": "Hard physical work.", "duty": "Something that you must do because it is your job or your task.", "introductory sentence": "The first sentence of a text, which tells the reader what it is about.", "keyword": "An important word that carries the main idea of a sentence.", "linking word": "A word like “but” or “because” that connects two ideas.", "section": "One part of a longer text.", "present tense": "The verb form that we use for things that happen now or always.", "neutral language": "Words that do not show your opinion or your feelings.", "tsar": "The ruler of Russia before the revolution of 1917.", "peasant": "A poor person who works on the land in the countryside.", "aristocrat": "A person from a rich and powerful old family, often with a title.", "Bolshevik": "A member of the group that Lenin led in the Russian Revolution.", "provisional government": "A government that rules only for a short time until a new one is chosen.", "civil war": "A war between groups in the same country.", "collectivization": "A plan by which the state takes over the farms of many farmers.", "famine": "A time when there is not enough food and many people starve.", "show trial": "A public trial in which the result has already been decided.", "cult of personality": "When people are told to admire a leader as if the leader were perfect.", "treaty": "A written agreement between countries.", "scapegoat": "A person who gets the blame for things that go wrong, even if it is not their fault.", "propaganda": "Information, often one-sided or false, that is used to make people think in a certain way.", "equality": "When everybody has the same rights and the same chances.", "hierarchy": "A system with different levels, from the top to the bottom.", "privilege": "A special advantage that only some people have.", "seating order": "The way people are placed in a room, which can show who is important.", "obedience": "Doing what you are told to do.", "rations": "The fixed amount of food that each person or animal gets.", "rumour": "A story that people tell each other, but nobody knows if it is true.", "execution": "The killing of a person as an official punishment.", "review": "A text in which someone gives an opinion about a book or a film.", "plot": "The events of a story, in the order in which they happen.", "setting": "The place and the time of a story.", "mood": "The feeling that a text or a film creates in the reader or viewer.", "tone": "The attitude of the writer, for example serious or ironic.", "ending": "The last part of a story.", "adaptation": "A film or a play that is based on a book.", "storyboard": "A series of drawings that shows the scenes of a film.", "target audience": "The group of people that a text is written for."}};
 
 /* ===== Teil 2: Wochen 5–7 (T9–T14) – "Beyond the Barn" =====
    Quellen: Cornelsen-Handreichung (Vogeler 2023) KV 5A/5B, 6A/6B, 7A–7D, 10A–10E, Lösungshinweise S. 61, 75 f.;
@@ -1177,6 +1211,69 @@ window.PART = {
   window.PART.lws.amb = {snd:"workshop", time:"indoor", fx:["dust"], shafts:[4,13]};
 })();
 
+/* ===== Teil 2: Die Farm altert mit dem Roman (Wunsch Ema 20.12.) =====
+   Ab Woche 5 ist der Roman ganz gelesen. Die Verwandlungen folgen den Themen der Wochen:
+   L5: at1 (L6 offen) = Geschichte wird umgeschrieben (Kap. VII–VIII) · at2 (L7 offen) = Kap. X, Jahre später
+   L6: at1 (L7 offen) = nur noch ein Gebot (Kap. X)
+   L7 ist das letzte Level: Der bestandene Final check zählt als at1 (Epilog, eigene Gestaltung).
+   Gewalt (Kap. VII) und Boxers Ende (Kap. IX) werden weder gezeigt noch erwähnt.
+   Wörtliche Romanstellen geprüft am Text (Project Gutenberg Australia, lws/source); sonst eigene Paraphrase. */
+(function(){
+const P = window.PART;
+P.age = {
+  L5: [
+    {at:1,
+     story:["**Then:** the history of the farm was what everybody had seen with their own eyes.",
+            "**Now:** history is being rewritten. Look at the new portrait – and listen to Clover."],
+     add:[{id:"a5_portrait", x:11, y:1, obj:"portrait", kind:"read", name:"Portrait",
+           say:[{who:"Portrait", t:"A new portrait of Napoleon. Underneath it says: Father of All Animals, Terror of Mankind, Protector of the Sheep-fold, Ducklings' Friend.", src:"Ch. VIII"}]},
+          {id:"a5_clover", x:7, y:7, spr:"clover", name:"Clover",
+           say:[{who:"Clover", t:"In the Battle of the Cowshed, Snowball fought bravely. I saw it.", src:"Ch. IV"},
+                {who:"Clover", t:"Now Squealer says that Snowball was “in league with Jones from the very start”. Can my memory be so wrong?", src:"Ch. VII"}]},
+          {id:"a5_sheep", x:13, y:7, spr:"sheep", name:"Sheep",
+           say:[{who:"Sheep", t:"(The sheep bleat their slogan so loudly that nobody can say anything else.)", src:"Ch. V"}]}]},
+    {at:2,
+     story:["**Then:** Animal Farm – the farm of all animals.",
+            "**Now:** years have passed. The farm has its old name again."],
+     say:{a5_clover: [{who:"Clover", t:"Years have passed. Many of us are old now. The young animals know the Rebellion only from old stories.", src:"Ch. X"}]},
+     add:[{id:"a5_sign", x:12, y:1, obj:"manorsign", kind:"read", name:"Farm sign",
+           say:[{who:"Farm sign", t:"The old name is back: **THE MANOR FARM**.", src:"Ch. X"}]},
+          {id:"a5_duck", x:9, y:7, spr:"duck", name:"Young duck",
+           say:[{who:"Young duck", t:"The Rebellion? I was born after it. The old animals tell stories about it – but who knows what is true?", src:"Ch. X (paraphrase)"}]}]}
+  ],
+  L6: [
+    {at:1,
+     amb:{oneRule:true},
+     story:["**Then:** seven commandments on the barn wall.",
+            "**Now:** the wall looks different. Ask Clover and Benjamin."],
+     say:{d_sheep6: [{who:"Sheep", t:"(The sheep are practising a new slogan. Can you guess it? Type it on the farm.)"}]},
+     add:[{id:"a6_clover", x:7, y:3, spr:"clover", name:"Clover",
+           say:[{who:"Clover", t:"“My sight is failing.” But the wall looks different. Are the Seven Commandments the same as they used to be, Benjamin?", src:"Ch. X"}]},
+          {id:"a6_benj", x:11, y:3, spr:"donkey", name:"Benjamin",
+           say:[{who:"Benjamin", t:"There is nothing there now except a single Commandment:", src:"Ch. X"},
+                {who:"The wall", t:"**ALL ANIMALS ARE EQUAL BUT SOME ANIMALS ARE MORE EQUAL THAN OTHERS**", src:"Ch. X"}]},
+          {id:"a6_flag", x:18, y:2, obj:"flagplain", kind:"read", name:"Flag",
+           say:[{who:"Flag", t:"A plain green flag. The white hoof and horn have been removed.", src:"Ch. X"}]}]}
+  ],
+  L7: [
+    {at:1,
+     amb:{snd:"birds", time:"morning", pal:"day", clouds:true, fx:["birds","butterflies","smoke"]},
+     story:["The story is over. The rain has stopped.",
+            "Walk around the farm once more – and think about what you would tell the animals."],
+     say:{d_cl7: [{who:"Clover", t:"At the window, we looked from pig to man, and from man to pig – and we could not say which was which any more.", src:"Ch. X (paraphrase)"}],
+          d_bj7: [{who:"Benjamin", t:"(Benjamin looks at the farmhouse for a long time. Then he looks at you.)"}]},
+     add:[{id:"a7_hen", x:16, y:4, spr:"henbrown", name:"Hen",
+           say:[{who:"Hen", t:"You have read our whole story. What would you tell the animals of Animal Farm now?"}]}]}
+  ]
+};
+P.minis = [
+  {id:"speech", lv:"L5", ent:{id:"m_speech", x:16, y:10, obj:"crate", name:"Speaker's box"}},
+  {id:"spot",   lv:"L6", ent:{id:"m_spot",   x:17, y:7,  obj:"notice", name:"Notice board"}},
+  {id:"fish",   lv:"L6", ent:{id:"m_fish",   x:11, y:11, spr:"duck", name:"Duck at the pond"}},
+  {id:"pigeon", lv:"L7", ent:{id:"m_pigeon", x:17, y:11, obj:"dovecote", name:"Pigeon loft"}}
+];
+})();
+
 /* ===== Animal Farm RPG – Engine (eigene Programmierung) =====
    Eine Engine für beide Teile; Inhalte stehen in window.PART (data_part1.js / data_part2.js).
    Speichern: localStorage je Gruppe+Name (Abgabe-Charakter, mehrere Stunden), Löschknopf + Hinweis.
@@ -1344,6 +1441,7 @@ function drawObj(c, type, tx, ty, t){
       px(c,x+4,y-24,"#2a1f1a",24,40); px(c,x+5,y-23,"#b9a07a",22,38); px(c,x+12,y+4,"#5e3820",8,12);
       { const a = RM ? 0.5 : t/1200; c.save(); c.translate(x+16,y-24); c.rotate(a); c.fillStyle="#efe4cc"; for(let i=0;i<4;i++){ c.rotate(Math.PI/2); c.fillRect(-2,0,4,20); c.fillRect(-5,8,10,10);} c.restore(); px(c,x+14,y-26,"#2a1f1a",4,4); }
       break;
+    default: drawObjAge(c, type, tx, ty, t);
   }
 }
 function drawSprite(c, key, x, y, flip){
@@ -1377,11 +1475,12 @@ function solid(x,y){
 function loadWorld(which){ // which: Levelindex oder "lws"
   if(dlg){ const b=$("#dialog"); b.classList.add("hidden"); b.onclick=null; dlg=null; }
   if(which === "lws"){ world = {kind:"lws", map:P.lws.map, ents:lwsEnts(), name:P.lws.title, amb:P.lws.amb||{time:"indoor", fx:["dust"]}}; }
-  else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title, amb:L.amb||{}}; }
+  else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title, amb:L.amb||{}}; ageApply(world, which); }
   const key = which === "lws" ? "lws" : P.levels[which].id;
   const st = (S.pos[key]) || (which==="lws" ? P.lws.start : P.levels[which].start);
   me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = [];
   save(); hud(); updatePrompt(); SND.play("door"); SND.level(world.amb, P.id);
+  if(which !== "lws") ageNotice(which);
   if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); if(ch) setTimeout(()=>interact(ch), 250); }
 }
 function lwsEnts(){
@@ -1470,7 +1569,7 @@ function render(t){
     const e = it.e;
     if(e.spr){ const bob = RM ? 0 : (Math.floor((t+e.x*300)/700)%2); const f = (!RM && ((t + e.x*997 + e.y*331) % 4300) < 140) ? 1 : 0;
       shadowAt(ctx, e.x*TS+8, e.y*TS+13, 13); drawSpriteX(ctx, e.spr, e.x*TS, e.y*TS-bob-1, (e.face!=null ? e.face<0 : (Math.abs(me.fx-e.x)>0.4 ? me.fx<e.x : !!e.flip)), f); }
-    else { if(e.obj!=="windmill" && e.obj!=="frame") shadowAt(ctx, e.x*TS+8, e.y*TS+15, 13, .24); drawObj(ctx, e.obj, e.x, e.y, t); }
+    else { if(!["windmill","frame","ruins","portrait","flag","flagplain","ashes"].includes(e.obj)) shadowAt(ctx, e.x*TS+8, e.y*TS+15, 13, .24); drawObj(ctx, e.obj, e.x, e.y, t); }
   }
   ((world.amb||{}).props||[]).forEach(p => { if(p.hang) propDraw(ctx, p, t); });
   drawClouds(ctx, world, world.A, t);
@@ -1485,7 +1584,8 @@ function render(t){
     const st = e.st && P.st[e.st];
     e.mine = !!(st && st.grp && isMine(st));
     if(st && !isMine(st)){ ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+6,e.y*TS-6,5,5); ctx.fillStyle="#9a9a9a"; ctx.fillRect(e.x*TS+7,e.y*TS-5,3,3); }
-    else if(st){ const done = stationDone(st); if(!done){ const yy = e.y*TS-((e.h||1)-1)*TS-7 + (RM?0:Math.round(Math.sin(t/300)*1.5)); ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,yy,6,7); ctx.fillStyle = st.kind==="gate" ? "#f3d77a" : (st.kind==="product" ? "#9fd0ff" : "#ffffff"); ctx.fillRect(e.x*TS+6,yy+1,4,3); ctx.fillRect(e.x*TS+7,yy+5,2,1);} else { ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,e.y*TS-((e.h||1)-1)*TS-6,7,6); ctx.fillStyle="#f3d77a"; ctx.fillRect(e.x*TS+6,e.y*TS-((e.h||1)-1)*TS-5,5,4);} }
+    else if(st){ const done = stationDone(st); if(!done){ const yy = e.y*TS-((e.h||1)-1)*TS-7 + (RM?0:Math.round(Math.sin(t/300)*1.5)); ctx.fillStyle="#2a1f1a"; ctx.fillRect(e.x*TS+5,yy,6,7); ctx.fillStyle = st.kind==="gate" ? "#f3d77a" : (st.kind==="product" ? "#9fd0ff" : "#ffffff"); ctx.fillRect(e.x*TS+6,yy+1,4,3); ctx.fillRect(e.x*TS+7,yy+5,2,1);} else drawDoneMark(ctx, e, t); }
+    if(e.kind==="mini") drawMiniMark(ctx, e, t);
     if(e.mine){ ctx.strokeStyle="#f3d77a"; ctx.lineWidth=1; ctx.strokeRect(e.x*TS+.5, e.y*TS+.5, 15, 15); }
   }
   requestAnimationFrame(render);
@@ -1498,10 +1598,12 @@ function updatePrompt(){
 }
 function interact(e){
   if(uiOpen) return;
-  if(e.kind === "chron"){ const L=lvl(); say(L.story.map(t => typeof t==="string" ? {who:"The Farm Chronicle", t} : t), () => questLog()); return; }
+  if(e.kind === "chron"){ const L=lvl(); say(chronLines(L).map(t => typeof t==="string" ? {who:"The Farm Chronicle", t} : t), () => questLog()); return; }
   if(e.kind === "lwsinfo"){ say(P.lws.intro.map(t=>({who:"Workshop", t}))); return; }
   if(e.kind === "bench"){ lwsBench(e.bi); return; }
   if(e.kind === "npc"){ if(eggOnTalk(e)) return; say(e.say); return; }
+  if(e.kind === "read"){ say(e.say); return; }
+  if(e.kind === "mini"){ openMini(e.mg); return; }
   if(e.st){ const st = P.st[e.st]; if(st.say && !getAns(st.id,"_met")){ setAns(st.id,"_met",1); say(st.say, () => openStation(st)); } else openStation(st); }
 }
 function say(lines, then){
@@ -1914,7 +2016,7 @@ function mapPanel(){
   grid.appendChild(h("div",{class:"lvcard lws"}, h("h3",null,"🛠 "+P.lws.title), h("div",{class:"hint"}, P.lws.sub), lw));
   const ph = h("button",{type:"button", class:"btn small"},"📷 Farm postcard"); ph.onclick = photoMode;
   const ml = h("button",{type:"button", class:"btn small"},"🧠 Memory Lane"); ml.onclick = memoryLane;
-  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("div",{class:"task"}, h("h3",null,"More to do on the farm"), h("p",{class:"hint"},"Take a picture of the farm for your Chronicle – or practise questions from the Level checks you have passed."), h("div",{class:"actions"}, ph, ml)), h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
+  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("div",{class:"task"}, h("h3",null,"More to do on the farm"), h("p",{class:"hint"},"Take a picture of the farm for your Chronicle – or practise questions from the Level checks you have passed."), h("div",{class:"actions"}, ph, ml)), miniSection(), h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
 }
 function teamPanel(){
   const L = world.kind==="lws" ? P.levels[S.cur] : lvl();
@@ -2332,7 +2434,7 @@ function drawTileX(c, m, tx, ty, amb){
     case "r": boulder(c,x,y,tx,ty,pal); break;
     case "b": shelf(c,x,y,tx); break;
     case "k": tileWallWood(c,m,x,y,tx,ty,false); px(c,x+1,y+1,"#2a1f1a",14,13); px(c,x+2,y+2,"#efe4cc",12,11); for(let j=0;j<4;j++) px(c,x+4,y+4+j*2,"#6b5a48",8,1); break;
-    case "f": commandWall(c,x,y,tx,ty); break;
+    case "f": if(amb && amb.oneRule) oneRuleWall(c,x,y,tx,ty); else commandWall(c,x,y,tx,ty); break;
     case "n": px(c,x,y,"#1a1a22",TS,TS); px(c,x,y+TS-2,"#3a3a46",TS,2); break;
     case "D": case "d": doorTile(c,m,x,y,tx,ty,ch,pal,indoor); break;
     case "L": lwsDoor(c,x,y,tx,ty,!indoor); break;
@@ -2765,6 +2867,348 @@ function memoryLane(){
   };
   show();
   overlay("Memory Lane", "book", "Questions from the Level checks you have passed – no points, just practice", h("div",null, box));
+}
+
+/* ===== Die Farm altert mit dem Roman + Minispiele (Wunsch Ema 20.12.) =====
+   1) Verwandlung: Bestandene Level sehen beim nächsten Besuch so aus, wie der Roman beim aktuellen Lesestand ist.
+      Auslöser ist das Lehrkraft-Passwort eines späteren Levels (= Lesestand), beim letzten Level eines Teils der
+      bestandene Abschluss-Check. Daten: P.age in age_partN.js. Keine Aufgabe dazu – zusätzliche Figuren kommentieren.
+   2) Minispiele aus „Read the Wall“ (Word Fishing, Speech Beat, Spot the Change, Pigeon Post), grafisch an die
+      Farm Chronicle angepasst. Sie erscheinen in einem Level, sobald dessen Level check bestanden ist, und nutzen nur
+      Wörter der Wochen bis zum letzten bestandenen Level. Tempo nur hier; keine Ranglisten, keine Zufallsbelohnung:
+      Wer das Ziel eines Spiels zum ersten Mal erreicht, bekommt ein festes Andenken für die Chronik. */
+
+/* ---------- 1 · Verwandlung ---------- */
+function openUpTo(){ let m=0; for(let j=0;j<P.levels.length;j++) if(canEnter(j)) m=j; return m; }
+function ageStage(i){
+  if(!S) return 0;
+  let s = Math.max(0, openUpTo()-i);
+  if(i===P.levels.length-1 && S.k>=P.levels.length) s = Math.max(s,1);
+  return s;
+}
+function ageApply(w, i){
+  const L = P.levels[i], s = ageStage(i), list = ((P.age||{})[L.id]||[]).filter(a => a.at<=s);
+  let map = L.map.slice(), amb = Object.assign({}, L.amb||{}), ents = w.ents, story = null;
+  list.forEach(a => {
+    if(a.amb) amb = Object.assign({}, amb, a.amb);
+    if(a.remove) ents = ents.filter(e => !a.remove.includes(e.id));
+    if(a.mod) ents = ents.map(e => a.mod[e.id] ? Object.assign({}, e, a.mod[e.id]) : e);
+    if(a.add) ents = ents.filter(e => !a.add.some(n => n.id===e.id)).concat(a.add.map(e => Object.assign({kind:"npc"}, e)));
+    if(a.say) ents = ents.map(e => a.say[e.id] ? Object.assign({}, e, {say:a.say[e.id]}) : e);
+    if(a.patch) a.patch.forEach(([x,y,ch]) => { map[y] = map[y].slice(0,x)+ch+map[y].slice(x+1); });
+    if(a.story) story = a.story;
+  });
+  (P.minis||[]).forEach(m => { if(m.lv===L.id && S.k>i && !ents.some(e => e.id===m.ent.id)) ents.push(Object.assign({kind:"mini", mg:m.id}, m.ent)); });
+  w.map = map; w.amb = amb; w.ents = ents; w.story = story; w.stage = s;
+}
+function ageNotice(i){
+  const L = P.levels[i], s = world.stage||0; S.aged = S.aged||{};
+  if(s > (S.aged[L.id]||0)){
+    S.aged[L.id] = s; save();
+    setTimeout(() => { toast("✨ **"+L.title+" has changed** since your last visit. Talk to the animals – and open the Chronicle 📖."); SND.play("page"); }, 700);
+  }
+}
+function chronLines(L){
+  if(!world.story) return L.story;
+  return world.story.concat(["Your quests in this place are the same as before."]);
+}
+
+/* ---------- Zeichnungen für neue Objekte (eigene Pixelgrafik) ---------- */
+function drawObjAge(c, type, tx, ty, t){
+  const x=tx*TS, y=ty*TS;
+  switch(type){
+    case "farmsign": case "manorsign": { // Kap. II: MANOR FARM übermalt, ANIMAL FARM darüber – Kap. X: umgekehrt
+      const manor = type==="manorsign";
+      px(c,x+2,y+9,"#5e3820",2,7); px(c,x+12,y+9,"#5e3820",2,7);
+      px(c,x,y+1,"#2a1f1a",16,9); px(c,x+1,y+2,"#c49562",14,7); px(c,x+1,y+2,"#d8ab72",14,1);
+      px(c,x+2,y+3,"#7a6a58",12,2); // übermalter alter Name
+      const col = manor ? "#2a1f1a" : "#f4ead6";
+      for(let i=0;i<6;i++) px(c,x+2+i*2,y+6,col,1,2);
+      if(!manor) px(c,x+2,y+8,"#5f9b45",12,1);
+      break; }
+    case "flag": case "flagplain": { // Kap. III: grüne Fahne mit weißem Huf und Horn – Kap. X: schlicht grün
+      const wv = RM ? 0 : Math.round(Math.sin(t/260));
+      px(c,x+3,y-14,"#2a1f1a",3,30); px(c,x+4,y-13,"#8a5a33",1,28); px(c,x+2,y-15,"#e9c46a",5,2);
+      px(c,x+6,y-13+wv,"#1b4a24",10,8); px(c,x+6,y-12+wv,"#2f7a3a",9,6); px(c,x+6,y-12+wv,"#3d8f47",9,1);
+      if(type==="flag"){ px(c,x+8,y-10+wv,"#f4ead6",2,2); px(c,x+8,y-11+wv,"#f4ead6",1,1); px(c,x+11,y-11+wv,"#f4ead6",1,3); px(c,x+12,y-11+wv,"#f4ead6",2,1); }
+      break; }
+    case "ashes":
+      px(c,x+2,y+10,"#3a3430",12,4); px(c,x+3,y+9,"#5a524c",10,2); px(c,x+5,y+8,"#7a726a",6,1);
+      px(c,x+4,y+11,"#2a1f1a",3,1); px(c,x+9,y+10,"#2a1f1a",4,1); px(c,x+7,y+12,"#8a5a33",5,1); break;
+    case "portrait": // Kap. VIII: Napoleon im Profil, mit weißer Farbe gemalt; darunter ein Gedicht
+      px(c,x+1,y-12,"#2a1f1a",14,13); px(c,x+2,y-11,"#3a302a",12,11);
+      px(c,x+5,y-9,"#f4ead6",5,1); px(c,x+4,y-8,"#f4ead6",1,4); px(c,x+10,y-8,"#f4ead6",2,2); px(c,x+12,y-7,"#f4ead6",1,1); px(c,x+5,y-4,"#f4ead6",6,1); px(c,x+7,y-7,"#f4ead6",1,1);
+      px(c,x+2,y+2,"#2a1f1a",12,10); px(c,x+3,y+3,"#efe4cc",10,8); for(let j=0;j<4;j++) px(c,x+4,y+4+j*2,"#6b5a48",8-(j%2)*2,1); break;
+    case "ruins": // 2x3 Kacheln wie die Windmühle, Anker unten links (Kap. VI)
+      px(c,x+6,y-10,"#2a1f1a",12,14); px(c,x+7,y-9,"#b9a07a",10,13); px(c,x+7,y-9,"#d1bb92",10,1); px(c,x+12,y-9,"#8f7a58",1,8);
+      for(const [sx,sy,w] of [[1,6,7],[9,8,6],[17,4,8],[22,9,7],[4,11,6],[14,12,8],[24,13,5]]){ px(c,x+sx,y+sy,"#2a1f1a",w,4); px(c,x+sx+1,y+sy+1,"#a8946e",w-2,2); px(c,x+sx+1,y+sy+1,"#c8b38a",2,1); }
+      px(c,x+19,y-3,"#2a1f1a",9,2); px(c,x+20,y-2,"#efe4cc",7,1); break;
+    case "dovecote": // Kap. IV: Tauben tragen die Nachricht zu den Nachbarhöfen
+      px(c,x+7,y+6,"#5e3820",2,10); px(c,x+2,y-2,"#2a1f1a",12,9); px(c,x+3,y-1,"#efe4cc",10,7);
+      px(c,x+1,y-4,"#7a2018",14,3); px(c,x+4,y+1,"#2a1f1a",2,3); px(c,x+10,y+1,"#2a1f1a",2,3);
+      { const b = RM ? 0 : (Math.floor(t/500)%2); px(c,x+5,y-7-b,"#9c9a95",4,3); px(c,x+8,y-6-b,"#e2a72e",1,1); } break;
+    case "notice": // Anschlagbrett mit übermalten Zetteln
+      px(c,x+2,y+11,"#5e3820",2,5); px(c,x+12,y+11,"#5e3820",2,5); px(c,x+1,y+1,"#2a1f1a",14,11); px(c,x+2,y+2,"#8a5a33",12,9);
+      px(c,x+3,y+3,"#f7f4ee",5,6); px(c,x+9,y+3,"#f7f4ee",4,5); px(c,x+4,y+5,"#6b5a48",3,1); px(c,x+4,y+7,"#6b5a48",3,1); px(c,x+10,y+5,"#f4ead6",2,1); px(c,x+10,y+5,"#c9c9cf",2,1); break;
+  }
+}
+function oneRuleWall(c,x,y,tx,ty){ // Kap. X: nur noch ein Gebot auf der Stirnwand
+  px(c,x,y,"#24201e",TS,TS); px(c,x,y+0,"#2e2926",TS,1);
+  const q = hash2(tx,ty,77);
+  px(c,x+1,y+5,"#efe9dd",TS-2-(q%3),1); px(c,x+1,y+9,"#efe9dd",TS-3-(q%4),1);
+}
+function drawDoneMark(c, e, t){ // erledigte Station: goldenes Viereck mit wanderndem Lichtglanz (Wunsch Ema 20.12.)
+  const w=(e.w||1)*TS, hh=(e.h||1)*TS, x=e.x*TS, y=e.y*TS-((e.h||1)-1)*TS;
+  c.save();
+  c.fillStyle="#2a1f1a"; c.fillRect(x-1,y-1,w+2,1); c.fillRect(x-1,y+hh,w+2,1); c.fillRect(x-1,y,1,hh); c.fillRect(x+w,y,1,hh);
+  c.fillStyle="#e9b93a"; c.fillRect(x,y,w,1); c.fillRect(x,y+hh-1,w,1); c.fillRect(x,y,1,hh); c.fillRect(x+w-1,y,1,hh);
+  c.fillStyle="#fff1b0"; c.fillRect(x,y,2,1); c.fillRect(x,y,1,2); c.fillRect(x+w-2,y+hh-1,2,1); c.fillRect(x+w-1,y+hh-2,1,2);
+  if(!RM){
+    const per=2600, ph=((t + (e.x*173+e.y*91)) % per)/per; // jede Station zu eigener Zeit
+    if(ph<.45){ const p=ph/.45, gx=x-8+p*(w+16);
+      c.beginPath(); c.rect(x,y,w,hh); c.clip();
+      c.globalAlpha=.55*Math.sin(p*Math.PI); c.fillStyle="#fff6cf";
+      c.beginPath(); c.moveTo(gx,y); c.lineTo(gx+4,y); c.lineTo(gx-2,y+hh); c.lineTo(gx-6,y+hh); c.closePath(); c.fill(); }
+  }
+  c.restore();
+  if(!RM){ const s=(t/320 + e.x) % 6; if(s<1){ const sx=x+w-2, sy=y-1; c.fillStyle="#fff6cf"; c.fillRect(sx,sy-1,1,3); c.fillRect(sx-1,sy,3,1); } }
+  // kleines ✓-Schild oben wie bisher, damit „erledigt“ auch ohne Farbe lesbar bleibt
+  const yy=y-7; c.fillStyle="#2a1f1a"; c.fillRect(x+5,yy,7,7); c.fillStyle="#f3d77a"; c.fillRect(x+6,yy+1,5,5); c.fillStyle="#2a1f1a"; c.fillRect(x+7,yy+4,1,1); c.fillRect(x+8,yy+5,1,1); c.fillRect(x+9,yy+3,1,2); c.fillRect(x+10,yy+2,1,1);
+}
+function drawMiniMark(c, e, t){ // kleine Note über Minispiel-Figuren
+  const yy = e.y*TS-((e.h||1)-1)*TS-8 + (RM?0:Math.round(Math.sin(t/260)*1.5)), xx = e.x*TS+5;
+  px(c,xx,yy,"#2a1f1a",7,8); px(c,xx+1,yy+1,"#9fe0a8",5,6); px(c,xx+2,yy+2,"#2a1f1a",1,3); px(c,xx+2,yy+5,"#2a1f1a",2,1); px(c,xx+3,yy+2,"#2a1f1a",2,1);
+}
+
+/* ---------- 2 · Minispiele ---------- */
+const MINI = {
+  fish:   {name:"Word Fishing", icon:"duck", goal:8, ask:"The pond is full of floating word boards. Can you fish out the right English words?",
+           how:"The German meaning is at the top. Wait until the hook is above the right board – then cast with **Space** or tap. 60 seconds."},
+  speech: {name:"Speech Beat", icon:"crate", goal:9, ask:"Let's listen to speeches like Old Major's. Can you name the tricks before the time runs out?",
+           how:"Read the line and choose the device (keys **1–7** or tap). The lines are made up for this game. 12 lines."},
+  spot:   {name:"Spot the Change", icon:"notice", goal:8, ask:"Somebody keeps changing the notices on this farm. Can you spot what has been changed?",
+           how:"Compare the first version with the new one. Tap the word that was changed. 90 seconds."},
+  pigeon: {name:"Pigeon Post", icon:"dovecote", goal:4, ask:"The pigeons carry our news to Foxwood and Pinchfield. Will you help them explain our words?",
+           how:"Fly with **Space** or tap and collect seeds. At the other farm, explain a word in simple English (mediation). 5 messages."}
+};
+let MG = null;
+const _closeOverlayBase = closeOverlay;
+closeOverlay = function(){ if(MG && MG.stop){ const m=MG; MG=null; m.stop(); } _closeOverlayBase(); };
+function mgState(id){ S.mg = S.mg||{}; S.mg[id] = S.mg[id]||{best:0, n:0}; return S.mg[id]; }
+function miniWeek(){ const k = Math.min(S.k, P.levels.length); return k ? P.levels[k-1].n : 0; }
+function miniPool(){ const wk = miniWeek(); const p = AFW.main.filter(w => w.wk<=wk); return p.length>=8 ? p : AFW.main.filter(w => w.wk<=2); }
+function pick(a){ return a[rnd(a.length)]; }
+function others(w, pool, n){ const same = shuffle(pool.filter(o => o!==w && o.pos===w.pos)), rest = shuffle(pool.filter(o => o!==w && o.pos!==w.pos)); return same.concat(rest).slice(0,n); }
+function mgCanvas(label){ const cv = h("canvas",{width:640, height:320, class:"mgcv", "aria-label":label}); const g = cv.getContext("2d"); g.imageSmoothingEnabled=false; return [cv,g]; }
+function gameKeys(fn, onButtons){ const k = ev => { const tg = ev.target; if(tg && (tg.tagName==="INPUT" || (!onButtons && tg.tagName==="BUTTON"))) return; fn(ev); }; document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k); }
+function mgTimer(sec, el, onEnd){ let t=sec; el.textContent="⏱ "+t; const iv=setInterval(()=>{ t--; el.textContent="⏱ "+Math.max(0,t); if(t<=0){ clearInterval(iv); onEnd(); } },1000); return () => clearInterval(iv); }
+
+function openMini(id){
+  const M = MINI[id], st = mgState(id);
+  const body = h("div",{class:"mg"});
+  const intro = () => {
+    body.textContent = "";
+    body.appendChild(h("p",null, rich(M.ask)));
+    body.appendChild(h("p",{class:"hint"}, rich(M.how)));
+    body.appendChild(h("p",{class:"hint"}, "Words from the weeks you have finished (up to week "+miniWeek()+"). Best score: "+st.best+(S.souv&&S.souv[id] ? " · 🏅 souvenir found" : " · souvenir at "+M.goal+" points")+"."));
+    const go = h("button",{type:"button", class:"btn"},"▶ Start"); go.onclick = () => run();
+    body.appendChild(h("div",{class:"actions"}, go)); setTimeout(()=>go.focus(),30);
+  };
+  const head = h("div",{class:"mghead"}); const sc = h("span",{class:"mgscore"}), tm = h("span",{class:"mgtime"}); head.append(sc, tm);
+  const stage = h("div");
+  const run = () => { body.textContent=""; body.append(head, stage); sc.textContent=""; tm.textContent="";
+    ({fish:fishing, speech:speechBeat, spot:spotChange, pigeon:pigeonPost})[id]({stage, sc, tm, end:(score,line)=>finish(score,line)}); };
+  const finish = (score, line) => {
+    if(MG && MG.stop){ const m=MG; MG=null; m.stop(); }
+    st.n++; const isBest = score>st.best; st.best = Math.max(st.best, score);
+    let souv = null;
+    if(score>=M.goal){ S.souv = S.souv||{}; if(!S.souv[id]){ S.souv[id]=1; souv = SOUV[id]; } }
+    save(); SND.play(souv ? "egg" : "pass");
+    body.textContent = "";
+    body.appendChild(fb(score>=M.goal?"g":"n", line+(isBest ? " · new best!" : " · best: "+st.best)));
+    if(souv){ body.appendChild(h("div",{class:"task"}, h("h3",null,"🏅 A souvenir for your Chronicle: "+souv.t), h("p",null, souv.d))); toast("🏅 **Souvenir:** "+souv.t+" ("+Object.keys(S.souv).length+" / 4)"); }
+    body.appendChild(h("p",{class:"hint"}, "Mini-games are extra practice. Nothing here counts for your level checks."));
+    const a = h("button",{type:"button", class:"btn"},"↺ Play again"); a.onclick = run;
+    const b = h("button",{type:"button", class:"btn alt"},"Back to the farm"); b.onclick = () => closeOverlay();
+    body.appendChild(h("div",{class:"actions"}, a, b)); setTimeout(()=>a.focus(),30);
+  };
+  overlay(M.name, M.icon, "Mini-game · extra practice", body);
+  intro();
+}
+const SOUV = {
+  fish:   {t:"a wooden word board", d:"You fished it out of the pond. Words help the animals to see what is really going on."},
+  speech: {t:"Old Major's old lantern", d:"You can spot the tricks of a speech now – like a careful listener in the big barn."},
+  spot:   {t:"a magnifying glass", d:"Nobody can change a notice without you noticing it. That is what Clover and Muriel needed."},
+  pigeon: {t:"a pigeon feather", d:"You carried the news to the other farms – and explained it so that others understood."}
+};
+
+/* 1 · Word Fishing: deutsche Bedeutung oben, englische Wortbretter treiben im Teich */
+function fishing(o){
+  const pool = miniPool(); let score=0, tgt=null, boards=[], hook={x:320,y:64,dy:0,s:"swing"}, t0=performance.now(), raf=0, msg="", msgT=0, over=false, last=0;
+  const q = h("p",{class:"mgq"}); const [cv,g] = mgCanvas("Pond with floating word boards");
+  const castB = h("button",{type:"button", class:"btn"},"🎣 Cast (Space)");
+  o.stage.append(q, cv, h("div",{class:"actions"}, castB));
+  function round(){ tgt = pick(pool); const ws = shuffle([tgt].concat(others(tgt,pool,3)));
+    boards = ws.map((w,i) => ({w, x:i*190+rnd(30), y:192+(i%2)*64, v:(i%2?-1:1)*(46+rnd(26))})); q.textContent = "Catch the English word for: "+tgt.de; }
+  function cast(){ if(over || hook.s!=="swing") return; hook.s="down"; hook.dy=0; SND.play("blip"); }
+  function catchAt(){ const hit = boards.find(b => Math.abs(((b.x%760)+760)%760-80-hook.x)<80 && Math.abs(b.y-hook.y)<26);
+    if(!hit) return false;
+    if(hit.w===tgt){ score++; SND.play("ok"); msg="✓ "+tgt.w; } else { SND.play("ko"); msg="✗ That is “"+hit.w+"”. You need: "+tgt.w; }
+    msgT=2.4; o.sc.textContent="🐟 "+score; round(); return true; }
+  function scene(t){ // Pixel-Szene in halber Auflösung
+    g.save(); g.scale(2,2);
+    g.fillStyle="#5f9b45"; g.fillRect(0,0,320,160); for(let i=0;i<40;i++){ g.fillStyle=i%2?"#78b35a":"#3f7a33"; g.fillRect((i*53)%320,(i*29)%40,2,1); }
+    g.fillStyle="#2a1f1a"; g.fillRect(0,40,320,2); g.fillStyle="#2c5f8a"; g.fillRect(0,42,320,118);
+    g.fillStyle="#3f7fb0"; for(let i=0;i<18;i++) g.fillRect(((i*71+t*10)%340)-10, 52+(i*37)%100, 10, 1);
+    for(const [lx,ly] of [[30,140],[280,60],[250,148]]){ g.fillStyle="#2a1f1a"; g.fillRect(lx-1,ly-1,10,6); g.fillStyle="#3d8a3a"; g.fillRect(lx,ly,8,4); g.fillStyle="#f2a7b5"; g.fillRect(lx+3,ly+1,2,2); }
+    g.fillStyle="#2a1f1a"; g.fillRect(0,22,320,4); g.fillStyle="#8a5a33"; g.fillRect(0,23,320,2); // Querbalken für die Angelschnur
+    drawSpriteX(g, S.avatar, 8, 24, false, 0);
+    g.restore(); }
+  function frame(now){ const dt = Math.min(.05,(now-(last||now))/1000); last=now; const t=(now-t0)/1000;
+    scene(t);
+    boards.forEach(b => { b.x += b.v*dt; const x = ((b.x%760)+760)%760-80;
+      g.fillStyle="#2a1f1a"; g.fillRect(x-80,b.y-22,160,44); g.fillStyle="#a77544"; g.fillRect(x-78,b.y-20,156,40); g.fillStyle="#c49562"; g.fillRect(x-78,b.y-20,156,4);
+      g.fillStyle="#2a1f1a"; g.font="bold "+(b.w.w.length>14?16:20)+"px system-ui, sans-serif"; g.textAlign="center"; g.fillText(b.w.w.slice(0,22), x, b.y+7); });
+    if(hook.s==="swing") hook.x = 320+Math.sin(t*1.5)*250;
+    if(hook.s==="down"){ hook.dy += 900*dt; hook.y += hook.dy*dt; if(catchAt() || hook.y>300) hook.s="up"; }
+    if(hook.s==="up"){ hook.y -= 420*dt; if(hook.y<=64){ hook.y=64; hook.s="swing"; } }
+    g.fillStyle="#f4ead6"; g.fillRect(Math.round(hook.x)-1,50,2,Math.max(0,hook.y-50)); g.fillStyle="#2a1f1a"; g.fillRect(hook.x-6,hook.y-2,12,12); g.fillStyle="#e9c46a"; g.fillRect(hook.x-4,hook.y,8,8);
+    if(msgT>0){ msgT-=dt; g.fillStyle="rgba(42,31,26,.9)"; g.fillRect(16,6,608,30); g.fillStyle="#f4ead6"; g.font="16px system-ui, sans-serif"; g.textAlign="center"; g.fillText(msg,320,27); }
+    raf = requestAnimationFrame(frame); }
+  const unkey = gameKeys(ev => { if(ev.key===" "||ev.key==="Enter"){ ev.preventDefault(); cast(); } });
+  cv.onclick = cast; castB.onclick = cast;
+  const stopT = mgTimer(60, o.tm, () => { over=true; o.end(score, score+" words caught"); });
+  MG = {stop:() => { cancelAnimationFrame(raf); stopT(); unkey(); }};
+  o.sc.textContent="🐟 0"; round(); raf = requestAnimationFrame(frame); setTimeout(()=>castB.focus(),30);
+}
+
+/* 2 · Speech Beat: eigene Redesätze (Status E, aus „Read the Wall“); Stilmittel wie KV 2D–2G benennen */
+const DEVICES = ["rhetorical question","repetition","enumeration","imperatives","use of “we”","exaggeration","generalization"];
+const SPEECH = [
+  ["Comrades, is this the life we want for our children?",[0,4]], ["Why should we work for others who never work?",[0,4]],
+  ["Work, work, work – and still we are hungry.",[1]], ["Never again, never again, never again!",[1]],
+  ["We give our milk, our eggs, our wool and our strength.",[2,4]], ["The fields, the barn, the orchard: all of it must be ours.",[2]],
+  ["Stand up and listen!",[3]], ["Remember these words and never forget them!",[3]],
+  ["Together we will build a better farm.",[4]], ["We are all comrades here, and we stand together.",[4]],
+  ["Our lives are a thousand times harder than anyone can imagine!",[5]], ["This is the biggest injustice in the history of the world!",[5]],
+  ["All humans are enemies of all animals.",[6]], ["Everybody knows that humans never share.",[6]]];
+function speechBeat(o){
+  const lines = shuffle(SPEECH).slice(0,12); let i=0, score=0, tmr=0, left=0, total=0;
+  const unkey = gameKeys(ev => { if(/^[1-7]$/.test(ev.key)){ const b = o.stage.querySelector('[data-k="'+(+ev.key-1)+'"]:not([disabled])'); if(b){ ev.preventDefault(); b.click(); } } }, true);
+  MG = {stop:() => { clearInterval(tmr); unkey(); }};
+  function show(){
+    if(i>=lines.length) return o.end(score, score+" / "+lines.length+" tricks named");
+    const L = lines[i]; total = Math.max(5, 9-i*.35); left = total;
+    o.stage.textContent = "";
+    o.stage.appendChild(h("p",{class:"hint"}, "Line "+(i+1)+" / "+lines.length+" · Which trick is the speaker using?"));
+    o.stage.appendChild(h("div",{class:"mgspeech"}, spriteIcon("pig",56), h("div",{class:"mgbubble"}, "“"+L[0]+"”")));
+    const bar = h("i"); o.stage.appendChild(h("div",{class:"mgbar"}, bar));
+    const opts = h("div",{class:"opts mgopts"});
+    DEVICES.forEach((d,k) => { const b = h("button",{type:"button", class:"opt", "data-k":k}, (k+1)+" · "+d); b.onclick = () => answer(k); opts.appendChild(b); });
+    o.stage.appendChild(opts); o.stage.appendChild(h("div",{class:"mgfb", "aria-live":"polite"}));
+    clearInterval(tmr); tmr = setInterval(() => { left -= .1; bar.style.width = Math.max(0,left/total*100)+"%"; if(left<=0){ clearInterval(tmr); answer(-1); } }, 100);
+    setTimeout(() => { const f = opts.querySelector("button"); f && f.focus({preventScroll:true}); }, 30);
+  }
+  function answer(k){
+    clearInterval(tmr); const L = lines[i], ok = L[1].includes(k); if(ok){ score++; SND.play("ok"); } else SND.play("ko");
+    o.stage.querySelectorAll("[data-k]").forEach(b => { b.disabled = true; const kk=+b.dataset.k; if(L[1].includes(kk)) b.classList.add("ok"); else if(kk===k) b.classList.add("ko"); });
+    const sol = L[1].map(x => DEVICES[x]).join(" / ");
+    const f = o.stage.querySelector(".mgfb"); f.textContent = "";
+    f.appendChild(fb(ok?"g":"r", ok ? "Right: "+sol : (k<0?"Too slow. ":"")+"It's: "+sol));
+    const n = h("button",{type:"button", class:"btn small"},"Next ▶"); n.onclick = () => { i++; show(); }; f.appendChild(h("div",{class:"actions"}, n));
+    o.sc.textContent = "🎤 "+score; setTimeout(()=>n.focus({preventScroll:true}),30);
+  }
+  o.sc.textContent = "🎤 0"; show();
+}
+
+/* 3 · Spot the Change: ein Wort im Beispielsatz der Wortliste wurde ersetzt – finden */
+function spotChange(o){
+  const pool = miniPool().filter(w => w.ex && w.bl); let score=0, over=false;
+  function round(){
+    if(over) return;
+    const w = pick(pool), alt = shuffle(pool).find(x => x!==w && x.pos===w.pos && x.bl.toLowerCase()!==w.bl.toLowerCase()) || shuffle(pool).find(x => x!==w && x.bl.toLowerCase()!==w.bl.toLowerCase());
+    const a = w.bi, v2 = w.ex.slice(0,a)+alt.bl+w.ex.slice(a+w.bl.length), b = a+alt.bl.length;
+    const toks = []; v2.replace(/\S+/g, (m,off) => { toks.push({m, hit: off<b && off+m.length>a}); return m; });
+    o.stage.textContent = "";
+    o.stage.appendChild(h("p",{class:"hint"}, "The notice at first:"));
+    o.stage.appendChild(h("div",{class:"mgnote"}, w.ex));
+    o.stage.appendChild(h("p",{class:"hint"}, "The notice this morning – tap the word that was changed:"));
+    const box = h("div",{class:"mgnote tok"});
+    toks.forEach((tk,k) => { const bt = h("button",{type:"button", "data-k":k}, tk.m); bt.onclick = () => choose(k); box.appendChild(bt); box.appendChild(document.createTextNode(" ")); });
+    o.stage.appendChild(box); const f = h("div",{class:"mgfb", "aria-live":"polite"}); o.stage.appendChild(f);
+    function choose(k){
+      const ok = toks[k].hit; if(ok){ score++; SND.play("ok"); } else SND.play("ko");
+      box.querySelectorAll("button").forEach(x => { x.disabled = true; if(toks[+x.dataset.k].hit) x.classList.add("hitw"); });
+      f.textContent = ""; f.appendChild(fb(ok?"g":"r", (ok?"Found it! ":"Look again. ")+"It said “"+w.bl+"” – now it says “"+alt.bl+"”."));
+      const n = h("button",{type:"button", class:"btn small"},"Next ▶"); n.onclick = round; f.appendChild(h("div",{class:"actions"}, n));
+      o.sc.textContent = "🔍 "+score; setTimeout(()=>n.focus({preventScroll:true}),30);
+    }
+    setTimeout(() => { const x = box.querySelector("button"); x && x.focus({preventScroll:true}); }, 30);
+  }
+  const stopT = mgTimer(90, o.tm, () => { over=true; o.end(score, score+" changes found"); });
+  MG = {stop:stopT}; o.sc.textContent = "🔍 0"; round();
+}
+
+/* 4 · Pigeon Post: Flug zu den Nachbarhöfen (Kap. IV), dort ein Wort in einfachem Englisch erklären (Sprachmittlung) */
+function pigeonPost(o){
+  const pool = miniPool(), list = pool.filter(w => AFW.same[w.w]); const L = list.length>=6 ? list : AFW.main.filter(w => AFW.same[w.w] && w.wk<=2);
+  const farms = ["Foxwood","Pinchfield"], askers = [["a horse","horse"],["a goat","goat"],["a hen","hen"],["a cow","cow"],["a duck","duck"]]; let k=0, delivered=0, seeds=0, raf=0, unkey=()=>{};
+  MG = {stop:() => { cancelAnimationFrame(raf); unkey(); }};
+  function fly(){
+    if(k>=5) return o.end(delivered, delivered+" / 5 messages understood · "+seeds+" seeds");
+    const dest = farms[k%2]; o.stage.textContent = "";
+    o.stage.appendChild(h("p",{class:"hint"}, "Message "+(k+1)+" / 5 · Fly to "+dest+" – tap or press Space to flap."));
+    const [cv,g] = mgCanvas("Pigeon flying over the fields"); const fl = h("button",{type:"button", class:"btn"},"🕊 Flap (Space)");
+    o.stage.append(cv, h("div",{class:"actions"}, fl));
+    let y=80, vy=0, t=0, last=performance.now(); const sd=[]; for(let i=0;i<14;i++) sd.push({x:340+i*46, y:20+rnd(110), got:0});
+    const flap = () => { vy=-95; SND.play("blip"); }; cv.onclick = flap; fl.onclick = flap;
+    unkey(); unkey = gameKeys(ev => { if(ev.key===" "){ ev.preventDefault(); flap(); } });
+    function f(now){ const dt = Math.min(.05,(now-last)/1000); last=now; t+=dt; vy+=210*dt; y+=vy*dt; if(y<8){ y=8; vy=0; } if(y>132){ y=132; vy=-60; }
+      g.save(); g.scale(2,2);
+      g.fillStyle="#9fc6e8"; g.fillRect(0,0,320,160); g.fillStyle="#cfe2f2"; for(let i=0;i<4;i++){ const cx=((i*110-t*14)%400+400)%400-40; g.fillRect(cx,14+i*18,30,6); g.fillRect(cx+6,10+i*18,18,4); }
+      g.fillStyle="#5f9b45"; g.fillRect(0,140,320,20); g.fillStyle="#3f7a33"; for(let i=0;i<20;i++) g.fillRect(((i*37-t*40)%340+340)%340-10,140,6,2);
+      g.fillStyle="#8a5a33"; for(let i=0;i<12;i++){ const fx=((i*30-t*40)%360+360)%360-20; g.fillRect(fx,134,2,8); } g.fillRect(0,136,320,1);
+      if(t>5.2){ const bx = 320-(t-5.2)*80; g.fillStyle="#2a1f1a"; g.fillRect(bx,110,40,30); g.fillStyle="#a8322a"; g.fillRect(bx+1,118,38,22); g.fillStyle="#7a2018"; g.fillRect(bx-2,108,44,10); g.fillStyle="#f4ead6"; g.fillRect(bx+15,126,10,14); }
+      sd.forEach(s => { s.x -= 75*dt; if(!s.got){ g.fillStyle="#2a1f1a"; g.fillRect(s.x-1,s.y-1,6,6); g.fillStyle="#e9c46a"; g.fillRect(s.x,s.y,4,4); if(Math.abs(s.x-64)<9 && Math.abs(s.y-y)<9){ s.got=1; seeds++; SND.play("snap"); } } });
+      const w = Math.floor(t*8)%2; g.fillStyle="#2a1f1a"; g.fillRect(56,y-5,18,11); g.fillStyle="#9c9a95"; g.fillRect(57,y-4,16,9); g.fillStyle="#c9c7c2"; g.fillRect(60,y-7+w*8,8,3); g.fillStyle="#6a8f7a"; g.fillRect(70,y-3,3,3); g.fillStyle="#e2a72e"; g.fillRect(74,y-1,3,2); g.fillStyle="#2a1f1a"; g.fillRect(71,y-3,1,1);
+      g.restore(); g.fillStyle="#2a1f1a"; g.font="bold 16px system-ui, sans-serif"; g.textAlign="right"; g.fillText(dest+" →", 628, 26); g.textAlign="left"; g.fillText("🌾 "+seeds, 12, 26);
+      if(t<6.8) raf = requestAnimationFrame(f); else { unkey(); unkey=()=>{}; ask(dest); } }
+    raf = requestAnimationFrame(f); setTimeout(()=>fl.focus({preventScroll:true}),30);
+  }
+  function ask(dest){
+    const w = pick(L), opts = shuffle([w].concat(shuffle(L.filter(x => x!==w)).slice(0,2)));
+    o.stage.textContent = "";
+    const ak = pick(askers);
+    o.stage.appendChild(h("p",{class:"hint"}, "At "+dest+", "+ak[0]+" asks:"));
+    o.stage.appendChild(h("div",{class:"mgspeech"}, spriteIcon(ak[1],48), h("div",{class:"mgbubble"}, rich("“What does **"+w.w+"** mean? We don't have that word here.”"))));
+    o.stage.appendChild(h("p",{class:"hint"}, "Explain it in simple English:"));
+    const box = h("div",{class:"opts"}), f = h("div",{class:"mgfb", "aria-live":"polite"});
+    opts.forEach(x => { const b = h("button",{type:"button", class:"opt"}, AFW.same[x.w]); b.onclick = () => {
+      const ok = x===w; if(ok){ delivered++; SND.play("ok"); } else SND.play("ko");
+      box.querySelectorAll("button").forEach(bb => bb.disabled = true); b.classList.add(ok?"ok":"ko");
+      f.textContent = ""; f.appendChild(fb(ok?"g":"r", ok ? "Message understood!" : "The animals look confused. It means: "+AFW.same[w.w]));
+      const n = h("button",{type:"button", class:"btn small"},"Fly back ▶"); n.onclick = () => { k++; fly(); }; f.appendChild(h("div",{class:"actions"}, n));
+      o.sc.textContent = "🕊 "+delivered; setTimeout(()=>n.focus({preventScroll:true}),30); }; box.appendChild(b); });
+    o.stage.append(box, f); setTimeout(() => box.querySelector("button").focus({preventScroll:true}), 30);
+  }
+  o.sc.textContent = "🕊 0"; fly();
+}
+
+/* ---------- Übersicht in der Karte ---------- */
+function miniSection(){
+  const box = h("div",{class:"task"}, h("h3",null,"Mini-games on the farm"));
+  const ul = h("ul",{class:"questlist"});
+  (P.minis||[]).forEach(m => {
+    const li = P.levels.findIndex(L => L.id===m.lv), L = P.levels[li], open = S.k>li, st = (S.mg||{})[m.id]||{best:0};
+    const go = h("button",{type:"button", class:"btn small"+(open?"":" alt")}, open ? "🚶 Go there" : "🔒");
+    if(!open) go.disabled = true;
+    go.onclick = () => { closeOverlay(); if(world.kind!=="level" || world.idx!==li) loadWorld(li); const e = world.ents.find(x => x.id===m.ent.id); if(e) setTimeout(()=>walkTo(e.x,e.y,e), 300); };
+    ul.appendChild(h("li",null, h("span",{class:"st"}, (S.souv||{})[m.id] ? "🏅" : (open ? "○" : "–")), spriteIcon(MINI[m.id].icon, 28),
+      h("span",{class:"nm"}, MINI[m.id].name, h("small",null, "Level "+L.n+" · "+L.title+" · "+(open ? "best: "+st.best : "opens when you pass Level check "+L.n))), go));
+  });
+  box.appendChild(ul);
+  box.appendChild(h("p",{class:"hint"}, "🏅 Souvenirs: "+Object.keys(S.souv||{}).length+" / 4. Places you have finished also change when your teacher opens the next level – go back and look!"));
+  return box;
 }
 
 /* =====================================================================
