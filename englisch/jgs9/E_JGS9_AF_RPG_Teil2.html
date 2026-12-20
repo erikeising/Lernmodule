@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-EbHwPSB+w9fgWZ1Lwd1siQLppVXyiLZ7V7jChCesCfc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-2QEIBRnVNJuec2i4wDP8wR17YVr9jwC3fKypqFDlLOw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 2 – Beyond the Barn</title>
@@ -247,6 +247,30 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 .intro.rm .slide{animation:none;transform:none;opacity:0}
 .intro.rm .slide:nth-child(3){opacity:1}
 @media (prefers-reduced-motion:reduce){ .title-card h1,.title-card .sub.px,#titleCanvas{animation:none} }
+
+/* ---------- Minispiele im Smartphone-Querformat wie das Hauptspiel: Bild füllt die Höhe, Leiste rechts, Knöpfe halbtransparent im Bild ---------- */
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
+  .overlay:has(.mg){padding:0;overflow:hidden;background:#000}
+  .overlay:has(.mg) .panel{position:fixed;inset:0;max-width:none;margin:0;border:0;box-shadow:none;padding:0;background:var(--paper)}
+  .overlay:has(.mg) .panel-head{position:fixed;top:0;right:0;bottom:0;width:var(--rail);flex-direction:column;justify-content:flex-start;gap:6px;padding:6px env(safe-area-inset-right,0px) 6px 4px;border-bottom:0;border-left:3px solid #0f0b08;background:#2a2119}
+  .overlay:has(.mg) .panel-head > div{display:none}
+  .overlay:has(.mg) .panel-head canvas{width:40px;height:40px}
+  .overlay:has(.mg) .panel-head .x{margin:auto 0 0;width:100%;height:54px;padding:0;font-size:0;display:flex;align-items:center;justify-content:center}
+  .overlay:has(.mg) .panel-head .x::before{content:"✕";font-size:22px}
+  .overlay:has(.mg) .panel-body{position:fixed;top:0;left:0;bottom:0;right:var(--rail);padding:4px calc(8px + env(safe-area-inset-left,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  /* laufendes Canvas-Spiel (Angeln, Taubenpost): Bild füllt den Raum links der Leiste */
+  .overlay:has(.mgcv) .panel-body{padding:0;overflow:hidden;background:#000}
+  .mg:has(.mgcv){position:absolute;inset:0}
+  .mg:has(.mgcv) .mgcv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;border:0;border-radius:0;width:min(100%,calc(100dvh * 1.5385));max-width:none}
+  .mg:has(.mgcv) .mghead{position:absolute;top:6px;right:8px;z-index:3;background:#1b1712b8;color:var(--straw);border:2px solid #0f0b08a0;border-radius:4px;padding:2px 8px;font-size:15px;min-height:0;gap:10px}
+  .mg:has(.mgcv) .hint{position:absolute;top:6px;left:8px;right:120px;z-index:3;margin:0;background:#1b1712b8;color:#f4ead6;border-radius:4px;padding:2px 8px;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  .mg:has(.mgcv) .mgq{display:none}
+  .mg:has(.mgcv) .actions{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));bottom:8px;z-index:3;margin:0;gap:6px}
+  .mg:has(.mgcv) .actions .btn{background:#2a211959;border:2px solid #f4ead680;color:#f4ead6;text-shadow:0 1px 2px #000;box-shadow:none;min-width:54px;min-height:50px;font-size:18px}
+  .mg:has(.mgcv) .actions .btn:active{background:#e9c46a8c}
+  /* DOM-Spiele (Speech Beat, Spot the Change): Kopfszene flacher, Text darunter scrollt */
+  .mg .mghdr{width:auto;max-width:100%;height:28dvh;margin:2px auto 4px}
+}
 </style>
 </head>
 <body>
@@ -1991,7 +2015,7 @@ function openGate(st){
     const old = getRes(st.id,"gate") || {};
     setRes(st.id,"gate",{pass: pass || !!old.pass, pct: Math.max(pct, old.pct||0), tries:(old.tries||0)+1, last:pct});
     if(pass) SND.play("pass");
-    if(pass && S.k < li+1){ S.k = li+1; save(); }
+    if(pass && S.k < li+1){ S.k = li+1; save(); if(typeof miniLive==="function") miniLive(); }
     draw(true); out.textContent="";
     if(pass){ out.appendChild(fb("g", n+" / "+st.items.length+" ("+pct+" %). Level check passed!"+(li+1<P.levels.length ? " The gate to the next level is open now – but you need the password from your teacher." : " You have finished this part of the game!"))); out.appendChild(codeBlock()); }
     else { out.appendChild(fb("r", n+" / "+st.items.length+" ("+pct+" %). You need 80 %. Read the notes, go back to the quests and try again."));
@@ -2934,6 +2958,11 @@ function ageApply(w, i){
   });
   (P.minis||[]).forEach(m => { if(m.lv===L.id && S.k>i && !ents.some(e => e.id===m.ent.id)) ents.push(Object.assign({kind:"mini", mg:m.id}, m.ent)); });
   w.map = map; w.amb = amb; w.ents = ents; w.story = story; w.stage = s;
+}
+function miniLive(){ // Minispiel sofort zeigen, wenn der Check im laufenden Gebiet bestanden wird (sonst erst nach Neubetreten)
+  if(!world || world.kind!=="level") return; const i = world.idx, L = P.levels[i];
+  (P.minis||[]).forEach(m => { if(m.lv===L.id && S.k>i && !world.ents.some(e => e.id===m.ent.id)){
+    world.ents.push(Object.assign({kind:"mini", mg:m.id}, m.ent)); setTimeout(() => toast("🎲 **"+MINI[m.id].name+"** has appeared in this area – a bonus game for extra practice."), 900); } });
 }
 function ageNotice(i){
   const L = P.levels[i], s = world.stage||0; S.aged = S.aged||{};
