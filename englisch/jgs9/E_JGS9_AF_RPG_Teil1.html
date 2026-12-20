@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-OiLK1crYdqae3B2b1HubjVY1EwsAUPLKHwFjihL/ay4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-q0gvAYupeTmC0K/PqoPoLbDtTO01d5llNmps8AostSg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
@@ -1625,7 +1625,7 @@ function loadWorld(which){ // which: Levelindex oder "lws"
   else { const L = P.levels[which]; S.cur = which; world = {kind:"level", idx:which, map:L.map, ents:L.ents.map(e=>Object.assign({},e)), name:L.title, amb:L.amb||{}}; ageApply(world, which); }
   const key = which === "lws" ? "lws" : P.levels[which].id;
   const st = (S.pos[key]) || (which==="lws" ? P.lws.start : P.levels[which].start);
-  me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = [];
+  me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = []; keys = {}; pendingInteract = null; me.dir = 1; world.t0 = performance.now();
   save(); hud(); updatePrompt(); SND.play("door"); SND.level(world.amb, P.id);
   if(which !== "lws") ageNotice(which);
   if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); if(ch) setTimeout(()=>interact(ch), 250); }
@@ -1650,7 +1650,7 @@ function arrive(){
   const ch = curMap()[me.y][me.x];
   S.pos[key] = [me.x, me.y];
   SND.play("step", ch==="_" ? "straw" : (ch==="="||ch==="p") ? "wood" : ch===":" ? "dirt" : "grass");
-  if(ch==="D"||ch==="d"||ch==="L"||ch==="l"){ me.path=[]; door(ch); return; }
+  if(ch==="D"||ch==="d"||ch==="L"||ch==="l"){ me.path=[]; if(performance.now()-(world.t0||0) < 700){ updatePrompt(); return; } door(ch); return; }
   if(me.path.length){ const n = me.path.shift(); stepTo(n[0]-me.x, n[1]-me.y); }
   else if(pendingInteract){ const e = pendingInteract; pendingInteract=null; interact(e); }
   updatePrompt();
@@ -1685,11 +1685,15 @@ function near(){
   }
   return best;
 }
+function exitSpot(L){ // zurück ins vorige Level: neben dessen Tor nach rechts erscheinen, nicht am Anfang
+  for(let y=0;y<MH;y++){ const x=L.map[y].indexOf("D"); if(x>0) return [x-1,y]; }
+  return L.start;
+}
 function door(ch){
   if(world.kind==="lws"){ if(ch==="l") { loadWorld(S.cur); } return; }
   const i = world.idx;
   if(ch==="L"){ loadWorld("lws"); return; }
-  if(ch==="d"){ if(i>0) { S.pos[P.levels[i-1].id] = P.levels[i-1].exitBack || null; delete S.pos[P.levels[i-1].id]; loadWorld(i-1); } else say([{who:"Signpost", t:P.backText || "This is the beginning of the story."}]); return; }
+  if(ch==="d"){ if(i>0) { S.pos[P.levels[i-1].id] = exitSpot(P.levels[i-1]); loadWorld(i-1); me.dir = -1; } else say([{who:"Signpost", t:P.backText || "This is the beginning of the story."}]); return; }
   if(ch==="D"){
     if(i+1 >= P.levels.length){ say([{who:"Signpost", t:P.endText}]); return; }
     if(i >= S.k){ say([{who:"Gate", t:"The gate is still closed. Pass the Level check (🔒) here first."}]); return; }
@@ -1706,6 +1710,7 @@ function render(t){
   if(!world.A) world.A = ambInit(world);
   ctx.drawImage(world.static, 0, 0);
   drawDynamicTiles(ctx, world, t);
+  drawGates(ctx, world, t);
   drawParticles(ctx, world, world.A, t, "ground");
   // Objekte und Figuren nach y sortiert
   const list = world.ents.map(e => ({y:e.y, e})).concat([{y:me.fy+0.01, me:true}]).sort((a,b)=>a.y-b.y);
@@ -3104,23 +3109,30 @@ function oneRuleWall(c,x,y,tx,ty){ // Kap. X: nur noch ein Gebot auf der Stirnwa
   const q = hash2(tx,ty,77);
   px(c,x+1,y+5,"#efe9dd",TS-2-(q%3),1); px(c,x+1,y+9,"#efe9dd",TS-3-(q%4),1);
 }
-function drawDoneMark(c, e, t){ // erledigte Station: goldenes Viereck mit wanderndem Lichtglanz (Wunsch Ema 20.12.)
-  const w=(e.w||1)*TS, hh=(e.h||1)*TS, x=e.x*TS, y=e.y*TS-((e.h||1)-1)*TS;
-  c.save();
-  c.fillStyle="#2a1f1a"; c.fillRect(x-1,y-1,w+2,1); c.fillRect(x-1,y+hh,w+2,1); c.fillRect(x-1,y,1,hh); c.fillRect(x+w,y,1,hh);
-  c.fillStyle="#e9b93a"; c.fillRect(x,y,w,1); c.fillRect(x,y+hh-1,w,1); c.fillRect(x,y,1,hh); c.fillRect(x+w-1,y,1,hh);
-  c.fillStyle="#fff1b0"; c.fillRect(x,y,2,1); c.fillRect(x,y,1,2); c.fillRect(x+w-2,y+hh-1,2,1); c.fillRect(x+w-1,y+hh-2,1,2);
-  if(!RM){
-    const per=2600, ph=((t + (e.x*173+e.y*91)) % per)/per; // jede Station zu eigener Zeit
-    if(ph<.45){ const p=ph/.45, gx=x-8+p*(w+16);
-      c.beginPath(); c.rect(x,y,w,hh); c.clip();
-      c.globalAlpha=.55*Math.sin(p*Math.PI); c.fillStyle="#fff6cf";
-      c.beginPath(); c.moveTo(gx,y); c.lineTo(gx+4,y); c.lineTo(gx-2,y+hh); c.lineTo(gx-6,y+hh); c.closePath(); c.fill(); }
-  }
-  c.restore();
-  if(!RM){ const s=(t/320 + e.x) % 6; if(s<1){ const sx=x+w-2, sy=y-1; c.fillStyle="#fff6cf"; c.fillRect(sx,sy-1,1,3); c.fillRect(sx-1,sy,3,1); } }
-  // kleines ✓-Schild oben wie bisher, damit „erledigt“ auch ohne Farbe lesbar bleibt
-  const yy=y-7; c.fillStyle="#2a1f1a"; c.fillRect(x+5,yy,7,7); c.fillStyle="#f3d77a"; c.fillRect(x+6,yy+1,5,5); c.fillStyle="#2a1f1a"; c.fillRect(x+7,yy+4,1,1); c.fillRect(x+8,yy+5,1,1); c.fillRect(x+9,yy+3,1,2); c.fillRect(x+10,yy+2,1,1);
+function drawDoneMark(c, e, t){ // erledigte Station: kleines goldenes Viereck, schwebend über Figur/Gegenstand, mit Lichtglanz (Wunsch Ema 20.12.)
+  const off = (e.x*173+e.y*91);
+  const x = e.x*TS+4, y = e.y*TS-((e.h||1)-1)*TS-10 + (RM?0:Math.round(Math.sin((t+off)/300)*1.5));
+  px(c,x-1,y-1,"#2a1f1a",10,10); px(c,x,y,"#c9932a",8,8); px(c,x,y,"#f3d77a",7,7); px(c,x,y,"#fff1b0",7,1); px(c,x,y,"#fff1b0",1,7);
+  px(c,x+2,y+4,"#6b4226",1,1); px(c,x+3,y+5,"#6b4226",1,1); px(c,x+4,y+3,"#6b4226",1,2); px(c,x+5,y+2,"#6b4226",1,1); // ✓
+  if(!RM){ const ph=((t+off)%2200)/2200;
+    if(ph<.3){ const p=ph/.3, gx=Math.round(x-3+p*13); c.save(); c.beginPath(); c.rect(x,y,8,8); c.clip(); c.globalAlpha=.8; c.fillStyle="#ffffff"; c.fillRect(gx,y,2,8); c.fillRect(gx+3,y,1,8); c.restore(); }
+    if(ph>.3 && ph<.42){ px(c,x+8,y-2,"#fff6cf",1,3); px(c,x+7,y-1,"#fff6cf",3,1); } }
+}
+function drawGates(c, w, t){ // Tore sichtbar geschlossen (Vorhängeschloss) oder offen
+  if(w.kind!=="level") return;
+  const i=w.idx, last=i+1>=P.levels.length, open = !last && canEnter(i+1), indoor=isIndoor(w.map);
+  w.map.forEach((row,ty) => { const tx=row.indexOf("D"); if(tx<0) return; const x=tx*TS, y=ty*TS;
+    if(last) return;
+    if(!open){
+      if(indoor){ px(c,x+1,y,"#2a1f1a",14,TS); px(c,x+2,y+1,"#86592f",12,14); for(let k=0;k<3;k++) px(c,x+2,y+3+k*4,"#5e3820",12,1); }
+      else { px(c,x+2,y,"#2a1f1a",3,TS); px(c,x+11,y,"#2a1f1a",3,TS); for(let k=0;k<4;k++){ px(c,x+2,y+1+k*4,"#2a1f1a",12,3); px(c,x+3,y+2+k*4,"#c49562",10,1); } px(c,x+3,y+1,"#a77544",1,14); px(c,x+12,y+1,"#a77544",1,14); }
+      px(c,x+5,y+5,"#2a1f1a",6,7); px(c,x+6,y+7,"#e9c46a",4,4); px(c,x+6,y+4,"#2a1f1a",4,2); px(c,x+7,y+5,"#9a9aa0",2,1); px(c,x+7,y+8,"#2a1f1a",2,2);
+    } else {
+      if(indoor){ px(c,x+1,y,"#2a1f1a",2,TS); px(c,x+13,y,"#2a1f1a",2,TS); }
+      else { px(c,x+11,y-1,"#2a1f1a",4,4); px(c,x+12,y,"#a77544",2,2); px(c,x+11,y+13,"#2a1f1a",4,4); px(c,x+12,y+14,"#a77544",2,2); px(c,x+2,y,"#2a1f1a",9,3); px(c,x+3,y+1,"#c49562",8,1); }
+      if(!RM){ c.save(); c.globalAlpha=.25+.2*Math.sin(t/350); px(c,x+4,y+4,"#fff1b0",8,8); c.restore(); }
+    }
+  });
 }
 function drawMiniMark(c, e, t){ // kleine Note über Minispiel-Figuren
   const yy = e.y*TS-((e.h||1)-1)*TS-8 + (RM?0:Math.round(Math.sin(t/260)*1.5)), xx = e.x*TS+5;
