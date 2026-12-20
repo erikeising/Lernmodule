@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-wGMvuHecyJ9PuDyMsTTQmJo+GvEReBghqm2quxuetHE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-EbHwPSB+w9fgWZ1Lwd1siQLppVXyiLZ7V7jChCesCfc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 2 – Beyond the Barn</title>
@@ -3370,16 +3370,30 @@ function drawKeeperMark(c, e, t){ // goldenes Band am Chronicle-Buch
 
 /* ---------- Startbildschirm: lebendige Titelkarte + kurze Dia-Animation beim Spielstart ---------- */
 let _titleRaf = 0;
+function titleRoute(L){ // Weg des Titel-Avatars: über Wegkacheln vom linken Eingang zum rechten Ausgang
+  const m = L.map, props = (L.amb&&L.amb.props)||[], PATH = new Set([":","=","d","D"]);
+  const blocked = (x,y) => SOLID.has(m[y][x]) || props.some(p => !p.hang && !p.walk && x>=p.x && x<p.x+(p.w||1) && y===p.y)
+    || L.ents.some(e => x>=e.x && x<e.x+(e.w||1) && y>e.y-(e.h||1) && y<=e.y);
+  const bfs = ok => { const sy = L.start[1], prev = {}, q = [[0,sy]]; prev[0+","+sy] = null;
+    while(q.length){ const [x,y] = q.shift();
+      if(x===MW-1){ const r=[]; let k=x+","+y; while(k){ r.unshift(k.split(",").map(Number)); k=prev[k]; } return r; }
+      for(const [dx,dy] of [[1,0],[0,-1],[0,1],[-1,0]]){ const nx=x+dx, ny=y+dy, k=nx+","+ny;
+        if(nx<0||ny<0||nx>=MW||ny>=MH||k in prev||blocked(nx,ny)||!ok(nx,ny)) continue; prev[k]=x+","+y; q.push([nx,ny]); } }
+    return null; };
+  const r = bfs((x,y) => PATH.has(m[y][x])) || bfs(() => true) || [[0,L.start[1]],[MW-1,L.start[1]]];
+  return [[-1,r[0][1]], ...r, [MW,r[r.length-1][1]]];
+}
 function titleAnim(){
   const tc = $("#titleCanvas"); if(!tc) return; const g = tc.getContext("2d"); g.imageSmoothingEnabled=false;
   const L = P.levels[0], w = mgWorld(L.map, L.amb||{}), ents = L.ents.slice();
-  const row = L.start[1], t0 = performance.now();
-  const loop = now => { const t = now-t0;
+  const route = titleRoute(L), steps = route.length-1, msPer = TS/0.035, t0 = performance.now();
+  const loop = now => { const t = Math.max(0, now-t0);
     mgBase(g,w,now);
     ents.forEach(e => { if(e.spr) sprAt(g, e.spr, e.x, e.y, now, e.x>10); else drawObj(g, e.obj, e.x, e.y, now); });
     const sel = document.querySelector('#avatars [aria-pressed="true"]'), av = (sel && AVATARS[[...sel.parentNode.children].indexOf(sel)]) ? AVATARS[[...sel.parentNode.children].indexOf(sel)].id : "horse";
-    const span = (MW+2)*TS, ax = RM ? 3*TS : ((t*0.035) % span) - TS;
-    shadowAt(g, ax+8, row*TS+12, 13); drawSpriteX(g, av, Math.round(ax), row*TS-2-(RM?0:Math.floor(t/90)%2), false, RM?0:2+(Math.floor(t/110)%2));
+    const pos = RM ? 2 : (t/msPer) % steps, i = Math.floor(pos), f = pos-i, a = route[i], b = route[i+1];
+    const ax = (a[0]+(b[0]-a[0])*f)*TS, ay = (a[1]+(b[1]-a[1])*f)*TS, left = b[0]<a[0];
+    shadowAt(g, ax+8, ay+12, 13); drawSpriteX(g, av, Math.round(ax), Math.round(ay)-2-(RM?0:Math.floor(t/90)%2), left, RM?0:2+(Math.floor(t/110)%2));
     drawClouds(g, w, w.A, now); mgTop(g,w,now);
     _titleRaf = requestAnimationFrame(loop); };
   _titleRaf = requestAnimationFrame(loop);
