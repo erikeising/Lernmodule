@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6LFfxdvnxgx5V7smh+wQtevXhauZDxSvEpYGoSuKpQ=' 'sha256-65Y6+e6k0c3+zz74Q83HVr/5nruvUGEYU0ubCVq83Ow=' 'sha256-LUXilyKpRc06u/cm5oOsmXHOkhZsQDTalOA2mKeRF3I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6LFfxdvnxgx5V7smh+wQtevXhauZDxSvEpYGoSuKpQ=' 'sha256-4Bsy+u4y/2+BE9caRfkEqkEndVGvu2qGj8aVmIuLLv0=' 'sha256-LUXilyKpRc06u/cm5oOsmXHOkhZsQDTalOA2mKeRF3I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>River High · Locker Quest</title>
@@ -1371,6 +1371,291 @@ function avatarSVG(look, outfit, idTier, size, gear){
   return AV2.svg({look:look, size:size, label:(document.documentElement.lang==="fr" ? "Ton avatar" : "Your avatar"),
     scene:function(){ return sc; }, wear:av3Wear(gear)});
 }
+
+/* ===================== Avatar v4 – Pixel-Art-Chibi (21.12.2026) =====================
+   Stilentscheidung der Lehrkraft: detaillierte Pixel-Art im Chibi-Stil (Canva-Muster als Richtung,
+   die Figur selbst ist von Hand gesetzt). Raster 40 × 46 Pixel, Ebenen: Haar hinten → Körper/Oberteil →
+   Halstuch, Gurte, Abzeichen … → Kopf → Gesicht → Haar vorn → Brille, Sonnenbrille, Hut → Außenkontur.
+   Gleiche Schnittstelle wie Avatar v3: AV2.svg({look, size, label, scene, wear}); Haut, Haar- und
+   Kopftuchfarben aus window.AV, Look-Indizes unverändert (Speichercodes bleiben gültig).
+   Ältere Spielschichten mit o.outfit (SVG-Schnipsel) zeichnet weiter die Vektorfigur (AV2V). */
+var AVP = (function(){
+  var W = 40, H = 46, INK = "#1d1624";
+  function hx(h){ h=String(h).replace("#",""); if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2]; return [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16)||0; }); }
+  function to(a){ return "#"+a.map(function(v){ v=Math.max(0,Math.min(255,Math.round(v))); return ("0"+v.toString(16)).slice(-2); }).join(""); }
+  function dk(h,t){ return to(hx(h).map(function(v){ return v*(1-t); })); }
+  function lt(h,t){ return to(hx(h).map(function(v){ return v+(255-v)*t; })); }
+  function mix(a,b,t){ var A=hx(a), B=hx(b); return to(A.map(function(v,i){ return v+(B[i]-v)*t; })); }
+  function lum(h){ var v=hx(h).map(function(x){ return x/255; }); return .2126*v[0]+.7152*v[1]+.0722*v[2]; }
+
+  function grid(){ var g=[]; for(var i=0;i<W*H;i++) g.push(null); return g; }
+  function put(g,x,y,c){ if(c && x>=0 && x<W && y>=0 && y<H) g[y*W+x]=c; }
+  function get(g,x,y){ return (x>=0 && x<W && y>=0 && y<H) ? g[y*W+x] : null; }
+  function span(g,y,x0,x1,c){ for(var x=x0;x<=x1;x++) put(g,x,y,typeof c==="function"? c(x,y) : c); }
+  function map(g,x0,y0,rows,pal){ for(var j=0;j<rows.length;j++){ var r=rows[j]; for(var i=0;i<r.length;i++){ var ch=r.charAt(i); if(ch!=="." && ch!==" " && pal[ch]) put(g,x0+i,y0+j,typeof pal[ch]==="function"? pal[ch](x0+i,y0+j) : pal[ch]); } } }
+  function ell(g,cx,cy,rx,ry,c,y0,y1){ for(var y=Math.max(0,Math.floor(cy-ry));y<=Math.min(H-1,Math.ceil(cy+ry));y++){ if(y0!=null && (y<y0||y>y1)) continue;
+    for(var x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++){ var dx=(x+.5-cx)/rx, dy=(y+.5-cy)/ry; if(dx*dx+dy*dy<=1) put(g,x,y,typeof c==="function"? c(x,y) : c); } } }
+  function outline(g){ var o=g.slice(); for(var y=0;y<H;y++) for(var x=0;x<W;x++){ if(get(g,x,y)) continue;
+      if(get(g,x-1,y)||get(g,x+1,y)||get(g,x,y-1)||get(g,x,y+1)) o[y*W+x]=INK; } return o; }
+
+  /* ---------- Haar ---------- */
+  function hairPal(hc){ return {H:hc, h:dk(hc,.28), l:lt(hc, lum(hc)<.2? .28 : .32), d:dk(hc,.5)}; }
+  /* Schattierung nach Licht von links oben: rechter Rand dunkel, Glanzband links oben */
+  function shade(P, cx){ return function(x,y){ if(x>=cx+7) return P.h; if((x-y)>=7 && (x-y)<=10 && y<=8 && x<cx) return P.l; return P.H; }; }
+  function cap(g,P){ ell(g,20,11.2,11,8.6,shade(P,20),2,10); }
+  function hairBack(g,h,P,sc){
+    if(h===1){ ell(g,20,12,12,9.5,P.H,3,24); for(var y=14;y<=30;y++){ var w=y<26?3:(y<29?3:2); span(g,y,8,8+w,y%5===0?P.l:P.H); span(g,y,31-w,31,P.h); } }
+    if(h===2){ [[9,13],[8,17],[9,21],[10,25],[31,13],[32,17],[31,21],[30,25],[11,9],[29,9]].forEach(function(c){ ell(g,c[0],c[1],3,3.2,function(x,y){ return x>=27? P.h : P.H; }); put(g,c[0]-1,c[1]-1,mix(P.H,P.l,.5)); put(g,c[0]+1,c[1]+1,P.d); }); }
+    if(h===5){ var S={Y:sc, y:dk(sc,.25), u:lt(sc,.22)};
+      ell(g,20,14,13,12,function(x,y){ return x>=28? S.y : (x<=13 && y<=12 ? S.u : S.Y); },2,26); }
+    if(h===6){ var hs=function(x,y){ var k=((x*73)^(y*151))%13; if(x>=29||y>=19) return k<4? P.d : P.h; return k<2? P.h : P.H; };
+      ell(g,20,12,15.2,11.4,hs,1,25);
+      for(var a=0;a<24;a++){ var t=a*Math.PI/12; ell(g,20+15.4*Math.cos(t),12+11.6*Math.sin(t),1.9,1.9,hs,1,25); } }
+    if(h===3){ ell(g,20,3.2,4.2,3.4,function(x,y){ return x>=22? P.h : (x<=18 && y<=2 ? P.l : P.H); }); }
+  }
+  function hairFront(g,h,P,acc){
+    if(h===0){ cap(g,P);
+      map(g,9,9,["HHHHHHHH.HHHHHHHHHHhhh",
+                 "HHHH.HHH..HHHH.HHH.hhh",
+                 "HHH...H....HH......hhh",
+                 "HH..................hh",
+                 "HH..................hh"],P); }
+    if(h===1){ cap(g,P);
+      map(g,9,9,["HHHHHHHHHH..HHHHHHHhhh",
+                 "HHHHHHHH......HHHHhhhh",
+                 "HHHHHH..........HHhhhh",
+                 "HHH..............hhhhh",
+                 "HH................hhhh",
+                 "HH.................hhh",
+                 "HH.................hhh",
+                 "HH..................hh",
+                 "H...................hh"],P); }
+    if(h===2){ cap(g,P);
+      [[12,8],[16,7],[20,7],[24,8],[28,9],[10,10],[14,4],[19,3],[24,4]].forEach(function(c){ ell(g,c[0],c[1],2.6,2.6,function(x){ return x>=27? P.h : P.H; }); put(g,c[0]-1,c[1]-1,mix(P.H,P.l,.5)); put(g,c[0]+1,c[1]+1,P.h); });
+      map(g,9,9,["HHHlHHHHHHlHHHHHHlHHhh",
+                 "HHH.HHH.HHH.HHH.HHH.hh",
+                 "Hh..H....H...H......hh",
+                 "Hh..................hh"],P); }
+    if(h===3){ ell(g,20,11,10.6,8,shade(P,20),4,10);
+      map(g,9,9,["HHHHHHHHHHH.HHHHHHHhhh",
+                 "HHHH...........HHHhhhh",
+                 "HH................hhhh",
+                 "H..................hh."],P);
+      span(g,5,18,21,acc); put(g,22,5,dk(acc,.25)); }
+    if(h===4){ ell(g,20,11.4,10.4,7.6,function(x,y){ var k=((x*37)^(y*91))%7; return x>=26? (k<2? P.d : P.h) : (k===0? P.h : (k===1 && x<18? P.l : P.H)); },4,9);
+      span(g,9,10,29,function(x){ return x%3===0? "" : P.h; });
+      map(g,9,9,["hh..................hh"],P); }
+    if(h===5){ /* Kopftuch: Band um das Gesicht, Ohren bedeckt */ }
+    if(h===6){ map(g,9,8,["HHHhHHHHhHHHHHhHHHHhhh",
+                          "HHH.hHH.HHh.HHH.HHhhhh",
+                          "Hh................hhhh",
+                          "Hh.................hhh"],P); }
+  }
+  function scarfFront(g,sc){
+    var S={Y:sc, y:dk(sc,.25), u:lt(sc,.22), d:dk(sc,.45)};
+    map(g,9,6,["....uuuuuuuuuuuu....",
+               "..uuYYYYYYYYYYYYYy..",
+               ".uYYYYYYYYYYYYYYYYy.",
+               "uYYYyyyyyyyyyyyyyYYy",
+               "YYYd............dYyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYd..............dyy",
+               "YYYd............dYyy",
+               "YYYd............dYyy",
+               "YYYYd..........dYYyy",
+               "YYYYYd........dYYYyy",
+               "YYYYYYdd....ddYYYYyy",
+               ".YYYYYYYddddYYYYYYy.",
+               "..YYYYYYYYYYYYYYYy..",
+               "...YYYYYYYYYYYYYYy..",
+               "....YYYYYYYYYYYyy...",
+               "......YYYYYYYyy....."],S); }
+
+  /* ---------- Körper und Oberteile ---------- */
+  function body(g,t,sk,pants){
+    var c=t.col||"#8c96a8", ty=t.type||"tee", T={T:c, t:dk(c,.2), u:lt(c,.22), c:t.trim||dk(c,.32), K:dk(c,.55), S:sk, s:dk(sk,.15),
+        P:pants, p:dk(pants,.25), F:"#3a2a22", f:"#5a4436", G:"#22181a", Z:"#d4d7dc", z:"#8b9099", J:t.col2||c, j:dk(t.col2||c,.2), v:lt(t.col2||c,.18), b:"#d8b04c"};
+    var long = ty!=="tee";
+    /* Rumpf y27–36, Arme x10–11 / x28–29, Spalt x12 / x27 */
+    map(g,8,27,[".....TTTTTTTTTTTTTT.....",
+                "...TTTTTTTTTTTTTTTTtt...",
+                "..TTKTTTTTTTTTTTTttKtt..",
+                "..TTKTTTTTTTTTTTTttKtt..",
+                long? "..TTKTTTTTTTTTTTTttKtt.." : "..ttKTTTTTTTTTTTTttKtt..",
+                long? "..TTKTTTTTTTTTTTTttKtt.." : "..SSKTTTTTTTTTTTTttKss..",
+                long? "..TTKTTTTTTTTTTTTttKtt.." : "..SSKTTTTTTTTTTTTttKss..",
+                long? "..ccKTTTTTTTTTTTTttKcc.." : "..SSKTTTTTTTTTTTTttKss..",
+                "..SSKTTTTTTTTTTTTttKss..",
+                "..SSKttttttttttttttKss..",
+                ".....PPPPPPPPPPPPpp.....",
+                ".....PPPPPP..PPPPpp.....",
+                ".....PPPPPP..PPPPpp.....",
+                ".....PPPPPP..PPPPpp.....",
+                "....fFFFFFF..FFFFFFf....",
+                "....GGGGGGG..GGGGGGG...."],T);
+    if(ty==="tee"){ map(g,16,27,["cccccccc"],T); span(g,31,10,11,T.c); span(g,31,28,29,T.c);
+      if(t.print) map(g,17,30,["..uu..",".uuuu.","uuuuuu"],{u:t.trim||lt(c,.45)}); }
+    if(ty==="fleece"){ for(var y=28;y<=35;y++) for(var x=10;x<=29;x++){ var p=get(g,x,y); if((p===T.T||p===T.t) && (x*3+y*5)%7===0) put(g,x,y,T.u); }
+      for(var y2=28;y2<=36;y2++) put(g,20,y2,T.z); put(g,20,29,T.Z); put(g,21,29,T.Z);
+      span(g,32,24,26,T.K); }
+    if(ty==="shirt" || ty==="uniform"){
+      map(g,14,29,["ttt.....ttt","t.t.....t.t","ttt.....ttt"],T);
+      [30,33,35].forEach(function(y){ put(g,20,y,T.K); });
+      span(g,28,10,12,T.t); span(g,28,27,29,T.t); }
+    if(ty==="uniform"){
+      map(g,8,27,[".....JJJ........JJJ.....",
+                  "...JJJJJv......vJJJJj...",
+                  "..JJKJJJJv....vJJJjKjj..",
+                  "..JJKJJJJJ....JJJJjKjj..",
+                  "..JJKJJJJJ....JJJJjKjj..",
+                  "..JJKJJJJJ....JJJJjKjj..",
+                  "..JJKJJJJJ....JJJJjKjj..",
+                  "..jjKJJJJJ....JJJJjKjj..",
+                  "....KJJJJJ....JJJJjK....",
+                  "....Kjjjjj....jjjjjK...."],T);
+      put(g,17,31,T.b); put(g,17,34,T.b); }
+  }
+  function collar(g,t,sk){
+    var c=t.col||"#8c96a8", ty=t.type||"tee", L=lt(c,.4), D=dk(c,.3);
+    if(ty==="fleece"){ var C=t.col2||dk(c,.12); span(g,26,16,23,C); span(g,27,16,23,dk(C,.15)); put(g,20,26,"#d4d7dc"); put(g,20,27,"#d4d7dc"); }
+    if(ty==="shirt" || ty==="uniform"){ map(g,15,26,["LLL....LLL","DLLL..LLLD","..DLSSLD..","....SS...."],{L:L,D:D,S:sk}); }
+  }
+
+  /* ---------- Ausrüstung ---------- */
+  function scarf(g,s){ var c=s.col||"#c0392b", P={Y:c, y:dk(c,.28), O:s.ring||dk(c,.42), J:s.col2||lt(c,.5)};
+    map(g,16,26,["YYYYYYYy",".YYOOYy.","..YOOy..","..YYYy..","...Yy...","...y...."],P);
+    if(s.dots){ put(g,17,26,P.J); put(g,21,26,P.J); put(g,18,29,P.J); put(g,19,30,P.J); } }
+  function straps(g,s,ty){ var c=s.col||"#6b4f36", d=dk(c,.3), x0=ty==="uniform"?13:14;
+    for(var y=27;y<=36;y++){ put(g,x0,y,c); put(g,x0+1,y,y>28?d:c); put(g,25,y,c); put(g,26,y,d); }
+    if(s.buckle){ span(g,32,x0+2,24,d); span(g,32,19,20,s.buckle); } }
+  function patches(g,list){ [[10,28],[28,28],[10,30],[28,30]].forEach(function(p,i){ var q=list[i]; if(!q) return;
+    var c=q.c||"#2F6B4F"; put(g,p[0],p[1],lt(c,.35)); put(g,p[0]+1,p[1],c); put(g,p[0],p[1]+1,c); put(g,p[0]+1,p[1]+1,dk(c,.3)); }); }
+  function ribbon(g,r){ (r.cols||[]).slice(0,4).forEach(function(c,i){ put(g,14+i,29,c); put(g,14+i,30,dk(c,.25)); }); }
+  function badge(g,b){ var c=b.col||"#B8860B"; map(g,22,29,["ccc","cWc",".d."],{c:c, W:lt(c,.6), d:dk(c,.25)}); }
+  function binos(g){ [[17,28],[17,29],[18,30],[18,31],[18,32],[22,28],[22,29],[21,30],[21,31],[21,32]].forEach(function(p){ put(g,p[0],p[1],"#2a2a30"); });
+    map(g,17,33,["NNNNN","NnNnN"],{N:"#2f3138", n:"#7a8090"}); }
+  var SHADES = [null,
+    {f:"#3a3d48", a:"#5a6172", b:"#20222a"},
+    {f:"#1c3f7a", a:"#7fb2ff", b:"#2a6fd6"},
+    {f:"#c9a227", a:"#8a6a3a", b:"#4b3a2a"},
+    {f:"#d8d8e0", a:"#ff7a59", b:"#8e44ad", m:"#f7c35f"}];
+  function shades(g,s,y){ var S=SHADES[Math.max(1,Math.min(4,s.style|0))], F=S.f, R="#ffffff";
+    span(g,y,11,28,F); span(g,y+1,17,22,F);
+    [12,23].forEach(function(x0){ map(g,x0,y+1,["abbba","Fmmmb",".FFF."],{a:S.a, b:S.b, m:S.m||S.b, F:F}); put(g,x0+1,y+1,R); });
+    put(g,11,y+1,INK); put(g,28,y+1,INK); }
+  function hat(g,h){ var c=h.col||"#9a7440", P={C:c, c:dk(c,.2), l:lt(c,.25), B:h.band||dk(c,.55)}, ty=h.type||"flat";
+    if(ty==="flat"){ map(g,5,1,["..........lCCCCc..........",
+                                ".........lCCcCCCc.........",
+                                "........lCCCcCCCCc........",
+                                "........CCCCcCCCCc........",
+                                "........BBBBBBBBBB........",
+                                "........BBBBBBBBBB........",
+                                ".lllCCCCCCCCCCCCCCCCCCCCc.",
+                                "lCCCCCCCCCCCCCCCCCCCCCCCCc",
+                                ".cccccccccccccccccccccccc."],P); return 5; }
+    if(ty==="beanie"){ ell(g,20,9,10.6,7,function(x,y){ return x>=27? P.c : ((x+y)%3? P.C : P.l); },2,9); span(g,9,9,30,P.B); span(g,10,9,30,dk(P.B,.2)); put(g,20,1,P.l); return 8; }
+    ell(g,20,9,10.4,6,function(x){ return x>=27? P.c : P.C; },3,9); span(g,9,9,33,P.B); span(g,10,20,34,dk(P.B,.2)); return 6; }
+
+  /* ---------- Kopf und Gesicht ---------- */
+  function head(g,sk,h){ var P={S:sk, s:dk(sk,.14), e:dk(sk,.22)};
+    map(g,8,7,["......SSSSSSSSSSSS......",
+               "....SSSSSSSSSSSSSSSS....",
+               "...SSSSSSSSSSSSSSSSSs...",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               ".SSSSSSSSSSSSSSSSSSSsss.",
+               "SeSSSSSSSSSSSSSSSSSSssse",
+               "SeSSSSSSSSSSSSSSSSSSssse",
+               "SSSSSSSSSSSSSSSSSSSSssss",
+               ".SSSSSSSSSSSSSSSSSSSsss.",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               "..SSSSSSSSSSSSSSSSSSss..",
+               "...SSSSSSSSSSSSSSSSss...",
+               "....SSSSSSSSSSSSSSss....",
+               "......SSSSSSSSSSss......",
+               "........SSSSSSss........",
+               ".........eeeeee.........",
+               ".........SSSSSs........."],P);
+    if(h!==5) span(g,11,11,28,P.s); }
+  var IRIS = ["#3a2a1e","#4b3423","#6a4e2a","#3f6a45","#3d6496","#5a6670"];
+  function face(g,sk,iris,brow,gl){
+    var E={K:"#1d1624", I:iris, i:lt(iris,.4), D:dk(iris,.6), W:"#ffffff", e:"#f1eef6"};
+    map(g,12,15,["KKKK","WWDK","WDDI","eIiI",".ee."],E); map(g,24,15,["KKKK","KWWD","IWDD","IiIe",".ee."],E);
+    put(g,11,15,E.K); put(g,28,15,E.K);
+    span(g,13,12,14,brow); span(g,13,25,27,brow); put(g,15,12,brow); put(g,24,12,brow);
+    var r=mix(sk,"#e0584f",.35); span(g,20,10,11,r); span(g,20,28,29,r);
+    put(g,20,19,dk(sk,.18));
+    var m=dk(sk,.55); put(g,18,20,m); put(g,19,21,m); put(g,20,21,m); put(g,21,20,m);
+    if(gl){ var F="#2a2230"; [11,23].forEach(function(x0){ span(g,14,x0,x0+5,F); span(g,20,x0,x0+5,F); for(var y=15;y<=19;y++){ put(g,x0,y,F); put(g,x0+5,y,F); } });
+      span(g,16,17,22,F); put(g,10,15,F); put(g,29,15,F); put(g,12,15,"#ffffff"); put(g,24,15,"#ffffff"); }
+  }
+
+  /* ---------- Ausgabe: je Farbe ein Pfad aus waagerechten Läufen ---------- */
+  function toPaths(g, ox, oy, s){
+    var by={}, k=0;
+    for(var y=0;y<H;y++){ var x=0; while(x<W){ var c=g[y*W+x]; if(!c){ x++; continue; } var x1=x; while(x1+1<W && g[y*W+x1+1]===c) x1++;
+      (by[c]=by[c]||[]).push("M"+x+" "+y+"h"+(x1-x+1)+"v1h-"+(x1-x+1)+"z"); x=x1+1; } }
+    var o='<g transform="translate('+ox+' '+oy+') scale('+s+')" shape-rendering="crispEdges">';
+    for(var c in by) o+='<path fill="'+c+'" d="'+by[c].join("")+'"/>';
+    return o+'</g>';
+  }
+
+  var CACHE = {};
+  function sprite(look, w, AVc){
+    var key=JSON.stringify([look,w]); if(CACHE[key]) return CACHE[key];
+    var h=look.hair|0, sk=(AVc.skin&&AVc.skin[look.skin])||"#eac09a", hc=(AVc.hc&&AVc.hc[look.hc])||"#4a2f1d",
+        sc=(AVc.scarf&&AVc.scarf[look.hc])||"#2d4b8e", P=hairPal(hc), t=w.top||{type:"tee",col:"#8c96a8"};
+    var pants = t.type==="uniform" ? dk(t.col2||"#2F4B3A",.35) : "#3d4b66";
+    var acc = (w.scarf&&w.scarf.col) || "#c0392b";
+    var g=grid();
+    hairBack(g,h,P,sc);
+    body(g,t,sk,pants);
+    if(h===1){ for(var y=24;y<=31;y++){ span(g,y,8,10,y%4===0?P.l:P.H); span(g,y,29,31,P.h); } }
+    if(h===5) map(g,10,24,["...YYYYYYYYYYYYYYYy..","..YYYYYYYYYYYYYYYYYy.",".YYYYYYYYYYYYYYYYYYyy","..YYYYYYYYYYYYYYYYyy.","....yYYYYYYYYYYYYy..."],{Y:sc,y:dk(sc,.25)});
+    if(w.straps) straps(g,w.straps,t.type);
+    if(w.ribbon) ribbon(g,w.ribbon);
+    if(w.badge) badge(g,w.badge);
+    if(w.patches) patches(g,w.patches);
+    head(g,sk,h);
+    if(h!==5) collar(g,t,sk);
+    if(w.scarf) scarf(g,w.scarf);
+    if(w.binos) binos(g);
+    face(g,sk,IRIS[look.hc|0]||IRIS[1],dk(hc,.1),look.gl);
+    if(h===5) scarfFront(g,sc); else hairFront(g,h,P,acc);
+    var hy=null;
+    if(w.hat) hy=hat(g,w.hat);
+    if(w.shades) shades(g,w.shades, hy!=null? hy : (h===6? 7 : h===5? 7 : 8));
+    var out=outline(g);
+    return CACHE[key]=out;
+  }
+
+  var N=0;
+  function svg(o){
+    var look=o.look||{}, size=o.size||140, id="avp_"+(++N), w=o.wear||{}, AVc=window.AV||{};
+    var hdr = size<=64;
+    var vb = hdr ? "22 6 76 76" : "0 0 120 140";
+    var s='<svg class="av2 avp" viewBox="'+vb+'" width="'+size+'" height="'+Math.round(size*(hdr?1:140/120))+'" role="img" aria-label="'+(o.label||"Your avatar")+'">';
+    s+='<defs><clipPath id="'+id+'c"><circle cx="60" cy="64" r="56"/></clipPath></defs>';
+    s+='<g clip-path="url(#'+id+'c)">'+(typeof o.scene==="function"? o.scene({id:id, dark:dk, light:lt}) : (o.scene||""))+'</g>';
+    s+='<circle cx="60" cy="64" r="56" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>';
+    s+='<ellipse cx="60" cy="121" rx="26" ry="4" fill="#000" opacity=".22"/>';
+    var g=sprite(look,w,AVc), sc=2.6, ox=60-W*sc/2, oy=124-45*sc;
+    s+='<g class="av2-idle">'+toPaths(g,ox,oy,sc);
+    s+='<g class="av2-lid" opacity="0"><rect x="'+(ox+12*sc)+'" y="'+(oy+15*sc)+'" width="'+(4*sc)+'" height="'+(4*sc)+'" fill="'+((AVc.skin&&AVc.skin[look.skin])||"#eac09a")+'"/>'
+      +'<rect x="'+(ox+24*sc)+'" y="'+(oy+15*sc)+'" width="'+(4*sc)+'" height="'+(4*sc)+'" fill="'+((AVc.skin&&AVc.skin[look.skin])||"#eac09a")+'"/></g>';
+    return s+'</g></svg>';
+  }
+  return {svg:svg, sprite:sprite, W:W, H:H, dark:dk, light:lt};
+})();
+if(typeof AV2!=="undefined" && !AV2.__px){ var AV2V = AV2; AV2 = {svg:function(o){ return o.outfit ? AV2V.svg(o) : AVP.svg(o); }, dark:AV2V.dark, light:AV2V.light, BODY:AV2V.BODY, __px:true}; }
+
 </script>
 <script>
 (function(){
