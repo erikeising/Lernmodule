@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QvjBb3OyYeHDkGlZFHDgCFFMkZj34WNxwPxMqaAS+Eo=' 'sha256-r1tf4MrawilQM/Wodo7lnr5r6ETk2oDPwFgruhI87lA=' 'sha256-tKmaWq1J+rEkL/YNcYt2OijC4apeb2DTs/2IfTxsU1g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QvjBb3OyYeHDkGlZFHDgCFFMkZj34WNxwPxMqaAS+Eo=' 'sha256-Z6TYIAWjxVQrJc/y8sMMBR6tz5N/zgYW6d8H3TOb6PM=' 'sha256-tKmaWq1J+rEkL/YNcYt2OijC4apeb2DTs/2IfTxsU1g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Barn Wall · Animal Farm Vocabulary Quest</title>
@@ -821,8 +821,17 @@ body.skin-night{
 .wordwall h2{margin:0;font-size:1.3rem;color:#f3eedf}
 .wwhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.wwhead span{color:#d8cdb2;font-size:.9rem}
 .wwbar{height:8px;background:rgba(243,238,223,.16);margin-top:10px}.wwbar i{display:block;height:100%;background:#e8c547}
-.ww{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-family:"Courier New",Courier,ui-monospace,monospace;font-weight:700}
-.ww span{font-size:1.05rem;color:#fbf6e8}.ww span.gold{color:#f0cd5e}.ww span.gold::after{content:" 👑";font-size:.72rem}
+.murals,.sketches{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+.murals{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
+.murals li{display:grid;grid-template-columns:132px 1fr;gap:4px 14px;align-items:start}
+.sketches{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.wordwall figure{margin:0}.wordwall svg{display:block;width:100%;height:auto;border:4px solid #966439;box-shadow:0 0 0 2px #0f0b08}
+.murals .goldframe svg{border-color:#e8c547}.sketches svg{border-color:#5b4a3a}
+.wordwall figcaption{margin-top:7px;font-size:.84rem;line-height:1.35;color:#f3eedf}.wordwall figcaption span{color:#d8cdb2;white-space:nowrap}
+.wordwall h3{margin:18px 0 0;font-size:1rem;color:#f3eedf}
+.wordwall .ww{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-family:"Courier New",Courier,ui-monospace,monospace;font-weight:700}
+.ww span{font-size:1rem;color:#fbf6e8}
+@media (max-width:480px){.murals li{grid-template-columns:120px 1fr}}
 .wordwall p{margin:10px 0 0;color:#d8cdb2;font-size:.9rem;max-width:62ch}
 /* Avatar: Blinzeln und Wippen wie die Porträts im Rollenspiel */
 .af-av{display:block}
@@ -1837,7 +1846,10 @@ var AF_SPR = {
  cow:["................","................","...........h..h.","..........kkkkk.","..........kpbpk.","..........kpepbk","..kkkkkkkkkppppk",".kpppbbbpppkpnnk","kkppbbbppppppkk.","k.kppbpppppbbpk.","..kpppppbbbbppk.","..kpsssssssssspk","...kpk..nn..kpk.","...kpk.......kpk","...khk......khk.","................"],
  hen:["................","................","..........rr....",".........krrk...",".........kwwk...","........kwwewyy.","..k.....kwwwky..",".kwk...kwwwwk...",".kwwkkkwwwwwk...",".kwswwwwwwwwk...","..kwswwswwwwk...","...kwssswwwk....","....kkwwwkk.....",".......yy.......","......y..y......","................"],
  duck:["................","................","..........kkk...",".........kwwwk..",".........kwewkyy",".........kwwwkyy","..k......kwwk...",".kwkkkkkkwwwk...",".kwwwwwwwwwwk...",".kwswwwswwwwk...","..kwssswwwwk....","...kkwwwwkk.....","......kyk.......",".......yy.......","................","................"],
- cat:["................","................","...........k.k..","..........kpkpk.","..........kpppk.",".k........kepek.","kpk.......kpnpk.","kpk.kkkkkkkpppk.",".kpkpppppppppk..","..kppppppppppk..","..kpppppppppppk.","..kpssssssssspk.","...kpk....kpk...","...kpk....kpk...","...khk....khk...","................"]
+ cat:["................","................","...........k.k..","..........kpkpk.","..........kpppk.",".k........kepek.","kpk.......kpnpk.","kpk.kkkkkkkpppk.",".kpkpppppppppk..","..kppppppppppk..","..kpppppppppppk.","..kpssssssssspk.","...kpk....kpk...","...kpk....kpk...","...khk....khk...","................"],
+ pig:["................","................","................","...........kk...","..........kssk..","...kkkkkkkkppkk.","..kllllllllpppk.",".kppppppppppepnk","kkpppppppppppnnk","k.kpppppppppppnk","..kspppppppppkk.","..ksssssssssk...","...khkkkkkhk....","...khk...khk....","....k.....k.....","................"],
+ pigup:["................",".....kk..kk.....","....kspkkpsk....","....kppppppk....","...kpepppepk....","...kppnnnnppk...","...kppnknknpk...","....kppnnnppk...",".....kppppk.....","....kppppppk....","...kpkppppkpk...","...kk.kpppk.kk..","......kpppk.....",".....kpk.kpk....",".....khk.khk....","................"],
+ raven:["................","................","................","..........kkk...",".........kpppk..",".........kpepkyy",".........kpppkk.","...kkkkkkppppk..","..kssppppppppk..",".kssssppppppk...","kss.kssppppk....",".....kkpppk.....",".......yy.......","......y.y.......","................","................"]
 };
 
 /* Pixelbühne der Lernwerkstätten: Szene je Modul im Code gezeichnet, Farben/Licht/Wasser im Shader (WebGL), ohne WebGL als Standbild. */
@@ -2036,31 +2048,109 @@ function gazette(L,lvl,ST){return wrap(stage({lines:L.map(l=>({k:l.k,name:l.name
 return{use,stage,wrap,gazette,still:t=>{run=false;cancelAnimationFrame(raf);if(t!=null){time=t;tick(t);gl&&up(false);draw()}},gl:()=>!!gl,frames:()=>stamp,ov:()=>ov,rows:()=>rowsN}})();
 
 var SC={};
+/* ===================== Wandbilder: ein Romanmotiv je Board =====================
+   Ein Bild hat 30 × 22 Pixel. Dieselben Daten zeichnen die Tafeln der Hofszene (PXS) und die Bilder der Wortwand (SVG).
+   Unbemalt = Kreideskizze (Grautöne), ★ und ★★ = von unten her ausgemalt, ★★★ = fertiges Bild, 👑 = fertiges Bild mit goldenem Rahmen.
+   Alle Motive stammen aus Kapitel I–III, damit kein Bild der Lektüre vorgreift. */
+var AF_MURAL=(function(){
+  var W=30, H=22, cache={};
+  function raster(draw){
+    var g=[], j; for(j=0;j<H;j++) g.push(new Array(W).fill(null));
+    var m={
+      px:function(x,y,c){ x=Math.round(x); y=Math.round(y); if(x>=0&&y>=0&&x<W&&y<H) g[y][x]=c; },
+      box:function(x,y,w,h,c){ for(var b=0;b<h;b++) for(var a=0;a<w;a++) m.px(x+a,y+b,c); },
+      ell:function(cx,cy,rx,ry,c){ for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var a=(x-cx)/rx, b=(y-cy)/ry; if(a*a+b*b<=1) g[y][x]=c; } },
+      map:function(x,y,rows,pal){ rows.forEach(function(r,b){ for(var a=0;a<r.length;a++) if(pal[r[a]]) m.px(x+a,y+b,pal[r[a]]); }); },
+      spr:function(x,y,name,pal,flip){ m.map(x,y,AF_SPR[name].map(function(r){ return flip?r.split("").reverse().join(""):r; }),Object.assign({k:"#1d1712",e:"#1d1712",w:"#f3eedf"},pal)); }
+    };
+    draw(m); return g;
+  }
+  var NIGHT="#26304f", BARN="#5a3a28", BARN2="#4c3021", SKY="#86b9d6", GRASS="#5d9a47", GRASS2="#4b8139", STRAW="#e0b850", TAR="#2a2522", CHALK="#f3eedf";
+  function planks(m){ m.box(0,0,W,H,BARN); for(var x=4;x<W;x+=6) m.box(x,0,1,H,BARN2); }
+  function meadow(m,y){ m.box(0,0,W,H,SKY); m.box(0,y,W,H-y,GRASS); for(var x=1;x<W;x+=5) m.px(x,y+2+x%3,GRASS2); }
+  var A={
+    major:{n:"Old Major on his platform", ch:"I", d:function(m){ planks(m); m.box(21,0,1,3,"#1d1712"); m.box(19,3,5,1,"#1d1712"); m.box(19,4,5,4,"#ffe08a"); m.box(20,5,3,2,"#fffbe0"); m.box(19,8,5,1,"#1d1712");
+      m.box(1,18,28,4,"#8a5c36"); m.box(1,18,28,1,"#b5834a"); m.box(3,16,22,2,STRAW); for(var x=3;x<25;x+=3) m.px(x,15,STRAW);
+      m.spr(3,2,"pig",{p:"#efe6dc",s:"#c9bba9",n:"#e2b9b0",h:"#6b5a4a",l:"#fbf6ee"}); }},
+    flag:{n:"The green flag with hoof and horn", ch:"III", d:function(m){ m.box(0,0,W,H,SKY); m.box(0,19,W,3,GRASS); m.box(19,3,8,2,"#e9f1f5"); m.box(3,1,2,20,"#7a5230"); m.box(2,0,4,1,"#e2b14a");
+      m.box(5,2,22,14,"#2f7a43"); m.box(5,15,22,1,"#245f34"); m.box(26,2,1,14,"#245f34");
+      m.map(8,5,["..ww.ww..","..ww.ww..",".www.www.",".www.www.","wwww.wwww","wwww.wwww","wwww.wwww"],{w:CHALK});
+      m.map(19,4,["......w",".....ww","....www","...www.","..wwww.",".wwww..","wwww...","www...."],{w:CHALK}); }},
+    sheep:{n:"The sheep and their slogan", ch:"III", d:function(m){ meadow(m,12); m.box(12,1,17,8,"#1d1712"); m.box(13,2,15,6,CHALK); m.box(13,9,3,1,"#1d1712"); m.px(13,10,"#1d1712");
+      m.box(14,3,1,2,"#1d1712"); m.box(16,3,1,4,"#1d1712"); m.box(14,5,3,1,"#1d1712");
+      [19,21,23,25].forEach(function(x){ m.box(x,3,1,4,"#8a5c36"); });
+      var P={s:"#d9d3c4",f:"#4a3f36",n:"#8a7a66"}; m.spr(14,7,"sheep",P); m.spr(-1,6,"sheep",P); }},
+    harvest:{n:"Even the ducks help with the hay", ch:"III", d:function(m){ meadow(m,14); m.box(23,1,4,4,"#ffdf6b"); m.ell(6,9,6,5,STRAW); m.box(1,8,11,5,STRAW); for(var i=0;i<6;i++) m.px(2+i*2,6+(i*5)%6,"#b98a2c");
+      m.box(0,13,13,2,"#8a5230"); m.box(12,13,6,1,"#8a5230"); m.ell(3,17,2.3,2.3,"#1d1712"); m.ell(9,17,2.3,2.3,"#1d1712"); m.px(3,17,STRAW); m.px(9,17,STRAW);
+      m.spr(14,6,"duck",{w:"#fbf6ee",s:"#d9d3c4",y:"#e2a93a"},true); m.box(12,13,2,1,STRAW); m.px(13,12,STRAW); m.px(12,14,STRAW); m.px(14,14,STRAW); }},
+    mollie:{n:"Mollie and her red ribbons", ch:"I", d:function(m){ meadow(m,15); m.box(0,9,W,1,"#a97b48"); m.box(0,13,W,1,"#a97b48"); [2,14,26].forEach(function(x){ m.box(x,7,2,10,"#8a5c36"); });
+      m.spr(6,4,"horse",{p:"#f6f1e8",s:"#d3cabb",m:"#b9ad9a",l:"#fffdf8",h:"#6b6258"}); 
+      [[16,5],[14,9]].forEach(function(q){ m.map(q[0]-1,q[1],["r.r",".d.","r.r"],{r:"#e2483a",d:"#a82a1e"}); }); m.box(17,4,2,1,"#e2483a"); m.map(5,13,["r.r",".d."],{r:"#e2483a",d:"#a82a1e"}); }},
+    squealer:{n:"Squealer turns black into white", ch:"II", d:function(m){ m.box(0,0,15,H,"#1d1a1c"); m.box(15,0,15,H,"#f0ebdf"); m.box(0,19,W,3,"#8a5c36"); m.box(0,19,W,1,"#b5834a");
+      m.spr(7,3,"pigup",{p:"#f6b9c4",s:"#e08ea2",n:"#ef9fb1",h:"#6b3a3a"});
+      [[3,7],[2,10],[3,13]].forEach(function(q){ m.box(q[0],q[1],3,1,CHALK); }); [[24,7],[25,10],[24,13]].forEach(function(q){ m.box(q[0],q[1],3,1,"#1d1a1c"); }); }},
+    apples:{n:"The milk and the apples", ch:"III", d:function(m){ planks(m); m.box(0,18,W,4,"#8a5c36"); m.box(0,18,W,1,"#b5834a");
+      m.map(2,4,["..kkkkkkkkk..",".k.........k.","k...........k","kkkkkkkkkkkkk","kwwwwwwwwwwwk","kwwwwwwwwwwwk","kgggggggggggk",".kglgggggggk.",".kglgggggggk.",".kglgggggggk.",".kddddddddddk","..kglgggggk..","..kglgggggk..","..kkkkkkkkk.."],{k:"#1d1712",w:"#fffdf4",g:"#9aa3ad",l:"#d5dbe0",d:"#6a727c"});
+      [[19,16],[25,16],[22,11]].forEach(function(q){ m.ell(q[0],q[1],3,2.6,"#1d1712"); m.ell(q[0],q[1],2.4,2,"#cf3b2c"); m.px(q[0]-1,q[1]-1,"#f5a08f"); m.px(q[0],q[1]-3,"#5a3a22"); m.px(q[0]+1,q[1]-3,"#6fb04f"); }); }},
+    muriel:{n:"Muriel reads from the newspaper", ch:"III", d:function(m){ planks(m); m.box(0,18,W,4,"#6f7a3c"); m.box(3,1,3,1,"#1d1712"); m.box(3,2,3,4,"#ffe08a"); m.box(3,6,3,1,"#1d1712");
+      m.spr(0,3,"goat",{p:"#efe9df",s:"#c9c0b2",n:"#d79c9c",h:"#a8967c"});
+      m.box(16,6,13,13,"#1d1712"); m.box(17,7,11,11,"#efe8d2"); m.box(18,8,9,2,"#3a332c"); [11,13,15].forEach(function(y){ m.box(18,y,4,1,"#8d8470"); m.box(23,y,4,1,"#8d8470"); }); m.box(23,11,4,3,"#a9a08a"); }},
+    moses:{n:"Moses tells of Sugarcandy Mountain", ch:"II", d:function(m){ m.box(0,0,W,H,NIGHT); [[2,3],[9,1],[27,8],[5,8]].forEach(function(q){ m.px(q[0],q[1],"#fff6cc"); });
+      for(var j=0;j<11;j++) m.box(21-j*.7,3+j,1+j*1.4,1,j<4?"#fff3f6":j%3===0?"#f7c6d6":"#f09ab8"); m.box(12,13,18,2,"#dfe7f2"); m.box(14,12,5,1,"#dfe7f2"); m.box(23,12,6,1,"#dfe7f2"); m.box(16,15,11,1,"#b4c2d8");
+      m.box(0,15,13,2,"#8a5c36"); m.box(0,15,13,1,"#b5834a"); m.box(3,17,2,5,"#7a5230"); m.spr(-1,1,"raven",{p:"#4a4c66",s:"#34364c",y:"#e2a93a",k:"#0d0c14",e:"#ffffff"}); }},
+    benjamin:{n:"Benjamin: “nothing worth reading”", ch:"III", d:function(m){ planks(m); m.box(16,1,13,14,"#1d1712"); m.box(17,2,11,12,TAR); [3,5,7,9,11].forEach(function(y,i){ m.box(18,y,[9,7,9,6,8][i],1,CHALK); }); m.box(0,18,W,4,"#6f7a3c");
+      m.spr(0,3,"donkey",{p:"#9a9691",s:"#77736e",m:"#4a4744",l:"#d6d2cc",h:"#2f2d2b"}); }}
+  };
+  var BY={"MF":["major","flag"],"BB":["sheep","harvest"],"FH":["mollie","squealer","apples"],"WL":["muriel","moses","benjamin"]};
+  function get(id){ return cache[id]||(cache[id]=raster(A[id].d)); }
+  /* Skizze: dasselbe Bild in vier Kreidetönen auf Teer */
+  function chalk(c){ var n=parseInt(c.slice(1),16), l=(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; return l<50?0:l<110?1:l<185?2:3; }
+  function rowsPainted(k){ return k>=3?H:k===2?15:k===1?8:0; }
+  /* each(id,k,fn): fn(x,y,Farbe bzw. Kreideton 0–3,istSkizze) */
+  function each(id,k,fn){ var g=get(id), from=H-rowsPainted(k); for(var y=0;y<H;y++) for(var x=0;x<W;x++) if(y>=from) fn(x,y,g[y][x],false); else fn(x,y,chalk(g[y][x]),true); }
+  function svg(id,k){ var by={}; each(id,k,function(x,y,c,s){ var q=s?["#2a2522","#413d3c","#66676a","#93999e"][c]:c; (by[q]=by[q]||[]).push([x,y]); });
+    return '<svg viewBox="0 0 '+W+' '+H+'" shape-rendering="crispEdges" role="img" aria-label="'+A[id].n.replace(/“|”/g,"")+(k>=3?"":" (chalk sketch)")+'"><rect width="'+W+'" height="'+H+'" fill="#2a2522"/>'+
+      Object.keys(by).map(function(c){ return '<path fill="'+c+'" d="'+by[c].map(function(q){ return "M"+q[0]+" "+q[1]+"h1v1h-1z"; }).join("")+'"/>'; }).join("")+'</svg>'; }
+  return {W:W,H:H,A:A,each:each,svg:svg,id:function(d,i){ return BY[d][i]; }};
+})();
+
 /* ===================== Startszene: der Hof als Pixelbühne =====================
    Bühne (PXS) aus der Lernwerkstatt „Snowball's Plans“: gleiche Farben, Schilder, Zählerleiste und Pausenknopf.
    Vier Orte = vier Bezirke, jedes Projekt („Board“) ist eine geteerte Tafel:
-   offen = gestrichelter Umriss · angefangen = erste Schriftzeilen · ★★★ = ganz beschriftet · 👑 = goldene Schrift.
+   offen = Kreideskizze · ★/★★ = zum Teil ausgemalt · ★★★ = fertiges Wandbild · 👑 = goldener Rahmen (Motive: murals_af.js).
    Bestandener Wall Check = Laterne am Gebäude brennt. Das eigene Tier steht beim nächsten Board.
    Reine Anzeige aus dem Spielstand; dieselben Ziele stehen darunter als Liste (Tastatur, Screenreader, schmale Bildschirme). */
 var AF_PLACES = {
-  MF:{x:50,  at:[[14,124],[56,124]],           lamp:[50,106], plate:"left"},
-  BB:{x:149, at:[[114,132],[153,132]],         lamp:[149,98]},
-  FH:{x:250, at:[[214,122],[250,122],[232,150]].map(function(q){ return q; }), lamp:[250,100]},
-  WL:{x:350, at:[[314,122],[356,122],[335,150]], lamp:[350,99]}
+  MF:{x:50,  at:[[14,126],[57,126]],           lamp:[50,106], plate:"left"},
+  BB:{x:149, at:[[113,129],[153,129]],         lamp:[149,98]},
+  FH:{x:250, at:[[217,119],[251,119],[234,151]], lamp:[250,100]},
+  WL:{x:350, at:[[313,120],[355,120],[334,152]], lamp:[350,99]}
 };
 var AF_SIGN={MF:"#93301f",BB:"#b5762a",FH:"#4b5fa8",WL:"#2f6b45"};
+/* Die Bühne fasst höchstens 64 Farbreihen zu je 8 Tönen: Bildfarben deshalb auf die nächste vorhandene Reihe abbilden */
+var AF_NEAR={};
+function afNear(p,c){
+  if(AF_NEAR[c]) return AF_NEAR[c];
+  var rgb=function(h){ return [1,3,5].map(function(i){ return parseInt(h.substr(i,2),16); }); }, mix=function(a,b,t){ return a.map(function(v,i){ return v+(b[i]-v)*t; }); }, w=rgb(c), best=null, bd=1e9;
+  var rows=[p.INK,p.WHITE,p.GOLD,p.WIN,p.WOOD,p.GRASS,p.LEAF,p.STONE,p.ROCK,p.DAY,p.NIGHT,"#cf3b2c","#2f7a43","#f09ab8","#8a5530"];
+  rows.forEach(function(r){ var l=r.length>7?r.split(",").map(rgb):[.84,.64,.42,.2].map(function(t){ return mix(rgb(r),[20,16,44],t); }).concat([rgb(r)],[.22,.46,.78].map(function(t){ return mix(rgb(r),[255,246,220],t); }));
+    l.forEach(function(q,i){ var d=Math.pow(q[0]-w[0],2)*.3+Math.pow(q[1]-w[1],2)*.5+Math.pow(q[2]-w[2],2)*.2; if(d<bd){ bd=d; best=[r,i]; } }); });
+  return AF_NEAR[c]=best;
+}
+/* Tafel 32 × 31: Wandbild (30 × 22), darunter Kennung und ein Punkt je Stern */
 function afBoard(p, q, x, y){
-  var w=30, h=24, k=q.k, TAR="#2a2522";
-  p.box(x-1,y-1,w+2,h+2,p.INK,0); p.box(x,y,w,h,TAR,function(i,j){ return i===0||j===0?4.6:i===w-1||j===h-1?2.4:i%10===9?2.6:3.5; });
-  if(k>=4) for(var i=0;i<w;i++) for(var j=0;j<h;j++) if(i===1||j===1||i===w-2||j===h-2) p.put(x+i,y+j,p.GOLD,5,p.PULSE,i*4+j*4);
-  if(!k&&!q.lock) p.ghost(x+2,y+2,w-4,h-4,1);
-  var col=k>=4?p.GOLD:k>=3?p.WHITE:p.GHOST, tone=k>=4?5.6:k>=3?6.2:k?6.6:q.lock?3.4:6;
-  p.ctxt(x+w/2+.5,y+4,q.id,col,tone,2,k>=4?p.PULSE:0);
-  if(q.lock){ p.box(x+12,y+18,7,4,p.GOLD,3); p.box(x+13,y+16,1,2,p.GOLD,3.6); p.box(x+17,y+16,1,2,p.GOLD,3.6); p.box(x+13,y+15,5,1,p.GOLD,3.6); }
-  if(k) for(var r=0;r<Math.min(k,3);r++){ var n=[20,16,18][r]; for(var a=0;a<n;a++) if((a*5+r*3)%7<6) p.put(x+5+a,y+16+r*2+(r?0:0),k>=4?p.GOLD:p.WHITE,k>=3?5.6:4.6); }
+  var w=32, h=31, k=q.k, TAR="#2a2522", CHALK="#7d8288", FR=k>=4?p.GOLD:p.WOOD;
+  p.box(x-1,y-1,w+2,h+2,p.INK,0); p.box(x,y,w,h,TAR,3.2);
+  AF_MURAL.each(q.mural,k,function(a,b,c,s){ if(s){ if(c) p.put(x+1+a,y+1+b,CHALK,(q.lock?.8:1.6)+c*(q.lock?.9:1.35)); } else { var n=afNear(p,c); p.put(x+1+a,y+1+b,n[0],n[1]); } });
+  for(var i=0;i<w;i++){ p.put(x+i,y,FR,k>=4?5:4,k>=4?p.PULSE:0,i*4); p.put(x+i,y+23,FR,k>=4?4.4:3,k>=4?p.PULSE:0,i*4); }
+  for(var j=0;j<24;j++){ p.put(x,y+j,FR,k>=4?5:4,k>=4?p.PULSE:0,j*4); p.put(x+w-1,y+j,FR,k>=4?4.4:3,k>=4?p.PULSE:0,j*4); }
+  if(!k&&!q.lock) p.ghost(x,y,w,24,0);
+  p.txt(x+2,y+25,q.id,p.WHITE,q.lock?3:6.4,1);
+  if(q.lock){ p.box(x+24,y+27,6,3,p.GOLD,3.4); p.box(x+25,y+25,1,2,p.GOLD,3.8); p.box(x+28,y+25,1,2,p.GOLD,3.8); p.box(x+25,y+24,4,1,p.GOLD,3.8); }
+  else for(var r=0;r<3;r++) p.box(x+16+r*5,y+26,3,3,r<k?p.GOLD:p.STONE,r<k?5:1.8);
   p.spot(q,x-1,y-1,w+2,h+2);
 }
-SC.EN9AFVQ={H:240,d:"#16241D",a:"#E8C547",alt:"The farm at dusk: a gate, a big barn, a history hall and a farmhouse. Every tarred board on a building is one word board of the quest.",unit:"boards with ★★★",tint:[1.1,1.02,.9],lang:"en",
+SC.EN9AFVQ={H:240,d:"#16241D",a:"#E8C547",alt:"The farm at dusk: a gate, a big barn, a history hall and a farmhouse. Every board on a building shows a picture from the novel. It is a chalk sketch until you paint it with stars.",unit:"boards with ★★★",tint:[1.1,1.02,.9],lang:"en",
 scene:function(p,S){ var T="#2a2522", i;
   p.sky(0,150,p.DUSK,1,7.4); p.stars(46,70); p.ell(60,30,9,9,p.WHITE,6.2); p.ell(64,27,8,8,p.DUSK,1.9); p.cloud(250,34,46,4.2); p.cloud(120,52,34,4);
   p.poly([[0,170],[0,118],[60,104],[120,112],[190,92],[230,92],[300,112],[360,102],[400,110],[400,170]],"#2f5a48",function(x,y){ return 3.4+(p.fbm(x*.06,y*.1)-.5)*2; },p.OUT,0,.7);
@@ -2116,7 +2206,7 @@ tick:function(p,t){
     var st=Q.G.stars||{}, boss=Q.G.boss||{}, next=Q.MISSIONS.find(function(m){ return (st[m.id]||0)<3; })||Q.MISSIONS[Q.MISSIONS.length-1], lines=Q.DISTRICTS.map(function(d){ var open=d.missions.every(function(m){ return (st[m.id]||0)>=1; })||Q.S.preview;
       return {k:d.id, label:d.short, name:d.name, color:AF_SIGN[d.id], ct:"#fff", boss:boss[d.id]|0,
         bossAttr:'data-boss="'+d.id+'"'+(open?'':' aria-disabled="true"'), bossLabel:Q.T.bossName+": "+d.name+(boss[d.id]?" – "+"★".repeat(boss[d.id]):open?"":" – first get ★ on every board here"),
-        st:d.missions.map(function(m){ var k=st[m.id]||0; var i=d.missions.indexOf(m), lock=!Q.S.preview&&i>0&&!(st[d.missions[i-1].id]>=1); return {lock:lock, id:m.label.replace(".",""), mid:m.id, title:m.title+" · "+m.words.length+" words", k:k, n:k>=3?(k===4?3:2):0, s:k?"started":"open"}; })}; });
+        st:d.missions.map(function(m){ var k=st[m.id]||0; var i=d.missions.indexOf(m), lock=!Q.S.preview&&i>0&&!(st[d.missions[i-1].id]>=1); return {mural:AF_MURAL.id(d.id,i), lock:lock, id:m.label.replace(".",""), mid:m.id, title:m.title+" · "+m.words.length+" words", k:k, n:k>=3?(k===4?3:2):0, s:k?"started":"open"}; })}; });
     var place=AF_PLACES[next.d.id], j=next.d.missions.indexOf(next), box=document.createElement("section");
     box.className="afhero pxh"; box.setAttribute("aria-label","The farm");
     box.innerHTML=PXS.stage({lines:lines, look:Q.G.look, scarf:Q.itemTier(Q.ITEMS.find(function(i){ return i.id==="outfit"; }))>=1, meX:place.at[j][0]+15,
@@ -2126,12 +2216,15 @@ tick:function(p,t){
     home.insertBefore(box, home.firstChild);
   }
   function wall(home, Q){
-    var st=Q.G.stars||{}, all=Q.MISSIONS.reduce(function(a,m){ return a+m.words.length; },0), got=[];
-    Q.MISSIONS.forEach(function(m){ var k=st[m.id]||0; if(k>=3) m.words.forEach(function(w){ got.push({w:w.zs,g:k===4}); }); });
+    var st=Q.G.stars||{}, all=0, got=0, done="", todo="";
+    Q.DISTRICTS.forEach(function(d){ d.missions.forEach(function(m,i){ var k=st[m.id]||0, id=AF_MURAL.id(d.id,i), a=AF_MURAL.A[id]; all+=m.words.length;
+      if(k>=3){ got+=m.words.length; done+='<li class="mural'+(k===4?' goldframe':'')+'"><figure>'+AF_MURAL.svg(id,k)+'<figcaption><b>'+esc(m.label)+(k===4?' 👑':'')+'</b> '+esc(a.n)+' <span>Chapter '+a.ch+'</span></figcaption></figure><p class="ww">'+m.words.map(function(w){ return '<span>'+esc(w.zs)+'</span>'; }).join("")+'</p></li>'; }
+      else todo+='<li><figure>'+AF_MURAL.svg(id,k)+'<figcaption><b>'+esc(m.label)+'</b> '+(k?"★".repeat(k):"sketch")+'</figcaption></figure></li>'; }); });
     var box=document.createElement("section"); box.className="wordwall"; box.setAttribute("aria-label","Your wall");
-    box.innerHTML='<div class="wwhead"><h2>Your wall</h2><span>'+got.length+' / '+all+' words painted</span></div><div class="wwbar"><i style="width:'+Math.round(got.length/Math.max(1,all)*100)+'%"></i></div>'+
-      (got.length?'<div class="ww">'+got.map(function(x){ return '<span'+(x.g?' class="gold"':'')+'>'+esc(x.w)+'</span>'; }).join("")+'</div><p>These are the words you can write without help (★★★). Nobody can repaint them – they are in your head. Words from 👑 boards are gold.</p>'
-        :'<p>Your wall is still empty. Get ★★★ on a board and its words are painted here – by you. In the novel, most of the animals cannot read the wall and have to believe what others tell them about it.</p>');
+    box.innerHTML='<div class="wwhead"><h2>Your wall</h2><span>'+got+' / '+all+' words painted</span></div><div class="wwbar"><i style="width:'+Math.round(got/Math.max(1,all)*100)+'%"></i></div>'+
+      (done?'<ul class="murals">'+done+'</ul><p>These are the words you can write without help (★★★). Nobody can repaint them – they are in your head. Pictures from 👑 boards have a golden frame.</p>'
+        :'<p>Nothing is finished yet. Get ★★★ on a board: then its picture and its words are painted here – by you. In the novel, most of the animals cannot read the wall and have to believe what others tell them about it.</p>')+
+      (todo?'<h3>Still to paint</h3><ul class="sketches">'+todo+'</ul>':'');
     var a=home.querySelector(".next"); if(a) a.after(box); else home.appendChild(box);
   }
   function put(){
@@ -2161,7 +2254,7 @@ var TEACHER = {
     '<li>Ränge: „Letter A“ <i>P</i> KV 7C, <i>R</i> Kap. III · „A B C D“ (Boxer), „Whole Alphabet“ (Clover) <i>R</i> Kap. III · „Slogan Spotter“, „Memory Keeper“, „Version Checker“, „Independent Reader“ <i>E</i> zur Kernidee der Reihe.</li>'+
     '<li>Infotexte der Stufen 1–2, alle <i>R</i>, eigene Worte: Paint, Lens (Stufe 1–2), Letters (Stufe 2) Kap. II · Letters (Stufe 1), Notes, Look, Supper (Stufe 1–2), Harvest, Morning (Stufe 2), Orchard (Stufe 1) Kap. III · Song Kap. I · Morning (Stufe 1) Kap. II · Orchard (Stufe 2, Clover) Kap. I. Die Fundstellen der verborgenen Stufen 3–4 stehen in der separaten Lehrkraftdatei, damit SuS sie hier nicht vorab lesen.</li>'+
     '<li>Arcade: „Four Legs, Two Legs“ <i>P</i> KV 7B · „The Sunday Meeting“ <i>P</i> Reading Quiz, <i>R</i> Kap. III · „Falling Apples“/„Windfall“ <i>R</i> Kap. III. Mechaniken: <i>E</i>.</li></ul>'+
-    '<p><b>Startszene:</b> Tafel mit gestricheltem Rand = offen · Schriftzeilen = ★/★★ · ganz beschriftet = ★★★ · Gold = 👑 · brennende Laterne = Wall Check bestanden. Das eigene Tier steht beim nächsten Board. Pausenknopf; bei reduzierter Bewegung Standbild; auf dem Smartphone führt die Liste darunter zu denselben Boards.</p>'+
+    '<p><b>Startszene und Wortwand:</b> Jedes Board trägt ein Bild aus dem Roman: Old Major auf dem Podium (Kap. I), die grüne Flagge (III), die Schafe mit ihrem Slogan (III), die Enten bei der Heuernte (III), Mollie mit roten Schleifen (I), Squealer zwischen Schwarz und Weiß (II), Milch und Äpfel (III), Muriel mit Zeitung (III), Moses und Sugarcandy Mountain (II), Benjamin vor der Wand (III). Kein Bild greift über Kapitel III hinaus. Graue Skizze = noch offen · von unten ausgemalt = ★/★★ · fertiges Bild = ★★★ · goldener Rahmen = 👑 · brennende Laterne = Wall Check bestanden. Das eigene Tier steht beim nächsten Board. Pausenknopf; bei reduzierter Bewegung Standbild; auf dem Smartphone führt die Liste darunter zu denselben Boards.</p>'+
     '<p><b>Avatar:</b> acht Hoftiere, Farben frei, ohne Geschlechterschalter. Ausrüstung: Halstuch → Bleistift → Brille → Buch (Rang), Pinsel (Sterne), Umhängetasche (★★★), Ähren (👑), Rosette (Wall Checks), Blatt → Blüten (Übungsabzeichen), Buchstabentafeln (★★), Noten (Übungstage), Morgensonne (Dawn Call), Futter (Harvest Marathon). Bewusst <b>keine Schweine und Hunde</b> (Herrschende bzw. deren Wache im Roman) und <b>kein Kopftuch</b>: Die Option soll Lernenden ermöglichen, sich selbst darzustellen; an einem Tier wirkte sie wie eine Karikatur religiöser Kleidung.</p>'+
     '<p><b>Objekte:</b> Belohnt werden Werkzeuge, die den Tieren gefehlt haben: lesen, aufschreiben, vergleichen, gemeinsam singen und ernten. Privilegien der Schweine, Orden des Regimes und falsche Versprechen (Sugarcandy Mountain) sind keine Belohnung.</p>'+
     '<p><b>Sensible Stellen:</b> Hinrichtung, Schauprozess, Hungersnot und Schlachtung stehen nur als Wörter der Wortbank in allgemeinen oder historischen Sätzen, nie als Rang, Objekt oder Bild. Boxers Schicksal kommt nicht vor. Die Einordnung bleibt Sache des Unterrichts (Beutelsbacher Konsens).</p>'
