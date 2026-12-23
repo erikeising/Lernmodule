@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-DAVl3VYkV5WebOphrquG5CNG9o6WvffqpiWpLfo5oNY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OO9rxVN6/ymQKqgj7ILKrPzF25xQiYOdbk1ENd+c+Oo=' 'sha256-8mtpVthtT+ezeCJSgTXylwBaBWUmmTVBszUTQ1entqY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Animal Farm RPG – Part 1 – The Rebellion</title>
@@ -73,6 +73,11 @@ footer.src{color:#b9ab92;font-size:13px;margin-top:14px}
 .dialog .who{font-family:var(--mono);color:var(--straw);font-weight:700;margin-bottom:2px}
 .dialog .more{position:absolute;right:10px;bottom:6px;font-family:var(--mono);color:var(--straw)}
 .dialog .src{color:#cdbfa5;font-size:14px}
+.dialog.withface{display:flex;gap:12px;align-items:flex-start;min-height:118px}
+.dialog .txt{flex:1 1 auto;min-width:0}
+.dialog .portrait{flex:0 0 auto;width:96px;height:96px;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid #0f0b08;outline:3px solid #f4ead6;outline-offset:-6px;box-shadow:0 0 0 2px #b98a55;background:#3a2d20;margin:2px 0 4px}
+.dialog .portrait.hidden{display:none}
+@media (max-width:560px){ .dialog .portrait{width:64px;height:64px} .dialog.withface{min-height:84px;gap:8px} }
 .status{color:#e8dcc4;font-size:14px;margin:6px 2px}
 /* touch pad */
 .pad{position:fixed;left:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:4px;z-index:20;opacity:.92}
@@ -193,6 +198,7 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
   @supports not (height:100dvh){ .stage{width:min(calc(100vw - var(--rail)),calc(100vh * 1.5385))} }
   .status{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));margin:0;background:#1b1712b8;border-radius:4px;padding:1px 8px;font-size:12px;z-index:21;pointer-events:none}
   .dialog{top:6px;bottom:auto;font-size:15px;line-height:1.35;padding:8px 10px 10px;max-height:62%;overflow-y:auto}
+  .dialog .portrait{width:72px;height:72px} .dialog.withface{min-height:0;gap:10px}
   #game:has(.dialog:not(.hidden)) .lv,#game:has(.dialog:not(.hidden)) .status{visibility:hidden}
   .pad{left:calc(8px + env(safe-area-inset-left,0px));bottom:8px;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px;opacity:1}
   .pad button{background:#2a211959;border:2px solid #f4ead680;color:#f4ead6d9;font-size:20px;text-shadow:0 1px 2px #000}
@@ -271,6 +277,25 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
   /* DOM-Spiele (Speech Beat, Spot the Change): Kopfszene flacher, Text darunter scrollt */
   .mg .mghdr{width:auto;max-width:100%;height:28dvh;margin:2px auto 4px}
 }
+
+/* ---------- Zwischensequenzen: Kinobalken, Titelkarte, Überspringen ---------- */
+.dialog{z-index:6}
+.csbar{position:absolute;left:0;right:0;height:8%;background:#000;z-index:5;pointer-events:none;animation:csbar .6s ease-out both}
+.csbar.top{top:0;transform-origin:top}.csbar.bot{bottom:0;transform-origin:bottom}
+@keyframes csbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.csskip{position:absolute;top:6px;right:8px;z-index:7;background:#1b1712c0;color:var(--straw);border:2px solid #f4ead680;border-radius:4px;padding:4px 10px;font:700 13px var(--mono);line-height:1.2;cursor:pointer}
+.csskip:focus-visible{outline:3px solid var(--straw)}
+.cscard{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;line-height:1.2;text-align:center;animation:cscard 2.2s ease-in-out both}
+.cscard.hidden{display:none}
+.cscard .t{font:700 clamp(20px,4.4vw,38px) var(--mono);color:var(--straw);text-shadow:0 3px 0 #0f0b08,0 0 18px #000;letter-spacing:.06em}
+.cscard .s{font:600 clamp(13px,2vw,18px) var(--mono);color:#f4ead6;text-shadow:0 2px 0 #0f0b08,0 0 12px #000}
+@keyframes cscard{0%{opacity:0;transform:translateY(6px)}18%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
+body.incs .pad,body.incs .act,body.incs .prompt{display:none!important}
+body.incs .dialog{font-size:15px;line-height:1.38;padding:6px 10px 8px;bottom:calc(8% + 4px)}
+body.incs .dialog.withface{min-height:0;gap:10px}
+body.incs .dialog .portrait{width:72px;height:72px}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){ body.incs .dialog{top:auto;bottom:calc(8% + 2px);max-height:46%} body.incs .dialog .portrait{width:56px;height:56px} }
+@media (prefers-reduced-motion:reduce){.cscard{animation:none}}
 </style>
 </head>
 <body>
@@ -357,6 +382,9 @@ table.roles tr.me{background:#fbefd6;font-weight:700}
 <li><b>L6</b> nach L7: nur noch ein Gebot, Clover und Benjamin an der Wand, schlichte grüne Fahne (Kap. X) · <b>L7</b> nach dem Final check: Morgen nach dem Regen (Epilog, eigene Gestaltung)</li>
 </ul>
 <p>Die Hinrichtungen (Kap. VII) und Boxers Ende (Kap. IX) werden weder gezeigt noch erwähnt. Wörtliche Romanstellen sind am gemeinfreien Text (Project Gutenberg Australia) geprüft, die übrigen Figurensätze sind eigene Paraphrasen.</p>
+<h3>Porträts und Zwischensequenzen</h3>
+<p>Dialoge zeigen ein animiertes Porträt der sprechenden Figur (eigene Pixelgrafik) mit Gesichtsausdruck: neutral, froh, überrascht, verärgert, traurig, besorgt, listig. Der Text erscheint Zeichen für Zeichen; ein Klick oder Enter zeigt ihn sofort ganz. Bei reduzierter Bewegung gibt es keine Animation.</p>
+<p>Beim ersten Betreten eines Levels läuft eine kurze Szene aus dem Roman (überspringbar, über 🗺 Map wiederholbar): Teil 1 Kap. I Jones' Rundgang und der Aufbruch zur Scheune (L1), Kap. I Old Majors Rede und „Beasts of England“ (L2), Kap. III Squealer erklärt Milch und Äpfel (L3), Kap. VI der Sturm und die zerstörte Windmühle (L4); Teil 2 Kap. V Napoleon beendet die Sonntagsversammlungen (L5), Kap. X Clover und Benjamin an der Wand mit dem einen Gebot (L6), Kap. X der Trinkspruch im Farmhaus, „from pig to man“ (L7). Zitate in Anführungszeichen sind wortgetreu (Quelle: Kapitel), alle anderen Zeilen sind Spieltext. Napoleons Ankündigung steht im Roman in indirekter Rede; im Spiel spricht er sie direkt und ist so gekennzeichnet (Anschluss an reported speech). Gewalt wird nicht gezeigt: Kap. I endet beim Lied, Kap. V setzt nach Snowballs Vertreibung ein (die Hunde knurren nur), Kap. VI endet vor dem Todesurteil, Boxers Schicksal kommt nicht vor.</p>
 <h3>Minispiele</h3>
 <p>Vier Minispiele aus „Read the Wall“, grafisch angepasst, erscheinen in einem Level, sobald dessen Level check bestanden ist (Figur mit grüner Note; Übersicht unter 🗺 Map): Teil 1 Word Fishing (L1, Teich), Speech Beat (L2), Pigeon Post (L3), Spot the Change (L4); Teil 2 Speech Beat (L5), Spot the Change und Word Fishing (L6), Pigeon Post (L7). Sie nutzen den Wortschatz der Vokabel-Quest der Reihe, und zwar nur Wörter bis zur Woche des zuletzt bestandenen Levels. Die Redesätze in Speech Beat sind eigene Formulierungen. Wer ein Spielziel zum ersten Mal erreicht, erhält ein festes Andenken (🏅, 4 je Teil). Die Ergebnisse zählen nirgends und erscheinen nicht in der Abgabe.</p>
 <p><b>Outro:</b> Wer alle vier Andenken eines Teils gesammelt hat, sieht einmalig die Szene „The Keeper's Evening“ (Scheune bei Laternenlicht, die vier Andenken auf dem Tisch, Clover und Benjamin deuten sie mit Blick auf das Vergessen im Roman). Danach steht „Chronicle Keeper“ in der Kopfleiste und das Chronicle-Buch jedes Levels trägt ein goldenes Band; die Szene ist über die Karte wiederholbar. Kein Spielvorteil, keine Wertung.</p>
@@ -859,6 +887,10 @@ const SPR_COL = {
   raven:    {spr:"raven", p:"#2b2b33", s:"#1a1a20", y:"#3a3a3a"},
   cat:      {spr:"cat",   p:"#9a9aa0", s:"#77777e", n:"#e39aa6", h:"#4a4a50"},
   whymper:  {spr:"human", m:"#3a2a1e", f:"#e6b896", p:"#2f2f38", b:"#26262c", h:"#1a1a1e"},
+  pilkington:{spr:"human", m:"#8a6a3a", f:"#e9bf9c", p:"#5f6b3a", b:"#4a4030", h:"#2a1f1a"},
+  pigup:    {spr:"pigup", p:"#f2a7b5", s:"#d77f93", n:"#e58aa0", h:"#6b3a3a"}, // Kap. X: Schweine auf zwei Beinen
+  squp:     {spr:"pigup", p:"#f6b9c4", s:"#e08ea2", n:"#ef9fb1", h:"#6b3a3a"},
+  farmer:   {spr:"human", m:"#3a3a3a", f:"#e2b08c", p:"#6a4a3a", b:"#3a3a46", h:"#2a1f1a"},
   jones:    {spr:"human", m:"#6b4a2e", f:"#e6b896", p:"#5a6e3a", b:"#3e4a6a", h:"#2a1f1a"}
 };
 const AVATARS = [
@@ -908,10 +940,10 @@ window.AFC = {
       {name:"Snowball's plan", title:"Snowball's Plans – the whole windmill", text:"Open the whole Lernwerkstatt: all four sails, your marks and your code.", url:"E_JGS9_AF_Lernwerkstatt.html#/"}
     ],
     npcs: [
-      {x:4, y:2, spr:"pig", name:"Pig", say:[{who:"Pig", t:"I'm on sail R – reading the story again, chapter by chapter. First ★, then the plan check!"}]},
-      {x:15, y:2, spr:"clover", name:"Clover", say:[{who:"Clover", t:"Sail W: a summary. Simple present, no quotes, no opinion. I'm checking my introductory sentence."}]},
-      {x:15, y:9, spr:"hen", name:"Hen", say:[{who:"Hen", t:"Sail M: I'm explaining a German review in English. Only the important points!"}]},
-      {x:4, y:9, spr:"goat", name:"Muriel", say:[{who:"Muriel", t:"Sail G: reported speech. Boxer said, “I will work harder.” – Boxer said that he would work harder."}]},
+      {x:4, y:2, spr:"pig", name:"Pig", say:[{who:"Pig", t:"I'm on sail R – reading the story again, chapter by chapter. First ★, then the plan check!", mood:"happy"}]},
+      {x:15, y:2, spr:"clover", name:"Clover", say:[{who:"Clover", t:"Sail W: a summary. Simple present, no quotes, no opinion. I'm checking my introductory sentence.", mood:"happy"}]},
+      {x:15, y:9, spr:"hen", name:"Hen", say:[{who:"Hen", t:"Sail M: I'm explaining a German review in English. Only the important points!", mood:"happy"}]},
+      {x:4, y:9, spr:"goat", name:"Muriel", say:[{who:"Muriel", t:"Sail G: reported speech. Boxer said, “I will work harder.” – Boxer said that he would work harder.", mood:"happy"}]},
       {x:12, y:6, spr:"snowball", name:"Snowball", say:[{who:"Snowball", t:"(Snowball is drawing his windmill plans in chalk – like in chapter V. He does not look up.)"}]}
     ],
     plan: {x0:88, y0:24, x1:232, y1:168, cx:160, cy:82, r:50, tower:70,
@@ -1196,7 +1228,7 @@ window.PART = {
       {type:"reveal", id:"rv", after:"q3", lines:["**Compare (teacher's book):**","_Situation:_ According to Old Major animal life on Manor Farm is very bad. Animals don't know happiness, leisure or freedom but are merely miserable slaves to Mr Jones.","_Reason:_ Old Major blames man for the situation because he takes everything from the animals' produce but does not produce anything on his own.","_Change:_ Old Major is calling for a revolution against man. “Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.” (p. 8, ll. 13 f.)"], src:"Cornelsen-Handreichung, Lösungshinweise Unit 2, S. 28"}
     ]},
   L2_dev: { id:"L2_dev", title:"How does Old Major convince the animals?", icon:"major", kind:"practice", ref:"KV 2D–2G · T4 · devices",
-    say:[{who:"Old Major", t:"“Man is the only real enemy we have.”", src:"p. 8, l. 12"},{who:"Old Major", t:"“Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.”", src:"p. 8, ll. 13 f."}],
+    say:[{who:"Old Major", t:"“Man is the only real enemy we have.”", src:"p. 8, l. 12", mood:"angry"},{who:"Old Major", t:"“Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever.”", src:"p. 8, ll. 13 f."}],
     tasks:[
       {type:"match", id:"sd", title:"Stylistic devices: name → definition", rows:[
         {l:"A question that the speaker does not expect an answer to. It engages the listener because it seems like he or she is being asked for his/her opinion.", r:"rhetorical question"},
@@ -1263,7 +1295,7 @@ window.PART = {
       {q:"How does Snowball leave the farm?", opts:[ok("Napoleon's dogs chase him away."),no("He sells the farm and leaves."),no("He goes to live with Mr Jones."),no("The animals vote him out peacefully.")], ex:"The dogs attack him and he escapes."}
     ]}]},
   L3_rep: { id:"L3_rep", title:"Reporting what they said", icon:"squealer", kind:"practice", ref:"T5 · reported speech (revision) · p. 28",
-    say:[{who:"Squealer", t:"“Do you know what would happen if we pigs failed in our duty? Jones would come back! Yes, Jones would come back!”", src:"p. 28, ll. 12–14"}],
+    say:[{who:"Squealer", t:"“Do you know what would happen if we pigs failed in our duty? Jones would come back! Yes, Jones would come back!”", src:"p. 28, ll. 12–14", mood:"worried"}],
     tasks:[
       {type:"info", id:"i", lines:["In class you turned Squealer's words into reported speech: _Squealer explained that if the pigs failed in their duty, Jones would come back._","Now find out what changes. Choose the correct reported sentence."]},
       {type:"mc", id:"m", title:"Which reported sentence is correct?", items:[
@@ -1393,16 +1425,16 @@ P.age = {
     {at:1,
      story:["The Farm Chronicle remembers. **Then:** a quiet morning at Manor Farm, before Old Major's speech.",
             "**Now:** the animals cannot stop talking about Old Major's dream. Listen to them."],
-     say:{n_hen1: [{who:"Hen", t:"Did you hear Old Major last night? He said: “Man is the only real enemy we have.”", src:"Ch. I"}],
+     say:{n_hen1: [{who:"Hen", t:"Did you hear Old Major last night? He said: “Man is the only real enemy we have.”", src:"Ch. I", mood:"surprised"}],
           n_sheep1: sheep("(The sheep is humming a tune. It sounds like “Beasts of England”.)")},
      add:[{id:"a1_clover", x:12, y:8, spr:"clover", name:"Clover",
-           say:[{who:"Clover", t:"Old Major taught us a song: “Beasts of England”. We sang it right through five times – until Mr Jones woke up!", src:"Ch. I"}]}]},
+           say:[{who:"Clover", t:"Old Major taught us a song: “Beasts of England”. We sang it right through five times – until Mr Jones woke up!", src:"Ch. I", mood:"happy"}]}]},
     {at:2,
      story:["**Then:** the gate of Manor Farm. The farmer was Mr Jones.",
             "**Now:** Mr Jones has gone. The gate has a new name – and a new flag flies over the farm."],
-     say:{n_hen1: [{who:"Hen", t:"Mollie has gone. The pigeons saw her at another farm – with a red ribbon in her mane.", src:"Ch. V"}],
+     say:{n_hen1: [{who:"Hen", t:"Mollie has gone. The pigeons saw her at another farm – with a red ribbon in her mane.", src:"Ch. V", mood:"surprised"}],
           n_sheep1: sheep("Baa! We have learnt a slogan. Can you guess it? (Type it on the farm.)"),
-          a1_clover: [{who:"Clover", t:"Snowball and Napoleon never agreed. Now Snowball has gone, and Squealer says that he was “no better than a criminal”. I don't know what to think.", src:"Ch. III and V"}]},
+          a1_clover: [{who:"Clover", t:"Snowball and Napoleon never agreed. Now Snowball has gone, and Squealer says that he was “no better than a criminal”. I don't know what to think.", src:"Ch. III and V", mood:"worried"}]},
      add:[{id:"a1_sign", x:18, y:7, obj:"farmsign", kind:"read", name:"Gate sign",
            say:[{who:"Gate sign", t:"MANOR FARM has been painted out. Now the sign says: **ANIMAL FARM**.", src:"Ch. II"}]},
           {id:"a1_flag", x:2, y:2, obj:"flag", kind:"read", name:"Flag",
@@ -1413,8 +1445,8 @@ P.age = {
      amb:{pal:"autumn", time:"overcast", fx:["leaves","birds"], clouds:true, wind:1.6},
      story:["**Then:** no animal wanted to have anything to do with humans.",
             "**Now:** a human comes to the farm every Monday. Who does business with him?"],
-     say:{n_hen1: [{who:"Hen", t:"Mr Whymper comes every Monday now. The pigs trade with the humans. Didn't we decide never to do that?", src:"Ch. VI"}],
-          a1_clover: [{who:"Clover", t:"We hardly ever see Napoleon now. When he comes out, his dogs walk around him, and a black cockerel marches in front of him.", src:"Ch. VIII"}]},
+     say:{n_hen1: [{who:"Hen", t:"Mr Whymper comes every Monday now. The pigs trade with the humans. Didn't we decide never to do that?", src:"Ch. VI", mood:"worried"}],
+          a1_clover: [{who:"Clover", t:"We hardly ever see Napoleon now. When he comes out, his dogs walk around him, and a black cockerel marches in front of him.", src:"Ch. VIII", mood:"worried"}]},
      add:[{id:"a1_whymper", x:17, y:9, spr:"whymper", name:"Mr Whymper",
            say:[{who:"Mr Whymper", t:"(A man in a dark suit writes in a little notebook. He does not talk to animals.)", src:"Ch. VI"}]}]}
   ],
@@ -1427,20 +1459,20 @@ P.age = {
      mod:{e_major:{spr:null, obj:"board", name:"Old Major's words"}},
      remove:["d_p1","d_p2","d_d1","d_s1","d_c1","d_h1","d_h2","d_g1","d_dk"],
      add:[{id:"a2_nap", x:11, y:2, spr:"napoleon", name:"Napoleon", say:[{who:"Napoleon", t:"(Napoleon stands on the platform where Old Major once stood. He does not speak to you.)", src:"Ch. V"}]},
-          {id:"a2_dog1", x:9, y:3, spr:"dog", name:"Dog", say:[{who:"Dog", t:"(The dog growls quietly. It stays close to Napoleon.)", src:"Ch. V"}]},
+          {id:"a2_dog1", x:9, y:3, spr:"dog", name:"Dog", say:[{who:"Dog", t:"(The dog growls quietly. It stays close to Napoleon.)", src:"Ch. V", mood:"angry"}]},
           {id:"a2_dog2", x:12, y:3, spr:"dog", name:"Dog", say:[{who:"Dog", t:"(The dog watches you.)"}]},
-          {id:"a2_clover", x:7, y:7, spr:"clover", name:"Clover", say:[{who:"Clover", t:"Old Major died three nights after his speech. He is buried at the foot of the orchard.", src:"Ch. II"}]},
-          {id:"a2_hen", x:12, y:7, spr:"hen", name:"Hen", say:[{who:"Hen", t:"Every Sunday we had a Meeting here. Snowball and Napoleon never agreed. Now there are no more debates – a committee of pigs decides.", src:"Ch. III and V"}]},
-          {id:"a2_benj", x:10, y:10, spr:"donkey", name:"Benjamin", say:[{who:"Benjamin", t:"Donkeys live a long time. None of you has ever seen a dead donkey.", src:"Ch. III"}]}]},
+          {id:"a2_clover", x:7, y:7, spr:"clover", name:"Clover", say:[{who:"Clover", t:"Old Major died three nights after his speech. He is buried at the foot of the orchard.", src:"Ch. II", mood:"sad"}]},
+          {id:"a2_hen", x:12, y:7, spr:"hen", name:"Hen", say:[{who:"Hen", t:"Every Sunday we had a Meeting here. Snowball and Napoleon never agreed. Now there are no more debates – a committee of pigs decides.", src:"Ch. III and V", mood:"sad"}]},
+          {id:"a2_benj", x:10, y:10, spr:"donkey", name:"Benjamin", say:[{who:"Benjamin", t:"Donkeys live a long time. None of you has ever seen a dead donkey.", src:"Ch. III", mood:"sly"}]}]},
     {at:2,
      story:["**Then:** “Beasts of England” was the song of the Rebellion.",
             "**Now:** there is a new song – and a new picture in the barn."],
-     say:{a2_clover: [{who:"Clover", t:"We must not sing “Beasts of England” any more. The new song goes: “Animal Farm, Animal Farm, never through me shalt thou come to harm!”", src:"Ch. VII"}]},
+     say:{a2_clover: [{who:"Clover", t:"We must not sing “Beasts of England” any more. The new song goes: “Animal Farm, Animal Farm, never through me shalt thou come to harm!”", src:"Ch. VII", mood:"sad"}]},
      add:[{id:"a2_portrait", x:3, y:1, obj:"portrait", kind:"read", name:"Portrait",
            say:[{who:"Portrait", t:"A portrait of Napoleon, painted by Squealer in white paint, above a poem for Napoleon.", src:"Ch. VIII"}]},
           {id:"a2_muriel", x:6, y:4, spr:"goat", name:"Muriel",
-           say:[{who:"Muriel", t:"I read the Commandments on the barn wall again. “No animal shall sleep in a bed **with sheets**.” “No animal shall drink alcohol **to excess**.”", src:"Ch. VI and VIII"},
-                {who:"Muriel", t:"Were those words always there? Nobody can remember."}]}]}
+           say:[{who:"Muriel", t:"I read the Commandments on the barn wall again. “No animal shall sleep in a bed **with sheets**.” “No animal shall drink alcohol **to excess**.”", src:"Ch. VI and VIII", mood:"surprised"},
+                {who:"Muriel", t:"Were those words always there? Nobody can remember.", mood:"worried"}]}]}
   ],
   L3: [
     {at:1,
@@ -1450,9 +1482,9 @@ P.age = {
      say:{d_pig3: [{who:"Pig", t:"(The pig walks into the farmhouse. Inside, a lamp is burning.)", src:"Ch. VI"}],
           d_hen3: hen("Mr Whymper wants our eggs. The pigs want to sell them.")},
      add:[{id:"a3_clover", x:11, y:3, spr:"clover", name:"Clover",
-           say:[{who:"Clover", t:"The pigs sleep in the beds of the farmhouse now. Squealer says: “A bed merely means a place to sleep in.”", src:"Ch. VI"}]},
+           say:[{who:"Clover", t:"The pigs sleep in the beds of the farmhouse now. Squealer says: “A bed merely means a place to sleep in.”", src:"Ch. VI", mood:"worried"}]},
           {id:"a3_benj", x:3, y:8, spr:"donkey", name:"Benjamin",
-           say:[{who:"Benjamin", t:"Windmill or no windmill, life will go on as it has always gone on – that is, badly.", src:"Ch. V (paraphrase)"}]}]}
+           say:[{who:"Benjamin", t:"Windmill or no windmill, life will go on as it has always gone on – that is, badly.", src:"Ch. V (paraphrase)", mood:"sly"}]}]}
   ],
   L4: [
     {at:1,
@@ -1461,7 +1493,7 @@ P.age = {
             "**Now:** winter. The windmill lies in ruins – and the animals start again."],
      mod:{d_mill:{obj:"ruins", name:"Ruins", say:[{who:"Ruins", t:"(Broken stones. Here the windmill stood.)", src:"Ch. VI"}]}},
      add:[{id:"a4_clover", x:7, y:3, spr:"clover", name:"Clover",
-           say:[{who:"Clover", t:"The windmill fell down in the November storm. Napoleon says Snowball did it. Now we build it again – with walls three feet thick.", src:"Ch. VI"}]}]}
+           say:[{who:"Clover", t:"The windmill fell down in the November storm. Napoleon says Snowball did it. Now we build it again – with walls three feet thick.", src:"Ch. VI", mood:"sad"}]}]}
   ]
 };
 /* Minispiele (aus „Read the Wall“, an die Farm Chronicle angepasst): erscheinen erst, wenn der Level check des Levels bestanden ist. */
@@ -1680,7 +1712,7 @@ function loadWorld(which){ // which: Levelindex oder "lws"
   me.x = me.fx = st[0]; me.y = me.fy = st[1]; me.moving = null; me.path = []; keys = {}; pendingInteract = null; me.dir = 1; world.t0 = performance.now();
   save(); hud(); updatePrompt(); SND.play("door"); SND.level(world.amb, P.id);
   if(which !== "lws") ageNotice(which);
-  if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); if(ch) setTimeout(()=>interact(ch), 250); }
+  if(which !== "lws" && !S.seen[key]){ S.seen[key] = 1; save(); const ch = world.ents.find(e=>e.kind==="chron"); const go = () => { if(ch) setTimeout(()=>interact(ch), 250); }; if(typeof csFor==="function" && csFor(key) && !(S.cs||{})[key]) csStart(key, go); else go(); }
 }
 function lwsEnts(){
   const ents = [{id:"lwsbook", x:P.lws.book[0], y:P.lws.book[1], obj:"book", name:"Workshop guide", kind:"lwsinfo"}];
@@ -1756,6 +1788,7 @@ function door(ch){
 /* ---------- Zeichnen ---------- */
 function render(t){
   if(!world){ requestAnimationFrame(render); return; }
+  if(CS){ csFrame(ctx, t); requestAnimationFrame(render); return; }
   if(me.moving){ const p = Math.min(1,(t-me.moving.t0)/150); me.fx = me.moving.fx+(me.moving.tx-me.moving.fx)*p; me.fy = me.moving.fy+(me.moving.ty-me.moving.fy)*p; if(p>=1) arrive(); }
   else if(!uiOpen){ const k = keys; const d = k.ArrowLeft||k.a ? [-1,0] : k.ArrowRight||k.d ? [1,0] : k.ArrowUp||k.w ? [0,-1] : k.ArrowDown||k.s ? [0,1] : null; if(d){ me.path=[]; pendingInteract=null; stepTo(d[0],d[1]); } }
   if(!world.static) world.static = buildStatic(world);
@@ -1806,23 +1839,46 @@ function interact(e){
   if(e.kind === "chron"){ const L=lvl(); say(chronLines(L).map(t => typeof t==="string" ? {who:"The Farm Chronicle", t} : t), () => questLog()); return; }
   if(e.kind === "lwsinfo"){ say(P.lws.intro.map(t=>({who:"Workshop", t}))); return; }
   if(e.kind === "bench"){ lwsBench(e.bi); return; }
-  if(e.kind === "npc"){ if(eggOnTalk(e)) return; say(e.say); return; }
+  if(e.kind === "npc"){ if(eggOnTalk(e)) return; say(e.say, null, e.spr); return; }
   if(e.kind === "read"){ say(e.say); return; }
   if(e.kind === "mini"){ openMini(e.mg); return; }
   if(e.st){ const st = P.st[e.st]; if(st.say && !getAns(st.id,"_met")){ setAns(st.id,"_met",1); say(st.say, () => openStation(st)); } else openStation(st); }
 }
-function say(lines, then){
-  const box = $("#dialog"); let i = 0; dlg = {lines, then};
+function say(lines, then, fallbackFace){
+  const box = $("#dialog"); let i = 0, typing = null; dlg = {lines, then};
+  if(!box._pt){ box._pt = portraitBox(); }
+  const pt = box._pt;
+  const finishType = () => { if(typing){ typing(); typing = null; } };
   const show = () => {
     const L = lines[i]; box.textContent = "";
-    box.appendChild(h("div",{class:"who"}, L.who || ""));
-    box.appendChild(h("div",null, rich(L.t)));
-    if(L.src) box.appendChild(h("div",{class:"src"}, L.src));
+    const face = faceOf(L, L.fallback || fallbackFace), mood = moodOf(L, face);
+    pt.set(face, mood); box.classList.toggle("withface", !!face);
+    if(face) box.appendChild(pt.el);
+    const txt = h("div",{class:"txt"});
+    txt.appendChild(h("div",{class:"who"}, L.who || ""));
+    const body = h("div",{class:"line"}, rich(L.t)); txt.appendChild(body);
+    if(L.src) txt.appendChild(h("div",{class:"src"}, L.src));
+    box.appendChild(txt);
     box.appendChild(h("div",{class:"more"}, i<lines.length-1 ? "▶" : "■"));
     box.classList.remove("hidden"); SND.play("blip");
+    typing = typeText(body, () => { pt.talk(false); typing = null; });
+    pt.talk(!!typing && !/^\(/.test(String(L.t||"").trim()));
   };
-  const next = () => { i++; if(i>=lines.length){ box.classList.add("hidden"); box.onclick=null; dlg=null; updatePrompt(); if(then) then(); } else show(); };
+  const next = () => { if(typing){ finishType(); pt.talk(false); return; }
+    i++; if(i>=lines.length){ box.classList.add("hidden"); box.onclick=null; dlg=null; pt.talk(false); updatePrompt(); if(then) then(); } else show(); };
   box.onclick = next; dlg.next = next; show(); updatePrompt();
+}
+/* Schreibmaschinen-Text wie im JRPG: Text erscheint Zeichen für Zeichen; Klick zeigt sofort alles (RM: sofort) */
+function typeText(el, done){
+  if(RM) return null;
+  const nodes = []; const walk = n => { if(n.nodeType===3){ nodes.push([n, n.textContent]); n.textContent=""; } else n.childNodes.forEach(walk); }; walk(el);
+  const total = nodes.reduce((a,n) => a+n[1].length, 0); if(!total) return null;
+  el.setAttribute("aria-label", nodes.map(n=>n[1]).join(""));
+  let shown = 0, iv = 0; const t0 = performance.now();
+  const paint = k => { let r = k; nodes.forEach(([n,full]) => { const c = Math.max(0, Math.min(full.length, r)); n.textContent = full.slice(0,c); r -= full.length; }); };
+  const all = () => { clearInterval(iv); paint(total); };
+  iv = setInterval(() => { shown = Math.floor((performance.now()-t0)/1000*58); if(shown>=total){ all(); done(); } else paint(shown); }, 30);
+  return all;
 }
 
 /* ===================================================================== */
@@ -2221,7 +2277,7 @@ function mapPanel(){
   grid.appendChild(h("div",{class:"lvcard lws"}, h("h3",null,"🛠 "+P.lws.title), h("div",{class:"hint"}, P.lws.sub), lw));
   const ph = h("button",{type:"button", class:"btn small"},"📷 Farm postcard"); ph.onclick = photoMode;
   const ml = h("button",{type:"button", class:"btn small"},"🧠 Memory Lane"); ml.onclick = memoryLane;
-  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("div",{class:"task"}, h("h3",null,"More to do on the farm"), h("p",{class:"hint"},"Take a picture of the farm for your Chronicle – or practise questions from the Level checks you have passed."), h("div",{class:"actions"}, ph, ml)), miniSection(), h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
+  overlay("Farm map – "+P.title, "sign", P.sub, h("div",null, grid, h("div",{class:"task"}, h("h3",null,"More to do on the farm"), h("p",{class:"hint"},"Take a picture of the farm for your Chronicle – or practise questions from the Level checks you have passed."), h("div",{class:"actions"}, ph, ml)), miniSection(), csSection(), h("p",{class:"hint"}, "A level opens when your group has passed the Level check before it and your teacher has given you the password.")));
 }
 function teamPanel(){
   const L = world.kind==="lws" ? P.levels[S.cur] : lvl();
@@ -2848,6 +2904,197 @@ function drawVignette(c){
   const W=MW*TS, H=MH*TS; if(!drawVignette.g){ const g=c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.62); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(10,6,3,.38)"); drawVignette.g=g; }
   c.fillStyle=drawVignette.g; c.fillRect(0,0,W,H);
 }
+
+/* ===== Porträts für Dialoge (Wunsch Ema 23.12.): kleine Avatarfelder wie im JRPG, eigene Pixelgestaltung =====
+   32×32, Vorderansicht, Farben aus SPR_COL. Kopf aus Grundformen, Umriss und Licht automatisch (wie die Sprites).
+   Ausdrücke: neutral, happy, surprised, angry, sad, worried, sly. Animation: Blinzeln, Mund beim Sprechen,
+   kleines Wippen, Sprung bei Überraschung, Zittern bei Ärger, Symbol in der Ecke (!, Ärgerzeichen, Tropfen …).
+   Gewalt wird nicht gezeigt: Ärger nur über Brauen, Mund und Zeichen. */
+const PW = 32;
+const MOODS = ["neutral","happy","surprised","angry","sad","worried","sly"];
+function _pgrid(){ return Array.from({length:PW}, () => Array(PW).fill(null)); }
+function _pset(g,x,y,col,ch){ x=Math.round(x); y=Math.round(y); if(x<0||y<0||x>=PW||y>=PW) return; g[y][x] = {col, ch:ch||"p"}; }
+function _pell(g,cx,cy,rx,ry,col,ch){ for(let y=0;y<PW;y++) for(let x=0;x<PW;x++){ const dx=(x+.5-cx)/rx, dy=(y+.5-cy)/ry; if(dx*dx+dy*dy<=1) _pset(g,x,y,col,ch); } }
+function _prect(g,x0,y0,w,h,col,ch){ for(let y=y0;y<y0+h;y++) for(let x=x0;x<x0+w;x++) _pset(g,x,y,col,ch); }
+function _ptri(g,a,b,c,col,ch){
+  const s = (p,q,r) => (p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]);
+  for(let y=0;y<PW;y++) for(let x=0;x<PW;x++){ const p=[x+.5,y+.5], d1=s(p,a,b), d2=s(p,b,c), d3=s(p,c,a);
+    if(!((d1<0||d2<0||d3<0) && (d1>0||d2>0||d3>0))) _pset(g,x,y,col,ch); }
+}
+function _pmirror(fn){ fn(1); fn(-1); }
+
+/* Kopf je Tierart. Rückgabe: Raster + Augen, Mund, Brauenfarbe, Augenart */
+function _pBuild(key){
+  const c = SPR_COL[key] || SPR_COL.pig, sp = c.spr, g = _pgrid(), P = c.p || "#f2a7b5", S = c.s || shade(P,-.2);
+  const R = {g, eyes:[[11,16],[21,16]], mouth:[16,28], mouthKind:"line", brow:shade(P,-.6), eye:"dark", body:P, bg:"#3a2d20"};
+  const shoulders = col => _pell(g,16,38,15,10,col||P);
+  if(sp==="pig" || sp==="pigup"){
+    shoulders(S);
+    _pmirror(d => _ptri(g,[16+d*10,3],[16+d*4,10],[16+d*12,13],S));
+    _pell(g,16,18,11,10,P);
+    if(key==="squealer"){ _pell(g,8,21,4,4,P); _pell(g,24,21,4,4,P); }
+    _pell(g,16,23,5,3.6,c.n||shade(P,-.1),"n");
+    _pset(g,14,23,shade(c.n||P,-.55),"x"); _pset(g,18,23,shade(c.n||P,-.55),"x");
+    if(key==="major"){ _pset(g,11,25,"#fbf8f2","x"); _pset(g,21,25,"#fbf8f2","x"); _pset(g,11,26,"#d8cfc0","x"); _pset(g,21,26,"#d8cfc0","x"); }
+    R.eyes=[[11,16],[21,16]]; R.mouth=[16,28];
+  } else if(sp==="horse" || sp==="donkey"){
+    shoulders(S);
+    const long = sp==="donkey";
+    _pmirror(d => { _ptri(g,[16+d*7,long?0:3],[16+d*4,10],[16+d*9,11],P); _ptri(g,[16+d*7,(long?2:5)],[16+d*5,10],[16+d*8,10],S); });
+    _pell(g,16,14,8,8,P); _prect(g,10,14,12,10,P); _pell(g,16,25,7,5.5,P);
+    _pell(g,16,26,5.5,4, c.l && sp==="donkey" ? c.l : shade(P,-.12),"n");
+    if(!long) _ptri(g,[12,5],[20,5],[16,12],c.m||shade(P,-.45),"m");
+    if(key==="boxer") _prect(g,15,8,2,15,c.l||"#e9e2d6","n"); // weißer Streifen auf der Nase (Kap. I)
+    if(key==="mollie"){ _pset(g,11,6,"#d8402f","x"); _pset(g,12,7,"#d8402f","x"); _pset(g,10,7,"#d8402f","x"); _pset(g,11,8,"#a82a1f","x"); } // Schleife (Kap. II)
+    _pset(g,14,27,"#2a1f1a","x"); _pset(g,18,27,"#2a1f1a","x");
+    R.eyes=[[11,14],[21,14]]; R.mouth=[16,30]; R.brow = c.m || shade(P,-.6);
+  } else if(sp==="sheep"){
+    const W = BASE.w, F = c.f || "#3a302a";
+    shoulders(c.s||"#cfc8bd");
+    _pmirror(d => _pell(g,16+d*10,17,4.5,2.4,F));
+    [[16,8,9,6],[9,11,5,5],[23,11,5,5],[12,6,5,4],[20,6,5,4]].forEach(a => _pell(g,a[0],a[1],a[2],a[3],W,"w"));
+    _pell(g,16,19,6,9,F,"f"); _pell(g,16,26,4,3,shade(F,.15),"f"); _pset(g,15,26,c.n||"#c48a8a","x"); _pset(g,17,26,c.n||"#c48a8a","x");
+    R.eyes=[[13,18],[19,18]]; R.mouth=[16,29]; R.eye="light"; R.brow="#f7f4ee";
+  } else if(sp==="goat"){
+    shoulders(S);
+    _pmirror(d => { _ptri(g,[16+d*4,2],[16+d*7,10],[16+d*3,9],c.h||"#8a7a66","h"); _ptri(g,[16+d*6,13],[16+d*12,11],[16+d*11,16],P); });
+    _pell(g,16,16,7,9,P); _pell(g,16,24,5,4.5,P); _prect(g,15,26,3,1,c.n||"#d79c9c","n");
+    _ptri(g,[13,28],[19,28],[16,32],S,"s");
+    R.eyes=[[12,15],[20,15]]; R.mouth=[16,29]; R.eye="goat";
+  } else if(sp==="cow"){
+    shoulders(P);
+    _pmirror(d => { _ptri(g,[16+d*14,4],[16+d*8,9],[16+d*8,12],c.h||"#cbb58f","h"); _pell(g,16+d*11,14,4,2.4,P); });
+    _pell(g,16,15,9,9,P); _pell(g,11,10,3.5,3,c.b||"#2f2a26","b"); _pell(g,21,8,2.5,2,c.b||"#2f2a26","b");
+    _pell(g,16,24,7,5,c.n||"#e9a9a2","n"); _pset(g,13,24,shade(c.n||"#e9a9a2",-.5),"x"); _pset(g,19,24,shade(c.n||"#e9a9a2",-.5),"x");
+    R.eyes=[[12,16],[20,16]]; R.mouth=[16,28];
+  } else if(sp==="dog"){
+    shoulders(S);
+    _pell(g,16,15,9,9,P); _pmirror(d => _pell(g,16+d*9,15,3.2,7,c.s||shade(P,-.4),"s"));
+    _pell(g,16,23,5.5,4.5,shade(P,.22),"n"); _pell(g,16,20.5,2.2,1.6,c.n||"#1e1612","x");
+    R.eyes=[[12,14],[20,14]]; R.mouth=[16,26];
+  } else if(sp==="hen" || sp==="duck"){
+    const W = c.w || BASE.w; shoulders(c.s||shade(W,-.15));
+    _pell(g,16,17,9,10,W,"w");
+    if(sp==="hen"){ [[13,6,2.5,3],[16,5,2.5,3.6],[19,6,2.5,3]].forEach(a => _pell(g,a[0],a[1],a[2],a[3],BASE.r,"r"));
+      _ptri(g,[13,20],[19,20],[16,25],BASE.y,"y"); _pell(g,16,27,1.8,2.4,BASE.r,"r"); R.mouth=[16,22]; }
+    else { _pell(g,16,23,6,2.6,BASE.o,"y"); R.mouth=[16,23]; }
+    R.eyes=[[12,15],[20,15]]; R.mouthKind="beak"; R.brow=shade(W,-.55);
+  } else if(sp==="raven"){
+    shoulders(S); _pell(g,16,16,9,10,P); _ptri(g,[13,18],[19,18],[16,28],"#7a7a80","y");
+    R.eyes=[[12,14],[20,14]]; R.mouth=[16,22]; R.mouthKind="beak"; R.eye="light"; R.brow="#7a7a80";
+  } else if(sp==="cat"){
+    shoulders(S);
+    _pmirror(d => { _ptri(g,[16+d*9,3],[16+d*3,9],[16+d*10,12],P); _ptri(g,[16+d*8,6],[16+d*5,9],[16+d*8,10],c.n||"#e39aa6","n"); });
+    _pell(g,16,17,10,9,P); _ptri(g,[15,19],[18,19],[16.5,21],c.n||"#e39aa6","n");
+    R.eyes=[[12,15],[21,15]]; R.mouth=[16,23]; R.eye="cat";
+  } else if(sp==="human"){
+    const F = c.f || "#e6b896";
+    _pell(g,16,36,14,9,c.p||"#2f2f38","p"); _ptri(g,[13,26],[19,26],[16,31],"#f4ead6","w"); _prect(g,13,24,6,3,F,"f");
+    _pmirror(d => _pell(g,16+d*8.5,16,1.6,2.6,F,"f"));
+    _pell(g,16,15,8,10,F,"f");
+    _pell(g,16,7,8.5,4.5,c.m||"#3a2a1e","m"); _prect(g,8,7,2,6,c.m||"#3a2a1e","m"); _prect(g,22,7,2,6,c.m||"#3a2a1e","m");
+    if(key==="whymper"){ _prect(g,8,15,2,7,c.m,"m"); _prect(g,22,15,2,7,c.m,"m"); } // Backenbart (Kap. VI)
+    if(key==="jones"){ _prect(g,5,6,22,2,shade(c.m||"#6b4a2e",-.2),"h"); _prect(g,9,1,14,6,shade(c.m||"#6b4a2e",-.2),"h"); _prect(g,9,5,14,1,"#2a1f1a","x"); }
+    R.eyes=[[12,16],[20,16]]; R.mouth=[16,22]; R.brow = c.m || "#3a2a1e"; R.body = F;
+  }
+  const lum = (hx => { const c=_rgb(hx); return (c[0]*.3+c[1]*.59+c[2]*.11)/255; })(R.body);
+  if(R.eye==="dark" && lum < .66) R.rim = shade(R.body,.32);
+  return R;
+}
+
+/* Umriss und Licht wie bei den Sprites (Licht von oben links) */
+function _pRender(R){
+  const g = R.g, cv = document.createElement("canvas"); cv.width=PW; cv.height=PW; const x = cv.getContext("2d");
+  const at = (xx,yy) => (yy<0||yy>=PW||xx<0||xx>=PW) ? null : g[yy][xx];
+  for(let y=0;y<PW;y++) for(let xx=0;xx<PW;xx++){
+    const cell = at(xx,y);
+    if(!cell){ const nb=[at(xx,y-1),at(xx,y+1),at(xx-1,y),at(xx+1,y)].find(Boolean); if(nb && y<PW-1){ x.fillStyle = shade(nb.col,-.72); x.fillRect(xx,y,1,1); } continue; }
+    let col = cell.col;
+    if(cell.ch!=="x"){ const up=at(xx,y-1), dn=at(xx,y+1), lf=at(xx-1,y), rt=at(xx+1,y);
+      if(!up || up.ch!==cell.ch) col = shade(col,.18); else if(!dn || dn.ch!==cell.ch) col = shade(col,-.16); else if(!lf) col = shade(col,.08); else if(!rt) col = shade(col,-.1);
+      if(y > 20 && cell.ch==="p") col = shade(col,-.06); }
+    x.fillStyle = col; x.fillRect(xx,y,1,1);
+  }
+  return cv;
+}
+const _pCache = {};
+function portraitBase(key){ if(!_pCache[key]){ const R = _pBuild(key); R.cv = _pRender(R); _pCache[key] = R; } return _pCache[key]; }
+
+/* Gesicht: Augen, Brauen, Mund je Ausdruck; blink = Augen zu; talk = Mund offen */
+function _pFace(c, R, mood, blink, talk, t){
+  const P = (x,y,col,w,h) => { c.fillStyle=col; c.fillRect(x,y,w||1,h||1); };
+  const E = R.eye==="light" ? "#f4ead6" : "#141010", HL = R.eye==="light" ? "#141010" : "#fbf8f2", B = R.brow;
+  R.eyes.forEach(([ex,ey],i) => {
+    if(R.rim && !(blink || mood==="happy")){ P(ex-2,ey-1,R.rim,4,3); P(ex-1,ey-2,R.rim,2,5); }
+    const side = i===0 ? -1 : 1, inX = side<0 ? ex+1 : ex-2, outX = side<0 ? ex-2 : ex+1; // innen = zur Mitte
+    if(blink && mood!=="happy"){ P(ex-1,ey,E,2,1); }
+    else if(mood==="happy"){ P(ex-2,ey+1,E); P(ex-1,ey,E,2,1); P(ex+1,ey+1,E); }
+    else if(mood==="surprised"){ P(ex-1,ey-2,E,2,4); P(ex-1,ey-2,HL); P(ex-2,ey-5,B,4,1); }
+    else if(mood==="angry"){ P(ex-1,ey,E,2,2); P(outX,ey-4,B,2,1); P(inX,ey-3,B,2,1); P(side<0?ex+1:ex-2,ey-2,B); }
+    else if(mood==="sad"){ P(ex-1,ey,E,2,2); P(inX,ey-4,B,2,1); P(outX,ey-3,B,2,1); }
+    else if(mood==="worried"){ P(ex-1,ey-1,E,2,3); P(ex-1,ey-1,HL); P(inX,ey-5,B,2,1); P(outX,ey-4,B,2,1); }
+    else if(mood==="sly"){ P(ex-1,ey,E,2,2); P(ex-2,ey-1,B,4,1); if(side>0) P(ex-2,ey-4,B,3,1); }
+    else { P(ex-1,ey-1,E,2,3); P(ex-1,ey-1,HL); }
+    if(R.eye==="goat" && !blink && mood!=="happy"){ P(ex-1,ey,"#c9a227",2,1); }
+    if(R.eye==="cat" && !blink && mood!=="happy"){ P(ex-1,ey-1,"#9bbf4a",2,3); P(ex,ey-1,"#141010",1,3); }
+  });
+  const [mx,my] = R.mouth, M = "#2a1414";
+  if(R.mouthKind==="beak"){ if(talk || mood==="surprised") P(mx-2,my,M,4,1); return; }
+  if(talk){ P(mx-1,my-1,M,3,2); P(mx,my,"#b5484a"); return; }
+  if(mood==="happy"){ P(mx-2,my-1,M); P(mx-1,my,M,3,1); P(mx+2,my-1,M); }
+  else if(mood==="surprised"){ P(mx-1,my-1,M,2,2); }
+  else if(mood==="angry"){ P(mx-2,my,M,5,1); P(mx-2,my-1,M); P(mx+2,my-1,M); }
+  else if(mood==="sad"){ P(mx-1,my-1,M,3,1); P(mx-2,my,M); P(mx+2,my,M); }
+  else if(mood==="worried"){ P(mx-2,my,M); P(mx-1,my-1,M); P(mx,my,M); P(mx+1,my-1,M); }
+  else if(mood==="sly"){ P(mx-2,my,M,3,1); P(mx+1,my-1,M,2,1); }
+  else P(mx-1,my,M,3,1);
+}
+/* Zeichen in der Ecke (wie Sprechblasen-Symbole im JRPG) */
+function _pEmote(c, mood, t){
+  const P = (x,y,col,w,h) => { c.fillStyle=col; c.fillRect(x,y,w||1,h||1); }, k="#1a1210", f = RM ? 0 : Math.floor(t/260)%2;
+  if(mood==="surprised"){ P(26,1,k,4,9); P(27,2,"#f3d77a",2,5); P(27,8,"#f3d77a",2,1); }
+  else if(mood==="angry"){ const o=f; P(25,1+o,"#d8402f",2,2); P(28,1+o,"#d8402f",2,2); P(25,4+o,"#d8402f",2,2); P(28,4+o,"#d8402f",2,2); P(27,3+o,"#ffb3a8"); }
+  else if(mood==="worried"){ const o = RM ? 0 : (Math.floor(t/90)%10); P(27,2+Math.min(o,4),"#9fd0ff",2,3); P(28,1+Math.min(o,4),"#9fd0ff"); P(27,2+Math.min(o,4),"#e6f4ff"); }
+  else if(mood==="happy"){ if(f){ P(27,2,"#f3d77a"); P(26,3,"#f3d77a",3,1); P(27,4,"#f3d77a"); } else { P(4,3,"#f3d77a"); P(3,4,"#f3d77a",3,1); P(4,5,"#f3d77a"); } }
+  else if(mood==="sad"){ P(5,2,"#7fb8e0",1,2); P(8,1,"#7fb8e0",1,3); P(11,2,"#7fb8e0",1,2); }
+}
+/* Ein Porträtfeld: liefert {el, set(key,mood), talk(on), stop()} */
+function portraitBox(){
+  const cv = h("canvas",{width:PW, height:PW, class:"portrait", "aria-hidden":"true"}), g = cv.getContext("2d"); g.imageSmoothingEnabled=false;
+  let key=null, mood="neutral", talking=false, t0=performance.now(), raf=0, kick=0;
+  const loop = now => {
+    if(key){ const R = portraitBase(key), t = now-t0;
+      g.fillStyle = R.bg; g.fillRect(0,0,PW,PW);
+      g.fillStyle = "#4a3a2a"; g.beginPath(); g.arc(16,15,13,0,Math.PI*2); g.fill();
+      let dy = (!RM && Math.floor(t/600)%2) ? 1 : 0, dx = 0;
+      if(!RM && kick && now-kick < 260){ if(mood==="surprised") dy -= Math.round(3*Math.sin((now-kick)/260*Math.PI)); if(mood==="angry") dx = (Math.floor((now-kick)/40)%2) ? 1 : -1; }
+      g.save(); g.translate(dx,dy); g.drawImage(R.cv,0,0);
+      const blink = !RM && (t % 3400) < 130, talk = talking && !RM && Math.floor(t/120)%2===0;
+      _pFace(g, R, mood, blink, talk, t); g.restore();
+      _pEmote(g, mood, t);
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  return { el:cv,
+    set(k, m){ const nm = MOODS.includes(m) ? m : "neutral"; if(k!==key || nm!==mood){ kick = performance.now(); } key = k; mood = nm; cv.dataset.mood = nm; cv.dataset.face = k||""; cv.classList.toggle("hidden", !k); },
+    talk(on){ talking = !!on; }, stop(){ cancelAnimationFrame(raf); } };
+}
+
+/* Wer spricht? Name → Figur. Gegenstände (Flagge, Wand …) haben kein Porträt. */
+const WHO_FACE = {"old major":"major", "major":"major", "squealer":"squealer", "napoleon":"napoleon", "snowball":"snowball", "boxer":"boxer",
+  "clover":"clover", "mollie":"mollie", "benjamin":"donkey", "muriel":"goat", "moses":"raven", "mr whymper":"whymper", "mr jones":"jones",
+  "mr pilkington":"pilkington", "pig":"pig", "sheep":"sheep", "hen":"hen", "dog":"dog", "horse":"horse", "cow":"cow", "goat":"goat",
+  "donkey":"donkey", "young duck":"duck", "duck":"duck", "cat":"cat", "raven":"raven"};
+const WHO_MOOD = {squealer:"sly", napoleon:"sly", napup:"sly", dog:"angry"};
+function faceOf(L, fallback){
+  if(L.face === null) return null; if(L.face) return L.face;
+  const n = String(L.who||"").toLowerCase().replace(/\s*\(.*\)\s*$/,"").trim(), named = WHO_FACE[n];
+  if(!named) return null;
+  const fb = fallback && SPR_COL[fallback];
+  return (fb && SPR_COL[named] && fb.spr === SPR_COL[named].spr) ? fallback : named;
+}
+function moodOf(L, face){ if(L.mood) return L.mood; const narr = /^\(/.test(String(L.t||"").trim()); return narr ? "neutral" : (WHO_MOOD[face] || "neutral"); }
 
 /* ===== Klang (eigene Gestaltung): alles synthetisch über WebAudio, keine Dateien, keine Netzwerkanfragen =====
    Drei getrennte Schalter: Effekte, Atmosphäre, Musik. Standard: AUS (Jg. 9 – Ton im Klassenraum stört eher,
@@ -3589,6 +3836,238 @@ function playIntro(){
 const _beginBase = begin;
 begin = function(){ _beginBase(); playIntro(); };
 window.addEventListener("load", () => { try{ titleAnim(); }catch(e){} });
+
+/* ===== Zwischensequenzen Teil 1 (Kap. I, I, III, VI) =====
+   Zitate in „…“ wortgetreu nach dem gemeinfreien Romantext (Project Gutenberg Australia, lws/source), Quelle = Kapitel.
+   Zeilen ohne Anführungszeichen sind Spieltext (als „paraphrase“ markiert, wo sie den Roman nacherzählen).
+   Keine Gewalt: Kap. I endet mit dem Lied (ohne den Schuss), Kap. VI ohne Todesurteil. */
+(function(){
+const N = (t, src) => ({who:"The Farm Chronicle", t, src, face:null});
+window.PART.cs = {
+  L1: {level:"L1", title:"Chapter I – One night at Manor Farm",
+    amb:{time:"night", pal:"dusk", fx:["fireflies"]},
+    cast:[
+      {id:"jones", spr:"jones", x:20, y:6, wob:true, speed:2.2},
+      {id:"hen", spr:"henbrown", x:3, y:8, hidden:true}, {id:"sheep", spr:"sheep", x:16, y:8, hidden:true},
+      {id:"horse", spr:"clover", x:7, y:9, hidden:true}, {id:"pig", spr:"pig", x:12, y:3, hidden:true}, {id:"cow", spr:"cow", x:11, y:10, hidden:true}],
+    steps:[
+      {light:"jones"}, {fade:0, ms:900},
+      {card:["Chapter I","Manor Farm, one night"]},
+      {move:"jones", to:[[14,6],[14,9],[5,9],[5,6],[-1,6]], par:true},
+      {wait:900},
+      {say:[N("“Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes.”", "Ch. I")]},
+      {wait:2600}, {light:null}, {amb:{time:"night", pal:"dusk", fx:["fireflies"]}}, {wait:500},
+      {say:[N("“As soon as the light in the bedroom went out there was a stirring and a fluttering all through the farm buildings.”", "Ch. I")]},
+      {show:["hen","sheep","horse","pig","cow"]}, {emote:["hen","sheep","horse","pig","cow"], e:"!", ms:1100, hold:900},
+      {say:[{who:"Hen", t:"Psst! Old Major had a strange dream last night. He wants to tell us about it!", src:"Ch. I (paraphrase)", mood:"surprised"}], by:"hen"},
+      {say:[{who:"Sheep", t:"To the big barn – as soon as Mr Jones is safely out of the way!", src:"Ch. I (paraphrase)", mood:"happy"}], by:"sheep"},
+      {move:"hen", to:[[3,6],[20,6]], par:true}, {move:"pig", to:[[14,3],[14,6],[20,6]], par:true}, {move:"horse", to:[[7,6],[20,6]], par:true},
+      {move:"cow", to:[[14,10],[14,6],[20,6]], par:true}, {move:"sheep", to:[[16,6],[20,6]]},
+      {wait:600}
+    ]},
+
+  L2: {level:"L2", title:"Chapter I – Old Major's dream",
+    cast:[
+      {id:"major", spr:"major", x:10, y:2},
+      {id:"p1", spr:"pig", x:0, y:6}, {id:"p2", spr:"napoleon", x:0, y:6, hidden:true}, {id:"dg", spr:"dog", x:0, y:6, hidden:true},
+      {id:"sh", spr:"sheep", x:0, y:6, hidden:true}, {id:"cw", spr:"cow", x:0, y:6, hidden:true}, {id:"bx", spr:"boxer", x:0, y:6, hidden:true},
+      {id:"cl", spr:"clover", x:0, y:6, hidden:true}, {id:"gt", spr:"goat", x:0, y:6, hidden:true}, {id:"dk", spr:"donkey", x:0, y:6, hidden:true}],
+    steps:[
+      {fade:0, ms:800},
+      {card:["Chapter I","The big barn"]},
+      {move:"p1", to:[[8,6],[8,4]], par:true, speed:4}, {wait:350}, {show:"p2"}, {move:"p2", to:[[9,6],[9,4]], par:true, speed:4}, {wait:350},
+      {show:"dg"}, {move:"dg", to:[[12,6],[12,4]], par:true, speed:4}, {wait:350}, {show:"sh"}, {move:"sh", to:[[8,6]], par:true, speed:4}, {wait:350},
+      {show:"cw"}, {move:"cw", to:[[12,6]], par:true, speed:4}, {wait:350}, {show:"bx"}, {move:"bx", to:[[8,6],[8,8]], par:true, speed:4}, {wait:350},
+      {show:"cl"}, {move:"cl", to:[[12,6],[12,8]], par:true, speed:4}, {wait:350}, {show:"gt"}, {move:"gt", to:[[8,6],[8,10]], par:true, speed:4}, {wait:350},
+      {show:"dk"}, {move:"dk", to:[[12,6],[12,10]], speed:4},
+      {face:["p1","p2","sh","bx","gt"], flip:false}, {face:["dg","cw","cl","dk"], flip:true}, {wait:400},
+      {say:[N("“When Major saw that they had all made themselves comfortable and were waiting attentively, he cleared his throat and began:”", "Ch. I")]},
+      {say:[{who:"Old Major", t:"“Comrades, you have heard already about the strange dream that I had last night. But I will come to the dream later. I have something else to say first.”", src:"Ch. I", mood:"neutral"}]},
+      {say:[{who:"Old Major", t:"“Is it not crystal clear, then, comrades, that all the evils of this life of ours spring from the tyranny of human beings?”", src:"Ch. I", mood:"angry"}]},
+      {emote:["bx","cl","sh","cw","gt"], e:"!", ms:1200, hold:900},
+      {say:[{who:"Old Major", t:"“I will sing you that song now, comrades. … It is called ‘Beasts of England’.”", src:"Ch. I", mood:"happy"}]},
+      {emote:"major", e:"♪", ms:2400, hold:1200},
+      {emote:["p1","p2","dg","sh","cw","bx","cl","gt","dk"], e:"♪", ms:2600, hold:1000},
+      {say:[N("“The cows lowed it, the dogs whined it, the sheep bleated it, the horses whinnied it, the ducks quacked it.”", "Ch. I"),
+            N("“They were so delighted with the song that they sang it right through five times in succession …”", "Ch. I")]},
+      {emote:["p1","p2","dg","sh","cw","bx","cl","gt","dk","major"], e:"♪", ms:2000, hold:1400}
+    ]},
+
+  L3: {level:"L3", title:"Chapter III – Milk and apples",
+    cast:[
+      {id:"hen", spr:"hen", x:9, y:7}, {id:"cow", spr:"cow", x:12, y:7, flip:true}, {id:"sheep", spr:"sheep", x:10, y:8},
+      {id:"clover", spr:"clover", x:13, y:8, flip:true}, {id:"goat", spr:"goat", x:8, y:8},
+      {id:"sq", spr:"squealer", x:6, y:3, hidden:true}],
+    steps:[
+      {fade:0, ms:800},
+      {card:["Chapter III","Late summer on Animal Farm"]},
+      {say:[N("“The early apples were now ripening, and the grass of the orchard was littered with windfalls.”", "Ch. III"),
+            N("“… one day, however, the order went forth that all the windfalls were to be collected and brought to the harness-room for the use of the pigs.”", "Ch. III")]},
+      {emote:["hen","cow","sheep","clover","goat"], e:"…", ms:1600, hold:1300},
+      {show:"sq"}, {move:"sq", to:[[6,5],[10,5]], speed:3.4}, {face:"sq", flip:false},
+      {say:[{who:"Squealer", t:"“Comrades!” … “You do not imagine, I hope, that we pigs are doing this in a spirit of selfishness and privilege?”", src:"Ch. III", mood:"surprised"}]},
+      {move:"sq", to:[[9,5],[11,5],[10,5]], speed:5},
+      {say:[{who:"Squealer", t:"“Milk and apples (this has been proved by Science, comrades) contain substances absolutely necessary to the well-being of a pig.”", src:"Ch. III", mood:"sly"},
+            {who:"Squealer", t:"“We pigs are brainworkers. The whole management and organisation of this farm depend on us.”", src:"Ch. III", mood:"sly"}]},
+      {move:"sq", to:[[9,5],[11,5],[10,5]], speed:5},
+      {say:[{who:"Squealer", t:"“Do you know what would happen if we pigs failed in our duty? Jones would come back!”", src:"Ch. III", mood:"worried"}]},
+      {emote:["hen","cow","sheep","clover","goat"], e:"sweat", ms:1500, hold:1200},
+      {say:[N("“Now if there was one thing that the animals were completely certain of, it was that they did not want Jones back.”", "Ch. III")]},
+      {emote:"sq", e:"♪", ms:1400, hold:900}
+    ]},
+
+  L4: {level:"L4", title:"Chapter VI – The November storm",
+    amb:{time:"night", pal:"autumn", wind:4, clouds:true, fx:["leaves","rain"]},
+    cast:[
+      {id:"mill", obj:"windmill", x:9, y:4},
+      {id:"nap", spr:"napoleon", x:-1, y:6, speed:5}, {id:"bx", spr:"boxer", x:-1, y:6}, {id:"cl", spr:"clover", x:-1, y:6},
+      {id:"hen", spr:"hen", x:-1, y:6}, {id:"sh", spr:"sheep", x:-1, y:6}],
+    steps:[
+      {fade:0, ms:900},
+      {card:["Chapter VI","November"]},
+      {say:[N("“Finally there came a night when the gale was so violent that the farm buildings rocked on their foundations …”", "Ch. VI")]},
+      {wait:1200}, {fade:1, ms:900}, {set:"mill", obj:"ruins"}, {amb:{time:"overcast", pal:"autumn", wind:1.4, fx:["leaves"]}}, {fade:0, ms:900},
+      {move:"nap", to:[[9,6],[9,7]], par:true}, {wait:500}, {move:"bx", to:[[7,6],[7,7]], par:true, speed:3.6}, {wait:300},
+      {move:"cl", to:[[11,6],[11,7]], par:true, speed:3.6}, {wait:300}, {move:"hen", to:[[6,6]], par:true, speed:3.6}, {move:"sh", to:[[12,6]], speed:3.4},
+      {face:["bx","hen"], flip:false}, {face:["cl","sh"], flip:true},
+      {say:[N("“A terrible sight had met their eyes. The windmill was in ruins.”", "Ch. VI")]},
+      {emote:["bx","cl","hen","sh"], e:"!", ms:1300, hold:900},
+      {move:"nap", to:[[10,7],[8,7],[10,7],[9,7]], speed:2.4},
+      {say:[{who:"Napoleon", t:"“Comrades,” he said quietly, “do you know who is responsible for this? Do you know the enemy who has come in the night and overthrown our windmill?”", src:"Ch. VI", mood:"neutral"}]},
+      {hop:"nap"},
+      {say:[{who:"Napoleon", t:"“SNOWBALL! … Snowball has done this thing!”", src:"Ch. VI", mood:"angry"}]},
+      {emote:["bx","cl","hen","sh"], e:"!", ms:1300, hold:800},
+      {say:[N("“The animals were shocked beyond measure to learn that even Snowball could be guilty of such an action.”", "Ch. VI")]},
+      {say:[{who:"Boxer", t:"“I will work harder!”", src:"Boxer's motto (Ch. III)", mood:"neutral"}], by:"bx"},
+      {move:"bx", to:[[7,5]], speed:2}, {wait:600}
+    ]}
+};
+})();
+
+/* ===== Zwischensequenzen (Wunsch Ema 23.12.): kurze Szenen an Schlüsselstellen des Romans =====
+   Laufen beim ersten Betreten eines Gebiets vor der Chronik, jederzeit über die Karte (🎬) wiederholbar,
+   überspringbar (Taste Esc oder „Skip ▶▶“). Gezeichnet mit Kacheln, Figuren und Licht des Hauptspiels,
+   Dialoge mit Porträts. Romanzitate wortgetreu (Quelle: Kapitel), eigene Spieltexte ohne Anführungszeichen.
+   Gewalt wird nicht gezeigt und nicht erwähnt. Daten: P.cs in cs_partN.js. */
+let CS = null;
+function csFor(id){ return (P.cs||{})[id]; }
+function csWorld(C){
+  const L = P.levels.find(l => l.id===C.level) || P.levels[0];
+  return mgWorld(C.map || L.map, C.map ? (C.amb || {}) : Object.assign({}, L.amb || {}, C.amb || {}));
+}
+function csStart(id, then){ // wartet, bis das Dia-Intro verschwunden ist
+  const go = () => { if(document.getElementById("intro")) return setTimeout(go, 200); playCutscene(id, then); };
+  go();
+}
+function playCutscene(id, then){
+  const C = csFor(id); if(!C){ if(then) then(); return; }
+  if(CS) csEnd(true);
+  closeOverlay(); keys = {};
+  const stage = $(".stage"), bars = [h("div",{class:"csbar top"}), h("div",{class:"csbar bot"})];
+  const skip = h("button",{type:"button", class:"csskip"},"Skip ▶▶"), card = h("div",{class:"cscard hidden", "aria-live":"polite"});
+  stage.append(bars[0], bars[1], card, skip);
+  const cs = CS = {id, C, w:csWorld(C), actors:{}, fade:C.fadeIn===false ? 0 : 1, fadeFrom:1, fadeTo:0, fadeT0:performance.now(), fadeMs:700,
+    light:null, morph:false, then, els:[...bars, skip, card], card};
+  (C.cast||[]).forEach(a => cs.actors[a.id] = Object.assign({fx:a.x, fy:a.y, path:[], speed:3, emote:null, flip:!!a.flip, hop:0}, a));
+  uiOpen = true; document.body.classList.add("incs"); updatePrompt();
+  skip.onclick = () => csEnd(false);
+  cs.key = ev => { if(CS!==cs) return;
+    if(ev.key==="Escape"){ ev.preventDefault(); ev.stopImmediatePropagation(); csEnd(false); return; }
+    if(["Enter"," ","e","E"].includes(ev.key)){ ev.preventDefault(); ev.stopImmediatePropagation(); if(dlg) dlg.next(); } };
+  document.addEventListener("keydown", cs.key, true);
+  setTimeout(()=>skip.focus({preventScroll:true}), 50);
+  csRun(cs);
+}
+function csEnd(silent){
+  const cs = CS; if(!cs) return; CS = null;
+  document.removeEventListener("keydown", cs.key, true);
+  cs.els.forEach(e => e.remove());
+  if(dlg){ const b=$("#dialog"); b.classList.add("hidden"); b.onclick=null; dlg=null; if(b._pt) b._pt.talk(false); }
+  document.body.classList.remove("incs"); uiOpen = !!document.querySelector("#ov"); keys = {};
+  S.cs = S.cs || {}; S.cs[cs.id] = 1; save(); updatePrompt();
+  if(!silent && cs.then) cs.then();
+}
+const csWait = (cs, ms) => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+function csFade(cs, to, ms){ cs.fadeFrom = cs.fade; cs.fadeTo = to; cs.fadeT0 = performance.now(); cs.fadeMs = RM ? 1 : (ms||700); return csWait(cs, RM ? 10 : (ms||700)); }
+function csMove(cs, a, pts){ return new Promise(r => { a.path = pts.map(p => p.slice()); a.done = r; if(RM){ const l = pts[pts.length-1]; a.fx=a.x=l[0]; a.fy=a.y=l[1]; a.path=[]; r(); } }); }
+async function csRun(cs){
+  const alive = () => CS===cs;
+  for(const s of cs.C.steps){
+    if(!alive()) return;
+    const ids = v => (Array.isArray(v) ? v : [v]).map(i => cs.actors[i]).filter(Boolean);
+    if(s.card){ cs.card.textContent=""; cs.card.append(h("div",{class:"t"}, s.card[0]), h("div",{class:"s"}, s.card[1]||"")); cs.card.classList.remove("hidden"); await csWait(cs, s.ms||2200); cs.card.classList.add("hidden"); continue; }
+    if(s.fade!=null){ await csFade(cs, s.fade, s.ms); continue; }
+    if(s.wait){ await csWait(cs, s.wait); continue; }
+    if(s.amb){ cs.w = mgWorld(cs.w.map, Object.assign({}, cs.w.amb, s.amb)); continue; }
+    if(s.light!==undefined){ cs.light = s.light; continue; }
+    if(s.morph!==undefined){ cs.morph = s.morph; continue; }
+    if(s.show){ ids(s.show).forEach(a => a.hidden=false); continue; }
+    if(s.hide){ ids(s.hide).forEach(a => a.hidden=true); continue; }
+    if(s.set){ ids(s.set).forEach(a => { if(s.obj) a.obj=s.obj; if(s.spr) a.spr=s.spr; }); continue; }
+    if(s.face){ ids(s.face).forEach(a => a.flip = !!s.flip); continue; }
+    if(s.emote){ ids(s.emote).forEach((a,i) => { a.emote = s.e; a.emT = performance.now()+i*90; a.emMs = s.ms||1400; }); if(s.e==="!" ) SND.play("blip"); if(s.hold) await csWait(cs, s.hold); continue; }
+    if(s.hop){ ids(s.hop).forEach(a => a.hop = performance.now()); continue; }
+    if(s.move){ const a = cs.actors[s.move]; if(!a) continue; if(s.speed) a.speed = s.speed; const p = csMove(cs, a, s.to); if(!s.par) await p; continue; }
+    if(s.say){ const by = s.by && cs.actors[s.by]; await new Promise(r => say(s.say.map(l => Object.assign({fallback: by && by.spr}, l)), r)); continue; }
+  }
+  if(!alive()) return;
+  await csFade(cs, 1, 800); if(alive()) csEnd(false);
+}
+/* Bild: auf dem Haupt-Canvas, solange die Szene läuft (render() ruft csFrame) */
+function csFrame(c, t){
+  const cs = CS, w = cs.w, dt = Math.min(.05, (t-(cs.last||t))/1000); cs.last = t;
+  Object.values(cs.actors).forEach(a => {
+    if(!a.path.length) return;
+    const [tx,ty] = a.path[0], dx = tx-a.fx, dy = ty-a.fy, d = Math.hypot(dx,dy), st = a.speed*dt;
+    if(Math.abs(dx) > .01) a.flip = dx < 0;
+    if(d <= st){ a.fx = tx; a.fy = ty; a.path.shift(); if(!a.path.length && a.done){ const r=a.done; a.done=null; r(); } }
+    else { a.fx += dx/d*st; a.fy += dy/d*st; }
+  });
+  mgBase(c, w, t);
+  const list = Object.values(cs.actors).filter(a => !a.hidden).sort((a,b) => a.fy-b.fy);
+  for(const a of list){
+    const X = Math.round(a.fx*TS), moving = a.path.length>0 && !RM;
+    let Y = Math.round(a.fy*TS);
+    if(a.hop && t-a.hop < 320 && !RM) Y -= Math.round(5*Math.sin((t-a.hop)/320*Math.PI));
+    if(a.wob && moving) Y += Math.round(Math.sin(t/140)*1.5);
+    if(a.spr){
+      let spr = a.spr; if(cs.morph && a.morph && !RM) spr = (Math.floor((t + a.fx*170)/420)%2) ? a.morph : a.spr;
+      const bob = moving ? Math.floor(t/90)%2 : (RM ? 0 : Math.floor((t+a.fx*300)/700)%2), f = moving ? 2+(Math.floor(t/110)%2) : ((!RM && ((t + a.fx*997) % 4300) < 140) ? 1 : 0);
+      shadowAt(c, X+8, Math.round(a.fy*TS)+12, 13); drawSpriteX(c, spr, X, Y-bob-1, a.flip, f);
+    } else if(a.obj){ drawObj(c, a.obj, Math.round(a.fx), Math.round(a.fy), t); }
+  }
+  drawClouds(c, w, w.A, t);
+  drawParticles(c, w, w.A, t, "air");
+  const L = cs.light && cs.actors[cs.light];
+  drawLighting(c, w, t, L ? L.fx*TS : -999, L ? L.fy*TS : -999);
+  drawParticles(c, w, w.A, t, "glow"); drawParticles(c, w, w.A, t, "sky");
+  drawVignette(c);
+  for(const a of list) if(a.emote && t >= a.emT && t < a.emT + a.emMs) csBubble(c, a.emote, Math.round(a.fx*TS), Math.round(a.fy*TS)-14, t);
+  const p = Math.min(1, (t-cs.fadeT0)/cs.fadeMs); cs.fade = cs.fadeFrom + (cs.fadeTo-cs.fadeFrom)*p;
+  if(cs.fade > 0.001){ c.fillStyle = "rgba(8,5,3,"+cs.fade.toFixed(3)+")"; c.fillRect(0,0,MW*TS,MH*TS); }
+}
+/* Sprechblasen-Symbole über den Figuren */
+function csBubble(c, e, x, y, t){
+  const P = (xx,yy,col,w,h) => { c.fillStyle=col; c.fillRect(x+xx,y+yy,w||1,h||1); }, k="#1a1210", wh="#fbf8f2";
+  const bob = RM ? 0 : Math.round(Math.sin(t/160));
+  y += bob;
+  P(2,0,k,11,1); P(1,1,k,1,8); P(13,1,k,1,8); P(2,9,k,11,1); P(2,1,wh,11,8); P(5,10,k,3,1); P(6,11,k,1,1); P(5,9,wh,2,1);
+  if(e==="!"){ P(7,2,"#c0392b",1,4); P(7,7,"#c0392b",1,1); P(6,2,"#e74c3c",1,4); P(6,7,"#e74c3c",1,1); }
+  else if(e==="?"){ P(5,2,k,4,1); P(9,3,k,1,2); P(7,5,k,2,1); P(7,6,k,1,1); P(7,8,k,1,1); }
+  else if(e==="♪"){ P(8,2,k,1,5); P(9,2,k,2,1); P(6,6,k,2,2); P(10,3,k,1,1); }
+  else if(e==="…"){ P(4,5,k); P(7,5,k); P(10,5,k); }
+  else if(e==="angry"){ P(4,2,"#d8402f",2,2); P(9,2,"#d8402f",2,2); P(4,6,"#d8402f",2,2); P(9,6,"#d8402f",2,2); P(6,4,"#d8402f",3,2); }
+  else if(e==="sweat"){ P(7,2,"#5fa8e8",2,1); P(6,3,"#5fa8e8",4,3); P(7,6,"#5fa8e8",2,1); P(7,3,"#cfe8ff"); }
+  else if(e==="heart"){ P(4,3,"#d8402f",3,2); P(8,3,"#d8402f",3,2); P(4,5,"#d8402f",7,1); P(5,6,"#d8402f",5,1); P(6,7,"#d8402f",3,1); }
+}
+/* Wiederholen über die Karte */
+function csSection(){
+  const seen = P.levels.filter(L => csFor(L.id) && (S.seen[L.id] || (S.cs||{})[L.id]));
+  if(!seen.length) return null;
+  return h("div",{class:"task"}, h("h3",null,"🎬 Scenes from the novel"),
+    h("p",{class:"hint"},"Watch a scene again. Quotes come from the novel; the other lines are from the game."),
+    h("div",{class:"actions"}, seen.map(L => { const b = h("button",{type:"button", class:"btn small"}, "▶ "+csFor(L.id).title); b.onclick = () => { closeOverlay(); playCutscene(L.id); }; return b; })));
+}
 
 /* =====================================================================
    Abgabe als Markdown (.md) + CSV, Prozessdaten in Textfeldern
