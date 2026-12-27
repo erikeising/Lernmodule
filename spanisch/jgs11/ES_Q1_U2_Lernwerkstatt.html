@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5Nw6uyj1dmOIETCq53eghuHPExAnQlKtUVYki7xtlNw=' 'sha256-DyuBR8EQfd9/HqkXp1v/2UGq8DEQ1XPfKbNGbGQGPAc=' 'sha256-MITsFm3M89Wa+L4Cfcv0Rp6lej8gkihtRnrnPia/m4g=' 'sha256-T05CvZOyHCvVmrn8tlMYwvJyNmTBq7XdzbG/6Zj4G1E=' 'sha256-UrF4JRVBvqPBnQ3o5RZ70u6UoD4iBreCLMCtESwII6Y=' 'sha256-VK5KLEcTeDeg2XYwJT4HoXuXr0ysuD60vHZCBFGE6V8=' 'sha256-VVZqnNcJS+d6bpoP3UXtnGrpBUYvm6YVzIWBedkso1E=' 'sha256-YPL5uNDMsagDoF3HXCQSFWmASDE2pW9BiYfvdfT7bco=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-nKwSR0AUK79xx39dPUg6sZP2qiEkyAQ69nT8qfcLfoY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">window.__lwSan=function s(v){if(typeof v==='string')return v.replace(/</g,'‹').replace(/>/g,'›');if(Array.isArray(v))return v.map(s);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')o[s(k)]=s(v[k]);return o}return v};window.__csvSafe=function(v){const t=String(v==null?'':v);return/^[=+\-@\t\r]/.test(t)&&!/^[-+]?\d+([.,]\d+)?%?$/.test(t)?"'"+t:t};</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5Nw6uyj1dmOIETCq53eghuHPExAnQlKtUVYki7xtlNw=' 'sha256-DyuBR8EQfd9/HqkXp1v/2UGq8DEQ1XPfKbNGbGQGPAc=' 'sha256-MlOMb/KKwJMGVs4ZTi774X2cSpYOCOtW4aXmOtVQdFU=' 'sha256-T05CvZOyHCvVmrn8tlMYwvJyNmTBq7XdzbG/6Zj4G1E=' 'sha256-UrF4JRVBvqPBnQ3o5RZ70u6UoD4iBreCLMCtESwII6Y=' 'sha256-VK5KLEcTeDeg2XYwJT4HoXuXr0ysuD60vHZCBFGE6V8=' 'sha256-VVZqnNcJS+d6bpoP3UXtnGrpBUYvm6YVzIWBedkso1E=' 'sha256-YPL5uNDMsagDoF3HXCQSFWmASDE2pW9BiYfvdfT7bco=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-nKwSR0AUK79xx39dPUg6sZP2qiEkyAQ69nT8qfcLfoY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">window.__lwSan=function s(v){if(typeof v==='string')return v.replace(/</g,'‹').replace(/>/g,'›');if(Array.isArray(v))return v.map(s);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')o[s(k)]=s(v[k]);return o}return v};window.__csvSafe=function(v){const t=String(v==null?'':v);return/^[=+\-@\t\r]/.test(t)&&!/^[-+]?\d+([.,]\d+)?%?$/.test(t)?"'"+t:t};</script>
 
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1835,6 +1835,8 @@ function bindCopy(){
 /* ================= STATION ================= */
 var CUR = null;
 function modeKey(id,l){ return id+"/"+l; }
+/* eigener Text oder Hörtext eines Niveaus (LK) gibt der Station seinen Titel */
+function lvTitel(st,l){ var x=(st.levels||[])[l-1]||{}, a=x.audio&&(DATA.audio||{})[x.audio]; return a?a.title:(x.text&&/^Texto B · /.test(x.text.title)?x.text.title.slice(10).replace(/ \((fragmentos|tres octavas)\)$/,""):st.title); }
 function viewStation(st, l, m){
   var kurs = st.line.sk ? (/LK|leist/i.test(S.cls||"") ? 3 : /GK|grund/i.test(S.cls||"") ? 2 : 1) : 1; var l0 = l || S.cur[st.id] || kurs; if(l0<1||l0>3) l0=1; S.cur[st.id]=l0;
   var L = st.line, d = lvData(st, l0), ls = lvS(st.id, l0);
@@ -1844,7 +1846,7 @@ function viewStation(st, l, m){
   S.mode[modeKey(st.id,l0)] = mode; save();
   setC(document.documentElement, L.color, L.ct);
   var h = '<div style="'+cssC(L.color,L.ct)+'">';
-  h += SK.head({kind:"station", line:L, st:st, idx:st.idx, n:L.stations.length, title:st.title, sb:st.sb, icon:st.icon}, CTX);
+  h += SK.head({kind:"station", line:L, st:st, idx:st.idx, n:L.stations.length, title:lvTitel(st,l0), sb:st.sb, icon:st.icon}, CTX);
   h += '<div class="lvtabs" role="tablist">';
   for(var i=1;i<=3;i++){
     var passedHere = bestLvl(st.id)>=i;
