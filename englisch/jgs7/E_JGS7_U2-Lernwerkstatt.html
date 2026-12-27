@@ -325,7 +325,7 @@ footer{font-size:13px;color:var(--muted);padding:10px 0 40px}
 #ach-fx{position:fixed;inset:0;pointer-events:none;z-index:2147482000;overflow:hidden}
 #ach-fx > div{position:absolute;inset:0}
 #ach-fx .it{position:absolute;font-family:system-ui,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
-.ach-fx-cross .it{bottom:18%;left:-80px;font-size:54px;animation:achCross var(--ms) linear forwards}
+.ach-fx-cross .it,.ach-fx-school .it,.ach-fx-glide .it{scale:-1 1}.ach-fx-cross .it{bottom:18%;left:-80px;font-size:54px;animation:achCross var(--ms) linear forwards}
 .ach-fx-cross .it.hop{animation:achCross var(--ms) linear forwards,achHop .45s ease-in-out infinite alternate}
 @keyframes achCross{to{left:calc(100% + 80px)}}
 @keyframes achHop{to{margin-bottom:22px}}
