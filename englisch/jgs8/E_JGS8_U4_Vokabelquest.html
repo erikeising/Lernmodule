@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B6UizWmROP+wC1ercrCjfY2CmkGlbG/6HD8KYO7vWbA=' 'sha256-QvjBb3OyYeHDkGlZFHDgCFFMkZj34WNxwPxMqaAS+Eo=' 'sha256-jgikxcQetSspyFO33TU9kGmzXBe6FNDSRWBG9CqYyIc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B6UizWmROP+wC1ercrCjfY2CmkGlbG/6HD8KYO7vWbA=' 'sha256-QvjBb3OyYeHDkGlZFHDgCFFMkZj34WNxwPxMqaAS+Eo=' 'sha256-UVPJH1RXzbxAnm8Ng3kkY6f0AsmgN5ixeBBHqGcpl+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The American South · Beach Crew Quest</title>
+<title>The American South · Light up Atlanta</title>
 <style>
 /* ===== html-vokabelquest · Basis-CSS (Engine) =====
    Eine gemeinsame DOM-Struktur, Looks über body.skin-* (CSS-Variablen).
@@ -704,43 +704,43 @@ body.skin-xmas::before{
 .hav .av2 *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.av2 *{animation:none!important}}
 
-/* Looks der Quest Theme 4 Kl. 8 – Formsprache der Lernwerkstatt „Beach Crew“ (Tiefblau, Sand, Koralle, Sonnengelb) */
-body.skin-beach{
-  --bg:#f6efe0; --paper:#ffffff; --ink:#14303f; --muted:#4d626d; --line:#dccfae; --chip:#f4e9cf;
-  --acc:#B5401C; --acc-ink:#ffffff; --acc2:#16647F; --acc2-ink:#ffffff; --hl:#F2B632; --hl-ink:#14303f;
-  --hero-bg:#123B4F; --hero-ink:#fbf7ec; --hero-mut:#cfe0e6;
+/* Looks der Quest Theme 4 Kl. 8 – Formsprache der Lernwerkstatt „Light up Atlanta“ (Abendblau, Creme, Ziegel, Pfirsich) */
+body.skin-atl{
+  --bg:#fbf1e8; --paper:#ffffff; --ink:#1f2447; --muted:#565973; --line:#ecd6c4; --chip:#fbe5d6;
+  --acc:#A8461F; --acc-ink:#ffffff; --acc2:#3F4A8C; --acc2-ink:#ffffff; --hl:#F2935C; --hl-ink:#1f2447;
+  --hero-bg:#1F2447; --hero-ink:#fff6ec; --hero-mut:#d5d8ee;
   --display:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif; --dw:800; --dcase:none; --dls:.01em;
-  --r:5px; --bw:1px; --sh:0 6px 16px rgba(18,59,79,.12); --sh-s:0 2px 6px rgba(18,59,79,.12);
-  --avbg:#1f5268; --avln:#cfe0e6;
-  background:radial-gradient(circle at 1px 1px,rgba(201,138,18,.16) 1px,transparent 1.6px) 0 0/18px 18px,#f6efe0;
+  --r:5px; --bw:1px; --sh:0 6px 16px rgba(31,36,71,.12); --sh-s:0 2px 6px rgba(31,36,71,.12);
+  --avbg:#4a3a78; --avln:#d5d8ee;
+  background:radial-gradient(circle at 1px 1px,rgba(242,147,92,.16) 1px,transparent 1.6px) 0 0/18px 18px,#fbf1e8;
 }
-.skin-beach .hud{background:linear-gradient(180deg,#1c5670,#123B4F);border-bottom:4px solid #F2B632}
-.skin-beach .btn,.skin-beach .hbtn,.skin-beach .back,.skin-beach .tab{border-radius:5px}
-.skin-beach .card,.skin-beach .mcard,.skin-beach .tile,.skin-beach .stage,.skin-beach .dist,.skin-beach .towerwrap,.skin-beach .desk{box-shadow:var(--sh-s);border-color:var(--line)}
-.skin-beach .tab[aria-selected="true"]{background:#B5401C;border-color:#123B4F;box-shadow:inset 0 -3px 0 #F2B632}
-.skin-beach .mcard{border:1.5px dashed #cdb987;background:linear-gradient(180deg,#ffffff,#fdf7e6)}
-.skin-beach .mcard::after{content:"";position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;border:2px dashed #d8c79a;pointer-events:none}
-.skin-beach .mcard.done3::after{border:2.5px solid #16647F;background:radial-gradient(circle,rgba(22,100,127,.18) 0 60%,transparent 62%);transform:rotate(-12deg)}
-.skin-beach .mcard.crowned::after{border-color:#D9532C;background:radial-gradient(circle,rgba(217,83,44,.2) 0 60%,transparent 62%)}
-.skin-beach .mcard .no{color:var(--acc)}
-.skin-beach .mcard.boss{background:linear-gradient(160deg,#123B4F,#B5401C);border:1.5px solid #123B4F;color:#fbf7ec}
-.skin-beach .mcard.boss::after{display:none}
-.skin-beach .mcard.boss small{color:#f3ead2;opacity:1}
-.skin-beach .prompt{background:linear-gradient(160deg,#123B4F,#1E6F8C)}
-.skin-beach .prompt::after,.skin-beach .avcard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(180deg,transparent 72%,rgba(242,182,50,.18)),radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.6px) 0 0/16px 16px}
-.skin-beach .prompt > *,.skin-beach .avcard > *{position:relative;z-index:1}
-.skin-beach .desk{background:linear-gradient(180deg,#ffffff 0 86%,#e6d3a1 86%)}
-.skin-beach .dist .ring{border-radius:50%;background:radial-gradient(circle,#ffffff,#f6efe0)}
-.skin-beach .dist[aria-pressed="true"]{border-color:#B5401C;outline:2px solid #F2B632}
-.skin-beach .avcard{background:linear-gradient(160deg,#123B4F,#B5401C)}
-.skin-beach .avcard.ol3{border-color:var(--hl);box-shadow:0 0 0 2px var(--hl) inset}
-.skin-beach .rain{background:linear-gradient(180deg,#9fd3e6,#dcefee 100%);border-color:#B5401C}
-.skin-beach .ground{background:#ecd7a6;border-top:3px solid #d3b777}
-.skin-beach .fact{border-left-color:#F2B632}
-.skin-beach .fact b{color:#16647F}
+.skin-atl .hud{background:linear-gradient(180deg,#343a6b,#1F2447);border-bottom:4px solid #F2935C}
+.skin-atl .btn,.skin-atl .hbtn,.skin-atl .back,.skin-atl .tab{border-radius:5px}
+.skin-atl .card,.skin-atl .mcard,.skin-atl .tile,.skin-atl .stage,.skin-atl .dist,.skin-atl .towerwrap,.skin-atl .desk{box-shadow:var(--sh-s);border-color:var(--line)}
+.skin-atl .tab[aria-selected="true"]{background:#A8461F;border-color:#1F2447;box-shadow:inset 0 -3px 0 #F2935C}
+.skin-atl .mcard{border:1.5px dashed #e0b597;background:linear-gradient(180deg,#ffffff,#fff6ee)}
+.skin-atl .mcard::after{content:"";position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;border:2px dashed #e6c2a8;pointer-events:none}
+.skin-atl .mcard.done3::after{border:2.5px solid #3F4A8C;background:radial-gradient(circle,rgba(63,74,140,.18) 0 60%,transparent 62%);transform:rotate(-12deg)}
+.skin-atl .mcard.crowned::after{border-color:#C2461F;background:radial-gradient(circle,rgba(194,70,31,.2) 0 60%,transparent 62%)}
+.skin-atl .mcard .no{color:var(--acc)}
+.skin-atl .mcard.boss{background:linear-gradient(160deg,#1F2447,#A8461F);border:1.5px solid #1F2447;color:#fff6ec}
+.skin-atl .mcard.boss::after{display:none}
+.skin-atl .mcard.boss small{color:#fbe5d6;opacity:1}
+.skin-atl .prompt{background:linear-gradient(160deg,#1F2447,#5b4386)}
+.skin-atl .prompt::after,.skin-atl .avcard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,transparent 72%,rgba(242,147,92,.18)),radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.6px) 0 0/16px 16px}
+.skin-atl .prompt > *,.skin-atl .avcard > *{position:relative;z-index:1}
+.skin-atl .desk{background:linear-gradient(180deg,#ffffff 0 86%,#f3cdb2 86%)}
+.skin-atl .dist .ring{border-radius:50%;background:radial-gradient(circle,#ffffff,#fbf1e8)}
+.skin-atl .dist[aria-pressed="true"]{border-color:#A8461F;outline:2px solid #F2935C}
+.skin-atl .avcard{background:linear-gradient(160deg,#1F2447,#A8461F)}
+.skin-atl .avcard.ol3{border-color:var(--hl);box-shadow:0 0 0 2px var(--hl) inset}
+.skin-atl .rain{background:linear-gradient(180deg,#4a3a78,#f09a7c 100%);border-color:#A8461F}
+.skin-atl .ground{background:#3f9a55;border-top:3px solid #2F7A4B}
+.skin-atl .fact{border-left-color:#F2935C}
+.skin-atl .fact b{color:#3F4A8C}
 
-/* Zweitlook Night watch: Nachtblau, Mondlicht */
+/* Zweitlook Night: Nachtblau, Mondlicht */
 body.skin-night{
   --bg:#eceff5; --paper:#ffffff; --ink:#1b2733; --muted:#56656f; --line:#d2dde4; --chip:#e4edf2;
   --acc:#1F4E8C; --acc-ink:#ffffff; --acc2:#7A4FD0; --acc2-ink:#ffffff; --hl:#F7C83A; --hl-ink:#12283a;
@@ -762,18 +762,18 @@ body.skin-night{
 .skin-night .rain{background:linear-gradient(180deg,#17233f,#33508c 75%);border-color:#1F4E79}
 .skin-night .ground{background:#565a6e}
 
-.drop.coco{background:linear-gradient(180deg,#9a6b45,#6f4729);color:#14303f;border:2px solid #F2B632;border-radius:16px 16px 22px 22px;box-shadow:0 4px 10px rgba(18,40,58,.18)}
-.drop.coco::before{content:"🥥 ";opacity:.75}
+.drop.peach{background:linear-gradient(180deg,#ffb37a,#f2834c);color:#1f2447;border:2px solid #F2935C;border-radius:16px 16px 22px 22px;box-shadow:0 4px 10px rgba(18,40,58,.18)}
+.drop.peach::before{content:"🍑 ";opacity:.75}
 
 
-.skin-beach .mcard{border-radius:14px 14px 5px 5px}
-.skin-beach .mcard::after{border-radius:50% 50% 46% 46%}
-.drop.coco{color:#fff!important;border:2px solid #4b2e19!important;border-radius:20px!important}
-.skin-beach .rain{border-color:#16647F}
+.skin-atl .mcard{border-radius:3px;border-style:solid}
+.skin-atl .mcard::after{border-radius:2px;width:18px;height:22px}
+.drop.peach{color:#1f2447!important;border:2px solid #8f3a14!important;border-radius:20px!important}
+.skin-atl .rain{border-color:#3F4A8C}
 
 </style>
 </head>
-<body class="skin-beach">
+<body class="skin-atl">
 
 <header class="hud">
   <div class="wrap">
@@ -1481,50 +1481,50 @@ var AVP = (function(){
 })();
 if(typeof AV2!=="undefined" && !AV2.__px){ var AV2V = AV2; AV2 = {svg:function(o){ return o.outfit ? AV2V.svg(o) : AVP.svg(o); }, dark:AV2V.dark, light:AV2V.light, BODY:AV2V.BODY, __px:true}; }
 
-/* ===================== SPIELSCHICHT Theme 4 „The American South“ — Leitbild „Beach Crew“ =====================
-   Formsprache der Lernwerkstatt Theme 4 Kl. 8 (Skin „beach“: Tiefblau #123B4F, Sand #F6ECD9, Koralle #D9532C, Sonnengelb #F2B632).
-   Entscheidungen der Lehrkraft 27.12.2026: Leitbild Beach Crew (LWS + Quest gemeinsam).
+/* ===================== SPIELSCHICHT Theme 4 „The American South“ — Leitbild „Light up Atlanta“ =====================
+   Formsprache der Lernwerkstatt Theme 4 Kl. 8 (Skin „atl“: Abendblau #1F2447, Creme #FBF1E8, Ziegel #B5502A, Pfirsich #F2935C, Fenstergelb #FFCF57).
+   Entscheidungen der Lehrkraft 27.12.2026: Leitbild gemeinsam mit der Lernwerkstatt; am selben Tag vom Strand auf Atlanta umgestellt (TB S. 90–94).
    Versklavung, Rassismus, Bürgerrechte und Naturkatastrophen kommen nur in Sätzen vor, nie als Mechanik, Rang, Objekt oder Belohnungstext. */
 var UNIT = {
   key:"EN8-T4-QUEST-v1", store:"eq8t4_v1", chunk:10,
   theme:"Theme 4", title:"The American South", book:"Camden Town 8", mainLabel:"Theme 4", reviewLabel:"Theme 3",
-  brand:"The American South · Beach Crew Quest", brandSub:"Camden Town 8 · Theme 4",
-  logo:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="18.5" fill="#F6ECD9" stroke="var(--hero-ink)" stroke-width="2"/><path d="M3 24q5-4 10 0t10 0 10 0 5-1a18 18 0 0 1-35 3z" fill="#1E7FA0"/><ellipse cx="20" cy="19" rx="9" ry="7" fill="#3E8E5A" stroke="#123B4F" stroke-width="1.8"/><path d="M20 12v14M12 17l16 4M12 21l16-4" stroke="#123B4F" stroke-width="1.2"/><circle cx="31.5" cy="17" r="3.2" fill="#7DBB6B" stroke="#123B4F" stroke-width="1.6"/><path d="M13 25l-4 4M26 25l4 4M13 13L9 9M26 13l4-4" stroke="#123B4F" stroke-width="3" stroke-linecap="round"/></svg>',
+  brand:"The American South · Light up Atlanta", brandSub:"Camden Town 8 · Theme 4",
+  logo:'<svg viewBox="0 0 40 40" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#4a3a78" stroke="var(--hero-ink)" stroke-width="2"/><path d="M2 20h36v8H2z" fill="#c9728a"/><path d="M2 28h36v10H2z" fill="#f09a7c"/><path d="M5 38V20h8v18zM15 38V12h10v26zM27 38V17h8v21z" fill="#1F2447"/><path d="M7 23h2v2H7zM10 23h2v2h-2zM7 28h2v2H7zM10 28h2v2h-2zM17 16h2v2h-2zM21 16h2v2h-2zM17 21h2v2h-2zM21 21h2v2h-2zM17 26h2v2h-2zM21 26h2v2h-2zM29 21h2v2h-2zM32 21h2v2h-2zM29 26h2v2h-2zM32 26h2v2h-2z" fill="#FFCF57"/><path d="M19 6h2v6h-2z" fill="#1F2447"/><path d="M18 4h4v3h-4z" fill="#F2935C"/><path d="M2 34h36v4H2z" fill="#2F7A4B"/></svg>',
   footer:"Personal practice for Camden Town 8 (Westermann), Theme 4 “The American South” · word list Theme 4 (pp. 239–244) · nothing is saved when you close the page – write down your code",
   test:{parts:[{type:"zs2de",n:5},{type:"de2zs",n:5},{type:"gap",n:5,extras:1}], score:{accent:1, form:.5, art:.5, letter:.5, near:0}}
 };
 var DISTRICT_DEF = [
-  {id:"I", short:"I", icon:"🏖️", name:"Boardwalk",        sub:"Intro + A1: The South, environment · SB pp. 82–84", src:"MAIN"},
-  {id:"A", short:"A", icon:"📡", name:"Weather Station",  sub:"A2–A3: In the news · SB pp. 84–85",                  src:"MAIN"},
-  {id:"C", short:"C", icon:"🛶", name:"Swamp Trail",      sub:"A7–A9: Tours and opinions · SB pp. 87–89",          src:"MAIN"},
-  {id:"B", short:"B", icon:"🏫", name:"Community Center", sub:"B1–B3: Atlanta, a new school · SB pp. 90–91",       src:"MAIN"},
-  {id:"D", short:"D", icon:"🔥", name:"Campfire Circle",  sub:"B4–B8: Standing up for others · SB pp. 92–94",      src:"MAIN"},
+  {id:"I", short:"I", icon:"✈️", name:"Airport",          sub:"Intro + A1: The South, environment · SB pp. 82–84", src:"MAIN"},
+  {id:"A", short:"A", icon:"📺", name:"News Studio",      sub:"A2–A3: In the news · SB pp. 84–85",                  src:"MAIN"},
+  {id:"C", short:"C", icon:"🚌", name:"Tour Bus Stop",    sub:"A7–A9: Tours and opinions · SB pp. 87–89",          src:"MAIN"},
+  {id:"B", short:"B", icon:"🏛️", name:"Downtown",         sub:"B1–B3: Atlanta, a new school · SB pp. 90–91",       src:"MAIN"},
+  {id:"D", short:"D", icon:"🤝", name:"Community Center", sub:"B4–B8: Standing up for others · SB pp. 92–94",      src:"MAIN"},
   {id:"R", short:"R", icon:"↺",  name:"Lost and Found",   sub:"Revision: words from Theme 3 · SB pp. 234–238",     src:"REV"}
 ];
-/* Ränge ohne Genus, keine Personen-Etiketten: vom ersten Tag am Strand bis zur Verantwortung für das Meer */
+/* Ränge ohne Genus, keine Personen-Etiketten: vom ersten Abend in der Stadt bis zur hell erleuchteten Skyline */
 var RANKS = [
-  {v:0,    n:"First day at the beach", i:"👋"},
-  {v:150,  n:"Shell spotter",     i:"🔎"},
-  {v:400,  n:"Bottle collector",  i:"♻️"},
-  {v:800,  n:"Dune helper",       i:"🏝️"},
-  {v:1300, n:"Boat crew",         i:"⛵"},
-  {v:1900, n:"Nest watch",        i:"🥚"},
-  {v:2700, n:"Reef team",         i:"🐠"},
-  {v:3600, n:"Crew captain",      i:"📣"},
-  {v:4800, n:"Coast ranger",      i:"🧭"},
-  {v:6200, n:"Ocean guardian",    i:"🐋"}
+  {v:0,    n:"First night in town", i:"👋"},
+  {v:150,  n:"Light switch",      i:"💡"},
+  {v:400,  n:"Street lights",     i:"🏮"},
+  {v:800,  n:"Tree team",         i:"🌳"},
+  {v:1300, n:"Night bus",         i:"🚌"},
+  {v:1900, n:"Peach season",      i:"🍑"},
+  {v:2700, n:"Sound studio",      i:"🎧"},
+  {v:3600, n:"Film studio",       i:"🎬"},
+  {v:4800, n:"Control tower",     i:"🗼"},
+  {v:6200, n:"Lights of Atlanta", i:"🌆"}
 ];
 /* Objekte: [Symbol, Name, Infotext] – Infotexte nur aus TM/WB Theme 4 (Fundstellen im Lehrkraftbereich). */
 var ITEMDEF = [
-  {id:"pen",    slot:"Wildlife guide", how:"Win stars everywhere. On your avatar: binoculars from ◆◆.", unit:"stars",
-    t:[["🐚","Shell page","The American South is a big region: 16 US states belong to it."],
+  {id:"pen",    slot:"Guide to the South", how:"Win stars everywhere. On your avatar: binoculars from ◆◆.", unit:"stars",
+    t:[["🗺️","Map page","The American South is a big region: 16 US states belong to it."],
        ["🐢","Sea turtle page","There are quite a few turtle rescue stations along the coast of the South."],
        ["🐊","Alligator page","Alligators live in swamps – and they can run really fast."],
        ["🐬","Dolphin page","Water pollution affects all sea animals: fish, turtles, dolphins and sharks."]]},
-  {id:"laptop", slot:"Clean-up tools", how:"Win ★★ Recall in projects. On your avatar: one sleeve patch for every level.", unit:"projects with ★★",
+  {id:"laptop", slot:"Park tools", how:"Win ★★ Recall in projects. On your avatar: one sleeve patch for every level.", unit:"projects with ★★",
     t:[["🧤","Gloves","Plastic bags take more than 20 years to break down."],
        ["🪣","Bucket","Microplastics can get into our food chain."],
-       ["🧹","Beach rake","A “red tide” turns the water at the coast red. It is a danger for fish, turtles and sea birds."],
+       ["🧹","Park rake","A “red tide” turns the water at the coast red. It is a danger for fish, turtles and sea birds."],
        ["🛶","Canoe","The Everglades in Florida are one of the most popular national parks in the South."]]},
   {id:"bag",    slot:"Crew backpack", how:"Win ★★★ Master in projects. On your avatar: backpack straps – new colors as you go.", unit:"projects with ★★★",
     t:[["🥤","Water bottle","Summers in the South are hot and humid, winters are mild."],
@@ -1537,26 +1537,26 @@ var ITEMDEF = [
        ["🍑","Golden peach","Georgia’s nickname is the “Peach State”."],
        ["🚀","Rocket trophy","You can see a huge rocket at the Kennedy Space Center in Florida."]]},
   {id:"idcard", slot:"Crew card", how:"Pass the Crew test. ★★★ (95 %) gives an Epic item straight away. On your avatar: a badge in the color of your level.", unit:"",
-    t:[["🎫","Day pass","About 500,000 people live in Atlanta, the capital of Georgia."],
-       ["📛","Name tag","Atlanta has one of the busiest airports in the world."],
-       ["🗝️","Boat house key","The film studios near Atlanta have a nickname: “Y’allywood”."],
-       ["💠","Lighthouse pass","Austin in Texas is at the top of a list of the best US cities to live in."]]},
-  {id:"phone",  slot:"Tide calendar", how:"Practise on different days. On your avatar: a scarf – new colors as you go.", unit:"practice days",
+    t:[["🎫","City pass","About 500,000 people live in Atlanta, the capital of Georgia."],
+       ["🛫","Airport badge","Atlanta has one of the busiest airports in the world."],
+       ["🗝️","Film studio key","The film studios near Atlanta have a nickname: “Y’allywood”."],
+       ["💠","Skyline pass","Austin in Texas is at the top of a list of the best US cities to live in."]]},
+  {id:"phone",  slot:"City calendar", how:"Practise on different days. On your avatar: a scarf – new colors as you go.", unit:"practice days",
     t:[["📅","January page","It hardly ever snows in Austin, Texas."],
        ["🐟","April page","Manatees are also called “sea cows”. These gentle giants weigh about 1,000 pounds."],
        ["⛱️","July page","At Crystal River in Florida, you can see manatees all year round."],
        ["🌕","September page","Jazz began to become popular in the early 20th century."]]},
-  {id:"watch",  slot:"Beach clock", how:"Score high in Before the Tide. On your avatar: sunglasses – a new pair for every level.", unit:"points in one round",
-    t:[["⏰","Alarm clock",""],["⌚","Diver’s watch",""],["⏳","Sand timer","It’s full of sand, of course."],
-       ["🕰️","Harbor clock",""]]},
-  {id:"mug",    slot:"Picnic table", how:"Go far in Long Swim.", unit:"right answers in one game",
+  {id:"watch",  slot:"Clock collection", how:"Score high in Lights Out. On your avatar: sunglasses – a new pair for every level.", unit:"points in one round",
+    t:[["⏰","Alarm clock",""],["⌚","Sports watch",""],["⏳","Sand timer",""],
+       ["🕰️","Station clock",""]]},
+  {id:"mug",    slot:"Picnic table", how:"Go far in Night Run.", unit:"right answers in one game",
     t:[["🍉","Watermelon",""],["🌽","Corn on the cob",""],["🥪","Crew sandwich",""],["🥧","Peach pie",""]]},
-  {id:"plant",  slot:"Dune garden", how:"Win practice badges: Clean lines, Full word web, Good partners, Mediation.", unit:"practice badges",
-    t:[["🌾","Dune grass",""],["🌴","Palm tree",""],
+  {id:"plant",  slot:"Roof garden", how:"Win practice badges: Clean lines, Full word web, Good partners, Mediation.", unit:"practice badges",
+    t:[["🌾","Tall grass",""],["🪴","Potted plant",""],
        ["🌸","Cherokee rose","The Cherokee rose is the state flower of Georgia."],
        ["🌳","City tree","Atlanta is called the “city of trees”: trees and plants cover almost half of the city."]]},
   {id:"outfit", slot:"Outfit", how:"Move up in the crew. On your avatar: new clothes for every level.", unit:"",
-    t:[["👕","Crew T-shirt",""],["🧥","Wind jacket",""],["👔","Boat crew shirt",""],["🧢","Captain’s jacket and cap",""]]}
+    t:[["👕","Crew T-shirt",""],["🧥","Wind jacket",""],["👔","Stage crew shirt",""],["🧢","Captain’s jacket and cap",""]]}
 ];
 var AV = {
   hair:["Short","Long","Curly","Bun","Very short","Headscarf","Afro"], scarfIdx:5,
@@ -1564,27 +1564,31 @@ var AV = {
   hc:["#1f1a17","#4a2f1d","#8a5a2b","#d9b16a","#b2522a","#8e8e93"],
   scarf:["#2d4b8e","#8a4fd6","#0f766e","#c2307a","#d99a0b","#3a3a3a"]
 };
-/* Szenen je Ranglage: Beach access → Dunes → Pier → Sunrise at the lighthouse (eigene, einfache Formen) */
-function beachScene(t, id){
-  var g=id+"g", sky=function(a,b){ return '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="120" height="140" fill="url(#'+g+')"/>'; };
-  var sea=function(y,h,c,l){ var o='<rect y="'+y+'" width="120" height="'+h+'" fill="'+c+'"/>'; for(var i=0;i<4;i++) o+='<path d="M'+(-10+i*7)+' '+(y+5+i*7)+'q8-4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="'+l+'" stroke-width="1.6" opacity=".7"/>'; return o; };
-  var cloud='<g class="av2-drift"><ellipse cx="28" cy="20" rx="13" ry="4.5" fill="#fff" opacity=".9"/><ellipse cx="90" cy="14" rx="10" ry="3.6" fill="#fff" opacity=".8"/></g>';
-  if(t<=1) return sky("#bfe3ee","#f3f7ee")+cloud+sea(58,24,"#3b9ab5","#d7f0f2")+'<rect y="80" width="120" height="60" fill="#ecd7a6"/><path d="M0 84q30-6 60 0t60 0v-5H0z" fill="#d7f0f2"/><path d="M84 140V72h26v68" fill="#a9744a"/><path d="M84 84h26M84 98h26M84 112h26M84 126h26" stroke="#7c5231" stroke-width="2"/><rect x="8" y="66" width="24" height="16" rx="2" fill="#F2B632" stroke="#123B4F" stroke-width="2"/><path d="M20 82v24" stroke="#5a3a26" stroke-width="3"/>';
-  if(t===2) return sky("#9fd3e6","#eef6ee")+cloud+sea(62,18,"#2f8eab","#d7f0f2")+'<path d="M0 96q24-28 54-12t66-10v66H0z" fill="#ecd7a6"/><path d="M0 116q40-18 70-6t50-6v36H0z" fill="#dfc48b"/>'+[[14,92],[22,90],[96,80],[104,78],[88,82]].map(function(p){ return '<path d="M'+p[0]+' '+p[1]+'q-3-12-7-15M'+p[0]+' '+p[1]+'q0-13 2-17M'+p[0]+' '+p[1]+'q4-9 8-12" stroke="#5f8f4a" stroke-width="1.8" fill="none"/>'; }).join("");
-  if(t===3) return sky("#7cc3df","#e6f3ee")+cloud+sea(56,84,"#22809f","#bfe6ec")+'<path d="M0 88h120v10H0z" fill="#a9744a"/><path d="M0 92h120" stroke="#7c5231" stroke-width="1.6"/><path d="M12 98v42M40 98v42M80 98v42M108 98v42" stroke="#7c5231" stroke-width="5"/><path d="M6 88V72M34 88V72M86 88V72M114 88V72M0 74h40M80 74h40" stroke="#8a5a34" stroke-width="3"/>';
-  return sky("#f08a5a","#fbe3a6")+'<circle class="av2-glow" cx="34" cy="62" r="15" fill="#fff1bf"/>'+sea(66,40,"#2a6f8f","#f7d7a0")+'<path d="M56 106q30-20 64-10v44H40z" fill="#6b5a4a"/><path d="M88 98L92 34h14l4 64z" fill="#fff"/><path d="M90.500 58h17l1 14H89.500zM88.700 86h20.600l.7 12H88z" fill="#D9532C"/><rect x="90" y="24" width="18" height="11" fill="#123B4F"/><rect x="94" y="26" width="10" height="7" fill="#ffe9a0"/><path d="M89 24l10-9 10 9z" fill="#D9532C"/>';
+/* Szenen je Ranglage: Quiet street → Park → Stage door → Skyline (eigene, einfache Formen; Häuser wie in der Lernwerkstatt) */
+function atlScene(t, id){
+  var g=id+"g", sky=function(a,b,c){ return '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><rect width="120" height="140" fill="url(#'+g+')"/>'; };
+  var R=function(x,y,w,h,c){ return '<path d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z" fill="'+c+'"/>'; };
+  var house=function(x,y,w,c,lit,k){ var o=R(x-2,y-2,w+4,142-y,"#1a1624")+R(x,y,w,140-y,c), n=0; for(var b=y+6;b<128;b+=10) for(var a=x+4;a<x+w-5;a+=8){ n++; o+=R(a,b,4,5,(n*7+k)%10<lit?"#FFCF57":"#252b49"); } return o; };
+  var tree=function(x,y,s,p){ var o=R(x-1.5*s,y-12*s,3*s,12*s,"#8a5a34")+'<path d="M'+(x-9*s)+' '+(y-10*s)+'v-'+(8*s)+'h'+(3*s)+'v-'+(5*s)+'h'+(12*s)+'v'+(5*s)+'h'+(3*s)+'v'+(8*s)+'z" fill="#3f9a55" stroke="#1a1624" stroke-width="1.6"/>'; if(p) [[-6,-14],[0,-19],[4,-13],[-2,-12]].forEach(function(a){ o+=R(x+a[0]*s,y+a[1]*s,3*s,3*s,"#ff9a5a"); }); return o; };
+  var stars=[[12,10],[30,22],[52,8],[74,18],[98,9],[110,26]].map(function(p){ return R(p[0],p[1],1.6,1.6,"#fff6dc"); }).join("");
+  var street=R(0,122,120,3,"#d9c7c4")+R(0,125,120,15,"#474360")+R(8,131,14,2,"#FFCF57")+R(48,131,14,2,"#FFCF57")+R(88,131,14,2,"#FFCF57");
+  var lamp=function(x){ return R(x,70,3,52,"#1a1624")+'<circle class="av2-glow" cx="'+(x+1.5)+'" cy="68" r="11" fill="#FFCF57" opacity=".35"/>'+R(x-3,63,9,8,"#FFE9A0"); };
+  if(t<=1) return sky("#262b4e","#4a3a78","#86558f")+stars+house(4,58,30,"#3d466e",1,2)+house(88,48,28,"#46527c",2,5)+house(42,76,38,"#343c60",1,1)+street+lamp(14);
+  if(t===2) return sky("#4a3a78","#a5627f","#f09a7c")+stars+house(2,70,18,"#46527c",5,3)+house(102,62,16,"#46527c",5,1)+'<path d="M0 104q30-14 62-4t58-6v46H0z" fill="#2F7A4B"/><path d="M44 140q8-22 30-34l8 2q-16 14-14 32z" fill="#d9b48a"/>'+tree(18,116,1.5,1)+tree(103,114,1.4,1);
+  if(t===3) return sky("#241f3d","#4a3a78","#86558f")+R(0,26,120,98,"#a8513f")+[0,1,2,3,4,5,6,7,8].map(function(i){ return R(0,34+i*11,120,1.4,"#7c3a2d"); }).join("")+R(6,34,34,20,"#1a1624")+R(8,36,30,16,"#ec6f9a")+R(20,39,2.5,9,"#fff6dc")+R(17,46,5.5,3.5,"#fff6dc")+R(22,39,6,2.5,"#fff6dc")+R(80,34,34,20,"#1a1624")+R(82,36,30,16,"#3f9c8f")+R(88,40,18,2,"#fff6dc")+R(88,44,18,7,"#fff6dc")+R(4,66,20,58,"#1a1624")+R(6,68,16,56,"#FFCF57")+R(96,66,20,58,"#1a1624")+R(98,68,16,56,"#FFCF57")+street;
+  return sky("#3a2f6b","#c9728a","#fbc48e")+stars+house(2,44,20,"#c98a6a",9,1)+house(26,26,18,"#5f8fc4",9,4)+house(78,34,18,"#3f9c8f",9,2)+house(100,52,18,"#b8705a",9,6)+R(46,64,28,60,"#1a1624")+R(48,66,24,58,"#e8dbbf")+'<path d="M50 64q10-22 20 0z" fill="#f2c23a" stroke="#1a1624" stroke-width="2"/>'+R(58.500,44,3,8,"#1a1624")+[50,56,62,68].map(function(x){ return R(x,72,2.5,10,"#FFCF57"); }).join("")+street+tree(12,124,1,1)+tree(108,124,1,1)+[0,1,2,3,4,5,6,7,8,9].map(function(i){ return R(4+i*12,12+Math.round(Math.sin(i/9*Math.PI)*6),4,4,["#FFCF57","#ec6f9a","#22B3A8"][i%3]); }).join("");
 }
 /* Garderobe: deterministisch aus den Objektstufen (Zuordnung steht im how-Text jedes Objekts) */
 var GEAR = {
-  top:[{type:"tee",col:"#a9b0bc"},{type:"tee",col:"#1E7FA0",trim:"#bfe6ec"},{type:"fleece",col:"#F2B632",col2:"#c98a12"},{type:"shirt",col:"#D9532C"},{type:"uniform",col:"#F6ECD9",col2:"#123B4F"}],
-  scarf:[null,{col:"#D9532C"},{col:"#1E7FA0",col2:"#bfe6ec"},{col:"#F2B632",dots:true,col2:"#fff5d1"},{col:"#123B4F",dots:true,col2:"#F6ECD9",ring:"#d8b04c"}],
-  straps:[null,{col:"#5a4a42"},{col:"#5a4a42",buckle:"#F2B632"},{col:"#1F5F7A",buckle:"#F6ECD9"},{col:"#D9532C",buckle:"#F6ECD9"}],
-  patches:[{c:"#1E7FA0",s:"drop"},{c:"#3E8E5A",s:"tree"},{c:"#F2B632",s:"sun"},{c:"#D9532C",s:"peak"}],
-  ribbon:["#1E7FA0","#F2B632","#D9532C","#3E8E5A"], badge:{1:"#7b8794",2:"#1E7FA0",3:"#7A4FD0",4:"#B8860B"}
+  top:[{type:"tee",col:"#a9b0bc"},{type:"tee",col:"#B5502A",trim:"#FFD9BF"},{type:"fleece",col:"#2F7A4B",col2:"#1f5a35"},{type:"shirt",col:"#7A4FA8"},{type:"uniform",col:"#1F2447",col2:"#F2935C"}],
+  scarf:[null,{col:"#F2935C"},{col:"#1E7FA0",col2:"#bfe6ec"},{col:"#FFCF57",dots:true,col2:"#fff5d1"},{col:"#C2461F",dots:true,col2:"#FBF1E8",ring:"#d8b04c"}],
+  straps:[null,{col:"#5a4a42"},{col:"#5a4a42",buckle:"#FFCF57"},{col:"#1F5F7A",buckle:"#FBF1E8"},{col:"#F2935C",buckle:"#FBF1E8"}],
+  patches:[{c:"#1E7FA0",s:"drop"},{c:"#2F7A4B",s:"tree"},{c:"#FFCF57",s:"sun"},{c:"#C2461F",s:"peak"}],
+  ribbon:["#1E7FA0","#FFCF57","#C2461F","#2F7A4B"], badge:{1:"#7b8794",2:"#1E7FA0",3:"#7A4FD0",4:"#B8860B"}
 };
-function beachWear(g){
+function atlWear(g){
   g=g||{}; var o=Math.min(4,g.outfit|0), w={top:GEAR.top[o]};
-  if(o>=4) w.hat={type:"cap",col:"#F2B632",band:"#123B4F"};
+  if(o>=4) w.hat={type:"cap",col:"#F2935C",band:"#1F2447"};
   if(g.phone) w.scarf=GEAR.scarf[Math.min(4,g.phone)];
   if(g.watch) w.shades={style:Math.min(4,g.watch)};
   if(g.bag) w.straps=GEAR.straps[Math.min(4,g.bag)];
@@ -1597,36 +1601,36 @@ function beachWear(g){
 function avatarSVG(look, outfit, idTier, size, gear){
   gear = gear || {outfit:outfit|0, idcard:idTier|0};
   var o=Math.min(4,gear.outfit|0);
-  return AV2.svg({look:look, size:size, label:"Your avatar", scene:function(c){ return beachScene(o, c.id); }, wear:beachWear(gear)});
+  return AV2.svg({look:look, size:size, label:"Your avatar", scene:function(c){ return atlScene(o, c.id); }, wear:atlWear(gear)});
 }
 var ARCADE = [
-  {id:"quick",  name:"Before the Tide",  icon:"⏱", rank:0, d:"60 seconds until the water comes back: German → English, as fast as you can. Combos give extra points.", tag:"Speed · memory"},
-  {id:"spell",  name:"Message in a Bottle", icon:"🔠", rank:0, d:"The letters got mixed up in the bottle. Put them in the right order.", tag:"Spelling"},
-  {id:"memory", name:"Shell Pairs",      icon:"🎴", rank:0, d:"Find the pairs: English – German. Fewer moves = better.", tag:"Warm-up"},
+  {id:"quick",  name:"Lights Out",  icon:"⏱", rank:0, d:"60 seconds until the lights go out: German → English, as fast as you can. Combos give extra points.", tag:"Speed · memory"},
+  {id:"spell",  name:"Broken Neon Sign", icon:"🔠", rank:0, d:"The letters on the neon sign got mixed up. Put them in the right order.", tag:"Spelling"},
+  {id:"memory", name:"Peach Pairs",      icon:"🎴", rank:0, d:"Find the pairs: English – German. Fewer moves = better.", tag:"Warm-up"},
   {id:"daily",  name:"Crew Plan of the Day", icon:"📋", rank:0, d:"10 mixed tasks from the unit. The same ones for the whole class today.", tag:"Mixed · daily bonus"},
   {id:"sort",   name:"Sort the Bins",    icon:"🧺", rank:1, d:"Noun, verb, adjective …? Sort the word by the way it is used in its sentence.", tag:"Kinds of words"},
-  {id:"rain",   name:"Coconut Fall",     icon:"🥥", rank:2, d:"Coconuts with German words fall from the palm trees. Type the English word before they hit the sand.", tag:"Speed · memory",
-    why:"Type the English word – you don't need to press Enter. A coconut that hits the sand costs a life.", dropCls:"coco", dropLabel:"🥥 coconut", counter:"Caught", lost:"Missed:", levelUp:"The coconuts are falling faster."},
-  {id:"survive",name:"Long Swim",        icon:"❤️", rank:3, d:"All task types, mixed. Three lives. How far can you swim?", tag:"Mixed · no end"}
+  {id:"rain",   name:"Peach Fall",       icon:"🍑", rank:2, d:"Peaches with German words fall from the trees. Type the English word before they hit the grass.", tag:"Speed · memory",
+    why:"Type the English word – you don't need to press Enter. A peach that hits the grass costs a life.", dropCls:"peach", dropLabel:"🍑 peach", counter:"Caught", lost:"Missed:", levelUp:"The peaches are falling faster."},
+  {id:"survive",name:"Night Run",        icon:"❤️", rank:3, d:"All task types, mixed. Three lives. How far can you run through the city?", tag:"Mixed · no end"}
 ];
-var SKINS=[["beach","Beach"],["night","Night watch"],["arcade","Arcade"]];
+var SKINS=[["atl","City at dusk"],["night","Night"],["arcade","Arcade"]];
 var STUDIO = {
-  name:"Sign for the beach", d:"Design a sign for a beach – or for another place – with your own sentences.",
-  why:"Imagine your crew looks after a beach, a park or a river. Write a title and a short text for a sign: Why is this place important? What should visitors do? You can write as yourself or as an invented crew. Use <b>at least two words from Theme 4</b>. Your avatar, your level and your best items are on the sign. You don't need to write a name.",
-  hLabel:"Title", lLabel:"Your text", h0:"Keep our beach clean!", l0:"Turtles live here. Please pick up your trash, because plastic damages the ocean and gets into our food chain.",
-  kicker:"🌊 BEACH CREW", file:"my-beach-sign.png",
-  cols:[{r:3,bg:"#ffffff",fg:"#123B4F",ac:"#D9532C",n:"White board"},{r:4,bg:"#F6ECD9",fg:"#123B4F",ac:"#1E7FA0",n:"Sand"},
-        {r:5,bg:"#123B4F",fg:"#F6ECD9",ac:"#F2B632",n:"Deep sea"},{r:6,bg:"#A83A1B",fg:"#ffffff",ac:"#F2B632",n:"Coral"},
-        {r:7,bg:"#F2B632",fg:"#123B4F",ac:"#A83A1B",n:"Sun"},{r:9,bg:"#2C6E45",fg:"#ffffff",ac:"#F2B632",n:"Turtle green"}]
+  name:"Sign for the park", d:"Design a sign for a park – or for another place – with your own sentences.",
+  why:"Imagine your crew looks after a park, a river or a street. Write a title and a short text for a sign: Why is this place important? What should visitors do? You can write as yourself or as an invented crew. Use <b>at least two words from Theme 4</b>. Your avatar, your level and your best items are on the sign. You don't need to write a name.",
+  hLabel:"Title", lLabel:"Your text", h0:"Keep our park clean!", l0:"Atlanta is the “city of trees”. Please pick up your trash, because plastic damages nature and gets into our food chain.",
+  kicker:"🍑 ATL CITY CREW", file:"my-park-sign.png",
+  cols:[{r:3,bg:"#ffffff",fg:"#1F2447",ac:"#C2461F",n:"White board"},{r:4,bg:"#FBE0CC",fg:"#1F2447",ac:"#1E7FA0",n:"Peach"},
+        {r:5,bg:"#1F2447",fg:"#FBF1E8",ac:"#FFCF57",n:"Night"},{r:6,bg:"#A83A1B",fg:"#ffffff",ac:"#F2B632",n:"Brick"},
+        {r:7,bg:"#F2B632",fg:"#1F2447",ac:"#A83A1B",n:"Street light"},{r:9,bg:"#2C6E45",fg:"#ffffff",ac:"#F2B632",n:"City tree"}]
 };
 Object.assign(T, {
-  bossName:"Crew test", bossIcon:"⚓", projWord:"Beach section",
+  bossName:"Crew test", bossIcon:"🗼", projWord:"City block",
   bossBadge:n=>"Crew test: "+n, bossBadgeD:n=>"Pass the Crew test in “"+n+"”.",
-  ladder:"From your first day at the beach to ocean guardian", yourRole:"Your crew level", envIcon:"🏖️",
-  env:["Beach access","Dunes","Pier","Sunrise at the lighthouse"],
-  deskTitle:"Your crew gear", districtsTitle:"The coast", projectsPlus:"beach sections + Crew test",
-  nextProject:"Next beach section", tabs:{career:"🏖️ Beach", arcade:"🕹 Arcade", training:"🧰 Training", profile:"🙂 Profile & gear", save:"💾 Code"},
-  arcadeKick:"A break under the palm trees", biggerEnv:"a new place on the coast",
+  ladder:"From your first night in town to the lights of Atlanta", yourRole:"Your crew level", envIcon:"🌆",
+  env:["Quiet street","Park","Stage door","Skyline"],
+  deskTitle:"Your crew gear", districtsTitle:"The city", projectsPlus:"city blocks + Crew test",
+  nextProject:"Next city block", tabs:{career:"🌆 City", arcade:"🕹 Arcade", training:"🧰 Training", profile:"🙂 Profile & gear", save:"💾 Code"},
+  arcadeKick:"A break under the peach trees", biggerEnv:"a new place in the city",
   promo:n=>"New level: "+n,
   eventBadges:[
     {i:"✨", n:"Clean lines",     d:"Type 15 right answers in a row – no hints, no “Almost”."},
@@ -1634,13 +1638,13 @@ Object.assign(T, {
     {i:"🕸", n:"Full word web",   d:"Finish a round in every part of the word web."},
     {i:"🤝", n:"Good partners",   d:"Get 8 / 8 in “Word partners”."},
     {i:"🗣", n:"Mediation",       d:"Get 8 / 8 in “Explain it”."},
-    {i:"🌊", n:"Dry feet",        d:"Score 15 points or more in Before the Tide."},
-    {i:"🙌", n:"Safe hands",      d:"Reach level 5 in Coconut Fall."},
-    {i:"🏊", n:"Long distance",   d:"Give 20 right answers in Long Swim."},
-    {i:"📜", n:"Message found",   d:"Build 10 / 10 words without hints in Message in a Bottle."},
+    {i:"💡", n:"Lights still on", d:"Score 15 points or more in Lights Out."},
+    {i:"🙌", n:"Safe hands",      d:"Reach level 5 in Peach Fall."},
+    {i:"🏃", n:"Long distance",   d:"Give 20 right answers in Night Run."},
+    {i:"🪧", n:"Sign repaired",   d:"Build 10 / 10 words without hints in Broken Neon Sign."},
     {i:"🚮", n:"All in the bin",  d:"Get 14 / 15 or more in Sort the Bins."},
     {i:"✅", n:"Plan done",       d:"Finish today's Crew Plan of the Day."},
-    {i:"🚤", n:"Speedboat",       d:"Get ★★★ or 👑 in a project without ★ and ★★ first."}
+    {i:"🚀", n:"Express bus",       d:"Get ★★★ or 👑 in a project without ★ and ★★ first."}
   ]
 });
 var TEACHER = {
@@ -1649,11 +1653,11 @@ var TEACHER = {
   ambig:'Konfliktgruppen (nie zwei Wörter einer Gruppe in einem Lücken-Set): Katastrophen (drought, flood, flooding, natural disaster, thunderstorm, wildfire, incident), Schadensverben (affect, cause, damage, destroy, hit, injure, rage), Schadensnomen (condition, damage, debris, destruction, impact), Orte (destination, location, ocean, path, plantation, shelter, swamp, yard), Personen, Benachteiligung (climate change, discrimination, hate, inequality, prejudice, racism), Rechte und Werte (civil rights, courage, dignity, diversity, empowerment, resistance), Engagement (clean up, get involved, reach out, speak out, stick up, take action), Müll, Gruppen, Texte, Gradadverbien. flooding/flood, absolutely/totally, extremely/highly und resident/inhabitant gelten füreinander als richtig (gleiche Bedeutung laut Liste).',
   test:'Kein Vokabeltest und kein Erwartungshorizont zu Theme 4 Kl. 8 im Projekt → Standardformat wie Theme 1–3 (Annahme): Teil A 5 × Englisch → Deutsch, Teil B 5 × Deutsch → Englisch, Teil C 5 Lückensätze mit Wortkasten (ein Wort zu viel) = 15 P.',
   testNote:'Abweichungen/Annahmen: (1) Format ist eine Annahme – bitte schicken Sie den echten Test samt Erwartungshorizont, dann wird der Boss angepasst. (2) Richtiges Wort in falscher Form ½ P; ein Ein-Buchstaben-Fehler ½ P (ohne EH nicht geregelt). (3) Tippfehler (Nachbartaste QWERTZ) zählen voll, mit Hinweis. (4) BE- und AE-Schreibung zählen gleich.',
-  top:'<p style="background:var(--warnbg);color:var(--warntx);padding:8px 10px;border-radius:6px"><b>Entscheidungen (Interview 27.12.2026):</b> Leitbild „Beach Crew“ gemeinsam mit der Lernwerkstatt Theme 4. <b>Ohne Ihre Angabe von Claude entschieden:</b> Versklavung, Rassismus, Bürgerrechte und Naturkatastrophen erscheinen nur in Lückensätzen, nie als Spielmechanik, Rang, Objekt oder Belohnungstext; sensible Wörter (racism, hate, discrimination …) werden wie alle anderen geübt und neutral erklärt; Wiederholungsbezirk „Lost and Found“ mit 20 selbst ausgewählten Theme-3-Wörtern; Zweitlook „Night watch“; Boss „Crew test“ im Standardformat.</p>'+
+  top:'<p style="background:var(--warnbg);color:var(--warntx);padding:8px 10px;border-radius:6px"><b>Entscheidungen (Interview 27.12.2026):</b> Leitbild gemeinsam mit der Lernwerkstatt Theme 4; nach Ihrer Rückmeldung vom selben Tag von „Beach Crew“ auf Atlanta umgestellt (TB S. 90–94; Atlanta liegt im Binnenland). Wörter, Aufgaben, Schwellen und Speichercodes sind unverändert. <b>Ohne Ihre Angabe von Claude entschieden:</b> Versklavung, Rassismus, Bürgerrechte und Naturkatastrophen erscheinen nur in Lückensätzen, nie als Spielmechanik, Rang, Objekt oder Belohnungstext; sensible Wörter (racism, hate, discrimination …) werden wie alle anderen geübt und neutral erklärt; Wiederholungsbezirk „Lost and Found“ mit 20 selbst ausgewählten Theme-3-Wörtern; Zweitlook „Night“; Boss „Crew test“ im Standardformat.</p>'+
     '<p><b>Einsatz:</b> freiwilliges Selbstlernmodul Wortschatz Theme 4 (Kl. 8) als Spielschicht über dem Word Lab: alle Formate unter „Training“, Prüfformat im Boss „Crew test“ und im Probetest. SuS-Oberfläche auf Englisch.</p>',
-  data:'<p><b>Bezirke:</b> Boardwalk = Intro, A1 (33 Wörter), Weather Station = A2–A3 (34), Swamp Trail = A7–A9 (22), Community Center = B1–B3 (28), Campfire Circle = B4–B8 (24), Lost and Found = Wiederholung Theme 3 (20, eigene Auswahl: courage, resident, promote, incredible, frightened, diversity, contribution, participant, memory, within, general, apply, impact, be afraid, research, location, hopeful, instead of, nearly, inhabitant); Projekte („Beach sections“) zu je ca. 10 Wörtern in Listenreihenfolge.</p>'+
+  data:'<p><b>Bezirke:</b> Airport = Intro, A1 (33 Wörter), News Studio = A2–A3 (34), Tour Bus Stop = A7–A9 (22), Downtown = B1–B3 (28), Community Center = B4–B8 (24), Lost and Found = Wiederholung Theme 3 (20, eigene Auswahl: courage, resident, promote, incredible, frightened, diversity, contribution, participant, memory, within, general, apply, impact, be afraid, research, location, hopeful, instead of, nearly, inhabitant); Projekte („City blocks“) zu je ca. 10 Wörtern in Listenreihenfolge.</p>'+
     '<p><b>Hinweis:</b> Das Studio erlaubt ausdrücklich eine erfundene Crew.</p>',
-  end:'<p><b>Formgestaltung:</b> Farben der Lernwerkstatt (Tiefblau, Sand, Koralle, Sonnengelb), Ränge vom ersten Tag bis „Ocean guardian“ (ohne Genus), Avatar als Pixel-Chibi mit sichtbarer Ausrüstung; die Zuordnung steht im Objekttext. Umgebung: Beach access → Dunes → Pier → Sunrise at the lighthouse. Rückmeldefarben in allen Looks Blau/Orange/Gelb mit Symbol.</p>'
+  end:'<p><b>Formgestaltung:</b> Farben der Lernwerkstatt (Abendblau, Creme, Ziegel, Pfirsich), Ränge benennen Lichter und Orte der Stadt statt Personen, von „First night in town“ bis „Lights of Atlanta“, Avatar als Pixel-Chibi mit sichtbarer Ausrüstung; die Zuordnung steht im Objekttext. Umgebung: Quiet street → Park → Stage door → Skyline. Rückmeldefarben in allen Looks Blau/Orange/Gelb mit Symbol.</p>'
 };
 
 </script>
