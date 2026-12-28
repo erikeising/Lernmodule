@@ -64,17 +64,21 @@ function figurenAtlas(L,winter){
   /* Dachs: schaut über die Dachkante. Wildschwein: kommt hinter dem Busch hervor. */
   function dachs(f,px,r){ var y=9+(f%3===1?1:0),W="#f3efe6",B="#23222b"; r(1,y+5,9,10,"#8a8792"); r(2,y+4,7,2,"#a5a2ac"); r(1,y+9,9,1,"#6d6a76"); r(8,y+2,8,7,W); r(9,y+1,6,1,W); r(8,y+3,8,2,B); r(9,y+5,3,1,B); px(9,y,B); px(10,y,B); px(10,y-1,W); px(15,y+6,W); px(16,y+5,W); r(16,y+6,2,2,B); px(12,y+3,f===4?B:"#ffffff"); r(8,y+8,7,1,"#d8d3c6"); r(11,y+10,3,4,B); r(5,y+10,3,4,B); }
   function sau(f,px,r){ var y=11+(f%3===1?-1:0),c="#5d4a41",d="#43342f",h="#7d665a"; r(3,y+2,10,6,c); r(4,y+1,8,1,d); [4,6,8,10].forEach(function(x){ px(x,y,d); }); r(4,y+3,7,1,h); r(3,y+7,10,1,d); r(12,y+2,5,5,c); r(16,y+4,3,2,c); px(18,y+4,"#d49a8c"); px(18,y+5,"#b57b70"); px(13,y,d); px(13,y+1,d); px(14,y+1,c); px(15,y+3,f===4?c:"#ffffff"); px(16,y+6,"#f4efe2"); px(2,y+3,d); px(1,y+4+(f%2),d); [[4,7,10,12],[5,6,11,11],[6,5,12,10],[4,7,10,12],[3,8,9,13],[5,7,11,12]][f].forEach(function(x,i){ r(x,y+8,2,24-y-8+(i%2&&f%3===1?-1:0),i%2?d:"#352925"); }); }
-  function tier(p,f,px,r){ if(p.tier==="dachs") return dachs(f,px,r); if(p.tier==="sau") return sau(f,px,r); var c=p.oben,d=dk(c,.72),y=14+(f%3===1?-1:0),a=[[3,8,12,15],[5,7,13,14],[6,5,15,12],[4,7,13,15],[6,7,12,14],[5,9,11,16]][f];
+  /* Eichhörnchen am Stamm: Bild 0–3 klettern, 4–5 aus dem Astloch schauen */
+  function kletter(f,px,r){ var c="#b5602c",d="#7f431f",l="#f0d9bd"; if(f>3){ r(8,12,5,4,c); px(8,11,c); px(12,11,c); px(9,13,"#241c26"); px(11,13,"#241c26"); px(10,14,"#241c26"); r(9,15,3,1,l); if(f===5){ r(9,13,3,1,c); } return; } var s=f%2; r(8,9,5,8,c); r(9,5,4,4,c); px(9,4,d); px(12,4,d); px(12,6,"#241c26"); r(8,16,4,1,d); px(13,9+s,d); px(13,14-s,d); px(7,10-s+1,d); px(7,14+s-1,d); r(4,14,3,7,d); r(3,16,3,6,c); r(6,18,3,4,d); px(5,13,c); }
+  function tier(p,f,px,r){ if(p.tier==="kletter") return kletter(f,px,r); if(p.tier==="dachs") return dachs(f,px,r); if(p.tier==="sau") return sau(f,px,r); var c=p.oben,d=dk(c,.72),y=14+(f%3===1?-1:0),a=[[3,8,12,15],[5,7,13,14],[6,5,15,12],[4,7,13,15],[6,7,12,14],[5,9,11,16]][f];
     if(p.tier==="fuchs"){ r(5,y+2,9,4,c); r(5,y+5,9,1,"#f4e6d4"); r(13,y,4,4,c); px(13,y-1,d); px(15,y-1,d); px(17,y+2,c); px(18,y+3,"#241c26"); px(16,y+1,"#241c26"); r(15,y+3,3,1,"#f4e6d4"); r(1,y+1,5,3,c); r(0,y+2,2,2,"#f4e6d4"); px(4,y,c); a.forEach(function(x,i){ r(x,y+6,1,23-y-5+(i%2&&f%3===1?-1:0),i%2?d:"#3a2620"); }); }
     else { y=17+(f%2?-1:0); r(6,y+2,5,3,c); r(10,y,3,3,c); px(12,y+1,"#241c26"); px(11,y-1,d); r(3,y-2,3,5,c); r(2,y-3,3,2,dk(c,1.3)); r(4,y+2,2,2,d); px(6,y+5,d); px(9,y+5,d); px(7+(f%2),y+5,d); } }
   return {d:d,w:w,h:h};
 }
-/* Titelkachel „Durch die Glashalle“ als Pixelbild; folgt Tageszeit, Jahreszeit und Neon */
+/* Titelkachel „Digitale Glashalle“ als Pixelbild; folgt Tageszeit, Jahreszeit und Neon */
 function Titel(cv){
   var F={D:["######..","#######.","##...###","##....##","##....##","##....##","##....##","##....##","##....##","##...###","#######.","######.."],
   u:["","","","","##...##","##...##","##...##","##...##","##...##","##..###","#######",".###.##"],
   c:["","","","",".#####.","#######","##...##","##.....","##.....","##...##","#######",".#####."],
   i:["##","##","","","##","##","##","##","##","##","##","##"],
+  g:["","","","",".#####.","#######","##...##","##...##","##...##","##...##","#######",".######",".....##","#######",".#####."],
+  t:["",".##..",".##..",".##..","#####","#####",".##..",".##..",".##..",".##..",".####","..###"],
   I:["####",".##.",".##.",".##.",".##.",".##.",".##.",".##.",".##.",".##.",".##.","####"],
   n:["","","","","##.##..","#######","###..##","##...##","##...##","##...##","##...##","##...##"],
   d:[".....##",".....##",".....##",".....##",".######","#######","##...##","##...##","##...##","##...##","#######",".######"],
@@ -85,8 +89,8 @@ function Titel(cv){
   a:["","","","",".#####.","######.".replace(/\.$/,"#"),".....##",".######","#######","##...##","#######",".######"],
   s:["","","","",".######","#######","##.....","######.",".######",".....##","#######","######."],
   h:["##.....","##.....","##.....","##.....","##.###.","#######","###..##","##...##","##...##","##...##","##...##","##...##"]};
-  var W=156,H=24,x=cv.getContext("2d"),im,d,g=new Uint8Array(W*H),word=new Uint8Array(W*H),X=3,Y=7,txt="Durch die Glashalle",i; cv.width=W; cv.height=H; im=x.createImageData(W,H); d=im.data;
-  for(i=0;i<txt.length;i++){ var c=txt[i]; if(c===" "){ X+=5; continue; } F[c].forEach(function(r,y){ for(var k=0;k<r.length;k++) if(r[k]==="#"){ g[(Y+y)*W+X+k]=1+i; word[(Y+y)*W+X+k]=i>9?2:1; } }); X+=Math.max.apply(0,F[c].map(function(r){ return r.length; }))+2; }
+  var W=136,H=24,x=cv.getContext("2d"),im,d,g=new Uint8Array(W*H),word=new Uint8Array(W*H),X=3,Y=7,txt="Digitale Glashalle",i; cv.width=W; cv.height=H; im=x.createImageData(W,H); d=im.data;
+  for(i=0;i<txt.length;i++){ var c=txt[i]; if(c===" "){ X+=5; continue; } F[c].forEach(function(r,y){ for(var k=0;k<r.length;k++) if(r[k]==="#"){ g[(Y+y)*W+X+k]=1+i; word[(Y+y)*W+X+k]=i>8?2:1; } }); X+=Math.max.apply(0,F[c].map(function(r){ return r.length; }))+2; }
   function G(a,b){ return a<0||b<0||a>=W||b>=H?0:g[b*W+a]; }
   function frei(a,b){ for(var j=1;j<13;j++) if(G(a,b-j)) return false; return true; }
   function h(a,b){ var v=Math.sin(a*127.1+b*311.7)*43758.5453; return v-Math.floor(v); }
@@ -98,7 +102,7 @@ function Titel(cv){
     for(var y=0;y<H;y++) for(var a=0;a<W;a++){ var b=(BY[(y&3)*4+(a&3)]+.5)/16,c=[0,0,0],al=0,ov=function(q,t){ var n=t+al*(1-t); if(n>0) c=mix(c,q,t/n); al=n; };
       /* Schrift */
       var k=G(a,y),W2=k?word[y*W+a]:0;
-      if(ne){ var col=null; if(k){ var edge=!G(a-1,y)||!G(a+1,y)||!G(a,y-1)||!G(a,y+1)||1; col=W2===2?CY:PK; if(flick&&k===14) col=mix(col,[40,20,70],.75); al=1; c=(G(a-1,y)&&G(a+1,y)&&G(a,y-1)&&G(a,y+1))?mix(col,[255,255,255],.75):mix(col,[255,255,255],.35); }
+      if(ne){ var col=null; if(k){ var edge=!G(a-1,y)||!G(a+1,y)||!G(a,y-1)||!G(a,y+1)||1; col=W2===2?CY:PK; if(flick&&k===13) col=mix(col,[40,20,70],.75); al=1; c=(G(a-1,y)&&G(a+1,y)&&G(a,y-1)&&G(a,y+1))?mix(col,[255,255,255],.75):mix(col,[255,255,255],.35); }
         else { var best=9,bw=0; for(var j=-4;j<=4;j++) for(var u=-4;u<=4;u++){ if(G(a+u,y+j)){ var e=Math.hypot(u,j); if(e<best){ best=e; bw=word[(y+j)*W+a+u]; } } } if(best<5) ov(bw===2?CY:PK,(1-best/5)*(.46+.12*b)); } }
       else if(k){ al=1; var lit=s.L>.4,up=!G(a,y-1),lo=!G(a,y+1),ri=!G(a+1,y); if(lit){ var on=h(k,2)>.12||T%7>5?1:.55; c=mix([255,190,92],[255,238,176],1-(y-Y)/13); c=mix([120,96,110],c,on); if(up) c=[255,250,214]; if(lo||ri) c=mix(c,[190,100,40],.45); } else { c=up?[255,255,255]:mix([255,255,255],[216,232,244],(y-Y)/12); if(lo||ri) c=[150,176,200]; } }
       else { if(G(a-1,y-1)||G(a,y-1)||G(a-1,y)) ov([14,18,34],.72); else if(G(a+1,y)||G(a,y+1)||G(a+1,y+1)||G(a-1,y+1)) ov([14,18,34],.45); if(s.L>.4){ for(var z=1,gl=0;z<5&&!gl;z++) if(G(a+z,y)||G(a-z,y)||G(a,y-z)||G(a,y+z)) gl=1-z/6; if(gl) ov([255,186,88],gl*.30); } }
@@ -191,6 +195,8 @@ function oak(B,x,base,h,seed,dens){ var T=[]; branch(B,x,base,-Math.PI/2+(hash(s
   oak(TF,112,190,186,41,.8); oak(TF,634,192,190,57,.85); oak(TF,-6,196,170,66,.9);
   for(i=0;i<9;i++) leaf(TF,404+i*9,172-hash(i,6)*5,8,7+hash(i,3)*4,46,i+200); for(i=0;i<6;i++) leaf(TF,386+i*8,184+(i%2)*4-hash(i,6)*5,8,6+hash(i,3)*4,46,i+320); /*immergrün*/ for(i=0;i<5;i++) leaf(TF,494+i*12,174,9,6,40,i+230);  for(i=0;i<4;i++) leaf(TF,66+i*17,178,10,6,40,i+280); })();
 
+/* Eiche vor dem Klassenflügel mit Astloch */
+oak(TF,526,208,168,23,.82); (function(){ for(var y=-4;y<=4;y++) for(var x=-3;x<=3;x++){ var e=x*x/9+y*y/16; if(e<=1.05) TF.p(526+x,166+y,e>.6?40:0,0,160,255); } })();
 /* Sträucher vor dem Klassenflügel sind immergrün */
 (function(){ for(var y=150;y<196;y++) for(var x=376;x<570;x++){ var i=(y*W+x)*4; if(TF.d[i+3]&&(TF.d[i+2]===80||TF.d[i+2]===120)) TF.d[i+2]=60; } })();
 /* ---------- Shader ---------- */
@@ -242,7 +248,7 @@ var FS=[
 "  }c=lit;}",
 " if(p.y<134.){vec4 da=fig(p,3.);if(da.a>.5)c=da.rgb*(Am*.86+.14);}vec4 ou=fig(p,2.);if(ou.a>.5){float hl=exp(-max(p.y-Gd,0.)*.05)*L*.5*step(190.,p.x)*step(p.x,398.);c=ou.rgb*(Am*.86+.14)+ou.rgb*vec3(1.,.7,.4)*hl;}else if(p.y>=Gd-1.){float sf=0.;for(int i=0;i<14;i++){vec4 q=Q[i];if(floor(q.w/2.)==2.&&abs(p.x-q.x-10.)<6.&&abs(p.y-q.y-24.5)<1.6)sf=1.;}c*=1.-.30*sf;}",
 " if(Ne>.5){float k=nk(p);if(k>.5&&ou.a<.5)c=mix(nc(k),vec3(1.),.42);else{vec3 g2=vec3(0.);for(int i=0;i<12;i++){float a1=float(i)*2.399,r1=1.+float(i)*.95;vec2 o=floor(vec2(cos(a1),sin(a1))*r1+.5);float k2=nk(p+o);if(k2>.5)g2+=nc(k2)*exp(-r1*.24);}c+=g2*.17;}}",
-" vec4 t=tree(tF,p,5.);if(t.a>.5){vec3 q=shade(t,d)*Am;q*=1.+.16*Su*(dap(p*1.3)-.4);if(S>2.5&&wd(t)){vec4 u=tx(tF,p-vec2(0.,1.));if(u.a<.5&&h(p)>.25)q=vec3(.90,.94,1.)*mix(vec3(1.),Am,.8);}c=q;em=0.;}",
+" vec4 t=tree(tF,p,5.);if(t.a>.5){vec3 q=shade(t,d)*Am;q*=1.+.16*Su*(dap(p*1.3)-.4);if(S>2.5&&wd(t)){vec4 u=tx(tF,p-vec2(0.,1.));if(u.a<.5&&h(p)>.25)q=vec3(.90,.94,1.)*mix(vec3(1.),Am,.8);}c=q;em=0.;}{vec4 ei=fig(p,4.);if(ei.a>.5)c=ei.rgb*(Am*.86+.14);}",
 /* Lichtschein der Halle */
 " vec2 e1=max(abs(p-vec2(294.,159.))-vec2(104.,16.),0.),e2=max(abs(p-vec2(358.,98.))-vec2(26.,36.),0.);float gw=exp(-length(e1)*.055)*.5+exp(-length(e2)*.06)*.38;c+=mix(vec3(1.,.70,.34),vec3(.86,.30,.92),Ne)*gw*smoothstep(.15,.9,L)*(.42+.12*d)*(1.-em*.7);",
 /* Sonnenstrahlen durch die Kronen */
@@ -266,29 +272,34 @@ function figTex(){ if(!atlas) return; gl.activeTexture(gl.TEXTURE4); gl.bindText
 var atlas=null; init();
 
 /* ---------- Figuren ---------- */
-/* w: Weg [von, bis], y Fußlinie, v Tempo, e 1 innen · 2 außen, n auch abends */
+/* Jede Figur hat ihren eigenen Bereich; gezeichnet wird von hinten nach vorn (y).
+   w: Weg [von, bis], y Fußlinie, v Tempo, e 1 innen · 2 außen, n auch abends */
 var LEUTE=[
- {frisur:"lang",haut:"#e9b48e",haar:"#5a2f1c",oben:"#e2a33a",hose:"#36486e",schuhe:"#f4f1ea",rucksack:"#3c74b8",innen:1,w:[196,378],y:175,v:7,e:1},
- {frisur:"afro",haut:"#7a4a30",haar:"#221815",oben:"#3f8f86",hose:"#2c2f3a",schuhe:"#c0453f",kopfhoerer:"#f4c542",kapuze:1,innen:1,w:[196,378],y:175,v:-9,e:1},
- {frisur:"tuch",haut:"#d49c74",haar:"#7b57b5",oben:"#e7e1d4",hose:"#3b3f52",schuhe:"#2b2f3a",buecher:"#c0453f",mantel:1,innen:1,w:[196,378],y:175,v:5,e:1,n:1},
+ {frisur:"lang",haut:"#e9b48e",haar:"#5a2f1c",oben:"#e2a33a",hose:"#36486e",schuhe:"#f4f1ea",rucksack:"#3c74b8",w:[556,590],y:203,v:5,e:2},
+ {frisur:"afro",haut:"#7a4a30",haar:"#221815",oben:"#3f8f86",hose:"#2c2f3a",schuhe:"#c0453f",kopfhoerer:"#f4c542",kapuze:1,innen:1,w:[343,373],y:97,v:-4,e:1},
+ {frisur:"tuch",haut:"#d49c74",haar:"#7b57b5",oben:"#e7e1d4",hose:"#3b3f52",schuhe:"#2b2f3a",buecher:"#c0453f",mantel:1,innen:1,w:[227,256],y:175,v:4,e:1,n:1},
  {frisur:"kurz",haut:"#c98d66",haar:"#2a1c16",oben:"#c0453f",hose:"#4a5a78",schuhe:"#f4f1ea",sitzt:1,laptop:1,innen:1,w:[206,206],y:174,v:0,e:1,n:1},
- {frisur:"locken",haut:"#a8704a",haar:"#33201a",oben:"#6a8fd6",hose:"#5a4636",schuhe:"#f4c542",sitzt:1,streifen:"#f4f1ea",innen:1,w:[368,368],y:174,v:0,e:1},
+ {frisur:"locken",haut:"#a8704a",haar:"#33201a",oben:"#6a8fd6",hose:"#5a4636",schuhe:"#f4c542",sitzt:1,streifen:"#f4f1ea",innen:1,w:[383,383],y:174,v:0,e:1},
  {frisur:"dutt",haut:"#f0c6a6",haar:"#8a5a2b",oben:"#5d6f4e",hose:"#2f3442",schuhe:"#7a4a2a",brille:1,becher:1,tasche:"#b98a4e",innen:1,mantel:1,w:[342,374],y:121,v:3.5,e:1,n:1},
- {frisur:"zopf",haut:"#f0c6a6",haar:"#d9b16a",oben:"#7b57b5",hose:"#36486e",schuhe:"#f4f1ea",rucksack:"#d86a3a",muetze:"#3f8f86",w:[226,318],y:184,v:9,n:1,e:2},
- {frisur:"kurz",haut:"#8a5638",haar:"#1f1714",oben:"#2f6fd8",hose:"#2c2f3a",schuhe:"#f4c542",handy:1,kapuze:1,rucksack:"#2b2f3a",muetze:"#c0453f",w:[170,520],y:212,v:-7,e:2,n:1},
- {frisur:"locken",haut:"#d49c74",haar:"#4a2a1c",oben:"#d8577a",hose:"#3b3f52",schuhe:"#2b2f3a",sitzt:1,rollstuhl:1,muetze:"#e2a33a",w:[232,322],y:189,v:6,e:2},
- {frisur:"kurz",haut:"#e9b48e",haar:"#a34a24",oben:"#4b8f5a",hose:"#4a4438",schuhe:"#f4f1ea",steht:1,muetze:"#5a6fb0",rucksack:"#8a5a2b",w:[343,343],y:190,v:0,e:2},
- {frisur:"lang",haut:"#a8704a",haar:"#1f1714",oben:"#f1c9a0",hose:"#6a4a78",schuhe:"#c0453f",steht:1,handy:1,muetze:"#d8577a",w:[360,360],y:190,v:0,e:2,links:1},
- {tier:"eich",oben:"#b5602c",w:[424,556],y:206,v:14,e:2}];
-var FUCHS={tier:"fuchs",oben:"#d2702c",w:[150,560],y:209,v:17,e:2};
+ {frisur:"zopf",haut:"#f0c6a6",haar:"#d9b16a",oben:"#7b57b5",hose:"#36486e",schuhe:"#f4f1ea",rucksack:"#d86a3a",muetze:"#3f8f86",w:[200,268],y:213,v:8,n:1,e:2},
+ {frisur:"kurz",haut:"#8a5638",haar:"#1f1714",oben:"#2f6fd8",hose:"#2c2f3a",schuhe:"#f4c542",handy:1,kapuze:1,rucksack:"#2b2f3a",muetze:"#c0453f",w:[298,392],y:214,v:-7,e:2,n:1},
+ {frisur:"locken",haut:"#d49c74",haar:"#4a2a1c",oben:"#d8577a",hose:"#3b3f52",schuhe:"#2b2f3a",sitzt:1,rollstuhl:1,muetze:"#e2a33a",w:[276,300],y:189,v:4,e:2},
+ {frisur:"kurz",haut:"#e9b48e",haar:"#a34a24",oben:"#4b8f5a",hose:"#4a4438",schuhe:"#f4f1ea",steht:1,muetze:"#5a6fb0",rucksack:"#8a5a2b",w:[340,340],y:189,v:0,e:2},
+ {frisur:"lang",haut:"#a8704a",haar:"#1f1714",oben:"#f1c9a0",hose:"#6a4a78",schuhe:"#c0453f",steht:1,handy:1,muetze:"#d8577a",w:[363,363],y:190,v:0,e:2,links:1},
+ {tier:"eich",oben:"#b5602c",w:[430,492],y:206,v:24,e:4}];
+var FUCHS={tier:"fuchs",oben:"#d2702c",w:[424,488],y:209,v:17,e:2};
 /* Seltene Begegnungen: je Besuch etwa 1 von 10. Der Dachs lugt über das Dach der Glashalle, das Wildschwein kommt kurz hinter dem Gebüsch hervor. */
-var GAST=[{tier:"dachs",oben:"#8a8792",w:[262,302],y:139,v:0,e:3},{tier:"sau",oben:"#5d4a41",w:[446,446],y:182,v:0,e:2}],SELTEN=.1;
+var GAST=[{tier:"dachs",oben:"#8a8792",w:[262,302],y:139,v:0,e:3},{tier:"sau",oben:"#5d4a41",w:[446,446],y:182,v:0,e:2},{tier:"kletter",oben:"#b5602c",w:[526,526],y:0,v:0,e:4}],SELTEN=.1;
+var EICHE=[526,208,166];
 function besetzung(){ return LEUTE.slice(0,11).concat([st.N>.4?FUCHS:LEUTE[11]],GAST); }
 /* 0 versteckt … 1 ganz zu sehen; alle 34 s für etwa 9 s */
 function lugt(i){ if(!st.gast[i]) return 0; if(RM.matches) return 1; var t=(T+(i?21:4))%34; return t<9?Math.min(1,t/1.4,(9-t)/1.1):0; }
-function figuren(){ var o=new Float32Array(56),k=0; st.leute.forEach(function(p,i){ if(i>11){ var g=lugt(i-12),f1=Math.floor(T*2.2)%6,n=Math.floor((T+(i>12?21:4))/34),li; if(g<=0) return; if(i===12) o.set([Math.round(p.w[0]+hash(n,3)*(p.w[1]-p.w[0]))-10,p.y-24+Math.round((1-g)*17),i+16*(g<1?0:f1),2*3+(n%2)],k*4); else { li=T%34>13?1:0; o.set([Math.round(p.w[0]+g*31)-10,p.y-24,i+16*(g<1&&!RM.matches?Math.floor(T*8)%6:f1%2?0:4*(f1===4)),2*2+(g<1&&(T+21)%34>4?1:0)],k*4); } k++; return; } if(st.N>.4&&!st.neon&&!p.n&&!p.tier) return; var a=p.w[0],s=p.w[1]-a,x=a,f=0,re=!!p.links,u;
-    if(s){ u=(T*Math.abs(p.v)+i*83+st.zufall*400)%(2*s); x=u<s?a+u:a+2*s-u; re=u>=s; if(p.v<0){ re=!re; x=2*a+s-x; } f=Math.floor(T*Math.abs(p.v)*(p.tier?.55:.62))%6; if(p.tier==="eich"&&Math.sin(T*.7)>.1){ f=0; x=a+(Math.floor(T*.11)*37)%s; } }
-    else f=Math.floor(T*.8+i*2.3)%6; o.set([Math.round(x)-10,p.y-24,i+16*f,2*p.e+(re?1:0)],k*4); k++; }); gl.uniform4fv(U.Q,o); }
+function figuren(){ var L=[],k=0,o={set:function(v,i){ L[i>>2]=v; }}; st.leute.forEach(function(p,i){ if(i===14) return; if(i>11){ var g=lugt(i-12),f1=Math.floor(T*2.2)%6,n=Math.floor((T+(i>12?21:4))/34),li; if(g<=0) return; if(i===12) o.set([Math.round(p.w[0]+hash(n,3)*(p.w[1]-p.w[0]))-10,p.y-24+Math.round((1-g)*17),i+16*(g<1?0:f1),2*3+(n%2)],k*4); else { li=T%34>13?1:0; o.set([Math.round(p.w[0]+g*31)-10,p.y-24,i+16*(g<1&&!RM.matches?Math.floor(T*8)%6:f1%2?0:4*(f1===4)),2*2+(g<1&&(T+21)%34>4?1:0)],k*4); } k++; return; } if(st.N>.4&&!st.neon&&!p.n&&!p.tier) return; var a=p.w[0],s=p.w[1]-a,x=a,f=0,re=!!p.links,u;
+    if(s){ u=(T*Math.abs(p.v)+i*83+st.zufall*400)%(2*s); x=u<s?a+u:a+2*s-u; re=u>=s; if(p.v<0){ re=!re; x=2*a+s-x; } f=Math.floor(T*Math.abs(p.v)*(p.tier?.55:.62))%6; if(p.tier==="fuchs"){ var c=8,m=Math.floor(T/c),x0=a+hash(m,41)*s,x1=a+hash(m+1,41)*s,w=Math.min(1,(T-m*c)*p.v*1.6/Math.max(1,Math.abs(x1-x0))); x=x0+(x1-x0)*w; re=x1<x0; f=w<1?Math.floor(T*9)%6:0; }
+      /* Eichhörnchen, 40 s: suchen, zur Eiche laufen, hinaufklettern, aus dem Astloch schauen, zurück */
+      if(p.tier==="eich"){ var n=Math.floor(T/40),z=T-n*40,q0=a+hash(2*n,41)*s,q1=a+hash(2*n+1,41)*s,q2=a+hash(2*n+2,41)*s,B=EICHE[0]-2,lauf=function(v,b,t0){ var w=Math.min(1,Math.max(0,z-t0)*46/Math.max(1,Math.abs(b-v))); x=v+(b-v)*w; re=b<v; f=w<1&&z>t0?Math.floor(T*10)%6:0; return w; };
+        if(z<4) lauf(q0,q0,0); else if(z<16) lauf(q0,q1,4); else if(z<34&&lauf(q1,B,16)<1); else if(z<34){ var t1=16+Math.abs(B-q1)/46,k1=Math.min(1,(z-t1)/2.4),k2=Math.min(1,Math.max(0,(z-31.4)/2.4)),in1=k1>=1&&k2<=0,y1=p.y-(k1-k2)*(p.y-EICHE[2]-13); o.set([EICHE[0]-10,Math.round(in1?EICHE[2]-14:y1-24),14+16*(in1?4+(z%3.1<.25?1:0):Math.floor(T*8)%2),8],k*4); k++; return; } else lauf(B,q2,34); } }
+    else f=Math.floor(T*.8+i*2.3)%6; o.set([Math.round(x)-10,p.y-24,i+16*f,2*p.e+(re?1:0)],k*4); k++; }); L.sort(function(a,b){ return a[1]-b[1]; }); var q=new Float32Array(56); L.forEach(function(v,i){ q.set(v,i*4); }); gl.uniform4fv(U.Q,q); }
 
 /* ---------- Tageszeit und Jahreszeit ---------- */
 /* Stunde: Himmel oben/Mitte/Horizont · Umgebungslicht · Sonnenfarbe · Licht an · Nacht · Sonne */
