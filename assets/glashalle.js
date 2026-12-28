@@ -63,7 +63,18 @@ function figurenAtlas(L,winter){
     if(p.rollstuhl){ for(var a=0;a<40;a++){ var A=a/40*6.283,X=7+Math.cos(A)*5,Y=19+Math.sin(A)*4.6; px(Math.round(X),Math.round(Y),"#2b2f3a"); } for(a=0;a<3;a++){ var S=w/6*1.05+a*1.047; lin(Math.round(7+Math.cos(S)*3.6),Math.round(19+Math.sin(S)*3.4),Math.round(7-Math.cos(S)*3.6),Math.round(19-Math.sin(S)*3.4),1,"#aeb6c2",px); } px(7,19,"#f4f1ea"); r(14,21,2,2,"#2b2f3a"); } }
   /* Dachs: schaut über die Dachkante. Wildschwein: kommt hinter dem Busch hervor. */
   function dachs(f,px,r){ var y=9+(f%3===1?1:0),W="#f3efe6",B="#23222b"; r(1,y+5,9,10,"#8a8792"); r(2,y+4,7,2,"#a5a2ac"); r(1,y+9,9,1,"#6d6a76"); r(8,y+2,8,7,W); r(9,y+1,6,1,W); r(8,y+3,8,2,B); r(9,y+5,3,1,B); px(9,y,B); px(10,y,B); px(10,y-1,W); px(15,y+6,W); px(16,y+5,W); r(16,y+6,2,2,B); px(12,y+3,f===4?B:"#ffffff"); r(8,y+8,7,1,"#d8d3c6"); r(11,y+10,3,4,B); r(5,y+10,3,4,B); }
-  function sau(f,px,r){ var y=11+(f%3===1?-1:0),c="#5d4a41",d="#43342f",h="#7d665a"; r(3,y+2,10,6,c); r(4,y+1,8,1,d); [4,6,8,10].forEach(function(x){ px(x,y,d); }); r(4,y+3,7,1,h); r(3,y+7,10,1,d); r(12,y+2,5,5,c); r(16,y+4,3,2,c); px(18,y+4,"#d49a8c"); px(18,y+5,"#b57b70"); px(13,y,d); px(13,y+1,d); px(14,y+1,c); px(15,y+3,f===4?c:"#ffffff"); px(16,y+6,"#f4efe2"); px(2,y+3,d); px(1,y+4+(f%2),d); [[4,7,10,12],[5,6,11,11],[6,5,12,10],[4,7,10,12],[3,8,9,13],[5,7,11,12]][f].forEach(function(x,i){ r(x,y+8,2,24-y-8+(i%2&&f%3===1?-1:0),i%2?d:"#352925"); }); }
+  /* Wildschwein von vorn, hinter der Hecke: 0 schaut, 1 blinzelt, 2/3 lacht, 4 lacht mit Huf vor der Schnauze, 5 grinst */
+  function sau(f,px,r){ var y=f===3?3:4,c="#6b5346",d="#43342f",h="#8a7060",k="#241a17",s="#d49a8c",t="#a86a60",l=f>1&&f<5;
+    r(4,y+13,12,9,c); r(2,y+16,16,6,c); r(2,y+16,1,6,d); r(17,y+16,1,6,d); r(6,y+15,8,1,d);
+    [8,10,11].forEach(function(x){ px(x,y,d); }); r(7,y+1,6,1,d);
+    px(2,y,d); r(2,y+1,3,2,d); r(3,y+3,3,1,d); px(3,y+2,s); px(17,y,d); r(15,y+1,3,2,d); r(14,y+3,3,1,d); px(16,y+2,s);
+    r(7,y+2,6,1,c); r(6,y+3,8,1,c); r(5,y+4,10,2,c); r(4,y+6,12,6,c); r(5,y+12,10,2,c); r(8,y+3,4,1,h); r(9,y+4,2,1,h); r(4,y+10,1,2,h); r(15,y+10,1,2,h);
+    if(l||f===1){ if(l){ px(5,y+7,k); r(6,y+6,2,1,k); px(8,y+7,k); px(11,y+7,k); r(12,y+6,2,1,k); px(14,y+7,k); } else { r(6,y+7,2,1,k); r(12,y+7,2,1,k); } }
+    else { r(6,y+6,2,2,"#ffffff"); r(12,y+6,2,2,"#ffffff"); px(7,y+7,k); px(12,y+7,k); if(f===5){ r(6,y+5,2,1,d); r(12,y+5,2,1,d); } }
+    r(7,y+9,6,3,s); r(7,y+11,6,1,t); px(8,y+10,k); px(11,y+10,k);
+    if(l){ r(6,y+12,8,f===3?3:2,"#7a2430"); r(8,y+13,4,1,"#e07a7a"); } else r(7,y+13,6,1,k);
+    r(5,y+11,1,2,"#fff6e2"); r(14,y+11,1,2,"#fff6e2");
+    if(f===4){ r(9,y+12,4,3,d); r(9,y+12,4,1,k); r(10,y+15,3,4,c); r(13,y+14,1,5,d); } }
   /* Eichhörnchen am Stamm: Bild 0–3 klettern, 4–5 aus dem Astloch schauen */
   function kletter(f,px,r){ var c="#b5602c",d="#7f431f",l="#f0d9bd"; if(f>3){ r(8,12,5,4,c); px(8,11,c); px(12,11,c); px(9,13,"#241c26"); px(11,13,"#241c26"); px(10,14,"#241c26"); r(9,15,3,1,l); if(f===5){ r(9,13,3,1,c); } return; } var s=f%2; r(8,9,5,8,c); r(9,5,4,4,c); px(9,4,d); px(12,4,d); px(12,6,"#241c26"); r(8,16,4,1,d); px(13,9+s,d); px(13,14-s,d); px(7,10-s+1,d); px(7,14+s-1,d); r(4,14,3,7,d); r(3,16,3,6,c); r(6,18,3,4,d); px(5,13,c); }
   function tier(p,f,px,r){ if(p.tier==="kletter") return kletter(f,px,r); if(p.tier==="dachs") return dachs(f,px,r); if(p.tier==="sau") return sau(f,px,r); var c=p.oben,d=dk(c,.72),y=14+(f%3===1?-1:0),a=[[3,8,12,15],[5,7,13,14],[6,5,15,12],[4,7,13,15],[6,7,12,14],[5,9,11,16]][f];
@@ -146,7 +157,7 @@ function win(x,y,w,h,id,c){ box(x,y,w,h,c||"#5b6470",GLASS,id); }
   for(x=190;x<=397;x+=13) box(x,141,1,35,"#f7f6f1",WALL); box(190,150,208,1,"#f7f6f1",WALL); box(190,174,208,2,"#8f8a82",WALL);
   /* Türen */ box(279,150,2,26,"#f7f6f1",WALL); box(292,150,1,26,"#f7f6f1",WALL); box(305,150,2,26,"#f7f6f1",WALL); box(290,162,1,4,"#d9a62e",WALL); box(294,162,1,4,"#d9a62e",WALL);
   /* Dach mit Wellblechkante */ box(184,134,218,2,"#8f8c88",ROOF); box(184,136,218,4,"#5a5551",ROOF); for(x=184;x<402;x+=2) box(x,136,1,3,"#77716b",ROOF); box(184,140,218,1,"#3c3835",DARK);
-  /* Vordach */ box(258,143,70,2,"#c7c3bb",ROOF); box(258,145,70,2,"#6f6a64",ROOF); box(258,147,70,1,"#3c3835",DARK);  })();
+  /* Vordach */ box(256,143,76,2,"#c7c3bb",ROOF); box(256,145,76,2,"#6f6a64",ROOF); box(256,147,76,1,"#3c3835",DARK);  })();
 /* Podest aus Natursteinplatten, zwei Stufen, Rampe links, heller Vorplatz */
 (function(){ var x,y,P=["#cfc3aa","#bfb39c","#d8cdb6","#b3a893","#c7baa4"];
   function plate(x,y,s,z){ var a=9,b=9,id=0,i,j,cx=Math.floor(x/s),cy=Math.floor(y*z/s); for(j=-1;j<2;j++) for(i=-1;i<2;i++){ var u=(cx+i+.2+hash(cx+i,cy+j)*.6)*s,v=(cy+j+.2+hash(cx+i+9,cy+j)*.6)*s,d=Math.hypot(u-x,v-y*z); if(d<a){ b=a; a=d; id=hash(cx+i,cy+j+5); } else if(d<b) b=d; } return b-a<1.1?"#93897a":P[id*5|0]; }
@@ -173,7 +184,7 @@ function win(x,y,w,h,id,c){ box(x,y,w,h,c||"#5b6470",GLASS,id); }
     for(b=0;b<7;b++){ var id=100+s*8+b; x=401+b*28; for(k=0;k<3;k++){ box(x+k*9,y+2,8,19,"#fdfcf8",WALL); win(x+k*9+1,y+3,7,5,id); win(x+k*9+1,y+9,7,11,id); if(hash(b*3+k,s+20)>.8){ A.r(x+k*9+1,y+3,7,9,"#aeb3b5"); for(var z=0;z<9;z+=2) A.r(x+k*9+1,y+3+z,7,1,"#92989b"); M.r(x+k*9+1,y+3,7,9,[GLASS*32,id,0]); } } } }
   for(b=0;b<=7;b++){ x=398+b*28; box(x,66,2,110,"#cfc8bb",WALL); box(x,66,1,110,"#ded8cc",WALL); } })();
 /* Leuchtröhren für den Neon-Modus */
-neon(184,134,218,2,1); neon(258,143,70,2,2); neon(258,148,2,38,5); neon(328,148,2,38,5); neon(232,192,124,1,1); neon(232,198,124,1,2); neon(48,107,146,2,3);
+neon(184,134,218,2,1); neon(256,143,76,2,2); neon(258,148,2,38,5); neon(328,148,2,38,5); neon(232,192,124,1,1); neon(232,198,124,1,2); neon(48,107,146,2,3);
 neon(331,61,2,73,2); neon(383,61,2,73,2); neon(332,61,52,1,2); [74,86,98,110,122].forEach(function(y){ neon(333,y,50,1,3); });
 neon(394,62,210,2,1); neon(398,88,200,1,2); neon(398,124,200,1,4); neon(398,160,200,1,1); neon(594,66,2,110,3);
 /* Fahrräder */
@@ -246,7 +257,7 @@ var FS=[
 "   else if(mt==5.||mt==6.)lit=q*Am;",
 "   if(S>2.5&&mt!=3.&&mt!=4.){vec4 up=tx(tA,g-vec2(0.,1.)),u2=tx(tA,g-vec2(0.,2.));if(up.a<.5||(u2.a<.5&&h(vec2(g.x,3.))>.35))lit=vec3(.93,.96,1.)*mix(vec3(1.),Am,.8);}",
 "  }c=lit;}",
-" if(p.y<134.){vec4 da=fig(p,3.);if(da.a>.5)c=da.rgb*(Am*.86+.14);}vec4 ou=fig(p,2.);if(ou.a>.5){float hl=exp(-max(p.y-Gd,0.)*.05)*L*.5*step(190.,p.x)*step(p.x,398.);c=ou.rgb*(Am*.86+.14)+ou.rgb*vec3(1.,.7,.4)*hl;}else if(p.y>=Gd-1.){float sf=0.;for(int i=0;i<14;i++){vec4 q=Q[i];if(floor(q.w/2.)==2.&&abs(p.x-q.x-10.)<6.&&abs(p.y-q.y-24.5)<1.6)sf=1.;}c*=1.-.30*sf;}",
+" if(p.y<170.){vec4 sa=fig(p,5.);if(sa.a>.5)c=sa.rgb*(Am*.86+.14);} if(p.y<134.){vec4 da=fig(p,3.);if(da.a>.5)c=da.rgb*(Am*.86+.14);}vec4 ou=fig(p,2.);if(ou.a>.5){float hl=exp(-max(p.y-Gd,0.)*.05)*L*.5*step(190.,p.x)*step(p.x,398.);c=ou.rgb*(Am*.86+.14)+ou.rgb*vec3(1.,.7,.4)*hl;}else if(p.y>=Gd-1.){float sf=0.;for(int i=0;i<14;i++){vec4 q=Q[i];if(floor(q.w/2.)==2.&&abs(p.x-q.x-10.)<6.&&abs(p.y-q.y-24.5)<1.6)sf=1.;}c*=1.-.30*sf;}",
 " if(Ne>.5){float k=nk(p);if(k>.5&&ou.a<.5)c=mix(nc(k),vec3(1.),.42);else{vec3 g2=vec3(0.);for(int i=0;i<12;i++){float a1=float(i)*2.399,r1=1.+float(i)*.95;vec2 o=floor(vec2(cos(a1),sin(a1))*r1+.5);float k2=nk(p+o);if(k2>.5)g2+=nc(k2)*exp(-r1*.24);}c+=g2*.17;}}",
 " vec4 t=tree(tF,p,5.);if(t.a>.5){vec3 q=shade(t,d)*Am;q*=1.+.16*Su*(dap(p*1.3)-.4);if(S>2.5&&wd(t)){vec4 u=tx(tF,p-vec2(0.,1.));if(u.a<.5&&h(p)>.25)q=vec3(.90,.94,1.)*mix(vec3(1.),Am,.8);}c=q;em=0.;}{vec4 ei=fig(p,4.);if(ei.a>.5)c=ei.rgb*(Am*.86+.14);}",
 /* Lichtschein der Halle */
@@ -288,13 +299,13 @@ var LEUTE=[
  {frisur:"lang",haut:"#a8704a",haar:"#1f1714",oben:"#f1c9a0",hose:"#6a4a78",schuhe:"#c0453f",steht:1,handy:1,muetze:"#d8577a",w:[363,363],y:190,v:0,e:2,links:1},
  {tier:"eich",oben:"#b5602c",w:[430,492],y:206,v:24,e:4}];
 var FUCHS={tier:"fuchs",oben:"#d2702c",w:[424,488],y:209,v:17,e:2};
-/* Seltene Begegnungen: je Besuch etwa 1 von 10. Der Dachs lugt über das Dach der Glashalle, das Wildschwein kommt kurz hinter dem Gebüsch hervor. */
-var GAST=[{tier:"dachs",oben:"#8a8792",w:[262,302],y:139,v:0,e:3},{tier:"sau",oben:"#5d4a41",w:[446,446],y:182,v:0,e:2},{tier:"kletter",oben:"#b5602c",w:[526,526],y:0,v:0,e:4}],SELTEN=.1;
+/* Seltene Begegnungen: je Besuch etwa 1 von 10. Der Dachs lugt über das Dach der Glashalle, das Wildschwein taucht hinter der hinteren Hecke auf, lacht und duckt sich wieder. */
+var GAST=[{tier:"dachs",oben:"#8a8792",w:[262,302],y:139,v:0,e:3},{tier:"sau",oben:"#5d4a41",w:[443,470],y:143,v:0,e:5},{tier:"kletter",oben:"#b5602c",w:[526,526],y:0,v:0,e:4}],SELTEN=.1;
 var EICHE=[526,208,166];
 function besetzung(){ return LEUTE.slice(0,11).concat([st.N>.4?FUCHS:LEUTE[11]],GAST); }
 /* 0 versteckt … 1 ganz zu sehen; alle 34 s für etwa 9 s */
 function lugt(i){ if(!st.gast[i]) return 0; if(RM.matches) return 1; var t=(T+(i?21:4))%34; return t<9?Math.min(1,t/1.4,(9-t)/1.1):0; }
-function figuren(){ var L=[],k=0,o={set:function(v,i){ L[i>>2]=v; }}; st.leute.forEach(function(p,i){ if(i===14) return; if(i>11){ var g=lugt(i-12),f1=Math.floor(T*2.2)%6,n=Math.floor((T+(i>12?21:4))/34),li; if(g<=0) return; if(i===12) o.set([Math.round(p.w[0]+hash(n,3)*(p.w[1]-p.w[0]))-10,p.y-24+Math.round((1-g)*17),i+16*(g<1?0:f1),2*3+(n%2)],k*4); else { li=T%34>13?1:0; o.set([Math.round(p.w[0]+g*31)-10,p.y-24,i+16*(g<1&&!RM.matches?Math.floor(T*8)%6:f1%2?0:4*(f1===4)),2*2+(g<1&&(T+21)%34>4?1:0)],k*4); } k++; return; } if(st.N>.4&&!st.neon&&!p.n&&!p.tier) return; var a=p.w[0],s=p.w[1]-a,x=a,f=0,re=!!p.links,u;
+function figuren(){ var L=[],k=0,o={set:function(v,i){ L[i>>2]=v; }}; st.leute.forEach(function(p,i){ if(i===14) return; if(i>11){ var g=lugt(i-12),f1=Math.floor(T*2.2)%6,n=Math.floor((T+(i>12?21:4))/34),li; if(g<=0) return; if(i===12) o.set([Math.round(p.w[0]+hash(n,3)*(p.w[1]-p.w[0]))-10,p.y-24+Math.round((1-g)*17),i+16*(g<1?0:f1),2*3+(n%2)],k*4); else { li=RM.matches?2:(T+21)%34; var hoch=RM.matches?1:Math.min(1,li/.35,(4.6-li)/.4); if(hoch<=0) return; o.set([p.w[n%2]-10,p.y-(n%2)*6+Math.round((1-hoch)*(20+(n%2)*6)),i+16*(RM.matches?2:li<.9?0:li<1.1?1:li<3.7?[2,3,2,3,2,3,4,4][Math.floor(li*7)%8]:5),2*p.e],k*4); } k++; return; } if(st.N>.4&&!st.neon&&!p.n&&!p.tier) return; var a=p.w[0],s=p.w[1]-a,x=a,f=0,re=!!p.links,u;
     if(s){ u=(T*Math.abs(p.v)+i*83+st.zufall*400)%(2*s); x=u<s?a+u:a+2*s-u; re=u>=s; if(p.v<0){ re=!re; x=2*a+s-x; } f=Math.floor(T*Math.abs(p.v)*(p.tier?.55:.62))%6; if(p.tier==="fuchs"){ var c=8,m=Math.floor(T/c),x0=a+hash(m,41)*s,x1=a+hash(m+1,41)*s,w=Math.min(1,(T-m*c)*p.v*1.6/Math.max(1,Math.abs(x1-x0))); x=x0+(x1-x0)*w; re=x1<x0; f=w<1?Math.floor(T*9)%6:0; }
       /* Eichhörnchen, 40 s: suchen, zur Eiche laufen, hinaufklettern, aus dem Astloch schauen, zurück */
       if(p.tier==="eich"){ var n=Math.floor(T/40),z=T-n*40,q0=a+hash(2*n,41)*s,q1=a+hash(2*n+1,41)*s,q2=a+hash(2*n+2,41)*s,B=EICHE[0]-2,lauf=function(v,b,t0){ var w=Math.min(1,Math.max(0,z-t0)*46/Math.max(1,Math.abs(b-v))); x=v+(b-v)*w; re=b<v; f=w<1&&z>t0?Math.floor(T*10)%6:0; return w; };
