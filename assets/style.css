@@ -71,9 +71,11 @@ body{background:transparent;min-height:100vh;min-height:100dvh;}
 #szene{position:fixed;left:0;top:0;z-index:-1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;}
 .schalter{position:fixed;right:14px;top:14px;z-index:5;display:flex;gap:6px;}
 /* Titelband und Schalter sind durchsichtig: Die Lupe dahinter zeichnet die Szene (.lupe, glashalle.js) */
-.schalter button{font:600 .78rem/1 var(--font);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);background:none;border:0;border-radius:15px;padding:0 13px;min-height:36px;cursor:pointer;}
-@media (pointer:coarse){.schalter button{min-height:44px;}}
-.schalter button:hover{text-decoration:underline;text-underline-offset:4px;}
+.schalter button{display:grid;place-items:center;width:44px;height:44px;color:#fff;background:none;border:0;border-radius:15px;padding:0;cursor:pointer;}
+.schalter button[hidden]{display:none;}
+.schalter svg{width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));} .schalter .sonne path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;}
+.sonne,.los,.neon .mond,.aus .halt{display:none;} .neon .sonne,.aus .los{display:inline;}
+.schalter button:hover{color:#ffe27a;}
 .schalter button:focus-visible{outline:3px solid #1b1b1f;outline-offset:2px;box-shadow:0 0 0 5px #fff;}
 .schalter button[aria-pressed="true"]{color:#48e8ff;}
 
@@ -110,7 +112,7 @@ body.home{display:flex;flex-direction:column;}
   .chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;} .chips .chip{min-width:0;height:52px;padding:0;border-radius:10px;font-size:1.12rem;} .chip.wide{font-size:.95rem;}
   .subject-card.fr .chips{grid-template-columns:repeat(6,minmax(0,1fr));} .subject-card.es .chips{grid-template-columns:repeat(2,minmax(0,1fr));}
   .subject-card:active,.subject-card:focus-within{background:var(--s);text-shadow:none;}
-  .schalter{right:10px;top:10px;} .schalter button{min-height:41px;padding:0 11px;} #pause{font-size:0;} #pause::before{content:"";display:block;width:4px;height:13px;border:solid #fff;border-width:0 4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));} #pause.aus::before{width:0;height:0;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:#fff;}
+  .schalter{right:10px;top:10px;}
 }
 @media (max-width:600px) and (max-height:600px){#horizont{min-height:110px;} .chips .chip{height:44px;} .subject-card h2 a{padding:4px 2px 5px;}}
 @media (min-width:601px) and (max-height:480px){#horizont{min-height:120px;} .titelkachel{margin-top:8px;} .subjects{padding:12px 12px 10px;} .subject-card{padding:8px 12px 10px;} .subject-card h2{font-size:1.25rem;}}
