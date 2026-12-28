@@ -44,7 +44,7 @@ body.home .crumbs{display:none;}
 .subject-card{border-radius:16px;padding:1.5rem 1.4rem 1.6rem;border:2px solid transparent;}
 .subject-card.en{background:var(--en-soft);border-color:var(--en);}
 .subject-card.fr{background:var(--fr-soft);border-color:var(--fr);}
-.subject-card.es{background:var(--es-sun);border-color:#e0a800;}
+.subject-card.es{background:var(--es-soft);border-color:#e0a800;}
 .subject-card .lang-label{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:.75;}
 .subject-card h2{font-size:2rem;font-weight:800;margin:.1rem 0 1rem;}
 .subject-card.en h2,.subject-card.en .lang-label{color:var(--en);}
