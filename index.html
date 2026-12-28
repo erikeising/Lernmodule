@@ -2,53 +2,52 @@
 <html lang="de">
 <head><meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprachlernmodule</title>
+<title>Durch die Glashalle · Sprachlernmodule</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/glashalle.js" defer></script>
 </head>
 <body class="home">
-<div class="wrap">
-  <header class="pagehead"><div class="eyebrow">Lernmodule</div><h1>Sprachlernmodule</h1>
-  <ol class="steps"><li><b>1</b> Fach wählen</li><li><b>2</b> Klasse wählen</li><li><b>3</b> Modul starten</li></ol></header>
-  <div class="subjects">
-    <section class="subject-card en">
-      <div class="lang-label">Englisch</div>
-      <h2><a href="englisch/index.html">English</a></h2>
-      <p class="pick">Klasse direkt wählen:</p>
-      <div class="chips">
-        <a class="chip" href="englisch/jgs7/index.html" aria-label="Klasse 7">7</a>
-        <a class="chip" href="englisch/jgs8/index.html" aria-label="Klasse 8">8</a>
-        <a class="chip" href="englisch/jgs9/index.html" aria-label="Klasse 9">9</a>
-        <a class="chip" href="englisch/jgs10/index.html" aria-label="Klasse 10">10</a>
-        <a class="chip" href="englisch/jgs11/index.html" aria-label="Klasse 11">11</a>
-        <a class="chip" href="englisch/jgs12/index.html" aria-label="Klasse 12">12</a>
-        <a class="chip wide" href="englisch/wpf/index.html">WPF</a>
-      </div>
-    </section>
-    <section class="subject-card fr">
-      <div class="lang-label">Französisch</div>
-      <h2><a href="franzoesisch/index.html">Français</a></h2>
-      <p class="pick">Klasse direkt wählen:</p>
-      <div class="chips">
-        <a class="chip" href="franzoesisch/jgs7/index.html" aria-label="Klasse 7">7</a>
-        <a class="chip" href="franzoesisch/jgs8/index.html" aria-label="Klasse 8">8</a>
-        <a class="chip" href="franzoesisch/jgs9/index.html" aria-label="Klasse 9">9</a>
-        <a class="chip" href="franzoesisch/jgs10/index.html" aria-label="Klasse 10">10</a>
-        <a class="chip soon" href="franzoesisch/jgs11/index.html" aria-label="Klasse 11">11</a>
-        <a class="chip soon" href="franzoesisch/jgs12/index.html" aria-label="Klasse 12">12</a>
-      </div>
-    </section>
-    <section class="subject-card es">
-      <div class="lang-label">Spanisch</div>
-      <h2><a href="spanisch/index.html">Español</a></h2>
-      <p class="pick">Klasse direkt wählen:</p>
-      <div class="chips">
-        <a class="chip" href="spanisch/jgs11/index.html" aria-label="Klasse 11">11</a>
-        <a class="chip" href="spanisch/jgs12/index.html" aria-label="Klasse 12">12</a>
-      </div>
-    </section>
-  </div>
-</div>
+<header class="titelkachel lupe">
+  <h1><canvas id="titel" role="img" aria-label="Durch die Glashalle"></canvas></h1>
+  <p>Lernmodule für Englisch, Französisch und Spanisch</p>
+</header>
+<div id="horizont" aria-hidden="true"></div>
+<main class="subjects">
+  <section class="subject-card en">
+    <div class="lang-label">Englisch</div>
+    <h2><a href="englisch/index.html">English</a></h2>
+    <div class="chips">
+      <a class="chip" href="englisch/jgs7/index.html" aria-label="Klasse 7">7</a>
+      <a class="chip" href="englisch/jgs8/index.html" aria-label="Klasse 8">8</a>
+      <a class="chip" href="englisch/jgs9/index.html" aria-label="Klasse 9">9</a>
+      <a class="chip" href="englisch/jgs10/index.html" aria-label="Klasse 10">10</a>
+      <a class="chip" href="englisch/jgs11/index.html" aria-label="Klasse 11">11</a>
+      <a class="chip" href="englisch/jgs12/index.html" aria-label="Klasse 12">12</a>
+      <a class="chip wide" href="englisch/wpf/index.html">WPF</a>
+    </div>
+  </section>
+  <section class="subject-card fr">
+    <div class="lang-label">Französisch</div>
+    <h2><a href="franzoesisch/index.html">Français</a></h2>
+    <div class="chips">
+      <a class="chip" href="franzoesisch/jgs7/index.html" aria-label="Klasse 7">7</a>
+      <a class="chip" href="franzoesisch/jgs8/index.html" aria-label="Klasse 8">8</a>
+      <a class="chip" href="franzoesisch/jgs9/index.html" aria-label="Klasse 9">9</a>
+      <a class="chip" href="franzoesisch/jgs10/index.html" aria-label="Klasse 10">10</a>
+      <a class="chip soon" href="franzoesisch/jgs11/index.html" aria-label="Klasse 11">11</a>
+      <a class="chip soon" href="franzoesisch/jgs12/index.html" aria-label="Klasse 12">12</a>
+    </div>
+  </section>
+  <section class="subject-card es">
+    <div class="lang-label">Spanisch</div>
+    <h2><a href="spanisch/index.html">Español</a></h2>
+    <div class="chips">
+      <a class="chip" href="spanisch/jgs11/index.html" aria-label="Klasse 11">11</a>
+      <a class="chip" href="spanisch/jgs12/index.html" aria-label="Klasse 12">12</a>
+    </div>
+  </section>
+</main>
 </body>
 </html>
