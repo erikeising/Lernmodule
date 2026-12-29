@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5M6S6bf74v/QA0e+g8t8rCPyI/bN6q6QpbmzXi1uf6Y=' 'sha256-9wmbDbjdQVWBqiIZ0bC25H132hr60tK68BD4LQbPDPA=' 'sha256-FSJcF2Rti4TyYoyi85NSTrGfPZU4ynozV3FGr3Jb9LM=' 'sha256-YtFS6GjHN63zG96lsUNVeMOlI7by980to3fGU2mdlVg=' 'sha256-l4hd6O9JsMHeWsXbzkzJzorbaK4m4DYmziQoP7DV8eA=' 'sha256-lIieQ8Q0k4R28ZAdjAGAKcJ8C1uIHYCeYDdx3nP5uQo=' 'sha256-tpxZOxbCXpifbRw717TwZXnI+JDlPsohMOJE5bIsgGE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1o9JDfBDBKoKQCgjcELCAZFgXSrwWLHPVyN86UAOBj8=' 'sha256-5M6S6bf74v/QA0e+g8t8rCPyI/bN6q6QpbmzXi1uf6Y=' 'sha256-9LEC5SZMvLIJDGVraUV/LVwvJ+j6TKXXiRwZRqAqyMU=' 'sha256-9wmbDbjdQVWBqiIZ0bC25H132hr60tK68BD4LQbPDPA=' 'sha256-O1xo9fLxS5aidboF5MzxQcTJS7flldeyHQ4EAxg0WJw=' 'sha256-l4hd6O9JsMHeWsXbzkzJzorbaK4m4DYmziQoP7DV8eA=' 'sha256-lIieQ8Q0k4R28ZAdjAGAKcJ8C1uIHYCeYDdx3nP5uQo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Unter dem Kronendach: Landnutzung im tropischen Regenwald</title><style>:root{--ink:#17251f;--mut:#4d5f55;--pap:#fbfaf0;--bg:#e4ead3;--line:#17251f;--leaf:#1b4d35;--clay:#a8501f;--soft:#eef0dd;--ok:#0b57a4;--okbg:#e3eefa;--ko:#d35f0b;--kobg:#fdebdf;--kotx:#a4410a;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
 *{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}body{margin:0}
 canvas,img.px{image-rendering:pixelated;display:block;max-width:100%}
 h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h2{font-size:1.55rem}h3{font-size:1.12rem;margin:0 0 .5rem}p{margin:.5rem 0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px 40px}
-.hero{position:relative;background:#cfe0c9;border-bottom:4px solid var(--ink)}.hero>canvas{width:100%;max-height:none}.hero h1{position:absolute;left:39%;top:9%;width:32%}.hero h1 canvas{width:100%}
-.hero.small{height:104px;overflow:hidden}.hero.small>canvas{position:absolute;bottom:-7vw;width:100%}
+.kopfz{background:#12281e;color:#fffbe9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}.kopfz h1{min-width:0;flex:0 1 auto}.kopfz h1 canvas{height:36px;width:auto}
+.start{grid-template-columns:minmax(0,1fr) minmax(0,432px)}.luft{position:relative;border:3px solid var(--line);display:grid;grid-template:1fr 1fr/repeat(3,1fr);aspect-ratio:3/2;background:#2a6b41}.luft canvas{position:absolute;inset:0;width:100%;height:100%}
+.luft a,.luft i{position:relative;display:block;border:2px dashed #fffbe9;text-decoration:none}.luft .k1{border-style:solid;border-width:1px}.luft .k2{border:1px solid #17251f}
+.luft a span{position:absolute;left:0;bottom:0;background:#12281e;color:#fffbe9;font-weight:650;font-size:.9rem;padding:2px 8px;line-height:1.5;white-space:nowrap}.luft .k2 span:after{content:" ✓"}.luft .k1 span:after{content:" …"}
+.luft a:hover,.luft a:focus-visible{outline:4px solid #f2a51e;outline-offset:-4px;z-index:1}.luft.mini{width:222px;border-width:3px;flex:none}.ruh{text-align:right;margin:0 0 16px}.ruh button{min-height:44px}.weit{display:flex;gap:14px;align-items:center;margin:16px 0}
 nav{display:grid;grid-template-columns:repeat(7,1fr);background:var(--ink);position:sticky;top:0;z-index:5}
 nav a{color:#fffbe9;text-decoration:none;text-align:center;padding:9px 2px 8px;font-size:.86rem;font-weight:600;border-right:2px solid #33463d;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:4px}
 nav a:last-child{border:0}nav a[aria-current]{background:var(--leaf);box-shadow:inset 0 -5px #f2a51e}nav i{width:12px;height:12px;border:2px solid #fffbe9;display:block;position:relative}
@@ -44,21 +47,21 @@ table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:
 .mb{display:grid;grid-template-columns:7.2em 1fr 3em;gap:3px 8px;align-items:center;margin:8px 0}
 footer{margin-top:34px;font-size:.92rem}footer button{font-size:.92rem}.rep{background:#fff}.rep h3{margin-top:18px;border-bottom:3px solid var(--ink)}.rep img{width:100%;max-width:300px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .shelf{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0}.shelf li{flex:1 1 280px}
-@media(max-width:720px){html{font-size:16px}.two,.sim,.ev{grid-template-columns:minmax(0,1fr)}.charts{grid-template-columns:1fr}nav a{font-size:.68rem;letter-spacing:-.02em}.card{padding:14px 13px;margin:16px 0;box-shadow:4px 4px 0 #c3cda9}.wrap{padding:0 11px 30px}.hero h1{left:36%;width:44%;top:7%}.hero.small{height:64px}.tools canvas{width:38px}.link{gap:6px;font-size:.93rem}.tools button{font-size:.74rem;letter-spacing:-.02em}}
-@media print{.scroll table{min-width:0}@page{margin:14mm}html,body{background:#fff;font-size:11pt}nav,.hero,footer,.noprint{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.rep figure,.rep section{break-inside:avoid}.wrap{padding:0;max-width:none}}
+@media(max-width:720px){html{font-size:16px}.two,.sim,.ev{grid-template-columns:minmax(0,1fr)}.charts{grid-template-columns:1fr}nav a{font-size:.68rem;letter-spacing:-.02em}.card{padding:14px 13px;margin:16px 0;box-shadow:4px 4px 0 #c3cda9}.wrap{padding:0 11px 30px}.kopfz{padding:6px 10px}.kopfz h1 canvas{height:auto;width:100%;max-width:220px}.luft.mini{width:150px}.luft a span{padding:2px 5px}.tools canvas{width:38px}.link{gap:6px;font-size:.93rem}.tools button{font-size:.74rem;letter-spacing:-.02em}}
+@media print{.scroll table{min-width:0}@page{margin:14mm}html,body{background:#fff;font-size:11pt}nav,.kopfz,.weit,footer,.noprint{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.rep figure,.rep section{break-inside:avoid}.wrap{padding:0;max-width:none}}
 .kopf{display:flex;justify-content:flex-end;margin:0 3px 8px}.neonk{font-size:.9rem;padding:4px 12px}.neonk i{width:14px;height:14px;margin-right:8px;background:conic-gradient(#1d2330 0 50%,#ffe28a 0);box-shadow:0 0 0 2px var(--ink)}
 .hot{border-radius:0}.hot:hover{background:none}.hot .tp{display:none;position:absolute;z-index:3;left:50%;top:calc(100% - 4px);transform:translateX(-50%);width:max-content;max-width:min(250px,46vw);padding:8px 12px;background:#1d2330;color:#fff;font-size:.9rem;line-height:1.35;box-shadow:0 0 0 2px #ffd98a;pointer-events:none}.hot .tp b{display:block}.hot:hover .tp,.hot:focus-visible .tp{display:block}.hot.li .tp{left:0;transform:none}.hot.re .tp{left:auto;right:0;transform:none}.hot.un .tp{top:auto;bottom:calc(100% - 6px)}
 .szene .stage,.szene .blasen{max-width:640px;margin-left:auto;margin-right:auto}.szene .stage{margin-top:0;margin-bottom:14px}.szene .stage canvas{aspect-ratio:16/9;display:block;width:100%;height:auto}.szn{font-weight:600}.szk{margin:12px 3px}.blasen{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:96px;align-items:end;margin-bottom:12px}.bl{margin:0;opacity:0;position:relative}.bl.leise{opacity:.5;text-align:center;letter-spacing:.2em}.bl.da{opacity:1;background:#fff;color:#1d2330;padding:10px 13px;box-shadow:0 -3px 0 #1d2330,0 3px 0 #1d2330,-3px 0 0 #1d2330,3px 0 0 #1d2330}.bl.da::after{content:"";position:absolute;top:100%;left:22%;width:9px;height:6px;background:#fff;box-shadow:-3px 0 0 #1d2330,3px 0 0 #1d2330,0 3px 0 #1d2330}.bl.r.da::after{left:74%}
 @media(max-width:640px){.hot .tp{display:none!important}.blasen{gap:9px;min-height:120px;font-size:.93rem}.bl.da{padding:8px 9px}}@media(prefers-reduced-motion:no-preference){.bl.da{animation:auf .2s steps(3) 1}@keyframes auf{from{transform:translateY(8px)}}}/* Zusätze Kronendach */
 :root{--fo:#a8501f;--c:#1b4d35}
-.hero>canvas{image-rendering:auto;aspect-ratio:360/168}.hero.small>canvas{aspect-ratio:360/168}.hero .kopf{position:absolute;right:10px;top:8px;z-index:4;margin:0}.neonk{display:inline-flex;align-items:center}.hero .pause{position:absolute;right:10px;bottom:10px;font-size:.85rem;padding:5px 10px;min-height:44px}.stage{position:relative}.szene .act{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.szene .act p{margin:0}.szk{margin:16px 0}
+.neonk{display:inline-flex;align-items:center;min-height:44px}.neu{flex:none}.stage{position:relative}.szene .act{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.szene .act p{margin:0}.szk{margin:16px 0}
 button{transition:background .12s}button:active:not(:disabled){transform:translateY(1px)}.tools button:hover canvas{outline:2px solid #f2a51e}
-@media(max-width:720px){.hero .pause{bottom:5px;right:5px}.hero .kopf{right:5px;top:5px}.neonk{min-height:44px;font-size:.8rem;padding:3px 8px}}
+@media(max-width:720px){.neonk{min-height:44px;font-size:.8rem;padding:3px 8px}}
 @media screen{.neon{--ink:#f1ecff;--mut:#bdb3e6;--pap:#140b30;--bg:#0b0524;--line:#6a55c8;--leaf:#b9f03c;--clay:#ff9a4a;--soft:#20144a;--ok:#7cc4ff;--okbg:#0e2547;--ko:#ff9a4a;--kobg:#33190b;--kotx:#ffd0a8;--fo:#48e8ff;--c:#b9f03c;color-scheme:dark}.neon,.neon body{background:#0b0524}
-.neon .card{box-shadow:6px 6px 0 #2a1a5c}.neon :is(button,.btn,textarea,input,select,.ord li,.voice,.ev>div,.bar,.rep,.mb .bar){background:var(--pap);color:var(--ink)}.neon :is(button:hover,.btn:hover){background:var(--soft);border-color:#48e8ff}.neon :is(button.pri,.btn.pri,button.pri:hover,.btn.pri:hover,button[aria-pressed=true]:not(.opt)){background:#b9f03c;color:#14200a}.neon nav{background:#160c38}.neon nav a[aria-current]{background:#3a1470;box-shadow:inset 0 -5px #48e8ff}.neon nav i.full:after{border-color:#160c38}.neon .hero{border-bottom-color:#ff4fc0;background:#160c38}.neon .fb{color:#cfe6ff}.neon .fb.ko{color:var(--kotx)}.neon .fb.n{color:var(--ink)}.neon :is(.charts svg,figure>svg){background:#f4f7f9!important}.neon .card .plot .cells button{background:none}.neon .cells em{background:#140b30;color:#fff}.neon .card .plot .cells button:hover{background:#48e8ff40}.neon :is(th){background:var(--soft)}.neon .cells .pl:after{outline-color:#17251f}.neon .bar u{background:#fff}.neon .link button[aria-label]{min-width:46px}}
+.neon .card{box-shadow:6px 6px 0 #2a1a5c}.neon :is(button,.btn,textarea,input,select,.ord li,.voice,.ev>div,.bar,.rep,.mb .bar){background:var(--pap);color:var(--ink)}.neon :is(button:hover,.btn:hover){background:var(--soft);border-color:#48e8ff}.neon :is(button.pri,.btn.pri,button.pri:hover,.btn.pri:hover,button[aria-pressed=true]:not(.opt)){background:#b9f03c;color:#14200a}.neon nav{background:#160c38}.neon nav a[aria-current]{background:#3a1470;box-shadow:inset 0 -5px #48e8ff}.neon nav i.full:after{border-color:#160c38}.neon .kopfz{background:#160c38}.neon .fb{color:#cfe6ff}.neon .fb.ko{color:var(--kotx)}.neon .fb.n{color:var(--ink)}.neon :is(.charts svg,figure>svg){background:#f4f7f9!important}.neon .card .plot .cells button{background:none}.neon .cells em{background:#140b30;color:#fff}.neon .card .plot .cells button:hover{background:#48e8ff40}.neon :is(th){background:var(--soft)}.neon .cells .pl:after{outline-color:#17251f}.neon .bar u{background:#fff}.neon .link button[aria-label]{min-width:46px}}
 .hot{position:absolute;display:block;z-index:2;text-decoration:none}.hot:hover,.hot:focus-visible{z-index:5}
 </style></head><body>
-<header class="hero"><div class="kopf"></div><canvas id="hero" role="img"></canvas><h1><canvas id="ttl" role="img" aria-label="Unter dem Kronendach"></canvas></h1><div id="strip"></div></header>
+<header class="kopfz"><h1><canvas id="ttl" role="img" aria-label="Unter dem Kronendach"></canvas></h1><div class="neu"></div></header>
 <nav aria-label="Stationen"></nav><main class="wrap" id="app"></main>
 <footer class="wrap"><div class="row"><button data-act="save">Stand als Datei sichern</button><button data-act="load">Stand laden</button><button data-act="wipe">Neu beginnen</button><input type="file" id="file" accept=".json,application/json" hidden></div><p id="msg" role="status"></p>
 <p>Deine Eingaben bleiben nur in diesem Browserfenster und werden nirgendwohin gesendet. Beim Schließen des Fensters gehen sie verloren. Sichere deshalb vorher deinen Stand.</p>
@@ -349,43 +352,12 @@ const maniok=(R,x,gy)=>spr(R,x,gy-6,['.g.g.','g.g.g','.gsg.','..s..','..s..','.e
 function soil(R,x,w,gy,h,rd,litter=1){R(x,gy,w,h,C.so3);R(x,gy,w,3,C.so2);if(litter)R(x,gy,w,1,C.so1);
  for(let i=0;i<w*h/22;i++)R(x+rd()*w,gy+4+rd()*(h-4),rd()<.5?2:1,1,rd()<.5?C.so4:C.so2)}
 function roots(R,x,gy,n,d,rd){for(let k=-1;k<2;k+=2)for(let j=0;j<2;j++)for(let i=0;i<n;i++)R(x+k*i,gy+1+j*2+(i*d/n+rd()*.8|0),1,1,C.tr2)}
-/* Panorama der Startseite: 6 Abschnitte zu 60 px */
-function hero(){const W=360,H=168,gy=136,{c,g,R}=mk(W,H),rd=rng(11);
- R(0,0,W,30,C.sky3);R(0,30,W,24,C.sky2);R(0,54,W,90,C.sky1);for(let i=0;i<W;i+=2){R(i,29,1,1,C.sky2);R(i,53,1,1,C.sky1)}
- disc(R,300,40,9,9,'#fff6d2');
- [[70,14,118,8],[96,18,128,4]].forEach((w,i)=>R(w[0]+i*110,w[1],w[3]*7,2,'#eaf0dc'));
- for(let x=-6;x<W;x+=9)crown(R,x,104+rd()*8,9,8,rd,[C.far2,C.far,C.far,'#a5c3a5','#b5cfae']);R(0,112,W,24,C.far);
- for(let x=-6;x<W+9;x+=11)crown(R,x,120+rd()*6,9,9,rd,[C.g2,C.far2,C.far2,'#7fab80',C.far]);R(0,126,W,10,C.far2);
- // 1 Fluss
- soil(R,0,W,gy,H-gy,rd);R(0,gy-1,W,1,C.g3);
- R(0,gy+1,54,14,C.wa);for(let i=0;i<9;i++)R(rd()*46,gy+3+rd()*10,5,1,C.wa2);R(0,gy-1,54,2,C.wa2);R(54,gy,3,6,C.so2);
- R(17,gy-1,18,2,C.tr);R(15,gy-2,3,2,C.tr);R(34,gy-2,3,2,C.tr);man(R,24,gy-1,C.red,1);R(28,gy-9,1,12,C.tr2);
- palm(R,4,gy,46);palm(R,50,gy,52);
- // 2 Wald
- for(let x=60;x<122;x+=6){crown(R,x,gy-5-rd()*8,6,5,rd)}
- [[62,58,9,8],[80,62,10,8],[112,60,10,8],[122,48,8,7],[94,52,10,8],[70,92,14,11],[88,84,13,10],[116,90,14,11],[104,78,12,10],[98,121,18,11]].forEach(t=>tree(R,t[0],gy,t[1],t[2],t[3],rd));
- [66,84,98,116].forEach(x=>roots(R,x,gy,9,4,rd));man(R,125,gy,C.blue);
- // 3 Parzelle
- for(let x=133;x<160;x+=7)maniok(R,x,gy);man(R,161,gy,C.red,1);
- for(let x=168;x<186;x+=7)pepper(R,x,gy);
- // 4 Weide, Hang mit Rinne
- R(186,gy-1,52,1,C.straw);for(let i=0;i<20;i++)R(186+rd()*50,gy-2,1,1,C.g4);cow(R,192,gy-1,1);cow(R,208,gy-1,0);cow(R,222,gy-1,1);
- tree(R,232,gy,34,8,6,rd);[200,217].forEach(x=>{R(x,gy-1,3,5,C.so1);R(x+1,gy+4,1,3,C.so1)});
- // 5 Haus und Menschen
- house(R,250,gy);man(R,274,gy,C.blue);man(R,279,gy,C.nut);man(R,285,gy,C.red,1);man(R,290,gy,C.g3);palm(R,246,gy,38);
- // 6 Agroforst
- for(let x=304;x<360;x+=14){cacao(R,x,gy,rd);roots(R,x,gy,5,4,rd)}[311,339].forEach(x=>palm(R,x,gy,44));tree(R,325,gy,64,12,8,rd);tree(R,353,gy,58,11,8,rd);pepper(R,318,gy);pepper(R,346,gy);man(R,331,gy,C.white,1);
- return c}
 /* Bild vergröbern: Mittelwert je Zelle */
 function coarse(c,x0,x1,k,y0=0,y1=c.height){const g=c.getContext('2d');if(k<2)return;const d=g.getImageData(x0,y0,x1-x0,y1-y0),w=x1-x0,h=y1-y0,a=d.data;
  for(let y=0;y<h;y+=k)for(let x=0;x<w;x+=k){let r=[0,0,0],n=0;for(let j=y;j<Math.min(h,y+k);j++)for(let i=x;i<Math.min(w,x+k);i++){const q=(j*w+i)*4;r[0]+=a[q];r[1]+=a[q+1];r[2]+=a[q+2];n++}
   for(let j=y;j<Math.min(h,y+k);j++)for(let i=x;i<Math.min(w,x+k);i++){const q=(j*w+i)*4;for(let z=0;z<3;z++)a[q+z]=r[z]/n}}g.putImageData(d,x0,y0)}
 const dec=s=>{const o=[];s.replace(/(\d*)([a-f])/g,(_,n,l)=>{for(let i=0;i<(n||1);i++)o.push(l.charCodeAt(0)-97)});return o};
-function heroProg(st){const c=hero();st.forEach((s,i)=>coarse(c,i*60,i*60+60,s===2?1:s===1?4:12));
- const{R}={R:(x,y,w,h,f)=>{const g=c.getContext('2d');g.fillStyle=f;g.fillRect(x,y,w,h)}};
- return c}
-function title(){const a=GEO.t1,b=GEO.t2,{c,R}=mk(Math.max(a.w,b.w)+2,32);
- [[a,0],[b,14]].forEach(([t,oy])=>{const p=dec(t.r);[[1,1,C.g0],[0,0,'#fffbe9']].forEach(([dx,dy,f])=>p.forEach((v,i)=>v&&R(i%t.w+dx,(i/t.w|0)+oy+dy-1,1,1,f)))});return c}
+function title(){const a=GEO.t1,b=GEO.t2,{c,R}=mk(a.w+b.w+6,18);[[a,0],[b,a.w+5]].forEach(([t,ox])=>dec(t.r).forEach((v,i)=>v&&R(i%t.w+ox,i/t.w|0,1,1,'#fffbe9')));return c}
 /* ---- Aufsicht: Kachel 32 x 32 = 100 m x 100 m, Pflanzen vergrößert ---- */
 function blob(R,cx,cy,r,rd,p=[C.g0,C.g1,C.g2,C.g3,C.g4]){disc(R,cx+1,cy+2,r,r,p[0]);disc(R,cx,cy,r,r,p[2]);disc(R,cx-1,cy-1,Math.max(1,r-2),Math.max(1,r-2),p[3]);
  for(let i=0;i<r*2;i++)R(cx-r*.6+rd()*r,cy-r*.7+rd()*r,1,1,p[4]);for(let i=0;i<r;i++)R(cx+rd()*r*.7,cy+rd()*r*.7,1,1,p[1])}
@@ -400,6 +372,27 @@ function tile(R0,X,Y,u,s,t,seed){const rd=rng(seed*97+5),R=(x,y,w,h,f)=>{x|=0;y|
  if(u==='p'){ground(soilc,sp,30);for(let y=2;y<32;y+=7)for(let x=2;x<32;x+=6){const k=seed<0||t===99;R(x,y+1,3,4,k?C.tr:C.g1);R(x,y,3,3,k?C.straw:C.g3);if(!k)R(x+1,y+1,1,1,C.red)}}
  if(u==='a'){ground(t>2?C.g1:soilc,t>2?C.g2:sp,34);for(let y=5;y<32;y+=11){for(let x=4;x<32;x+=8){const alt=(x/8+y/11|0)%2;
   if(t<2){star(R,x,y,alt?2:1);R(x+3,y+2,2,3,C.g3)}else if(alt)star(R,x,y,t>2?5:4);else{blob(R,x,y,t>2?4:3,rd);R(x+1,y+1,1,2,C.nut)}}R(0,y+5,32,1,t>2?C.g0:C.so2)}if(t>2)blob(R,16,16,6,rd,[C.g0,C.g2,C.g3,C.g4,C.g5])}}
+/* Luftbild, 3 x 2 Kacheln zu 48 px, eine je Station. Steht still; offen = Zellen von 12 px, begonnen = 4 px, geschafft = scharf */
+let LU=null;
+function luftScharf(){if(LU)return LU;const W=144,H=96,{c,R}=mk(W,H),rd=rng(21),K=(x0,y0,x1,y1)=>(x,y,w,h,q)=>{const a=Math.max(x|0,x0),b=Math.max(y|0,y0),e=Math.min((x|0)+w,x1),d=Math.min((y|0)+h,y1);if(e>a&&d>b)R(a,b,e-a,d-b,q)};
+ // Wald als Grund
+ R(0,0,W,H,C.g0);for(let y=-2;y<H+6;y+=7)for(let x=(y/7&1)*4-2;x<W+6;x+=8)blob(R,x+(rd()*3|0),y+(rd()*3|0),4+(rd()*2|0),rd,rd()<.2?[C.g0,C.g1,C.g1,C.g2,C.g3]:undefined);
+ // 3 Parzelle: vier Felder
+ [[98,2,'m'],[121,2,'p'],[98,25,'a'],[121,25,'m']].forEach(([x,y,u],i)=>{tile(K(x,y,x+22,y+22),x,y,u,i===3?22:50,u==='a'?3:2,i+3)});
+ // 4 Weide mit Rinnen zum Fluss
+ {const k=K(16,54,47,96);k(0,0,W,H,C.straw);for(let i=0;i<70;i++)k(16+rd()*31,54+rd()*42,2,1,rd()<.5?C.so4:C.g4);for(let j=0;j<3;j++)for(let i=0;i<20;i++){k(38-i,62+j*12+Math.sin(i/3+j)*2,1,2,C.so3);if(i>9)k(38-i,64+j*12+Math.sin(i/3+j)*2,1,1,C.so1)}cow(k,33,71,1);cow(k,24,83,0);cow(k,35,93,1)}
+ // 6 Agroforst in Reihen
+ {const k=K(98,52,142,94);k(98,52,44,42,C.g1);for(let y=56,q=0;y<96;y+=9,q++){k(98,y+4,44,1,C.g0);for(let x=101+(q%2)*5;x<144;x+=10){blob(k,x,y,3,rd);k(x+1,y+1,1,2,C.nut);star(k,x+5,y,3)}}[[108,65],[130,74],[114,84]].forEach(t=>blob(k,t[0],t[1],6,rd,[C.g0,C.g2,C.g3,C.g4,C.g5]))}
+ // Weg von den Häusern zu den Feldern
+ for(let x=50;x<98;x++)R(x,74+Math.round(Math.sin(x/11)*2),1,3,C.so4);for(let y=47;y<75;y++)R(94+Math.round(Math.sin(y/7)),y,3,1,C.so4);
+ // 5 Siedlung
+ {const k=K(50,50,94,95);[[54,56,12,8,'#b63a26'],[71,54,10,8,C.straw],[58,82,13,8,C.straw],[77,82,10,8,'#c9d1d4']].forEach(([x,y,w,h,f])=>{k(x-2,y-2,w+5,h+6,C.so4);k(x+2,y+2,w,h,C.so1);k(x,y,w,h,f);k(x,y+(h>>1),w,1,C.ink);k(x,y,w,1,'#fffbe9')});[[56,70],[70,72],[83,71],[74,79]].forEach(([x,y],i)=>{k(x+1,y+1,2,2,C.so1);k(x,y,2,2,[C.blue,C.red,C.nut,C.white][i])})}
+ // 2 Bodengrube im Wald
+ {R(61,14,24,20,C.so3);for(let i=0;i<26;i++)R(61+rd()*22,14+rd()*19,2,1,C.so2);R(66,18,14,12,C.so1);R(67,19,12,3,C.so2);R(67,22,12,7,C.so4);R(67,19,1,10,C.white);R(82,20,2,2,C.blue)}
+ // 1 Fluss mit Steg, Boot und Ortsmarke
+ for(let y=0;y<H;y++){const x=Math.round(13+Math.sin(y/15)*8-(y>50?(y-50)*.12:0));R(x-8,y,18,1,C.so2);R(x-7,y,16,1,C.wa);if(y%7===3)R(x-3+(y%3)*3,y,4,1,C.wa2)}R(26,20,14,3,C.tr2);R(26,22,14,1,C.tr);R(27,26,9,3,C.tr);R(28,27,7,1,C.straw);R(35,8,2,11,C.white);R(35,8,9,6,C.red);
+ return LU=c}
+function luft(st){const s=luftScharf(),{c,g}=mk(144,96);g.drawImage(s,0,0);st.forEach((z,i)=>{const x=i%3*48,y=(i/3|0)*48;coarse(c,x,x+48,z===2?1:z===1?4:12,y,y+48)});return c}
 /* view: use | soil | ero */
 function plot(cells,view='use',sick=0,turb=0){const W=188,H=160,{c,g,R}=mk(W,H),rd=rng(3);
  const wa=turb>45?C.wa3:turb>25?'#6d8a62':C.wa,w2=turb>45?'#c99a55':turb>25?'#93a878':C.wa2;
@@ -438,24 +431,13 @@ function profile(mode,inPl=41){const W=240,H=170,gy=112,{c,R}=mk(W,H),rd=rng(8);
   for(let i=0;i<6;i++)dot(12+i*30,gy+5+(i*5)%9);for(let i=0;i<7;i++)dot(208+(i*13)%28,gy+8+(i*7)%13);
   for(let i=0;i<40;i++)R(rd()*W,rd()*gy,1,4,'#9db8b2')}
  return c}
-return{C,mk,hero,heroProg,title,plot,icon,region,world,profile,tile,RG}})();
-</script><script id="kd-wald">/* Leben im Panorama: jede geschaffte Station wird scharf und beginnt sich zu bewegen */
-const WALD=(()=>{let t=0,l=0,hov=-1,vor='',stp=-2;const rnd=i=>((Math.sin(i*127.1)*43758.5)%1+1)%1;
-const vogel=(p,x,y,f,c,d=1)=>{const a=Math.sin(f)>0;p.R(x,y,4,1,c);p.R(x+(d>0?4:-1),y,1,1,'#17251f');p.R(x+1,a?y-2:y+1,2,2,c)};
-const leben=[
- (p,t)=>{for(let i=0;i<9;i++)p.R(3+rnd(i)*42+Math.sin(t*.7+i)*3,138+rnd(i+9)*10,4,1,Math.sin(t*2+i*2)>0?'#9fd6d2':'#5aa9ac');const u=(t*.22)%1;if(u<.16){const k=u/.16;p.R(38+k*8,136-Math.sin(k*Math.PI)*9,3,2,'#c9d6d2');p.R(k<.5?37+k*8:41+k*8,136-Math.sin(k*Math.PI)*9,1,1,'#8fa6a2')}},
- (p,t)=>{for(let i=0;i<3;i++){const u=(t*.07+i*.37)%1;vogel(p,60+u*62,46+i*13+Math.sin(u*9+i)*5,t*13+i,['#c0392b','#2f5d9c','#f2a51e'][i])}for(let i=0;i<5;i++){const u=(t*.09+i*.21)%1;p.R(66+i*11+Math.sin(u*9+i)*4,78+u*56,2,1,i%2?'#86b54f':'#c3d56a')}},
- (p,t)=>{for(let i=0;i<4;i++){const s=Math.round(Math.sin(t*1.8+i));p.R(133+i*7+s,128,1,2,'#c3d56a')}const u=(t*.3)%1;p.R(150+Math.sin(t*2.2)*8,120+Math.cos(t*3)*4,2,1,'#f2a51e');p.R(151+Math.sin(t*2.2)*8,119+Math.cos(t*3)*4+(t*8%2|0),1,1,'#fff6d2')},
- (p,t)=>{const x=205+Math.sin(t*.3)*6;p.R(x,133,3,2,'#f7f3e3');p.R(x+3,131,1,3,'#f7f3e3');p.R(x+4,131+(Math.sin(t*2)>.6?3:0),1,1,'#f2a51e');p.R(x+1,135,1,1,'#8c4c05');for(let i=0;i<6;i++)p.R(186+rnd(i)*48+Math.sin(t*1.5+i),133,1,2,'#cdbb6a')},
- (p,t)=>{for(let i=0;i<5;i++){const u=(t*.18+i*.2)%1;p.ctx.globalAlpha=(1-u)*.6;p.R(262+Math.sin(u*6+i)*3+u*5,116-u*26,2+u*4,2+u*2,'#f4efe2');p.ctx.globalAlpha=1}const h=Math.round(Math.abs(Math.sin(t*3))*1.4);p.R(282,127-h,2,1,'#b63a26')},
- (p,t)=>{for(let i=0;i<4;i++)if(Math.sin(t*1.4+i*1.7)>.2)p.R(308+i*14,127,1,1,'#fff6d2');const u=(t*.06)%1;vogel(p,356-u*54,64+Math.sin(u*12)*7,t*12,'#4a8f4a',-1);p.R(332+Math.sin(t*2.6)*9,113+Math.cos(t*2)*4,1,1,'#f2a51e')}];
-const W={st:[],neu:0,bild:null,
-sz:{o:'wald',A:'Lena',B:'Tarek',pa:{...GFX.FIG6[0],j:'#c98a3a'},pb:{...GFX.FIG6[1],j:'#4a7a5a'},u:'Halte unten deine Vermutung fest.',n:'Am Rand des Regenwalds bei Tomé-Açu. Links steht hoher Wald, rechts beginnt ein Feld.',a:'So viele riesige Bäume. Der Boden hier muss unglaublich fruchtbar sein!',b:'Aber manche Felder nebenan wurden nach wenigen Ernten aufgegeben. Wie passt das zusammen?',d(p,t){p.R(150,132,22,3,'#8d6a45');p.R(152,108,3,40,'#6b4a2f');p.R(140,96,42,16,'#f7f3e3');p.R(140,96,42,1,'#ffffff');p.R(140,111,42,1,'#c9c2a8');p.lab(161,107,'Tomé-Açu',{a:'c',c:'#17251f',b:1});for(let i=0;i<4;i++){const u=(t*.12+i*.25)%1;p.R(70+i*20+Math.sin(u*8+i)*4,60+u*88,2,1,'#86b54f')}const u=(t*.08)%1;vogel(p,50+u*220,58+Math.sin(u*14)*5,t*13,'#c0392b')}},
-strip(page,names,st){const k=page+st.join('');if(k===stp)return;stp=k;document.getElementById('strip').innerHTML=page?'':names.map((n,i)=>`<a class="hot un${i<1?' li':i>4?' re':''}" data-h="${i}" href="#${i+1}" tabindex="-1" aria-hidden="true" style="left:${i/.06}%;top:38%;width:${1/.06}%;height:62%"><span class="tp"><b>${i+1}. ${n}</b>${['noch grob: Station öffnen','begonnen','geschafft, hier ist jetzt Leben'][st[i]]}</span></a>`).join('')+GFX.ruheKnopf()},
-start(){document.querySelector('.hero .kopf').innerHTML=GFX.knopf();for(const[e,v]of[['pointerover',1],['pointerout',0]])document.addEventListener(e,x=>{const h=x.target.closest&&x.target.closest('.hot');if(h)hov=v?+h.dataset.h:-1});addEventListener('gfx',()=>W.neu=1);GFX.mitAuftakt();requestAnimationFrame(f)}};
-function f(now){requestAnimationFrame(f);const dt=Math.min(.05,(now-l)/1000||0);l=now;if(!GFX.ruhe)t+=dt;const c=document.getElementById('hero');if(!W.bild)return;const b=c.getBoundingClientRect(),k=hov+''+c.clientWidth;if((b.bottom<0||GFX.ruhe)&&!W.neu&&k===vor)return;W.neu=0;vor=k;
- GFX.blit(c,360,168,p=>{p.hinten(()=>{p.ctx.drawImage(W.bild,0,0);for(let i=0;i<3;i++){const x=(i*150+t*2.4)%420-50;p.ctx.globalAlpha=.55;p.R(x,12+i*6,34,3,'#f4f6ea');p.R(x+6,10+i*6,20,2,'#f4f6ea');p.ctx.globalAlpha=1}});for(let i=0;i<3;i++)vogel(p,(i*13+t*9)%420-20,22+i*4+Math.sin(t+i)*2,t*9+i,'#5a564f');W.st.forEach((s,i)=>s===2&&leben[i](p,t));if(W.st[1]===2)p.glow(92,60,60,[.35,.33,.12]);if(W.st[4]===2)p.glow(258,124,22,[.5,.35,.1])},{t,spot:hov>=0&&[hov*60+30,110,44]})}
-return W})();
+return{C,mk,luft,title,plot,icon,region,world,profile,tile,RG}})();
+</script><script id="kd-wald">/* Kurze Szene am Waldrand und das Luftbild, das den Lernstand zeigt */
+const WALD=(()=>{const vogel=(p,x,y,f,c,d=1)=>{const a=Math.sin(f)>0;p.R(x,y,4,1,c);p.R(x+(d>0?4:-1),y,1,1,'#17251f');p.R(x+1,a?y-2:y+1,2,2,c)};
+const Z=['offen','begonnen','geschafft'];
+return{sz:{o:'wald',A:'Lena',B:'Tarek',pa:{...GFX.FIG6[0],j:'#c98a3a'},pb:{...GFX.FIG6[1],j:'#4a7a5a'},u:'Halte unten deine Vermutung fest.',n:'Am Rand des Regenwalds bei Tomé-Açu. Links steht hoher Wald, rechts beginnt ein Feld.',a:'So viele riesige Bäume. Der Boden hier muss unglaublich fruchtbar sein!',b:'Aber manche Felder nebenan wurden nach wenigen Ernten aufgegeben. Wie passt das zusammen?',d(p,t){p.R(150,132,22,3,'#8d6a45');p.R(152,108,3,40,'#6b4a2f');p.R(140,96,42,16,'#f7f3e3');p.R(140,96,42,1,'#ffffff');p.R(140,111,42,1,'#c9c2a8');p.lab(161,107,'Tomé-Açu',{a:'c',c:'#17251f',b:1});for(let i=0;i<4;i++){const u=(t*.12+i*.25)%1;p.R(70+i*20+Math.sin(u*6+i)*4,60+u*88,2,1,'#86b54f')}const u=(t*.08)%1;vogel(p,50+u*220,58+Math.sin(u*14)*5,t*5,'#c0392b')}},
+/* klein: nur Bild; sonst Kacheln als Links mit Beschriftung */
+bild(st,names,klein){return`<div class="luft${klein?' mini':''}"><canvas role="img" aria-label="Luftbild in sechs Kacheln: ${names.map((n,i)=>n+' '+Z[st[i]]).join(', ')}"></canvas>${names.map((n,i)=>klein?`<i class="k${st[i]}"></i>`:`<a class="k${st[i]}" href="#${i+1}" aria-label="Station ${i+1}, ${n}, ${Z[st[i]]}"><span>${i+1} ${n}</span></a>`).join('')}</div>`},Z}})();
 </script><script id="kd-app">(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -494,13 +476,13 @@ const card=(h,b,c='')=>`<section class="card ${c}">${h?`<h3>${h}</h3>`:''}${b}</
 const mc=k=>{const m=D.mc[k],s=S.a[k];return`<p><b>${m.q}</b></p>${m.o.map((o,i)=>`<button class="opt ${s===i?(o[1]?'ok':'ko'):''}" id="${k}-${i}" data-mc="${k}" data-i="${i}" aria-pressed="${s===i}"><b></b><span>${o[0]}</span></button>`).join('')}<div aria-live="polite">${s!=null?`<div class="fb ${m.o[s][1]?'':'ko'}">${m.o[s][2]}</div>`:''}</div>`};
 const text=(k,q,st=[],h=0)=>`<p id="l-${k}"><b>${q}</b></p>${st.length?`<div class="chips" aria-label="Satzanfänge">${st.map(x=>`<button data-st="${k}">${x}</button>`).join('')}</div>`:''}<textarea id="t-${k}" data-t="${k}" aria-labelledby="l-${k}" maxlength="4000" ${h?`style="min-height:${h}px"`:''}>${esc(S.t[k])}</textarea>`;
 const help=(t,b)=>`<details><summary>${t}</summary><div>${b}</div></details>`;
-const next=i=>`<div class="row"><a class="btn pri" href="#${i}">Weiter: ${D.names[i-1]}</a><span class="mut" id="stz"></span></div>`;
+const next=i=>`<div class="row"><a class="btn pri" href="#${i}">Weiter: ${D.names[i-1]}</a><span class="mut" id="stz"></span></div><figure class="weit">${WALD.bild([0,1,2,3,4,5].map(state),D.names,1)}<figcaption>Dein Luftbild: Jede geschaffte Station macht eine Kachel scharf.</figcaption></figure>`;
 const cv=(id,label)=>`<canvas data-cv="${id}" role="img" aria-label="${label}"></canvas>`;
 const nf=v=>String(v).replace('.',',');
 /* Seiten */
 const P=[
-()=>`${card('',`<p class="lead"><b>Tomé-Açu, Brasilien.</b> Wo der Regenwald endet, beginnen Felder, Weiden und Pflanzungen. Eine Familie will hier von 25 Hektar Land leben, nicht nur ein Jahr, sondern fünfzehn.</p><p class="lead">Finde heraus: <b>Lässt sich der tropische Regenwald nutzen, ohne dass Boden und Wald verloren gehen?</b></p><p>Das Bild oben ist noch grob. Mit jeder geschafften Station wird ein Stück davon scharf, denn so arbeiten auch Rasterkarten: Je feiner die Pixel, desto mehr erkennst du.</p>`)}
-${GFX.auftakt('wald',WALD.sz)}${card('Zuerst deine Vermutung',`<p><b>${D.pre.q}</b></p>${D.pre.o.map((o,i)=>`<button class="opt" id="pre-${i}" data-mc="pre" data-i="${i}" aria-pressed="${S.a.pre===i}"><b></b><span>${o}</span></button>`).join('')}<p class="mut" aria-live="polite">${S.a.pre!=null?'Notiert. Ob deine Vermutung trägt, prüfst du ab Station 2. Am Ende kommst du darauf zurück.':'Hier gibt es noch kein Richtig oder Falsch.'}</p>`)}
+()=>`${card('',`<div class="two start"><div><p class="lead"><b>Tomé-Açu, Brasilien.</b> Wo der Regenwald endet, beginnen Felder, Weiden und Pflanzungen. Eine Familie will hier von 25 Hektar Land leben, nicht nur ein Jahr, sondern fünfzehn.</p><p class="lead">Finde heraus: <b>Lässt sich der tropische Regenwald nutzen, ohne dass Boden und Wald verloren gehen?</b></p><p>Das Luftbild ist noch grob. Mit jeder geschafften Station wird eine Kachel scharf, denn so arbeiten auch Rasterkarten: Je feiner die Pixel, desto mehr erkennst du.</p></div><figure>${WALD.bild([0,1,2,3,4,5].map(state),D.names)}<figcaption>Luftbild, frei gezeichnet. Tippe eine Kachel an, um die Station zu öffnen.</figcaption></figure></div>`)}
+${GFX.auftakt('wald',WALD.sz)}<p class="ruh">${GFX.ruheKnopf()}</p>${card('Zuerst deine Vermutung',`<p><b>${D.pre.q}</b></p>${D.pre.o.map((o,i)=>`<button class="opt" id="pre-${i}" data-mc="pre" data-i="${i}" aria-pressed="${S.a.pre===i}"><b></b><span>${o}</span></button>`).join('')}<p class="mut" aria-live="polite">${S.a.pre!=null?'Notiert. Ob deine Vermutung trägt, prüfst du ab Station 2. Am Ende kommst du darauf zurück.':'Hier gibt es noch kein Richtig oder Falsch.'}</p>`)}
 ${card('Sechs Stationen',`<ol>${D.names.map((n,i)=>`<li><a href="#${i+1}">${['Ort finden, Pixel lesen','Unter die Erde schauen','25 Hektar, 15 Jahre: selbst entscheiden','Ursachen und Folgen verknüpfen','Wer beschreibt den Raum wie?','Beurteilen und zurückblicken'][i]}</a> <span class="mut">(etwa ${D.time[i]}) ${['','begonnen','geschafft'][state(i)]}</span></li>`).join('')}</ol><p class="mut">Arbeite zu zweit an einem Gerät. Sichere deinen Stand am Ende der Stunde mit dem Knopf ganz unten.</p><a class="btn pri" href="#1">Los geht’s: Ort</a>`)}`,
 ()=>`<h2>1 Ort finden, Pixel lesen</h2>
 ${card('Finde Tomé-Açu',`<div class="two"><div><p>Tomé-Açu liegt bei etwa <b>2,4° Süd</b> und <b>48,2° West</b>. Eine Zelle der Karte ist 1° breit und 1° hoch, hier also rund 111 km mal 111 km. Die dicke Linie ist der Äquator, die übrigen Linien haben 10° Abstand.</p><p>Tippe die richtige Zelle an. Mit den Pfeiltasten kannst du die Auswahl verschieben.</p><p>Auswahl: <b id="sel">${selTxt()}</b></p><button class="pri" data-act="cell">Zelle prüfen</button><div aria-live="polite" id="cfb">${cellFb()}</div>
@@ -593,12 +575,13 @@ function paint(){$$('[data-cv]').forEach(e=>{const k=e.dataset.cv,A=ART;let c;
  else if(k.startsWith('ic-'))c=A.icon(k.slice(3));else if(k[0]==='v')c=portrait(+k[1]);if(c)put(e,c)});
  $$('[data-img]').forEach(e=>{const r=S.runs[+e.dataset.img];e.src=ART.plot(r.st.c,'use',r.st.sick,r.log[4].ero).toDataURL()})}
 let page=0,last=-1,hk='';
-function chrome(){const st=[0,1,2,3,4,5].map(state),h=$('.hero'),k=st.join();h.classList.toggle('small',page>0);if(k!==hk){WALD.bild=ART.heroProg(st);WALD.st=st;WALD.neu=1;hk=k}WALD.strip(page,D.names,st);
- $('#hero').setAttribute('aria-label',`Pixelbild: Fluss, Regenwald, Felder, Weide, Haus und Agroforst. ${st.filter(x=>x===2).length} von 6 Abschnitten sind scharf.`);$('.hero h1').hidden=page>0;
+function luft(){const st=[0,1,2,3,4,5].map(state);$$('.luft').forEach(l=>{const c=$('canvas',l);put(c,ART.luft(st));c.setAttribute('aria-label','Luftbild in sechs Kacheln: '+D.names.map((n,i)=>n+' '+WALD.Z[st[i]]).join(', '));$$('a,i',l).forEach((e,i)=>{e.className='k'+st[i];if(e.href)e.setAttribute('aria-label',`Station ${i+1}, ${D.names[i]}, ${WALD.Z[st[i]]}`)})})}
+function chrome(){const st=[0,1,2,3,4,5].map(state),k=st.join();if(k!==hk){hk=k;luft()}
+
  $('nav').innerHTML=['Start',...D.names].map((n,i)=>`<a href="#${i}" ${page===i?'aria-current="page"':''}><i class="${i?['','half','full'][st[i-1]]:S.a.pre!=null?'full':''}"></i>${n}${i?`<span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">${[', offen',', begonnen',', geschafft'][st[i-1]]}</span>`:''}</a>`).join('');
  const z=$('#stz');if(z&&page){const r=REQ[page-1]();z.textContent=`${r.filter(Boolean).length} von ${r.length} Teilen dieser Station geschafft`}}
-function render(){const id=document.activeElement?.id;page=Math.max(0,Math.min(7,parseInt(location.hash.slice(1))||0));$('#app').innerHTML=P[page]();$$('[data-act]').forEach(b=>b.id=b.id||'act-'+b.dataset.act);chrome();paint();if(page!==last){if(last>=0){scrollTo(0,0);const h=$('#app h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}last=page}else if(id)document.getElementById(id)?.focus({preventScroll:true});save()}
-addEventListener('hashchange',render);WALD.start();
+function render(){const id=document.activeElement?.id;page=Math.max(0,Math.min(7,parseInt(location.hash.slice(1))||0));$('#app').innerHTML=P[page]();$$('[data-act]').forEach(b=>b.id=b.id||'act-'+b.dataset.act);chrome();paint();luft();if(page!==last){if(last>=0){scrollTo(0,0);const h=$('#app h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}last=page}else if(id)document.getElementById(id)?.focus({preventScroll:true});save()}
+addEventListener('hashchange',render);$('.neu').innerHTML=GFX.knopf();GFX.mitAuftakt();
 const move=(dx,dy)=>{const c=S.cell||[-60,1];S.cell=S.cell?[Math.max(-80,Math.min(-31,c[0]+dx)),Math.max(-24,Math.min(15,c[1]+dy))]:c;S.cellTry=0;S.cellOk=0;render()};
 document.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d&&document.activeElement?.id==='map'){e.preventDefault();move(...d)}});
 document.addEventListener('click',e=>{const m=e.target.closest('#map canvas');if(m){const b=m.getBoundingClientRect();S.cell=[Math.min(-31,Math.floor((e.clientX-b.left)/b.width*50)-80),Math.max(-24,15-Math.floor((e.clientY-b.top)/b.height*40))];S.cellTry=0;S.cellOk=0;return render()}
