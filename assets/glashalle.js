@@ -1,5 +1,5 @@
 /* Gemeinsamer Hintergrund der Übersichtsseiten: Pixelbild als Textur, Licht, Spiegelung, Wind und Wetter im Shader. Keine Bilder, keine Anfragen. */
-(function(){
+function* halle(){
 "use strict";
 /* Figuren: Seitenansicht mit Laufzyklus, Sitzende, Tiere. Zelle 20 × 26, sechs Bilder je Figur. */
 var PW=20,PH=26,PF=6;
@@ -197,17 +197,17 @@ for(var q=126;q<182;q+=14){ [[0,-6],[0,-5],[0,-4],[0,-3],[1,-7],[2,-7],[3,-6],[3
   for(x=430;x<474;x++){ box(x,196,1,6,(x*5)%9<2?"#5b3f2a":"#7d5a3c",WALL); box(x,196,1,1,"#a07a55",WALL); } box(428,197,3,5,"#c69a6b",WALL); })();
 
 /* ---------- Bäume: R Helligkeitsstufe 0–5, G Schwingweite, B 1 Blatt / 2 Holz ---------- */
-function leaf(B,cx,cy,rx,ry,amp,seed){ for(var y=-ry-1;y<=ry+1;y++) for(var x=-rx-1;x<=rx+1;x++){ var X=cx+x|0,Y=cy+y|0,e=(x*x)/(rx*rx)+(y*y)/(ry*ry),n=hash((X>>1)+seed,(Y>>1)+seed*3),n2=hash(X+seed*7,Y); if(e>1.02-n*.42) continue; if(e<.7&&n2>.975) continue;
+function leaf(B,cx,cy,rx,ry,amp,seed){ var n,h0; for(var y=-ry-1;y<=ry+1;y++,h0=null) for(var x=-rx-1;x<=rx+1;x++){ var X=cx+x|0,Y=cy+y|0,e=(x*x)/(rx*rx)+(y*y)/(ry*ry); if(e>1.02) continue; if(h0!==X>>1) n=hash((h0=X>>1)+seed,(Y>>1)+seed*3); if(e>1.02-n*.42) continue; var n2=hash(X+seed*7,Y); if(e<.7&&n2>.975) continue;
   var l=2.9-(x/rx)*1.1-(y/ry)*1.9+(n-.5)*1.7+(n2-.5)*.7; if(e>.72&&y>0) l-=.6; l=Math.max(0,Math.min(5,Math.round(l))); var o=B.d[((Y|0)*W+(X|0))*4+2]; B.p(X,Y,l*40,amp,(X>=0&&X<W&&(o===160||o===120))?120:80,255); } }
 function wood(B,x0,y0,x1,y1,w,amp){ var n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1); for(var i=0;i<=n;i++){ var x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,k=Math.max(1,Math.round(w)); for(var j=0;j<k;j++) B.p(Math.round(x-k/2)+j,Math.round(y),(j===0?4:j===k-1&&k>1?1:2+(hash(x|0,y|0)>.7?1:0))*40,amp,160,255); } }
 function branch(B,x,y,a,l,w,d,s,amp,T){ var x1=x+Math.cos(a)*l,y1=y+Math.sin(a)*l; wood(B,x,y,x1,y1,w,amp); if(d===2&&hash(s,9)>.35||d===1) T.push([x1,y1]); if(d<=0||l<2.5) return; var k=2+(hash(s,d)>.62?1:0); for(var i=0;i<k;i++) branch(B,x1,y1,a+(i-(k-1)/2)*(.62+hash(s+i,d+3)*.42)+(hash(s,i+d)-.5)*.35,l*(.66+hash(s+i*3,d)*.16),w*.62,d-1,s*1.7+i+1,Math.min(255,amp+34),T); }
 function oak(B,x,base,h,seed,dens){ var T=[]; branch(B,x,base,-Math.PI/2+(hash(seed,1)-.5)*.16,h*.34,Math.max(2,h/19),6,seed,14,T); T.sort(function(a,b){ return b[1]-a[1]; }); T.forEach(function(t,i){ if(hash(i,seed+2)<dens*.62){ var r=h*(.075+hash(i,seed)*.055); leaf(B,t[0],t[1],r*1.35,r,110+(hash(i,4)*60|0),seed+i); } }); }
-(function(){ var i,x; for(i=0;i<17;i++){ x=8+i*39+(hash(i,8)-.5)*22; oak(TB,x,G,118+hash(i,2)*48-(i>9?22:0),i+3,.95); } for(i=0;i<60;i++) leaf(TB,i*11,G-10-hash(i,7)*10,9,9,40,i+90);
-  oak(TF,112,190,186,41,.8); oak(TF,634,192,190,57,.85); oak(TF,-6,196,170,66,.9);
-  for(i=0;i<9;i++) leaf(TF,404+i*9,172-hash(i,6)*5,8,7+hash(i,3)*4,46,i+200); for(i=0;i<6;i++) leaf(TF,386+i*8,184+(i%2)*4-hash(i,6)*5,8,6+hash(i,3)*4,46,i+320); /*immergrün*/ for(i=0;i<5;i++) leaf(TF,494+i*12,174,9,6,40,i+230);  for(i=0;i<4;i++) leaf(TF,66+i*17,178,10,6,40,i+280); })();
+{ let i,x; for(i=0;i<17;i++){ x=8+i*39+(hash(i,8)-.5)*22; oak(TB,x,G,118+hash(i,2)*48-(i>9?22:0),i+3,.95); yield; } for(i=0;i<60;i++) leaf(TB,i*11,G-10-hash(i,7)*10,9,9,40,i+90);
+  yield; oak(TF,112,190,186,41,.8); oak(TF,634,192,190,57,.85); oak(TF,-6,196,170,66,.9);
+  for(i=0;i<9;i++) leaf(TF,404+i*9,172-hash(i,6)*5,8,7+hash(i,3)*4,46,i+200); for(i=0;i<6;i++) leaf(TF,386+i*8,184+(i%2)*4-hash(i,6)*5,8,6+hash(i,3)*4,46,i+320); /*immergrün*/ for(i=0;i<5;i++) leaf(TF,494+i*12,174,9,6,40,i+230);  for(i=0;i<4;i++) leaf(TF,66+i*17,178,10,6,40,i+280); }
 
 /* Eiche vor dem Klassenflügel mit Astloch */
-oak(TF,526,208,168,23,.82); (function(){ for(var y=-4;y<=4;y++) for(var x=-3;x<=3;x++){ var e=x*x/9+y*y/16; if(e<=1.05) TF.p(526+x,166+y,e>.6?40:0,0,160,255); } })();
+yield; oak(TF,526,208,168,23,.82); (function(){ for(var y=-4;y<=4;y++) for(var x=-3;x<=3;x++){ var e=x*x/9+y*y/16; if(e<=1.05) TF.p(526+x,166+y,e>.6?40:0,0,160,255); } })();
 /* Sträucher vor dem Klassenflügel sind immergrün */
 (function(){ for(var y=150;y<196;y++) for(var x=376;x<570;x++){ var i=(y*W+x)*4; if(TF.d[i+3]&&(TF.d[i+2]===80||TF.d[i+2]===120)) TF.d[i+2]=60; } })();
 /* ---------- Shader ---------- */
@@ -283,6 +283,7 @@ function figTex(){ if(!atlas) return; gl.activeTexture(gl.TEXTURE4); gl.bindText
 var atlas=null; init();
 
 /* ---------- Figuren ---------- */
+yield;
 /* Jede Figur hat ihren eigenen Bereich; gezeichnet wird von hinten nach vorn (y).
    w: Weg [von, bis], y Fußlinie, v Tempo, e 1 innen · 2 außen, n auch abends */
 var LEUTE=[
@@ -351,4 +352,6 @@ var nb=document.getElementById("neon"),pb=document.getElementById("pause"); func
 nb.onclick=function(){ st.neon=!st.neon; namen(); merk(); light(); };
 pb.onclick=function(){ st.run=!st.run; namen(); dirty=true; };
 window.__halle={st:st,neu:light,zeit:function(t){ T=t; dirty=true; },wuerfeln:function(){ st.h=wuerfeln(); merk(); light(); },mass:size,frame:function(t){ T=t; bild(); return cv.toDataURL("image/png"); },cam:function(x,y,w,h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); gl.uniform2f(U.R,w,h); gl.uniform2f(U.C,x,y); }};
-})();
+}
+/* erst die Seite zeigen, dann das Bild in kleinen Schritten aufbauen: Links bleiben jederzeit bedienbar */
+addEventListener("load",function(){ requestAnimationFrame(function(){ setTimeout(function weiter(b){ if(!b.next().done) setTimeout(weiter,0,b); },0,halle()); }); });
