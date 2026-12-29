@@ -78,7 +78,6 @@ h2.mini{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(-
 /* Szene im Hintergrund (assets/glashalle.js); ohne Skript bleibt ein ruhiger Farbgrund */
 html{background:#3b4a63;}
 body{background:transparent;min-height:100vh;min-height:100dvh;}
-#standbild{position:fixed;inset:0;z-index:-2;background-repeat:no-repeat;}
 #szene{position:fixed;left:0;top:0;z-index:-1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;}
 .schalter{position:fixed;right:14px;top:14px;z-index:5;display:flex;gap:6px;}
 /* Titelband und Schalter sind durchsichtig: Die Lupe dahinter zeichnet die Szene (.lupe, glashalle.js) */
