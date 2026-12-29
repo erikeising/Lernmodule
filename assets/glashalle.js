@@ -1,4 +1,4 @@
-/* Gemeinsamer Hintergrund der Übersichtsseiten: Pixelbild als Textur, Licht, Spiegelung, Wind und Wetter im Shader. Keine Bilder, keine Anfragen. */
+/* Gemeinsamer Hintergrund der Übersichtsseiten: Pixelbild als Textur, Licht, Spiegelung, Wind und Wetter im Shader. Keine Bilder. */
 function* halle(){
 "use strict";
 /* Figuren: Seitenansicht mit Laufzyklus, Sitzende, Tiere. Zelle 20 × 26, sechs Bilder je Figur. */
@@ -355,6 +355,11 @@ nb.onclick=function(){ st.neon=!st.neon; namen(); merk(); light(); };
 pb.onclick=function(){ st.run=!st.run; namen(); dirty=true; };
 window.__halle={st:st,neu:light,zeit:function(t){ T=t; dirty=true; },wuerfeln:function(){ st.h=wuerfeln(); merk(); light(); },mass:size,frame:function(t){ T=t; bild(); return cv.toDataURL("image/png"); },cam:function(x,y,w,h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); gl.uniform2f(U.R,w,h); gl.uniform2f(U.C,x,y); }};
 }
+/* Seite schon beim Zeigen, Berühren oder Ansteuern einer Karte vorladen, Übersichten sofort: der Klick öffnet dann ohne Wartezeit auf den Server */
+(function(){ function vor(a){ if(!a||a.origin!==location.origin||a.pathname===location.pathname||a.dataset.vor) return; a.dataset.vor=1;
+  var l=document.createElement("link"); l.rel="prefetch"; l.href=a.href; document.head.appendChild(l); }
+["pointerover","touchstart","focusin"].forEach(function(t){ addEventListener(t,function(e){ vor(e.target.closest&&e.target.closest('a[href$=".html"]')); },{passive:true}); });
+addEventListener("load",function(){ setTimeout(function(){ document.querySelectorAll('a[href$="index.html"]').forEach(vor); },300); }); })();
 /* erst die Seite zeigen, dann das Bild in kleinen Schritten aufbauen: Links bleiben jederzeit bedienbar */
 (function(){ var an=0; function los(){ if(an++) return; setTimeout(function weiter(b){ var r=b.next(); if(!r.done) setTimeout(weiter,r.value||0,b); },0,halle()); }
 try{ new PerformanceObserver(function(l){ if(l.getEntriesByName("first-contentful-paint").length) los(); }).observe({type:"paint",buffered:true}); }catch(e){}
