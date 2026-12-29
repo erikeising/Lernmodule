@@ -214,7 +214,7 @@ yield; oak(TF,526,208,168,23,.82); (function(){ for(var y=-4;y<=4;y++) for(var x
 var VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 var FS=[
 "precision highp float;",
-"uniform vec2 R,C,P;uniform float T,L,S,N,Su,Rx,Ne;uniform vec4 Q[14],Z4[6];uniform vec2 At;uniform vec3 s0,s1,s2,Am,Sc;uniform vec3 F0,F1,F2,F3,F4,F5;uniform sampler2D tA,tM,tB,tF,tP;",
+"uniform vec2 R,C,P;uniform float T,L,S,N,Su,Rx,Ne;uniform vec4 Q[14],Z4[7];uniform vec2 At;uniform vec3 s0,s1,s2,Am,Sc;uniform vec3 F0,F1,F2,F3,F4,F5;uniform sampler2D tA,tM,tB,tF,tP;",
 "const vec2 Z=vec2(640.,256.);const float Gd=176.;",
 "float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}",
 "float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
@@ -234,7 +234,7 @@ var FS=[
 "vec4 fig(vec2 p,float ly){vec4 o=vec4(0.);for(int i=0;i<14;i++){vec4 q=Q[i];if(floor(q.w/2.)!=ly)continue;vec2 e=p-q.xy;if(e.x<0.||e.y<0.||e.x>=20.||e.y>=26.)continue;if(mod(q.w,2.)>.5)e.x=19.-e.x;vec4 c=texture2D(tP,(vec2(floor(q.z/16.)*20.,mod(q.z,16.)*26.)+floor(e)+.5)/At);if(c.a>.5)o=c;}return o;}",
 "vec3 nc(float k){return k<.5?vec3(0.):k<1.5?vec3(.20,.92,1.):k<2.5?vec3(1.,.26,.66):k<3.5?vec3(.60,.34,1.):k<4.5?vec3(1.,.80,.26):vec3(.30,1.,.62);}",
 "float nk(vec2 p){return floor(tx(tM,p).b*255./40.+.5);}",
-"void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float lu=0.,lr=0.;for(int i=0;i<6;i++){vec4 z=Z4[i];if(z.z<1.)continue;vec2 hf=z.zw*.5,m=z.xy+hf,e=f-m;float ro=min(hf.y,5.);vec2 q=abs(e)-hf+ro;float k=length(max(q,0.))+min(max(q.x,q.y),0.)-ro;if(k<0.){lu=1.;float bi=smoothstep(-6.,0.,k);f=floor(m+e/mix(1.7,1.05,bi*bi))+.5;lr=k>-1.05?(e.y<0.?1.:.55):k>-2.05&&e.y<0.?.22:0.;break;}}vec2 p=floor(f)+C;float d=by(p);vec3 c=sky(p,d);float em=0.;",
+"void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float lu=0.,lr=0.;for(int i=0;i<7;i++){vec4 z=Z4[i];if(z.z<1.)continue;vec2 hf=z.zw*.5,m=z.xy+hf,e=f-m;float ro=min(hf.y,5.);vec2 q=abs(e)-hf+ro;float k=length(max(q,0.))+min(max(q.x,q.y),0.)-ro;if(k<0.){lu=1.;float bi=smoothstep(-6.,0.,k);f=floor(m+e/mix(1.7,1.05,bi*bi))+.5;lr=k>-1.05?(e.y<0.?1.:.55):k>-2.05&&e.y<0.?.22:0.;break;}}vec2 p=floor(f)+C;float d=by(p);vec3 c=sky(p,d);float em=0.;",
 " vec4 b=tree(tB,p,1.);if(b.a>.5){vec3 q=shade(b,d)*mix(vec3(1.),Am,.85);c=mix(q,s2*.9,.30+.12*N);}",
 " vec2 g=p;if(p.y>=Z.y)g.y=Z.y-1.-mod(p.y,7.);g.x=clamp(p.x,0.,Z.x-1.);vec4 a=tx(tA,g),m=tx(tM,g);float mt=floor(m.r*255./32.+.5),id=floor(m.g*255.+.5);",
 " if(p.x<0.||p.x>=Z.x){if(p.y>=Gd){a=vec4(.36,.52,.24,1.);mt=3.;}else a.a=0.;}",
@@ -341,7 +341,7 @@ function size(){ var vw=document.documentElement.clientWidth,vh=window.innerHeig
 /* Handy: Die Szene ist breiter als der Bildschirm und lässt sich mit dem Finger verschieben */
 var handy=false,cx0=0,cy0=0,cxd=0,cxv=0;
 function schwenk(d){ cxd+=d; if(!handy) cxd=0; else cxd=Math.max(150+cw/2-cx0,Math.min(612-cw/2-cx0,cxd)); gl.uniform2f(U.C,Math.round(cx0+cxd-cw/2),cy0); }
-function lupen(){ var o=new Float32Array(24),i=0; document.querySelectorAll(handy?".lupe,.subject-card":".lupe").forEach(function(e){ var b=e.getBoundingClientRect(); if(i<6&&b.width&&b.bottom>0) o.set([Math.round(b.left/ps),Math.round(b.top/ps),Math.round(b.width/ps),Math.round(b.height/ps)],4*i++); }); gl.uniform4fv(U.Z4,o); }
+function lupen(){ var o=new Float32Array(28),i=0; document.querySelectorAll(handy?".lupe,.subject-card":".lupe").forEach(function(e){ var b=e.getBoundingClientRect(); if(i<7&&b.width&&b.bottom>0) o.set([Math.round(b.left/ps),Math.round(b.top/ps),Math.round(b.width/ps),Math.round(b.height/ps)],4*i++); }); gl.uniform4fv(U.Z4,o); }
 function bild(){ lupen(); gl.uniform1f(U.T,T); gl.uniform1f(U.Rx,1); gl.uniform2f(U.P,st.px,0); figuren(); gl.drawArrays(gl.TRIANGLES,0,3); if(titel&&(tz++%2===0||dirty)) titel(T,st.v); }
 function draw(ts){ requestAnimationFrame(draw); if(document.hidden||ts-last<31) return; var dt=Math.min(.1,(ts-last)/1000),mv=st.run&&!RM.matches; last=ts; if(!mv&&!dirty) return; if(mv) T+=dt; st.px+=(st.tx-st.px)*.08; if(handy&&Math.abs(cxv)>.05){ schwenk(cxv); cxv*=.9; } bild(); dirty=false; }
 cv.addEventListener("webglcontextlost",function(e){ e.preventDefault(); }); cv.addEventListener("webglcontextrestored",function(){ baue(); init(); light(); size(); });

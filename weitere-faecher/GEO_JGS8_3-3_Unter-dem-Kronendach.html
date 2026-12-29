@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9wmbDbjdQVWBqiIZ0bC25H132hr60tK68BD4LQbPDPA=' 'sha256-FSJcF2Rti4TyYoyi85NSTrGfPZU4ynozV3FGr3Jb9LM=' 'sha256-l4hd6O9JsMHeWsXbzkzJzorbaK4m4DYmziQoP7DV8eA=' 'sha256-lIieQ8Q0k4R28ZAdjAGAKcJ8C1uIHYCeYDdx3nP5uQo=' 'sha256-nlFHDyRtuHPoMDMQj2ykIjCqcbJLJyMgUFf7FIiPBiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Unter dem Kronendach: Landnutzung im tropischen Regenwald</title><style>:root{--ink:#17251f;--mut:#4d5f55;--pap:#fbfaf0;--bg:#e4ead3;--line:#17251f;--leaf:#1b4d35;--clay:#a8501f;--soft:#eef0dd;--ok:#0b57a4;--okbg:#e3eefa;--ko:#d35f0b;--kobg:#fdebdf;--kotx:#a4410a;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}body{margin:0}
+canvas,img.px{image-rendering:pixelated;display:block;max-width:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h2{font-size:1.55rem}h3{font-size:1.12rem;margin:0 0 .5rem}p{margin:.5rem 0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+.hero{position:relative;background:#cfe0c9;border-bottom:4px solid var(--ink)}.hero>canvas{width:100%;max-height:none}.hero h1{position:absolute;left:39%;top:9%;width:32%}.hero h1 canvas{width:100%}
+.hero.small{height:104px;overflow:hidden}.hero.small>canvas{position:absolute;bottom:-7vw;width:100%}
+nav{display:grid;grid-template-columns:repeat(7,1fr);background:var(--ink);position:sticky;top:0;z-index:5}
+nav a{color:#fffbe9;text-decoration:none;text-align:center;padding:9px 2px 8px;font-size:.86rem;font-weight:600;border-right:2px solid #33463d;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav a:last-child{border:0}nav a[aria-current]{background:var(--leaf);box-shadow:inset 0 -5px #f2a51e}nav i{width:12px;height:12px;border:2px solid #fffbe9;display:block;position:relative}
+nav i.half{background:linear-gradient(90deg,#fffbe9 50%,transparent 50%)}nav i.full{background:#fffbe9}nav i.full:after{content:"";position:absolute;left:2px;top:-1px;width:3px;height:6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.card{background:var(--pap);border:3px solid var(--line);box-shadow:6px 6px 0 #c3cda9;padding:18px 20px;margin:22px 0}
+.lead{font-size:1.12rem;max-width:62ch}.card p,.card li{max-width:68ch}.mut{color:var(--mut);font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.two>*{min-width:0}
+button,.btn{font:inherit;font-weight:650;color:var(--ink);background:#fff;border:3px solid var(--line);padding:9px 14px;min-height:46px;cursor:pointer;border-radius:0;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--soft)}button.pri,.btn.pri{background:var(--leaf);color:#fff}button.pri:hover,.btn.pri:hover{background:#0f3326}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:4px solid #f2a51e;outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:#fffbe9}
+textarea,input,select{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:3px solid var(--line);padding:9px;width:100%;border-radius:0}textarea{min-height:96px;resize:vertical}
+.opt{display:flex;gap:11px;width:100%;text-align:left;font-weight:450;margin:8px 0;align-items:flex-start;line-height:1.4}.opt b{flex:none;width:18px;height:18px;border:3px solid currentColor;margin-top:3px}
+.opt[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 6px 0 var(--ink)}.opt[aria-pressed=true] b{background:currentColor}
+.opt.ok{background:var(--okbg)!important;border-color:var(--ok);box-shadow:none!important}.opt.ko{background:var(--kobg)!important;border:3px dashed var(--ko);box-shadow:none!important}
+.fb{padding:10px 13px;margin:8px 0;border:3px solid var(--ok);background:var(--okbg);color:#0b3d6e}.fb.ko{border:3px dashed var(--ko);background:var(--kobg);color:var(--kotx)}.fb:before{content:"✓ ";font-weight:750}.fb.ko:before{content:"✗ Noch nicht. "}.fb.n{border-color:var(--line);background:var(--soft);color:var(--ink)}.fb.n:before{content:""}
+details{border:2px solid var(--line);margin:12px 0;background:var(--soft)}summary{cursor:pointer;font-weight:650;padding:10px 13px}details>div{padding:0 13px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.chips button{font-weight:500;font-size:.92rem;padding:6px 10px;min-height:44px;border-width:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.fig{border:3px solid var(--line);background:#7fb0c4}.fig canvas{width:100%}figure{margin:0}figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+.ord{list-style:none;padding:0;margin:0}.ord li{display:flex;gap:9px;align-items:center;border:2px solid var(--line);background:#fff;padding:7px 9px;margin:6px 0;max-width:none!important}.ord span{flex:1;line-height:1.35}.ord button{padding:4px 12px;min-width:46px}.ord li.ok{border:3px solid var(--ok);background:var(--okbg)}.ord li.ko{border:3px dashed var(--ko);background:var(--kobg)}
+/* Parzelle */
+.sim{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}.plot{position:relative;border:3px solid var(--line)}.plot canvas{width:100%}
+.cells{position:absolute;inset:0;width:85.1%;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr)}.cells button{background:none;border:0;padding:0;min-height:0;position:relative}.cells button:hover{background:rgba(255,251,233,.28)}
+.cells .pl:after{content:"";position:absolute;inset:3px;border:3px dashed #fff;outline:2px solid var(--ink)}.cells em{position:absolute;right:3px;bottom:3px;font:700 13px var(--mono);background:var(--pap);padding:0 4px}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.tools button{padding:6px 2px;font-size:.84rem;line-height:1.25;text-align:center}.tools canvas{width:48px;margin:0 auto 4px;border:1px solid var(--ink)}.tools small{display:block;font-weight:450}
+.stat{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:.95rem;margin:10px 0}.bar{height:16px;border:2px solid var(--line);background:#fff;position:relative}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--leaf) 0 8px,#2a6b41 8px 10px)}.bar.c i{background:repeating-linear-gradient(90deg,var(--clay) 0 8px,#c77a49 8px 10px)}.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
+.stat b{font-variant-numeric:tabular-nums;font-family:var(--mono)}.log{border-left:6px solid var(--clay);padding:2px 0 2px 13px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}th,td{border:2px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--soft)}.scroll{overflow-x:auto}.scroll table{min-width:600px}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}.charts svg{width:100%;background:#fff;border:2px solid var(--line)}
+
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;border-top:2px solid #c9cfb6;padding:9px 0}.link span:first-child{text-align:right}.link button{min-width:48px;padding:4px;font-size:1.25rem}.link .fb{grid-column:1/-1;margin:0}
+.voice{display:grid;grid-template-columns:64px 1fr;gap:14px;border-top:2px solid #c9cfb6;padding:14px 0}.voice canvas{width:64px;border:2px solid var(--line)}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ev>div{border:2px solid var(--line);background:#fff;padding:10px 13px;font-size:.95rem}.ev b{color:var(--clay)}
+.mb{display:grid;grid-template-columns:7.2em 1fr 3em;gap:3px 8px;align-items:center;margin:8px 0}
+footer{margin-top:34px;font-size:.92rem}footer button{font-size:.92rem}.rep{background:#fff}.rep h3{margin-top:18px;border-bottom:3px solid var(--ink)}.rep img{width:100%;max-width:300px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.shelf{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0}.shelf li{flex:1 1 280px}
+@media(max-width:720px){html{font-size:16px}.two,.sim,.ev{grid-template-columns:minmax(0,1fr)}.charts{grid-template-columns:1fr}nav a{font-size:.68rem;letter-spacing:-.02em}.card{padding:14px 13px;margin:16px 0;box-shadow:4px 4px 0 #c3cda9}.wrap{padding:0 11px 30px}.hero h1{left:36%;width:44%;top:7%}.hero.small{height:64px}.tools canvas{width:38px}.link{gap:6px;font-size:.93rem}.tools button{font-size:.74rem;letter-spacing:-.02em}}
+@media print{.scroll table{min-width:0}@page{margin:14mm}html,body{background:#fff;font-size:11pt}nav,.hero,footer,.noprint{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.rep figure,.rep section{break-inside:avoid}.wrap{padding:0;max-width:none}}
+</style></head><body>
+<header class="hero"><canvas id="hero" role="img"></canvas><h1><canvas id="ttl" role="img" aria-label="Unter dem Kronendach"></canvas></h1></header>
+<nav aria-label="Stationen"></nav><main class="wrap" id="app"></main>
+<footer class="wrap"><div class="row"><button data-act="save">Stand als Datei sichern</button><button data-act="load">Stand laden</button><button data-act="wipe">Neu beginnen</button><input type="file" id="file" accept=".json,application/json" hidden></div><p id="msg" role="status"></p>
+<p>Deine Eingaben bleiben nur in diesem Browserfenster und werden nirgendwohin gesendet. Beim Schließen des Fensters gehen sie verloren. Sichere deshalb vorher deinen Stand.</p>
+<details><summary>Quellen</summary><div><ul id="src"></ul></div></details></footer>
+<script id="kd-geo">const GEO={"reg":"75ab199a2b1204ab551a2b196a4b4ab33ab157a4b4a2b188a4b6a2b186a5b7a6b178a10b3a10b174a13ba13b171a29b16a9b2a2b142a15ba22b6a7b5a2b141a15b3a24b2a9b3a3b141a15b3a37bab143a15b4a39b125a6b10a17b2a42b123a8b7a18b2a42b123a2b2a5b5a62b124ab5a5b2a62b129aba6ba68b126a76b123a78b123a78b123a78b123a77b123a77b124a79b121a80b120a81b120a84ba7b107a96b104a99b102a66b3c30b101a66b3c31b100a65b4c33b97a64b7c32b97a51b2c7b11c32b2c96a51b5c2b13c31b3c95a52b18c31b4c94a53b18c30b5c94a53b17c31b5c93a55b16c30b7c91a56b16c30b7c89a59b16c15b5d8b8c88a61b15c15b5d18c87a41bcb2c13b17c9b11d18c85a37b11c11b19c6b15d17c84a37b11c10b21c3b20d15c82a38b12c7b24c22d14c80a43b11c3bcb25c23d12c81a40b44c24d10cad80a40b45c23d10cd81a40b45c23d8c2a3d79a40b45c24d6ca7d77a40b45c24d6c2a10d73a41b44c25d4cd2a9d74a42b44c24d3c2d2a9da6d67a42b45c24d2c12da10d64a42b46c37da10d2c62a42b47c18d2e2da10d2a11d6c59a42b50c4d2e6d3e11da4da11d7c58a42b51c2de2d4e2de30d7c58a42b12c3e32c2e3ce6d3e31d7c58a41b9c5ec3e29c2ec3e40d16c50a41b7c2e9ce27c2e4c41d20c2a4c40a41b7ce11ce19c4e2c2e5c40d29c38a28b5e8b2c5e13ce15c3e4c2e6c41d31c36a27be5be7bce19c2e6ce3c3e15c40d33c35a27be5b7e2ce21c3ec6e17c41d35c33a26b2e11be2ce24ce23c40d37c32a26be9b4c2e49c39d39c31a25be6b58c39d41c30a24b2e4b60c38d44c28a23b2e3b61c37d51c23a23be4b61c37d53c21a22b2e4b60c39d52c21a21b2e4b61c39d53c20a19b2e6b60c40d53c20a19be7b60c39d54c20a19be6b60c39d55c20a19be5b61c38d57c20a18be5b62c36d58c21a17be4b64c35d58c21a17b2e3b64c35d58c22a17b2e3b64c34d58c23a17be3b64c34d58c23a17b2e3b63c34d57c25a17be4b62c33d58c25a16be6b62c31d59c26a16be5b64c29d58c27a16be4b66c27d58c29a16be7b69c20d57c30a16be7b5cb18c4b117c31a16be13b16c6b117c32a15be13b14c7b117c33a16be12b12c9b115c36a15be12b10c11b114c37a14b2e33b114c38a13b2e34b112c40a12be35b111c41a49b110c42a11be37b108c44a11be37b107c44a12be40b102c46a11be42b97cac47a12be43b95c50a11b3e43b92c51a15b2e45b87c51a17be45b86c51a18be44b86c51a18be44b86c52a18be44b85c54a15be45b85c54a15be44b86c55a59b86c57a58b85c59a56b86c59a55b85c63a57b80c65a57b78c67a55b78c68a54b77c71a53b76c72a54b75c72a53b74c74a53b72c76a51b73c77a50b72c78a50b72c78a50b28ce43c78a49b28ce44c78a49b28ce44c78a49b72c79a48b72c80a49b71c80a49b25ce44c81a49b25ce43c82a50b23ce44c83a48b24ce43c83a49b68c83a49b68c83a49b67c84a58b56c86a58b10c2e43c86a59b9ce45c86a60b7ce37c95a60b6ce36c97a60b6ce34c99a60b3cbce32c2ac99a65be29c105a65b29c106a64b29c107a64b27c71a","world":"467a31b111a9b2a20b13a4b29a2b56a2b2ab3ab2a5b5a19b32ab14a6b49a3b7ababa4b9a15b30ab10a14b9ab24ab12a2ba5b3a2ba7b7a13b30ab5a2ba22ba8b17a25ba4b2ab2a4b6a10b18a8b9a52b2a33b3a5b4a7b7ab11a9ba57b6a30b2ab4a3b5a5b8ab10a5ba63b6a29b6a3b8a3b19a5b2a54ba5b11a3b6a18b6a6b27a5b3a47b7ab26a18b4a7b22ab4a3b2a47b7a3b27a19ba9b19a4b3a53b6a2b29a29b20a59b37a24b2a3b20a57b38a25b24a21ba34b39a22b27a6ba5b5a3b2a33b2a2b36a21b25a5b4a2ba7ba4ba31b4ab38a19b26a4b8ab2a9ba26b3ab5ab38a19b27a2ba4b9a35b2a2b2a2b41a16b28a8b9a34b4a2b43a15b28a11ba3ba37b49a8b5ab28a23ba29b51a5b6ab26a20ba5b2a26b53a4b33a20ba8b4a20bab53a3b3ab3a2b23a22ba8b4a7b2a8b57a4ba2b6ab21a22ba7b6a5b3a5b63a4b28a23ba4b8a4b5a5b5ab59a3b26a26b11a2b7a5b4ab60a2b3a3b21a24bab10a2b7aba2b6ab61a9b19a25b12ab6ab9ab63a8b19a24b20ab5ab66a11b24a15b20a2b4a2b65a12b24a14b21a2b3a3b65a14b22a13b23a2b2a3bab4ab58a17b19a12b25ab6ab4a5b54a18b19a11b26ab12a4b53a18b19a11b40ab2ab53a16b20a11b97a16b20a11b3ab32a2b3ab56a14b21a11b2a2b29a6ba2b58a12b21a10b3a2b29a10b57a12b21a9b3a2b27a14b56a10b24a8b3a2b26a16b55a9b25a7b32a16b54a9b26a7b33a15b54a9b27a5b34a15b54a8b28a4b35a3b5a7b54a6b79a4b55a5b94ab43a5b83ab10ab44a4b94ab45a3b94ab46a3b141a3b142a2b720a2b46a2b18ab3ab7a2b62ab39ab3a11b3a31b53a4b22ababa27ba39b35a17b18a74b17a31b18a76b13aba32b11a2b4a80b17a33ba3b3a3b3a80b18a129b4a288b","t1":{"w":79,"h":18,"r":"370a2b25a2b4a2b12a2b30a2b25a2b4a2b12a2b30a2b25a2b4a2b3a2ba3b2a5b4a4b3a2ba2b8a3ba2b3a4b3a2ba3ba4b4a2b4a2b3a3b2a2b2a2b5a2b2ab3a3b9a2b2a3b2a2b2ab3a3b2a3b2a2b3a2b4a2b3a2b3a2b2a2b4a2b3a2b2a2b9a2b4a2ba2b3a2b2a2b3a2b3a2b3a2b4a2b3a2b3a2b2a2b4a7b2a2b9a2b4a2ba7b2a2b3a2b3a2b3a2b4a2b3a2b3a2b2a2b4a2b7a2b9a2b4a2ba2b7a2b3a2b3a2b3a2b4a2b3a2b3a2b2a2b5a2b3ab2a2b10a2b2a3b2a2b3ab2a2b3a2b3a2b4a6b4a2b3a2b2a4b4a4b3a2b11a3ba2b3a4b3a2b3a2b3a2b317a"},"t2":{"w":90,"h":18,"r":"421a2b18a2b9a2b4a2b51a2b18a2b9a2b3a2b52a2b18a2b9a2b2a2b4a2ba2b2a5b3a2ba3b6a4b2a2ba3b6a3ba2b3a4b5a3b3a2ba3b5a2ba2b5a3b3a2b3a2b2a3b2a2b4a2b2ab2a3b2a2b4a2b2a3b2ab3a2b3a2b2ab2a3b2a2b4a4b6a2b4a2b3a2b2a2b3a2b3a2b3a2ba2b3a2b3a2b4a2b6a2b2a2b6a2b3a2b4a2ba2b5a2b4a2b3a2b2a2b3a2b3a7ba2b3a2b3a2b4a2b2a6b2a2b6a2b3a2b4a2b2a2b4a2b4a2b3a2b2a2b3a2b3a2b6a2b3a2b3a2b4a2ba2b3a2b2a2b6a2b3a2b4a2b3a2b3a2b4a2b3a2b2a2b3a2b4a2b3aba2b3a2b4a2b2a3ba2b3a2b3a2b2ab2a2b3a2b4a2b4a2b2a2b5a5b3a2b3a2b5a4b2a2b3a2b5a3ba2b2a6b4a3b3a2b3a2b362a"}};</script><script id="kd-model">/* Modell der Parzelle: 25 Zellen zu je 1 ha, 5 Runden zu je 3 Jahren. Punktwerte sind gesetzt, nur die Richtungen sind belegt. */
+const M=(()=>{
+const START='wwwwb'+'wwwbb'+'wwwvv'+'wwbvv'+'wwwvv'; // w Wald, b Brache, v alte Weide
+const USE={
+ n:{n:'Liegen lassen',k:'Natur',ak:0},
+ m:{n:'Maniok',k:'Maniok',ak:.35},
+ v:{n:'Rinderweide',k:'Weide',ak:.05},
+ p:{n:'Pfeffer allein',k:'Pfeffer',ak:.5},
+ a:{n:'Agroforst',k:'Agroforst',ak:.3}};
+const NAME={w:'Wald',b:'Brache',m:'Maniok',v:'Weide',p:'Pfeffer',a:'Agroforst'};
+const NEED=10,WORK=3;
+const slope=i=>i%5===4||i%5===3&&i>9;          // Hang am Bach
+const init=()=>({r:0,sick:0,c:[...START].map((u,i)=>({u,s:u==='w'?30:u==='b'?28:18,t:u==='w'?9:2}))});
+const cover=c=>({w:1,b:Math.min(.95,.55+.1*c.t),a:[.5,.5,.75,.9][Math.min(3,c.t)],v:c.s<25?.45:.65,p:.4,m:.3})[c.u];
+const target=(c,p)=>!p?c.u:p==='n'?(c.u==='w'?'w':'b'):p;
+const work=(st,plan)=>Math.round(st.c.reduce((a,c,i)=>{const u=target(c,plan[i]);return a+(USE[u]?USE[u].ak:0)},0)*100)/100;
+const nb=i=>[i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1].filter(j=>j>=0&&j<25);
+function step(st,plan){
+ const r=st.r+1,rep={r,clr:0,ash:0,ero:0,y:0,by:{},ev:[]};
+ let c=st.c.map((x,i)=>{const u=target(x,plan[i]);
+  if(u===x.u)return{...x,t:x.t+1};
+  let s=x.s;
+  if(x.u==='w'){rep.clr++;s+=45;rep.ash++}else if(x.u==='b'){s+=Math.min(30,8*x.t);if(x.t>1)rep.ash++}
+  return{u,s:Math.min(100,s),t:1}});
+ const pf=c.map((x,i)=>x.u==='p'&&nb(i).some(j=>c[j].u==='p'));
+ if(r>=3&&pf.some(Boolean)){st={...st,sick:1};rep.ev.push('pilz')}
+ const dry=r===4;if(dry)rep.ev.push('duerre');
+ c=c.map((x,i)=>{let y=0;
+  if(x.u==='m')y=3*Math.min(1,x.s/60);
+  if(x.u==='v')y=.6*Math.min(1,x.s/45);
+  if(x.u==='p')y=st.sick&&pf[i]?0:3.2*(.6+.4*Math.min(1,x.s/60));
+  if(x.u==='a')y=[0,.9,1.9,2.4][Math.min(3,x.t)]*Math.min(1,.6+x.s/125);
+  if(dry)y*=x.u==='a'?.7:.8;
+  rep.y+=y;if(y)rep.by[x.u]=(rep.by[x.u]||0)+y;
+  const e=(1-cover(x))*(slope(i)?16:5);rep.ero+=slope(i)?e:e*.2;
+  let s=x.s-e;
+  if(x.u==='m')s*=.68;if(x.u==='p')s*=.88;if(x.u==='v')s*=.82;
+  if(x.u==='a')s+=(52-s)*.3;if(x.u==='b')s+=(34-s)*.35;if(x.u==='w')s=30;
+  return{...x,s:Math.max(3,Math.min(100,s)),e}});
+ rep.y=Math.round(rep.y*10)/10;rep.ok=rep.y>=NEED;
+ const used=c.filter(x=>'mvpa'.includes(x.u)),open=c.filter(x=>x.u!=='w');
+ rep.used=used.length;rep.soil=Math.round(open.reduce((a,x)=>a+x.s,0)/(open.length||1));
+ rep.forest=c.filter(x=>x.u==='w').length;rep.ero=Math.round(rep.ero);
+ return{st:{r,sick:st.sick,c},rep}}
+return{START,USE,NAME,NEED,WORK,slope,init,cover,target,work,step,nb}})();
+if(typeof module!=='undefined')module.exports=M;
+</script><script id="kd-data">/* Inhalte. o: [Text, richtig?, Rückmeldung] */
+const D={
+id:'GEO78-3.3-v1',
+names:['Ort','Boden','Parzelle','Gefüge','Stimmen','Urteil'],
+time:['15 min','25 min','40 min','20 min','20 min','30 min'],
+pre:{q:'Der Regenwald ist dicht, hoch und das ganze Jahr grün. Was vermutest du über den Boden darunter?',
+ o:['Der Boden muss sehr fruchtbar sein, sonst wüchse dort nicht so viel.','Der Boden ist eher arm. Der Wald lebt von etwas anderem.','Auf den Boden kommt es nicht an. Es zählen nur Regen und Wärme.','Der Boden ist fruchtbar, solange ihn niemand bearbeitet.']},
+mc:{
+ o1:{q:'Bei Zellen von 1° ist der Amazonas verschwunden. Woran liegt das?',o:[
+  ['In dieser Gegend führt der Amazonas nur in der Regenzeit Wasser.',0,'Der Amazonas führt das ganze Jahr Wasser. Schau, was sich an der Karte geändert hat: nur die Zellengröße.'],
+  ['Eine Zelle zeigt nur, was in ihr überwiegt. Der Fluss ist zu schmal.',1,'Genau. Eine Rasterkarte vereinfacht. Je gröber die Zellen, desto mehr Kleines geht verloren.'],
+  ['Große Zellen zeigen einen kleineren Ausschnitt der Erde.',0,'Der Ausschnitt bleibt gleich. Vergleiche den Kartenrand bei beiden Stufen.'],
+  ['Die grobe Karte ist älter. Damals war der Fluss nicht vermessen.',0,'Beide Karten entstehen hier aus denselben Daten. Nur die Zellengröße ist anders.']]},
+ o2:{q:'Das Institut INPE misst jedes Jahr die Entwaldung im brasilianischen Amazonasgebiet. In die Jahresrate gehen nur Flächen über 6,25 Hektar ein. Eine Familie rodet 1 Hektar Wald. Was folgt daraus?',o:[
+  ['Die Fläche zählt voll mit, denn Satelliten sehen jeden Baum.',0,'Auch gute Satellitenbilder werden mit Regeln ausgewertet. Lies noch einmal die Zählgrenze.'],
+  ['Die Rodung hat keine Folgen, weil sie nicht gezählt wird.',0,'Vorsicht: Was in einer Statistik fehlt, kann vor Ort trotzdem Folgen haben.'],
+  ['Die Fläche fehlt in der Jahresrate, gerodet ist sie trotzdem.',1,'Richtig. Deshalb gehört zu jeder Karte und jeder Zahl die Frage: Ab welcher Größe wird etwas gezählt?']]},
+ b1:{q:'Warum wächst Maniok kurz nach dem Brand oft gut?',o:[
+  ['Die Asche enthält Nährstoffe aus den verbrannten Pflanzen.',1,'Ja. Der Vorrat aus den Pflanzen liegt nun für kurze Zeit oben auf dem Boden.'],
+  ['Das Feuer macht den Boden warm, und Wärme ersetzt Dünger.',0,'Warm ist es dort ohnehin das ganze Jahr. Überlege, woraus die graue Schicht besteht.'],
+  ['Nach dem Brand regnet es mehr, deshalb wächst alles besser.',0,'Der Brand bringt keinen Regen. Schau im mittleren Bild, wo die Punkte jetzt liegen.']]},
+ b2:{q:'Einige Ernten später sind die Pflanzen klein. Was ist passiert?',o:[
+  ['Der Boden ist müde und braucht nur ein Jahr Ruhe.',0,'Ruhe hilft, aber in Ostamazonien rechnet man eher mit 5 bis 15 Jahren oder mehr. „Müde“ erklärt außerdem nicht, wohin die Nährstoffe gegangen sind.'],
+  ['Die Nährstoffe sind tief im Boden und kommen bald wieder hoch.',0,'Von allein steigen sie nicht auf. Tiefe Baumwurzeln könnten einen Teil holen, aber die Bäume fehlen.'],
+  ['Ernte und Regen haben Nährstoffe weggetragen, Nachschub fehlt.',1,'Genau. Der Kreislauf ist unterbrochen: Es fallen kaum noch Blätter, und der Regen trifft den offenen Boden.']]},
+ b3:{q:'In demselben Wald steckten 343 kg Kalium je Hektar in den Pflanzen und rund 420 kg gut verfügbar im Boden bis 8 m Tiefe. Was folgt für den Satz „Fast alle Nährstoffe stecken in den Pflanzen“?',o:[
+  ['Er stimmt für alle Nährstoffe, denn 343 kg sind sehr viel.',0,'Vergleiche beide Zahlen miteinander: Im Boden liegt hier sogar mehr.'],
+  ['Er passt gut für Phosphor, aber nicht für jeden Nährstoff.',1,'Stark. Der Satz steht so in vielen Texten, gilt aber je nach Nährstoff und Bodentiefe verschieden.'],
+  ['Er ist falsch, die Pflanzen speichern gar keine Nährstoffe.',0,'Doch, 343 kg Kalium und 41 kg Phosphor je Hektar sind in den Pflanzen gemessen worden.']]},
+ g1:{q:'Im Kreis gibt es zwei Minuspfeile. Was passiert, wenn die Vegetation einmal weniger wird?',o:[
+  ['Der Kreis gleicht sich aus, nach einer Runde ist alles wie vorher.',0,'Gehe die Pfeile einzeln durch: weniger Vegetation, mehr Abfluss, mehr Erosion, weniger Nährstoffe. Und dann?'],
+  ['Der Kreis verstärkt sich, die Vegetation wird noch weniger.',1,'Richtig. Zwei Minuspfeile heben sich im Vorzeichen auf: Jede Runde treibt die Entwicklung weiter. Das gilt auch in die gute Richtung.'],
+  ['Zwei Minuspfeile bedeuten, dass sich gar nichts ändert.',0,'Minus heißt nicht „keine Wirkung“, sondern „entgegengesetzt“: je mehr, desto weniger.']]},
+ g2:{q:'Wo greift Agroforstwirtschaft in diesen Kreis zuerst ein?',o:[
+  ['Beim Regen: Zwischen Bäumen regnet es weniger.',0,'Der Regen fällt weiterhin. Es ändert sich, worauf er trifft.'],
+  ['Bei der Erosion: Der Bach wird mit Bäumen eingezäunt.',0,'Am Bach helfen Bäume tatsächlich. Agroforst wirkt aber auf dem ganzen Feld. Was wächst dort?'],
+  ['Bei der Vegetationsbedeckung: Der Boden bleibt bewachsen.',1,'Genau. Bäume, Sträucher und Laub bedecken den Boden. Von dort läuft die Wirkung durch den ganzen Kreis.']]},
+ s1:{q:'Was blendet der Satz „Land ohne Menschen für Menschen ohne Land“ aus?',o:[
+  ['Dass dort längst Menschen lebten, darunter indigene Völker.',1,'Richtig. Der Satz macht aus einem bewohnten Raum einen leeren. Für den Straßenbau wurden indigene Gruppen von ihrem Land verdrängt.'],
+  ['Dass Brasilien damals keine Straßen bauen konnte.',0,'Gebaut wurde sehr wohl, zum Beispiel die Transamazônica. Achte auf den ersten Teil des Satzes.'],
+  ['Dass der Wald in Wirklichkeit gar nicht so groß war.',0,'Um die Größe des Waldes geht es im Satz nicht. Prüfe das Wort „ohne Menschen“.']]},
+ u1:{q:'Vulkanische Böden bedecken etwa 1 % der Erdoberfläche, auf ihnen leben aber etwa 10 % der Menschen. Auch auf der tropischen Insel Java wächst Reis auf solchen Böden mit hohen Erträgen. Was folgt für den Satz „Tropenböden sind arm“?',o:[
+  ['Er gilt überall in den Tropen, Java ist ein Messfehler.',0,'Java ist gut untersucht. Ein Gegenbeispiel ist kein Fehler, sondern zeigt die Grenze einer Regel.'],
+  ['Er ist ganz falsch, auch am Amazonas ist der Boden reich.',0,'Für Tomé-Açu beschreibt die brasilianische Agrarforschung den Boden als wenig fruchtbar. Ein Gegenbeispiel kippt nicht alle Fälle.'],
+  ['Er gilt für viele alte Böden, aber nicht für junge Vulkanböden.',1,'Genau. Es kommt auf Alter und Gestein an. Was du über Tomé-Açu weißt, lässt sich nicht einfach auf alle Tropen übertragen.']]}},
+multi:{p1:{q:'Jedes Modell lässt etwas weg. Was fehlt in diesem Parzellenmodell? Kreuze alles Passende an.',o:[
+  ['Preise, die auf dem Markt steigen und fallen',1,''],['Tier- und Pflanzenarten, die mit dem Wald verschwinden',1,''],
+  ['Die Lage am Hang und am Bach',0,'Die Hanglage ist eingebaut: Zellen am Bach verlieren mehr Boden.'],['Menschen, die dasselbe Land beanspruchen',1,''],['Eine Krankheit, die nur eine Pflanzenart trifft',0,'Die Pilzkrankheit beim Pfeffer kommt vor.']]}},
+order:{q:'Bringe den Nährstoffkreislauf des Waldes in die richtige Reihenfolge.',s:['Blätter und Äste fallen auf den Boden.','Pilze, Insekten und Bakterien zersetzen sie schnell, denn es ist warm und feucht.','Nährstoffe werden in der obersten Bodenschicht frei.','Flache Wurzeln und Pilzfäden nehmen sie sofort wieder auf.','Bäume bilden daraus neue Blätter und Äste.'],start:[2,4,0,3,1]},
+nodes:['Vegetations-bedeckung','Oberflächen-abfluss','Boden-erosion','Nährstoffe im Boden','Pflanzen-wachstum'],
+links:[
+ [-1,'Vegetations­bedeckung','Oberflächen­abfluss','Je mehr Pflanzen den Boden bedecken, desto weniger Wasser fließt oberflächlich ab.','Was bremst den Regen: ein bewachsener oder ein offener Boden?'],
+ [1,'Oberflächen­abfluss','Bodenerosion','Je mehr Wasser über den Boden fließt, desto mehr Boden reißt es mit.','Denk an die braunen Rinnen am Hang und an die Farbe des Bachs.'],
+ [-1,'Bodenerosion','Nährstoffe im Boden','Je mehr Boden abgetragen wird, desto weniger Nährstoffe bleiben.','Wo liegen die meisten verfügbaren Nährstoffe: oben oder tief unten?'],
+ [1,'Nährstoffe im Boden','Pflanzen­wachstum','Je mehr Nährstoffe da sind, desto besser wachsen die Pflanzen.','Plus heißt: Beide Größen ändern sich in dieselbe Richtung.'],
+ [1,'Pflanzen­wachstum','Vegetations­bedeckung','Je besser die Pflanzen wachsen, desto dichter bedecken sie den Boden.','Plus heißt: Beide Größen ändern sich in dieselbe Richtung.']],
+voices:[
+ {i:'zahl',t:'Embrapa, brasilianische Agrarforschung, 2001',x:'Tomé-Açu hat im Mittel 26,3 °C und knapp 2 460 mm Niederschlag im Jahr. Verbreitet ist gelber Latosol: tiefgründig, gut entwässert, sauer und von Natur aus wenig fruchtbar.',a:0},
+ {i:'koop',t:'Genossenschaft CAMTA, Zeitungsbericht 2025',x:'170 Mitglieder bewirtschaften 7 000 ha Agroforst. Die Produkte gehen unter anderem nach Deutschland, Frankreich, Mexiko und Japan. Der Vorsitzende sagt, das System schaffe ein Kleinklima ähnlich wie im Wald.',a:1},
+ {i:'tembe',t:'Bewohnerinnen und Bewohner des Gebiets Turé-Mariquita, Interviews, veröffentlicht 2020',x:'Tembé berichten, dass seit den Ölpalmen am Rand ihres Gebiets der Bach trüb ist und Fische und Wild seltener werden. Eine Führungsperson sagt, geblieben seien nur nackter Boden und Himmel.',a:2},
+ {i:'slogan',t:'Präsident Médici, Militärregierung, 1970',x:'Für den Straßenbau und die Ansiedlung im Amazonasgebiet warb die Regierung mit dem Satz: „Land ohne Menschen für Menschen ohne Land“.',a:3}],
+views:['Was ist hier vorhanden? (Realraum)','Wie ist der Ort mit anderen Orten verbunden? (Beziehungsraum)','Wie erleben Menschen diesen Ort? (wahrgenommener Raum)','Wer beschreibt den Raum mit welcher Absicht? (konstruierter Raum)'],
+vf:['Dieser Text nennt Messwerte und Bodenarten. Er beschreibt, was vorhanden ist.','Achte auf die Warenströme: Dieser Text verbindet Tomé-Açu mit anderen Ländern.','Hier erzählen Menschen, wie sich ihr Lebensort für sie verändert hat.','Dieser Satz ist Werbung für ein politisches Ziel. Er erzeugt ein bestimmtes Bild vom Raum.'],
+ev:[
+ ['M1','So dicht ist der Oberboden (kg je dm³, 0 bis 10 cm)','bars','Je dichter der Boden, desto schlechter dringt Wasser ein. Quelle: Brasil u. a. 2026'],
+ ['M2','Was gegen Dauerlösungen spricht','Açaí-Palmen brauchen auf höher gelegenem Boden Bewässerung, in der Dürre 2015/16 starben Palmen ab. Kakao leidet unter der Hexenbesen-Krankheit. Ohne ein Hauptprodukt, das sich gut verkauft, lohnen sich viele Mischungen nicht.','Campos u. a. 2022'],
+ ['M3','Was Landwirtinnen und Landwirte sagen','96 Befragte der Genossenschaft: 39 von 73 meinen, Agroforst spare Arbeit. Fast 30 von 74 meinen, die Erträge seien geringer.','Barros u. a. 2009. Nicht alle haben jede Frage beantwortet.'],
+ ['M4','Arbeit und Fläche','Eine Person schafft etwa 3 bis 4 ha Agroforst. Von 45 000 ha Gesamtfläche der Genossenschaft sind 7 000 ha Agroforst.','ANBA 2025. Die Reise der Journalistin bezahlte der Agrarverband CNA.'],
+ ['M5','Agroforst ersetzt keinen Urwald','In der Befragung von 2009 erreichte keine Betriebsgruppe die damals vorgeschriebenen 80 % Wald auf dem eigenen Land.','Barros u. a. 2009'],
+ ['M6','Nachbarschaft','Im Umkreis von 5 km um das Gebiet Turé-Mariquita (735 ha) wurden von 2008 bis 2014 rund 2 288 ha in Ölpalmen umgewandelt.','Damiani u. a. 2020']],
+crit:['Boden bleibt nutzbar (ökologisch)','Wald bleibt erhalten (ökologisch)','Einkommen und Risiko der Familien (ökonomisch)','Arbeit und Wissen (sozial)','Rechte der Menschen in der Nachbarschaft (sozial)'],
+src:[
+ ['Klima und Böden Tomé-Açu','Rodrigues u. a. (2001): Zoneamento agroecológico do município de Tomé-Açu. Embrapa, Documentos 118.'],
+ ['Klima Berlin-Dahlem','Umweltatlas Berlin (2022): Langjährige Entwicklung ausgewählter Klimaparameter, Zeitraum 1991 bis 2020.'],
+ ['Nährstoffe im Wald und im Boden','Markewitz, Davidson, Moutinho & Nepstad (2004): Ecological Applications 14(4), S177–S199. Standort Paragominas.'],
+ ['Bodenfruchtbarkeit nach häufigem Anbau, Brachezeiten','Abrell u. a. (2024): Agriculture, Ecosystems and Environment 360.'],
+ ['Abfluss auf Weide und im Wald','Germer, Neill, Krusche & Elsenbeer (2010): Journal of Hydrology 380, 473–480.'],
+ ['Boden unter Weide, Kakao-Agroforst und Wald','Brasil u. a. (2026): Agriculture, Ecosystems and Environment 400, 110268.'],
+ ['Geschichte des Anbaus, Pfefferkrankheit, Grenzen','Campos, Homma, Menezes & Filgueiras (2022): Evolução dos Sistemas Agroflorestais e as mudanças de mercado. SOBER.'],
+ ['Befragung der Landwirtinnen und Landwirte','Barros, Homma u. a. (2009): Amazônia: Ciência & Desenvolvimento 5(9).'],
+ ['Genossenschaft CAMTA','ANBA, I. Daniel (03.11.2025): The agroforests of Tomé-Açu.'],
+ ['Gebiet Turé-Mariquita','Damiani u. a. (2020): Ambiente & Sociedade 23.'],
+ ['Satz von 1970','Agência Senado, Arquivo S: Beitrag zum Estatuto do Índio.'],
+ ['Entwaldung','INPE (2026): PRODES, Schätzung 2026 und Rate 2025. MapBiomas (2024): Weide auf entwaldeter Fläche 1985 bis 2023.'],
+ ['Vulkanböden','Neall, V. E.: Volcanic Soils. In: Land Use and Land Cover, Bd. VII, EOLSS.'],
+ ['Karten','Eigene Rasterung aus Natural Earth (gemeinfrei).']]};
+</script><script id="kd-art">/* Pixelbilder, alle zur Laufzeit gezeichnet. Seitenansicht: 1 Pixel = 25 cm. */
+const ART=(()=>{
+const C={ink:'#17251f',sky1:'#f3dfa6',sky2:'#f7ebc4',sky3:'#cfe0c9',far:'#8fb39a',far2:'#6d9a80',
+ g0:'#0f3326',g1:'#1b4d35',g2:'#2a6b41',g3:'#4a8f4a',g4:'#86b54f',g5:'#c3d56a',
+ tr:'#6b4a2f',tr2:'#8d6a45',so1:'#3f2a1c',so2:'#b5612c',so3:'#cc7a38',so4:'#dd9a50',so5:'#e9ba76',
+ wa:'#2f7d8c',wa2:'#5aa9ac',wa3:'#a9742f',ash:'#a9a59a',ash2:'#5a564f',white:'#f7f3e3',red:'#b63a26',nut:'#f2a51e',nut2:'#8c4c05',straw:'#cdbb6a',cocoa:'#8c3b1b',sk:'#8a5a3a',blue:'#2f5d9c'};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+ const R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x|0,y|0,w,h)};return{c,g,R}};
+const disc=(R,cx,cy,rx,ry,f)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(1-(y/(ry+.4))**2));R(cx-w,cy+y,2*w+1,1,f)}};
+const spr=(R,x,y,rows,pal)=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>pal[ch]&&R(x+i,y+j,1,1,pal[ch])));
+/* ---- Seitenansicht ---- */
+function crown(R,cx,cy,rx,ry,rd,p=[C.g0,C.g1,C.g2,C.g3,C.g4]){
+ const L=[];const n=rx>8?7:rx>5?5:3;for(let i=0;i<n;i++){const a=i/n*6.28+rd()*.6;L.push([cx+Math.cos(a)*rx*.58,cy+Math.sin(a)*ry*.45,Math.round(rx*(.42+rd()*.12)),Math.round(ry*(.5+rd()*.14))])}
+ L.sort((q,r)=>q[1]-r[1]);disc(R,cx,cy,Math.round(rx*.8),Math.round(ry*.75),p[1]);
+ L.forEach(l=>{disc(R,l[0],l[1]+1,l[2],l[3],p[0]);disc(R,l[0],l[1],l[2],l[3],p[1]);if(l[2]>2){disc(R,l[0]-1,l[1]-1,Math.max(1,l[2]-2),Math.max(1,l[3]-2),p[2]);
+  for(let i=0;i<l[2]*2;i++)R(l[0]-l[2]*.7+rd()*l[2]*1.1,l[1]-l[3]*.8+rd()*l[3]*.9,2,1,rd()<.45?p[4]:p[3])}})}
+function tree(R,x,gy,h,rx,ry,rd,p){const tw=h>70?3:2;R(x-1,gy-h+ry,tw,h-ry,C.tr);R(x-1,gy-h+ry,1,h-ry,C.tr2);
+ if(h>70){R(x-3,gy-4,7,4,C.tr);R(x-4,gy-2,9,2,C.tr)}crown(R,x,gy-h+ry,rx,ry,rd,p)}
+function palm(R,x,gy,h){for(let i=0;i<h;i++)R(x,gy-i,1,1,i%4?C.tr2:C.tr);const t=gy-h;
+ [[-1,-3,-5,-7,-8],[1,3,5,7,8]].forEach(a=>{a.forEach((d,i)=>{R(x+d-(d<0?1:0),t-2+Math.round(i*i*.35),3,2,i<2?C.g4:C.g3);R(x+d-(d<0?1:0),t+1+Math.round(i*i*.45),3,1,C.g2);R(x+d,t+2+Math.round(i*i*.45),1,2,C.g1);if(i<3)R(x+Math.round(d*.6),t-3-i,1,2,C.g4)})});
+ R(x-2,t+2,1,4,C.so1);R(x+2,t+2,1,4,C.so1)}
+const cow=(R,x,gy,f)=>spr(R,x,gy-6,f?['.........h','.bbbb..bb.','bbbbbbbbbn','bbbbbbbb..','.l.l.l.l..','.n.n.n.n..']:['h.........','.bb..bbbb.','nbbbbbbbbb','..bbbbbbbb','..l.l.l.l.','..n.n.n.n.'],{b:C.white,n:C.ash2,h:C.ash2,l:'#8d877a'});
+const man=(R,x,gy,s,hat)=>spr(R,x,gy-7,[hat?'hhh':'.h.','.f.','sss','sss','.s.','p.p','p.p'],{h:hat?C.straw:C.ink,f:C.sk,s,p:C.ink});
+function house(R,x,gy){R(x+1,gy-4,1,4,C.tr);R(x+9,gy-4,1,4,C.tr);R(x+18,gy-4,1,4,C.tr);R(x,gy-5,20,1,C.tr2);
+ R(x+1,gy-14,18,9,C.so5);for(let i=0;i<4;i++)R(x+1,gy-13+i*2,18,1,C.so4);R(x+4,gy-12,4,7,C.cocoa);R(x+12,gy-11,4,3,C.blue);
+ for(let i=0;i<5;i++)R(x-2+i*2,gy-15-i,24-i*4,1,i%2?C.straw:C.tr2)}
+function cacao(R,x,gy,rd){R(x,gy-6,1,6,C.tr);crown(R,x,gy-11,6,5,rd);R(x-1,gy-7,1,2,C.nut);R(x+2,gy-9,1,2,C.red)}
+function pepper(R,x,gy){R(x,gy-12,1,12,C.tr);R(x-1,gy-11,3,10,C.g2);R(x-1,gy-11,1,10,C.g3);R(x+1,gy-8,1,1,C.red);R(x-1,gy-5,1,1,C.red)}
+const maniok=(R,x,gy)=>spr(R,x,gy-6,['.g.g.','g.g.g','.gsg.','..s..','..s..','.eee.'],{g:C.g4,s:C.red,e:C.so3});
+function soil(R,x,w,gy,h,rd,litter=1){R(x,gy,w,h,C.so3);R(x,gy,w,3,C.so2);if(litter)R(x,gy,w,1,C.so1);
+ for(let i=0;i<w*h/22;i++)R(x+rd()*w,gy+4+rd()*(h-4),rd()<.5?2:1,1,rd()<.5?C.so4:C.so2)}
+function roots(R,x,gy,n,d,rd){for(let k=-1;k<2;k+=2)for(let j=0;j<2;j++)for(let i=0;i<n;i++)R(x+k*i,gy+1+j*2+(i*d/n+rd()*.8|0),1,1,C.tr2)}
+/* Panorama der Startseite: 6 Abschnitte zu 60 px */
+function hero(){const W=360,H=168,gy=136,{c,g,R}=mk(W,H),rd=rng(11);
+ R(0,0,W,30,C.sky3);R(0,30,W,24,C.sky2);R(0,54,W,90,C.sky1);for(let i=0;i<W;i+=2){R(i,29,1,1,C.sky2);R(i,53,1,1,C.sky1)}
+ disc(R,300,40,9,9,'#fff6d2');
+ [[70,14,118,8],[96,18,128,4]].forEach((w,i)=>R(w[0]+i*110,w[1],w[3]*7,2,'#eaf0dc'));
+ for(let x=-6;x<W;x+=9)crown(R,x,104+rd()*8,9,8,rd,[C.far2,C.far,C.far,'#a5c3a5','#b5cfae']);R(0,112,W,24,C.far);
+ for(let x=-6;x<W+9;x+=11)crown(R,x,120+rd()*6,9,9,rd,[C.g2,C.far2,C.far2,'#7fab80',C.far]);R(0,126,W,10,C.far2);
+ // 1 Fluss
+ soil(R,0,W,gy,H-gy,rd);R(0,gy-1,W,1,C.g3);
+ R(0,gy+1,54,14,C.wa);for(let i=0;i<9;i++)R(rd()*46,gy+3+rd()*10,5,1,C.wa2);R(0,gy-1,54,2,C.wa2);R(54,gy,3,6,C.so2);
+ R(17,gy-1,18,2,C.tr);R(15,gy-2,3,2,C.tr);R(34,gy-2,3,2,C.tr);man(R,24,gy-1,C.red,1);R(28,gy-9,1,12,C.tr2);
+ palm(R,4,gy,46);palm(R,50,gy,52);
+ // 2 Wald
+ for(let x=60;x<122;x+=6){crown(R,x,gy-5-rd()*8,6,5,rd)}
+ [[62,58,9,8],[80,62,10,8],[112,60,10,8],[122,48,8,7],[94,52,10,8],[70,92,14,11],[88,84,13,10],[116,90,14,11],[104,78,12,10],[98,121,18,11]].forEach(t=>tree(R,t[0],gy,t[1],t[2],t[3],rd));
+ [66,84,98,116].forEach(x=>roots(R,x,gy,9,4,rd));man(R,125,gy,C.blue);
+ // 3 Parzelle
+ for(let x=133;x<160;x+=7)maniok(R,x,gy);man(R,161,gy,C.red,1);
+ for(let x=168;x<186;x+=7)pepper(R,x,gy);
+ // 4 Weide, Hang mit Rinne
+ R(186,gy-1,52,1,C.straw);for(let i=0;i<20;i++)R(186+rd()*50,gy-2,1,1,C.g4);cow(R,192,gy-1,1);cow(R,208,gy-1,0);cow(R,222,gy-1,1);
+ tree(R,232,gy,34,8,6,rd);[200,217].forEach(x=>{R(x,gy-1,3,5,C.so1);R(x+1,gy+4,1,3,C.so1)});
+ // 5 Haus und Menschen
+ house(R,250,gy);man(R,274,gy,C.blue);man(R,279,gy,C.nut);man(R,285,gy,C.red,1);man(R,290,gy,C.g3);palm(R,246,gy,38);
+ // 6 Agroforst
+ for(let x=304;x<360;x+=14){cacao(R,x,gy,rd);roots(R,x,gy,5,4,rd)}[311,339].forEach(x=>palm(R,x,gy,44));tree(R,325,gy,64,12,8,rd);tree(R,353,gy,58,11,8,rd);pepper(R,318,gy);pepper(R,346,gy);man(R,331,gy,C.white,1);
+ return c}
+/* Bild vergröbern: Mittelwert je Zelle */
+function coarse(c,x0,x1,k,y0=0,y1=c.height){const g=c.getContext('2d');if(k<2)return;const d=g.getImageData(x0,y0,x1-x0,y1-y0),w=x1-x0,h=y1-y0,a=d.data;
+ for(let y=0;y<h;y+=k)for(let x=0;x<w;x+=k){let r=[0,0,0],n=0;for(let j=y;j<Math.min(h,y+k);j++)for(let i=x;i<Math.min(w,x+k);i++){const q=(j*w+i)*4;r[0]+=a[q];r[1]+=a[q+1];r[2]+=a[q+2];n++}
+  for(let j=y;j<Math.min(h,y+k);j++)for(let i=x;i<Math.min(w,x+k);i++){const q=(j*w+i)*4;for(let z=0;z<3;z++)a[q+z]=r[z]/n}}g.putImageData(d,x0,y0)}
+const dec=s=>{const o=[];s.replace(/(\d*)([a-f])/g,(_,n,l)=>{for(let i=0;i<(n||1);i++)o.push(l.charCodeAt(0)-97)});return o};
+function heroProg(st){const c=hero();st.forEach((s,i)=>coarse(c,i*60,i*60+60,s===2?1:s===1?4:12));
+ const{R}={R:(x,y,w,h,f)=>{const g=c.getContext('2d');g.fillStyle=f;g.fillRect(x,y,w,h)}};
+ return c}
+function title(){const a=GEO.t1,b=GEO.t2,{c,R}=mk(Math.max(a.w,b.w)+2,32);
+ [[a,0],[b,14]].forEach(([t,oy])=>{const p=dec(t.r);[[1,1,C.g0],[0,0,'#fffbe9']].forEach(([dx,dy,f])=>p.forEach((v,i)=>v&&R(i%t.w+dx,(i/t.w|0)+oy+dy-1,1,1,f)))});return c}
+/* ---- Aufsicht: Kachel 32 x 32 = 100 m x 100 m, Pflanzen vergrößert ---- */
+function blob(R,cx,cy,r,rd,p=[C.g0,C.g1,C.g2,C.g3,C.g4]){disc(R,cx+1,cy+2,r,r,p[0]);disc(R,cx,cy,r,r,p[2]);disc(R,cx-1,cy-1,Math.max(1,r-2),Math.max(1,r-2),p[3]);
+ for(let i=0;i<r*2;i++)R(cx-r*.6+rd()*r,cy-r*.7+rd()*r,1,1,p[4]);for(let i=0;i<r;i++)R(cx+rd()*r*.7,cy+rd()*r*.7,1,1,p[1])}
+const star=(R,x,y,r)=>{for(let i=1;i<=r;i++){[[i,0],[-i,0],[0,i],[0,-i]].forEach(d=>R(x+d[0],y+d[1],1,1,C.g4));if(i<r)[[i,i],[-i,i],[i,-i],[-i,-i]].forEach(d=>R(x+d[0],y+d[1],1,1,C.g3))}R(x,y,1,1,C.g5)};
+function tile(R0,X,Y,u,s,t,seed){const rd=rng(seed*97+5),R=(x,y,w,h,f)=>{x|=0;y|=0;const a=Math.max(0,x),b=Math.max(0,y),e=Math.min(32,x+w),d=Math.min(32,y+h);if(e>a&&d>b)R0(X+a,Y+b,e-a,d-b,f)};
+ const soilc=s>45?C.so1:s>25?'#7b4727':C.so3,sp=s>45?'#5b3d28':s>25?C.so2:C.so4;
+ const ground=(f,q,n)=>{R(0,0,32,32,f);for(let i=0;i<n;i++)R(rd()*32,rd()*32,rd()<.4?2:1,1,q)};
+ if(u==='w'){ground(C.g0,C.g1,40);[[4,4],[15,2],[27,5],[9,13],[21,12],[31,16],[2,21],[14,22],[25,24],[6,30],[18,31],[30,31]].forEach(p=>blob(R,p[0]+rd()*2,p[1]+rd()*2,5+(rd()*3|0),rd,rd()<.2?[C.g0,C.g1,C.g1,C.g2,C.g3]:undefined));if(seed*7%11===2)blob(R,16,15,8,rd,[C.g0,C.g2,C.g3,C.g4,C.g5])}
+ if(u==='b'){ground(sp,soilc,24);const n=Math.min(24,8+t*4);for(let i=0;i<n;i++)blob(R,2+rd()*28,2+rd()*28,1+(rd()*Math.min(4,1.5+t*.7)|0),rd,[C.g1,C.g2,C.g3,C.g4,C.g5])}
+ if(u==='m'){ground(soilc,sp,34);if(t===1)for(let i=0;i<14;i++)R(rd()*32,rd()*32,3,1,C.ash);for(let y=4;y<32;y+=8){R(0,y+3,32,1,C.so1);for(let x=4;x<32;x+=8)star(R,x,y,s>35?3:s>18?2:1)}}
+ if(u==='v'){ground(s>30?C.g4:s>18?'#a9ad55':C.straw,s>30?C.g3:C.so4,46);const b=s>30?1:s>18?4:8;for(let i=0;i<b;i++){const x=rd()*26,y=rd()*28;R(x,y,5,2,C.so3);R(x+1,y+2,3,1,C.so3)}cow(R,5,12,1);if(s>14)cow(R,17,24,0);R(0,0,32,1,C.tr);for(let x=0;x<32;x+=8)R(x,0,1,2,C.so1)}
+ if(u==='p'){ground(soilc,sp,30);for(let y=2;y<32;y+=7)for(let x=2;x<32;x+=6){const k=seed<0||t===99;R(x,y+1,3,4,k?C.tr:C.g1);R(x,y,3,3,k?C.straw:C.g3);if(!k)R(x+1,y+1,1,1,C.red)}}
+ if(u==='a'){ground(t>2?C.g1:soilc,t>2?C.g2:sp,34);for(let y=5;y<32;y+=11){for(let x=4;x<32;x+=8){const alt=(x/8+y/11|0)%2;
+  if(t<2){star(R,x,y,alt?2:1);R(x+3,y+2,2,3,C.g3)}else if(alt)star(R,x,y,t>2?5:4);else{blob(R,x,y,t>2?4:3,rd);R(x+1,y+1,1,2,C.nut)}}R(0,y+5,32,1,t>2?C.g0:C.so2)}if(t>2)blob(R,16,16,6,rd,[C.g0,C.g2,C.g3,C.g4,C.g5])}}
+/* view: use | soil | ero */
+function plot(cells,view='use',sick=0,turb=0){const W=188,H=160,{c,g,R}=mk(W,H),rd=rng(3);
+ const wa=turb>45?C.wa3:turb>25?'#6d8a62':C.wa,w2=turb>45?'#c99a55':turb>25?'#93a878':C.wa2;
+ R(160,0,28,H,wa);for(let i=0;i<34;i++)R(166+rd()*18,rd()*H,2,4,w2);
+ for(let y=0;y<H;y+=1){const o=Math.round(Math.sin(y/13)*2);R(160,y,4+o,1,C.so2);R(164+o,y,1,1,C.so1);R(184+o,y,4-o+4,1,C.g1)}
+ for(let y=4;y<H;y+=12)blob(R,186,y,4,rd);
+ cells.forEach((k,i)=>{const X=i%5*32,Y=(i/5|0)*32;
+  if(view==='use'){const dead=sick&&k.u==='p'&&M.nb(i).some(j=>cells[j].u==='p');tile(R,X,Y,k.u,k.s,dead?99:k.t,i+1)}
+  else{const v=view==='soil'?k.s:Math.min(100,(k.e||0)*9),n=Math.max(0,Math.min(4,v/20|0));
+   const pal=view==='soil'?['#f3d9ae','#dda566','#b56c35','#7b4524','#3f2415']:['#eef1e3','#c9d9d6','#8db4bd','#4b8397','#1f4f69'];R(X,Y,32,32,pal[n]);
+   for(let q=0;q<=n;q++)R(X+3+q*5,Y+26,3,3,n>2?'#fff':C.ink)}
+  g.fillStyle='rgba(15,30,24,.55)';g.fillRect(X,Y,32,1);g.fillRect(X,Y,1,32)});
+ return c}
+function icon(u){const{c,R}=mk(32,32);u==='n'?(tile((x,y,w,h,f)=>x+w<=16&&R(x,y,w,h,f),0,0,'w',30,9,3),tile((x,y,w,h,f)=>x>=16&&R(x,y,w,h,f),0,0,'b',30,3,4),R(16,0,1,32,C.white)):tile(R,0,0,u,48,u==='a'?3:2,3);return c}
+/* ---- Karten ---- */
+const RG=()=>RG.v||(RG.v=dec(GEO.reg)),MC=['#7fb0c4','#dcd6b4','#a9c07a','#5f9a55','#2a6f8f','#7fb0c4'];
+function region(k,sel,mark,lab=1){const q=k,W=200,H=160,z=3,{c,g,R}=mk(W*z,H*z),a=RG();
+ for(let y=0;y<H;y+=q)for(let x=0;x<W;x+=q){const n={};for(let j=y;j<Math.min(H,y+q);j++)for(let i=x;i<Math.min(W,x+q);i++){const v=a[j*W+i];n[v]=(n[v]||0)+1}
+  const v=Object.keys(n).sort((p,r)=>n[r]-n[p])[0];R(x*z,y*z,q*z,q*z,MC[v]);if(q>2){g.fillStyle='rgba(20,40,30,.13)';g.fillRect(x*z,y*z,q*z,1);g.fillRect(x*z,y*z,1,q*z)}}
+ if(lab){g.fillStyle='rgba(23,37,31,.6)';for(let lo=-70;lo<-30;lo+=10)g.fillRect((lo+80)*4*z,0,1,H*z);for(let la=10;la>-25;la-=10)g.fillRect(0,(15-la)*4*z,W*z,la?1:2)}
+ const box=(lo,la,f)=>{const X=(lo+80)*4*z,Y=(15-la)*4*z,s=4*z;R(X-3,Y-3,s+6,3,f);R(X-3,Y+s,s+6,3,f);R(X-3,Y,3,s,f);R(X+s,Y,3,s,f)};
+ if(sel)box(sel[0],sel[1],C.ink);if(mark)box(-49,-2,C.red);return c}
+function world(){const{c,R}=mk(144,72),a=dec(GEO.world);a.forEach((v,i)=>R(i%144,i/144|0,1,1,v?'#a9c07a':'#7fb0c4'));for(let x=0;x<144;x+=3)R(x,36,2,1,C.ink);
+ const x=(-80+180)/2.5,y=(90-15)/2.5;R(x,y,20,1,C.red);R(x,y+16,21,1,C.red);R(x,y,1,16,C.red);R(x+20,y,1,17,C.red);return c}
+/* ---- Bodenprofil: ein Punkt = 1 kg Phosphor je ha ---- */
+function profile(mode,inPl=41){const W=240,H=170,gy=112,{c,R}=mk(W,H),rd=rng(8);R(0,0,W,gy,C.sky2);R(0,60,W,gy-60,C.sky1);soil(R,0,W,gy,H-gy,rd,mode!=='spaeter');
+ const dot=(x,y)=>{R(x-1,y-1,4,4,C.nut2);R(x,y,2,2,C.nut)};
+ if(mode==='wald'||mode==='tipp'){for(let x=4;x<W;x+=12)crown(R,x,gy-8-rd()*6,7,6,rd);const T=[[30,88,20,13],[72,102,24,14],[122,84,20,13],[166,98,24,14],[212,86,21,13]];T.forEach(t=>{tree(R,t[0],gy,t[1],t[2],t[3],rd);roots(R,t[0],gy,24,7,rd)});R(0,gy,W,2,C.so1);
+  for(let i=0;i<inPl;i++){const t=T[i%5],a=(i/5|0)*2.4+i%5,q=Math.sqrt(((i/5|0)+.4)/9);dot(t[0]+Math.cos(a)*(t[2]-4)*q,gy-t[1]+t[3]+Math.sin(a)*(t[3]-3)*q)}
+  for(let i=0;i<44-inPl;i++)dot(8+(i*53+i*i*7)%224,gy+6+(i*17)%16)}
+ if(mode==='brand'){R(0,gy-1,W,3,C.ash);for(let i=0;i<60;i++)R(rd()*W,gy-1+rd()*3,3,1,C.ash2);[30,72,122,166,212].forEach((x,i)=>{R(x-1,gy-9-i*3%8,4,10+i*3%8,C.ash2);roots(R,x,gy,16,6,rd)});
+  for(let i=0;i<9;i++){const x=20+i*24,y=70-(i*29)%50;disc(R,x,y,9,4,'#d5d1c2');disc(R,x+5,y-4,6,3,'#e2dfd2');if(i%3===0)dot(x,y)}
+  for(let i=0;i<26;i++)dot(6+(i*47)%228,gy+1+(i*11)%14);for(let x=14;x<W;x+=22)maniok(R,x,gy-1);man(R,146,gy-1,C.red,1)}
+ if(mode==='spaeter'){R(0,gy,W,2,C.so2);[40,96,150].forEach(x=>{R(x,gy,5,9,C.so1);R(x+1,gy+9,3,4,C.so1)});for(let x=10;x<190;x+=24){R(x,gy-3,1,3,C.red);R(x-1,gy-4,3,1,C.g4)}
+  R(200,gy,40,H-gy,C.so2);R(204,gy+4,36,20,C.wa3);for(let i=0;i<6;i++)R(208+rd()*24,gy+7+rd()*14,6,1,'#c99a55');
+  for(let i=0;i<6;i++)dot(12+i*30,gy+5+(i*5)%9);for(let i=0;i<7;i++)dot(208+(i*13)%28,gy+8+(i*7)%13);
+  for(let i=0;i<40;i++)R(rd()*W,rd()*gy,1,4,'#9db8b2')}
+ return c}
+return{C,mk,hero,heroProg,title,plot,icon,region,world,profile,tile,RG}})();
+</script><script id="kd-app">(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kd:'+D.id,fresh=()=>({a:{},t:{},ord:[...D.order.start],ordOk:0,cell:null,cellOk:0,res:0,resSeen:[],sl:22,slOk:0,prof:'wald',lk:[0,0,0,0,0],lkc:0,vo:[-1,-1,-1,-1],voc:0,cr:[],sim:null,plan:{},tool:'a',view:'use',log:[],runs:[],mu:[],muc:0,seen:{}});
+let S=fresh();
+const clean=o=>{ // nur bekannte Felder und Typen übernehmen
+ const f=fresh();if(!o||typeof o!=='object')return f;const N=(v,a,b,d)=>Number.isFinite(v)&&v>=a&&v<=b?v:d,I=(v,a,b,d)=>Number.isInteger(v)?N(v,a,b,d):d;
+ const keys=[...Object.keys(D.mc),'pre'];keys.forEach(k=>{const v=I(o.a?.[k],0,4,null);if(v!=null)f.a[k]=v});
+ TX.forEach(k=>{if(typeof o.t?.[k]==='string')f.t[k]=o.t[k].slice(0,4000)});
+ if(Array.isArray(o.ord)&&[...o.ord].sort().join()==='0,1,2,3,4')f.ord=o.ord;
+ ['ordOk','cellOk','slOk','lkc','voc','muc'].forEach(k=>f[k]=I(o[k],0,1,0));f.sl=I(o.sl,0,44,22);f.res=I(o.res,0,3,0);
+ if(Array.isArray(o.cell)&&o.cell.length===2)f.cell=[I(o.cell[0],-80,-31,-60),I(o.cell[1],-24,15,0)];
+ if(Array.isArray(o.resSeen))f.resSeen=o.resSeen.filter(v=>[0,1,2,3].includes(v)).slice(0,4);
+ if(Array.isArray(o.lk)&&o.lk.length===5)f.lk=o.lk.map(v=>I(v,-1,1,0));if(Array.isArray(o.vo)&&o.vo.length===4)f.vo=o.vo.map(v=>I(v,-1,3,-1));
+ if(Array.isArray(o.cr))f.cr=[...new Set(o.cr.filter(v=>[0,1,2,3,4].includes(v)))];if(Array.isArray(o.mu))f.mu=[...new Set(o.mu.filter(v=>[0,1,2,3,4].includes(v)))];
+ // Durchgänge werden aus den gespeicherten Plänen neu gerechnet
+ const play=ps=>{let st=M.init(),log=[];(Array.isArray(ps)?ps.slice(0,5):[]).forEach(p=>{const q={};for(let i=0;i<25;i++)if(typeof p?.[i]==='string'&&'nmvpa'.includes(p[i])&&p[i].length===1)q[i]=p[i];const x=M.step(st,q);x.rep.plan=q;st=x.st;log.push(x.rep)});return{st,log}};
+ if(o.sim){const x=play(o.log?.map?.(l=>l?.plan));f.sim=x.st;f.log=x.log}
+ if(Array.isArray(o.runs))o.runs.slice(0,4).forEach(r=>{const x=play(r?.log?.map?.(l=>l?.plan));if(x.log.length===5)f.runs.push({name:String(r.name||'').slice(0,40),log:x.log,st:x.st})});
+ return f};
+const TX=['lage','cmp','arrow','kette','zwei','urteil','rueck'];
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{S=clean(JSON.parse(sessionStorage.getItem(KEY)))}catch(e){}
+const words=s=>(String(s||'').trim().match(/\S+/g)||[]).length,right=k=>S.a[k]!=null&&!!D.mc[k].o[S.a[k]]?.[1];
+const REQ=[
+ ()=>[S.cellOk,S.resSeen.length>=3,right('o1'),right('o2'),words(S.t.lage)>=8],
+ ()=>[S.slOk,S.ordOk,right('b1'),right('b2')],
+ ()=>[S.runs.length>=1,S.runs.length>=2,words(S.t.cmp)>=15,muOk()],
+ ()=>[S.lkc&&S.lk.every((v,i)=>v===D.links[i][0]),right('g1'),words(S.t.arrow)>=8,right('g2'),words(S.t.kette)>=10],
+ ()=>[S.voc&&S.vo.every((v,i)=>v===D.voices[i].a),right('s1'),words(S.t.zwei)>=12],
+ ()=>[S.cr.length>=2,words(S.t.urteil)>=50,right('u1'),words(S.t.rueck)>=10]];
+const muOk=()=>S.muc&&D.multi.p1.o.every((o,i)=>!!o[1]===S.mu.includes(i));
+const state=i=>{const r=REQ[i](),n=r.filter(Boolean).length;return n===r.length?2:n?1:0};
+/* Bausteine */
+const card=(h,b,c='')=>`<section class="card ${c}">${h?`<h3>${h}</h3>`:''}${b}</section>`;
+const mc=k=>{const m=D.mc[k],s=S.a[k];return`<p><b>${m.q}</b></p>${m.o.map((o,i)=>`<button class="opt ${s===i?(o[1]?'ok':'ko'):''}" id="${k}-${i}" data-mc="${k}" data-i="${i}" aria-pressed="${s===i}"><b></b><span>${o[0]}</span></button>`).join('')}<div aria-live="polite">${s!=null?`<div class="fb ${m.o[s][1]?'':'ko'}">${m.o[s][2]}</div>`:''}</div>`};
+const text=(k,q,st=[],h=0)=>`<p id="l-${k}"><b>${q}</b></p>${st.length?`<div class="chips" aria-label="Satzanfänge">${st.map(x=>`<button data-st="${k}">${x}</button>`).join('')}</div>`:''}<textarea id="t-${k}" data-t="${k}" aria-labelledby="l-${k}" maxlength="4000" ${h?`style="min-height:${h}px"`:''}>${esc(S.t[k])}</textarea>`;
+const help=(t,b)=>`<details><summary>${t}</summary><div>${b}</div></details>`;
+const next=i=>`<div class="row"><a class="btn pri" href="#${i}">Weiter: ${D.names[i-1]}</a><span class="mut" id="stz"></span></div>`;
+const cv=(id,label)=>`<canvas data-cv="${id}" role="img" aria-label="${label}"></canvas>`;
+const nf=v=>String(v).replace('.',',');
+/* Seiten */
+const P=[
+()=>`${card('',`<p class="lead"><b>Tomé-Açu, Brasilien.</b> Wo der Regenwald endet, beginnen Felder, Weiden und Pflanzungen. Eine Familie will hier von 25 Hektar Land leben, nicht nur ein Jahr, sondern fünfzehn.</p><p class="lead">Finde heraus: <b>Lässt sich der tropische Regenwald nutzen, ohne dass Boden und Wald verloren gehen?</b></p><p>Das Bild oben ist noch grob. Mit jeder geschafften Station wird ein Stück davon scharf, denn so arbeiten auch Rasterkarten: Je feiner die Pixel, desto mehr erkennst du.</p>`)}
+${card('Zuerst deine Vermutung',`<p><b>${D.pre.q}</b></p>${D.pre.o.map((o,i)=>`<button class="opt" id="pre-${i}" data-mc="pre" data-i="${i}" aria-pressed="${S.a.pre===i}"><b></b><span>${o}</span></button>`).join('')}<p class="mut" aria-live="polite">${S.a.pre!=null?'Notiert. Ob deine Vermutung trägt, prüfst du ab Station 2. Am Ende kommst du darauf zurück.':'Hier gibt es noch kein Richtig oder Falsch.'}</p>`)}
+${card('Sechs Stationen',`<ol>${D.names.map((n,i)=>`<li><a href="#${i+1}">${['Ort finden, Pixel lesen','Unter die Erde schauen','25 Hektar, 15 Jahre: selbst entscheiden','Ursachen und Folgen verknüpfen','Wer beschreibt den Raum wie?','Beurteilen und zurückblicken'][i]}</a> <span class="mut">(etwa ${D.time[i]}) ${['','begonnen','geschafft'][state(i)]}</span></li>`).join('')}</ol><p class="mut">Arbeite zu zweit an einem Gerät. Sichere deinen Stand am Ende der Stunde mit dem Knopf ganz unten.</p><a class="btn pri" href="#1">Los geht’s: Ort</a>`)}`,
+()=>`<h2>1 Ort finden, Pixel lesen</h2>
+${card('Finde Tomé-Açu',`<div class="two"><div><p>Tomé-Açu liegt bei etwa <b>2,4° Süd</b> und <b>48,2° West</b>. Eine Zelle der Karte ist 1° breit und 1° hoch, hier also rund 111 km mal 111 km. Die dicke Linie ist der Äquator, die übrigen Linien haben 10° Abstand.</p><p>Tippe die richtige Zelle an. Mit den Pfeiltasten kannst du die Auswahl verschieben.</p><p>Auswahl: <b id="sel">${selTxt()}</b></p><button class="pri" data-act="cell">Zelle prüfen</button><div aria-live="polite" id="cfb">${cellFb()}</div>
+ ${help('Hilfe','<p>Westliche Länge zählst du vom rechten Rand (30° West) nach links. Südliche Breite zählst du vom Äquator nach unten. 48,2° West liegt zwischen 48° und 49°.</p>')}<figure><div class="fig">${cv('world','Weltkarte in groben Pixeln, Rahmen um den Norden Südamerikas')}</div><figcaption>Lage des Kartenausschnitts. Gestrichelt: Äquator.</figcaption></figure></div>
+ <figure><div class="fig" tabindex="0" id="map" aria-label="Rasterkarte, 80 bis 30 Grad West, 15 Grad Nord bis 25 Grad Süd. Pfeiltasten verschieben die Auswahl.">${cv('find','Rasterkarte des nördlichen Südamerika')}</div><figcaption>Hellgrün: Brasilien. Dunkelgrün: Bundesstaat Pará. Beschriftung am Rand: links 80° West, rechts 30° West, oben 15° Nord, unten 25° Süd.</figcaption></figure></div>`)}
+${card('Was ein Pixel verschweigt',`<div class="two"><figure><div class="fig">${cv('res','Dieselbe Karte in wählbarer Zellengröße')}</div><figcaption>Roter Rahmen: Tomé-Açu. Dunkelblau: große Flüsse (vereinfacht).</figcaption></figure><div><p>Stelle verschiedene Zellengrößen ein und beobachte den Amazonas, die Küste und den Bundesstaat Pará.</p><div class="row" role="group" aria-label="Zellengröße">${['¼°','1°','2,5°','5°'].map((r,i)=>`<button data-res="${i}" id="res${i}" aria-pressed="${S.res===i}">${r}</button>`).join('')}</div><p class="mut">Eine Zelle ist jetzt etwa ${[28,111,278,556][S.res]} km breit. Das Land der Familie misst nur 500 m mal 500 m.</p>${mc('o1')}</div></div>`)}
+${card('Was zählt mit?',mc('o2'))}
+${card('Lage beschreiben',text('lage','Beschreibe die Lage von Tomé-Açu. Nenne Kontinent, Staat, Bundesstaat und die Lage zum Äquator.',['Tomé-Açu liegt im Norden von …','Der Ort gehört zum Bundesstaat …','Er liegt südlich von …']))}${next(2)}`,
+()=>`<h2>2 Unter die Erde schauen</h2>
+${card('Viel Regen, viel Wärme',`<div class="mb" style="grid-template-columns:7.2em 1fr 5.5em"><span>Tomé-Açu</span><span class="bar"><i style="width:98%"></i></span><b>2 459 mm</b><span>Berlin-Dahlem</span><span class="bar"><i style="width:23%"></i></span><b>~ 580 mm</b></div><p>Im Jahr fällt in Tomé-Açu gut viermal so viel Regen wie in Berlin. Die Jahresmitteltemperatur beträgt 26,3 °C, in Berlin-Dahlem rund 10 °C. Der größte Teil des Regens fällt etwa von Dezember bis Mai.</p>`)}
+${card('Wo stecken die Nährstoffe?',`<div class="two"><div><p>Pflanzen brauchen Phosphor. In einem alten Wald bei Paragominas, gut 100 km von Tomé-Açu entfernt, haben Forschende gemessen: In den Pflanzen über der Erde und in den obersten 20 cm Boden stecken zusammen etwa <b>44 kg</b> Phosphor je Hektar. Beim Boden zählt nur, was Pflanzen leicht aufnehmen können. Ein Punkt im Bild steht für 1 kg.</p><p><b>Schätze: Wie viel davon steckt in den Pflanzen?</b></p><label for="sl">Pflanzen <b id="slp">${S.sl}</b> kg, Boden <b id="slb">${44-S.sl}</b> kg</label><input type="range" id="sl" min="0" max="44" value="${S.sl}" ${S.slOk?'disabled':''}><div class="row"><button class="pri" data-act="sl" ${S.slOk?'disabled':''}>Festlegen und Messwert zeigen</button></div>
+ <div aria-live="polite">${S.slOk?`<div class="fb n"><b>Gemessen: 41 kg in den Pflanzen, 3 kg im Boden.</b> Deine Schätzung: ${S.sl} und ${44-S.sl}. Der Vorrat steht also auf dem Boden, nicht in ihm. Weiterer Phosphor ist im Boden so fest gebunden, dass Pflanzen ihn kaum nutzen können.</div>`:''}</div></div><figure><div class="fig">${cv('est','Waldprofil mit Nährstoffpunkten')}</div><figcaption>Ein Punkt: 1 kg Phosphor je Hektar. Bäume und Boden sind nicht im gleichen Maßstab gezeichnet.</figcaption></figure></div>`)}
+${card('Der Kreislauf',`<p><b>${D.order.q}</b></p><ol class="ord">${S.ord.map((v,i)=>`<li class="${S.ordTry?(v===i?'ok':'ko'):''}"><span>${D.order.s[v]}</span><button data-mv="${i},-1" id="up${i}" aria-label="nach oben: ${D.order.s[v]}" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" id="dn${i}" aria-label="nach unten: ${D.order.s[v]}" ${i<4?'':'disabled'}>↓</button></li>`).join('')}</ol><button class="pri" data-act="ord">Reihenfolge prüfen</button><div aria-live="polite">${S.ordTry||S.ordOk?(S.ordOk?'<div class="fb">Der Kreislauf ist fast geschlossen. Was herunterfällt, wird schnell wieder aufgenommen. Deshalb kann auf armem Boden ein üppiger Wald stehen.</div>':'<div class="fb ko">Blau markierte Schritte stehen richtig. Beginne mit dem, was von den Bäumen auf den Boden kommt.</div>'):''}</div>`)}
+${card('Und wenn der Wald brennt?',`<div class="two"><figure><div class="row" role="group" aria-label="Zeitpunkt">${[['wald','Wald'],['brand','kurz nach dem Brand'],['spaeter','einige Ernten später']].map(x=>`<button data-prof="${x[0]}" id="pf-${x[0]}" aria-pressed="${S.prof===x[0]}">${x[1]}</button>`).join('')}</div><div class="fig">${cv('prof','Bodenprofil zum gewählten Zeitpunkt')}</div><figcaption>${S.prof==='wald'?'Punkte: Messwerte wie oben.':'Schema ohne Messwerte: Die Punkte zeigen nur, wohin Nährstoffe wandern.'}</figcaption></figure><div>${mc('b1')}${mc('b2')}</div></div>`)}
+${card('Zum Weiterdenken (freiwillig)',mc('b3'))}${next(3)}`,
+()=>simPage(),
+()=>`<h2>4 Ursachen und Folgen verknüpfen</h2>
+${card('Plus oder Minus?',`<div class="two"><div><p><b>+</b> heißt: Beide Größen ändern sich in dieselbe Richtung, je mehr, desto mehr und je weniger, desto weniger.<br><b>−</b> heißt: je mehr, desto weniger. Mit gut oder schlecht hat das nichts zu tun.</p>${D.links.map((l,i)=>`<div class="link"><span>${l[1]}</span><button data-lk="${i}" id="lk${i}" aria-label="Vorzeichen zwischen ${l[1]} und ${l[2]}: ${S.lk[i]?S.lk[i]>0?'plus':'minus':'offen'}">${S.lk[i]?S.lk[i]>0?'+':'−':'?'}</button><span>${l[2]}</span>${S.lkc&&S.lk[i]?`<div class="fb ${S.lk[i]===l[0]?'':'ko'}">${S.lk[i]===l[0]?l[3]:l[4]}</div>`:''}</div>`).join('')}<div class="row"><button class="pri" data-act="lk" ${S.lk.includes(0)?'disabled':''}>Vorzeichen prüfen</button></div></div><figure>${ring()}<figcaption>Der Kreis schließt sich: Die letzte Größe wirkt auf die erste zurück.</figcaption></figure></div>`)}
+${card('Was macht der Kreis?',mc('g1'))}
+${card('Ein Pfeil braucht einen Satz',text('arrow','Wähle einen Pfeil und erkläre ihn am Beispiel deiner Parzelle: Was ist wo passiert?',['Auf den Zellen am Bach …','Je weniger Pflanzen …, desto …, weil …']))}
+${card('Eingreifen',mc('g2')+text('kette','Spiele den Eingriff durch: Wie wirkt sich Agroforst auf mindestens drei Größen im Kreis aus?',['Wenn der Boden bedeckt bleibt, dann …','Dadurch …','Das wirkt zurück auf …']))}${next(5)}`,
+()=>`<h2>5 Wer beschreibt den Raum wie?</h2>
+${card('Vier Blicke auf dieselbe Gegend',`<p>Ordne jeder Quelle die Frage zu, die sie am ehesten beantwortet. Jede Frage passt einmal.</p>${D.voices.map((v,i)=>`<div class="voice">${cv('v'+i,'')}<div><b>${v.t}</b><p>${v.x}</p><select data-vo="${i}" id="vo${i}" aria-label="Frage zu: ${v.t}"><option value="-1">Frage wählen …</option>${D.views.map((w,j)=>`<option value="${j}" ${S.vo[i]===j?'selected':''}>${w}</option>`).join('')}</select>${S.voc&&S.vo[i]>=0?`<div class="fb ${S.vo[i]===v.a?'':'ko'}">${D.vf[i]}</div>`:''}</div></div>`).join('')}<button class="pri" data-act="vo" ${S.vo.includes(-1)?'disabled':''}>Zuordnung prüfen</button>`)}
+${card('Ein Satz macht einen Raum leer',mc('s1'))}
+${card('Der Blick auf die ganze Region',`<p>Im brasilianischen Amazonasgebiet wurden nach der Schätzung für 2026 (August 2025 bis Juli 2026) <b>3 335 km²</b> Wald gerodet. Das ist der niedrigste Wert seit Beginn der Messung 1988. Im Jahr davor waren es 5 731 km². Etwa <b>90 %</b> der Flächen, die von 1985 bis 2023 entwaldet wurden, wurden zu Weide.</p><p class="mut">INPE 2026, MapBiomas 2024. Weniger Rodung heißt: Es geht langsamer Wald verloren, nicht, dass er zurückkehrt.</p>`)}
+${card('Vergleichen',text('zwei','Wähle zwei Quellen. Erkläre, warum sie denselben Raum so verschieden darstellen. Beachte, wer spricht und welches Ziel die Person oder Stelle hat.',['Quelle … betont …, während …','Das könnte daran liegen, dass …']))}${next(6)}`,
+()=>`<h2>6 Beurteilen und zurückblicken</h2>
+${card('Material',`<div class="ev">${D.ev.map(e=>`<div><b>${e[0]}</b> ${e[1]}${e[2]==='bars'?`<div class="mb"><span>Weide</span><span class="bar c"><i style="width:${1.55/1.7*100}%"></i></span><b>1,55</b><span>Agroforst</span><span class="bar"><i style="width:${1.25/1.7*100}%"></i></span><b>1,25</b><span>Wald</span><span class="bar"><i style="width:${1.06/1.7*100}%"></i></span><b>1,06</b></div><span class="mut">Agroforst: 25 Jahre alt, mit Kakao, auf früherer Weide. ${e[3]}</span>`:`<p>${e[2]}</p><span class="mut">${e[3]}</span>`}</div>`).join('')}</div>`)}
+${card('Dein Urteil',`<p><b>Beurteile, ob Agroforstwirtschaft für Familien in Tomé-Açu eine geeignete Nutzung ist.</b></p><p>Wähle mindestens zwei Kriterien, die für dich zählen:</p>${D.crit.map((c,i)=>`<button class="opt" data-cr="${i}" id="cr${i}" aria-pressed="${S.cr.includes(i)}"><b></b><span>${c}</span></button>`).join('')}
+ ${text('urteil','Schreibe dein Urteil. Jedes Kriterium braucht einen Beleg aus M1 bis M6 oder aus deinen Durchgängen.',['Gemessen an …','Dafür spricht … (M …)','Dagegen spricht … (M …)','Unter der Voraussetzung, dass …','Insgesamt halte ich …'],210)}<p class="mut"><span id="wc">${words(S.t.urteil)}</span> Wörter. Ziel: mindestens 50.</p>
+ ${help('Checkliste vor dem Abgeben','<ul><li>Ich habe mindestens zwei Kriterien genannt.</li><li>Zu jedem Kriterium steht ein Beleg mit Nummer oder Zahl.</li><li>Ich habe auch einen Gegengrund genannt.</li><li>Ich sage, unter welcher Voraussetzung mein Urteil gilt.</li></ul>')}`)}
+${card('Gilt das überall?',mc('u1'))}
+${card('Zurück zum Anfang',`<p>Deine Vermutung am Anfang: <b>${S.a.pre!=null?D.pre.o[S.a.pre]:'noch nicht festgelegt'}</b></p>${text('rueck','Was denkst du jetzt? Was an deiner Vermutung stimmt, was siehst du anders?',['Vorher dachte ich …','Jetzt denke ich …, weil …'])}`)}
+${card('Fertig?',`<p>Der Bericht enthält deine Durchgänge und alle Texte. Du kannst ihn drucken oder als PDF speichern.</p><a class="btn pri" href="#7">Bericht ansehen</a>`)}`,
+()=>report()];
+/* Station 1 */
+const lat=v=>v>0?`${v-1}° bis ${v}° Nord`:`${-v}° bis ${1-v}° Süd`;
+const selTxt=()=>S.cell?`${-S.cell[0]-1}° bis ${-S.cell[0]}° West, ${lat(S.cell[1])}`:'noch keine Zelle';
+// Zelle: linke Kante = Länge, obere Kante = Breite. Ziel: 48–49° W, 2–3° S
+const GOAL=[-49,-2];
+function cellFb(){if(!S.cell||!S.cellTry&&!S.cellOk)return'';if(S.cellOk)return'<div class="fb">Hier liegt Tomé-Açu. In diese eine Zelle passen rechnerisch rund 49 000 Grundstücke von 25 Hektar.</div>';
+ const dx=S.cell[0]-GOAL[0],dy=S.cell[1]-GOAL[1];return`<div class="fb ko">Deine Zelle liegt ${[dy>0?'zu weit nördlich':dy<0?'zu weit südlich':'',dx>0?'zu weit östlich':dx<0?'zu weit westlich':''].filter(Boolean).join(' und ')}.</div>`}
+/* Station 3 */
+const EV={pilz:'<b>Pilzkrankheit:</b> Pfeffer steht auf benachbarten Zellen. Der Pilz Fusarium breitet sich aus, die Pfefferernte fällt aus. So geschah es in Tomé-Açu: Ab 1957 trat die Krankheit auf, ab den 1970er-Jahren verwüstete sie die Pflanzungen.',duerre:'<b>Dürre:</b> Alle Ernten fallen kleiner aus, Agroforst mit Açaí-Palmen besonders. In der Dürre 2015/16 starben in der Region tatsächlich Açaí-Palmen ab.'};
+function simPage(){if(!S.sim){S.sim=M.init();S.log=[];S.plan={}}
+ const st=S.sim,r=st.r,L=S.log[r-1],wk=M.work(st,S.plan),end=r>=5,n=S.runs.length;
+ const bad=wk>M.WORK+.001,yrs=x=>`Jahr ${x*3-2} bis ${x*3}`;
+ return`<h2>3 25 Hektar, 15 Jahre</h2>
+${card(end?'Fünf Runden sind vorbei':`Durchgang ${n+1}, Runde ${r+1} von 5 (${yrs(r+1)})`,`<p>${n===0?'<b>Auftrag für Durchgang 1:</b> Erntet in den ersten drei Jahren so viel wie möglich. Plant danach nur um, wenn ihr müsst.':n===1?'<b>Auftrag für Durchgang 2:</b> Versorgt die Familie in allen fünf Runden (mindestens 10 Punkte) und verliert dabei so wenig Wald wie möglich.':'<b>Freier Durchgang:</b> Testet eine eigene Idee.'}</p>
+<div class="sim"><div><div class="row" role="group" aria-label="Kartenebene">${[['use','Nutzung'],['soil','Bodenvorrat'],['ero','Abtrag']].map(v=>`<button data-view="${v[0]}" id="vw-${v[0]}" aria-pressed="${S.view===v[0]}">${v[1]}</button>`).join('')}</div>
+<div class="plot">${cv('plot','Luftbild der Parzelle, 5 mal 5 Zellen, rechts der Bach')}<div class="cells">${st.c.map((c,i)=>{const p=S.plan[i],u=M.target(c,p);return`<button id="c${i}" data-cell="${i}" class="${u!==c.u?'pl':''}" ${end?'disabled':''} aria-label="Reihe ${(i/5|0)+1}, Spalte ${i%5+1}: ${M.NAME[c.u]}${u!==c.u?', geplant '+M.NAME[u]:''}, Bodenvorrat ${Math.round(c.s)}${M.slope(i)?', Hang':''}">${S.view==='soil'?`<em>${Math.round(c.s)}</em>`:S.view==='ero'?`<em>${nf(Math.round((c.e||0)*10)/10)}</em>`:''}</button>`}).join('')}</div></div>
+<p class="mut">${S.view==='use'?'Eine Zelle ist 1 Hektar (100 m mal 100 m). Rechts fließt der Bach, dort fällt das Gelände ab. Pflanzen und Tiere sind vergrößert gezeichnet.':S.view==='soil'?'Punkte von 0 bis 100: verfügbare Nährstoffe im Boden. Dunkel heißt viel.':'Punkte: Boden, der in der letzten Runde abgetragen wurde. Dunkel heißt viel.'}</p></div>
+<div>${end?`<p>Gib eurem Durchgang einen Namen, der die Strategie trifft.</p><input id="rn" maxlength="40" aria-label="Name der Strategie" placeholder="z. B. Erst Maniok, dann warten"><div class="row"><button class="pri" data-act="keep">Durchgang speichern</button></div>`:`<p><b>1. Nutzung wählen, 2. Zellen antippen</b></p><div class="tools">${Object.entries(M.USE).map(([k,u])=>`<button data-tool="${k}" id="tl-${k}" aria-pressed="${S.tool===k}">${cv('ic-'+k,'')}${u.k}<small>${nf(u.ak)}</small></button>`).join('')}</div><p class="mut">Zahl unter dem Namen: Arbeitskräfte je Hektar. ${{n:'Wald bleibt Wald. Auf anderen Zellen wächst eine Brache, der Boden erholt sich langsam.',m:'Maniok wächst schnell und ernährt die Familie. Die Zelle wird vorher abgebrannt.',v:'Rinder brauchen viel Fläche und wenig Arbeit.',p:'Pfeffer in Reinpflanzung bringt viel Geld, braucht viel Arbeit und Dünger.',a:'Kakao, Açaí, Pfeffer und hohe Bäume gemischt. Volle Ernte erst nach mehreren Jahren.'}[S.tool]}</p>
+<div class="stat"><span>Arbeitskräfte</span><span class="bar ${bad?'c':''}"><i style="width:${Math.min(100,wk/4*100)}%"></i><u style="left:75%"></u></span><b>${nf(wk)} / 3</b></div>${bad?'<div class="fb ko">Die Familie hat nur 3 Arbeitskräfte. Nehmt Nutzung zurück.</div>':''}
+<div class="row"><button class="pri" data-act="step" ${bad?'disabled':''}>Drei Jahre weiter</button><button data-act="undo" ${Object.keys(S.plan).length?'':'disabled'}>Planung zurück</button></div>`}
+${L?`<div class="log" aria-live="polite"><b>Bericht ${yrs(r)}</b><div class="stat"><span>Ertrag</span><span class="bar ${L.ok?'':'c'}"><i style="width:${Math.min(100,L.y*4)}%"></i><u style="left:40%"></u></span><b>${nf(L.y)}</b><span>Bodenvorrat</span><span class="bar"><i style="width:${L.soil}%"></i></span><b>${L.soil}</b><span>Wald</span><span class="bar"><i style="width:${L.forest*4}%"></i></span><b>${L.forest} ha</b><span>Abtrag</span><span class="bar c"><i style="width:${Math.min(100,L.ero)}%"></i></span><b>${L.ero}</b></div>
+<p>${L.ok?'Die Familie ist versorgt.':'<b>Es reicht nicht:</b> Unter 10 Punkten muss die Familie Schulden machen oder anderswo arbeiten.'}${L.ash?' Asche hat den Boden auf frisch gebrannten Zellen kurz gedüngt.':''}${L.clr?` ${L.clr} ha Wald wurden gerodet.`:''}${L.ero>45?' Der Bach ist braun von abgespültem Boden.':L.ero>25?' Der Bach ist trüb.':' Der Bach ist klar.'}</p>${L.ev.map(e=>`<p>${EV[e]}</p>`).join('')}</div>`:help('Hilfe','<p>Schaut zuerst auf die Ebene „Bodenvorrat“ und auf den Hang am Bach. Überlegt, was sofort Ertrag bringt und was erst später.</p>')}</div></div>`)}
+${n?card('Eure Durchgänge',compare()):''}
+${n>=1?card('Auswerten',text('cmp','Vergleicht zwei Durchgänge: Was habt ihr gewonnen, was verloren? Nennt mindestens zwei Zahlen aus der Tabelle.',['Im ersten Durchgang war der Ertrag am Anfang …','Dafür …','Im zweiten Durchgang …'])+multi()):''}
+${help('So rechnet das Modell','<p>Die Punkte sind für den Unterricht gesetzt und keine Messwerte. Belegt sind die Richtungen: Asche düngt kurz, häufiger Anbau senkt Nährstoffe, unter Weide fließt mehr Wasser oberflächlich ab, unter Agroforst ist der Boden lockerer als unter Weide. Drei Arbeitskräfte für 10 ha Agroforst entsprechen einer Angabe der Genossenschaft in Tomé-Açu. Grundstücke von 25 ha gab es dort zu Beginn der Besiedlung ab 1929. Pilz in Runde 3 und Dürre in Runde 4 kommen in jedem Durchgang, damit ihr Durchgänge vergleichen könnt.</p>')}${next(4)}`}
+function multi(){const m=D.multi.p1;return`<p style="margin-top:20px"><b>${m.q}</b></p>${m.o.map((o,i)=>{const on=S.mu.includes(i),c=S.muc?(on===!!o[1]?(on?'ok':''):'ko'):'';return`<button class="opt ${c}" data-mu="${i}" id="mu${i}" aria-pressed="${on}"><b></b><span>${o[0]}</span></button>`}).join('')}<button class="pri" data-act="mu">Auswahl prüfen</button><div aria-live="polite">${S.muc?(muOk()?'<div class="fb">Preise, Artenvielfalt und Landrechte fehlen. Wer mit dem Modell argumentiert, muss das dazusagen.</div>':`<div class="fb ko">${m.o.filter((o,i)=>!o[1]&&S.mu.includes(i)).map(o=>o[2]).join(' ')||'Es fehlt noch etwas. Orange markierte Aussagen noch einmal prüfen.'}</div>`):''}</div>`}
+const MK=[['#17251f','','Kreis'],['#a8501f','6 4','Quadrat'],['#0b57a4','2 4','Raute'],['#6b4a8f','9 3 2 3','Dreieck']];
+const mark=(k,x,y)=>k===0?`<circle cx="${x}" cy="${y}" r="5"/>`:k===1?`<rect x="${x-5}" y="${y-5}" width="10" height="10"/>`:k===2?`<path d="M${x} ${y-6}l6 6-6 6-6-6z"/>`:`<path d="M${x} ${y-6}l6 11h-12z"/>`;
+function compare(){const R=S.runs,ch=(t,f,max,ln)=>`<figure><svg viewBox="0 0 260 170" role="img" aria-label="${t} über fünf Runden, Werte in der Tabelle">${[0,.5,1].map(v=>`<path d="M34 ${140-v*115}H250" stroke="#c9cfb6"/><text x="29" y="${145-v*115}" font-size="13" text-anchor="end">${max*v}</text>`).join('')}${ln?`<path d="M34 ${140-ln/max*115}H250" stroke="#17251f" stroke-width="2"/>`:''}${[1,2,3,4,5].map(i=>`<text x="${10+i*46}" y="160" font-size="13" text-anchor="middle">${i*3}</text>`).join('')}${R.map((r,k)=>`<g fill="${MK[k][0]}" stroke="${MK[k][0]}"><polyline fill="none" stroke-width="3" stroke-dasharray="${MK[k][1]}" points="${r.log.map((l,i)=>`${56+i*46},${140-Math.min(max,f(l))/max*115}`).join(' ')}"/>${r.log.map((l,i)=>mark(k,56+i*46,140-Math.min(max,f(l))/max*115)).join('')}</g>`).join('')}</svg><figcaption>${t}, nach Jahren${ln?'. Dicke Linie: 10 Punkte braucht die Familie':''}</figcaption></figure>`;
+ return`<div class="row">${R.map((r,k)=>`<span><svg width="34" height="16" aria-hidden="true"><g fill="${MK[k][0]}" stroke="${MK[k][0]}"><path d="M0 8H34" stroke-width="3" stroke-dasharray="${MK[k][1]}"/>${mark(k,17,8)}</g></svg> ${k+1}: ${esc(r.name)}</span>`).join('')}</div><div class="charts">${ch('Ertrag (Punkte)',l=>l.y,30,10)}${ch('Bodenvorrat (Punkte)',l=>l.soil,60)}${ch('Wald (ha)',l=>l.forest,20)}</div>
+<div class="scroll"><table><tr><th>Durchgang</th><th>Ertrag je Runde</th><th>Runden versorgt</th><th>Bodenvorrat am Ende</th><th>Wald am Ende</th><th>Abtrag am Ende</th></tr>${R.map((r,k)=>`<tr><td>${k+1}: ${esc(r.name)}</td><td>${r.log.map(l=>nf(l.y)).join(' | ')}</td><td>${r.log.filter(l=>l.ok).length} von 5</td><td>${r.log[4].soil}</td><td>${r.log[4].forest} ha (Start: 15)</td><td>${r.log[4].ero}</td></tr>`).join('')}</table></div>
+<p class="mut">Bodenvorrat: Mittel aller Zellen ohne Wald.</p>`}
+/* Station 4 */
+function ring(){const p=D.nodes.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[190+Math.cos(a)*132,172+Math.sin(a)*128]});
+ return`<svg viewBox="0 0 380 350" style="width:100%;background:#fff;border:3px solid var(--line)" role="img" aria-label="Wirkungskreis aus fünf Größen">${p.map((q,i)=>{const n=p[(i+1)%5],dx=n[0]-q[0],dy=n[1]-q[1],l=Math.hypot(dx,dy),u=[dx/l,dy/l],cut=z=>Math.min(Math.abs(56/(u[0]||.001)),Math.abs(27/(u[1]||.001)))+z,a=[q[0]+u[0]*cut(3),q[1]+u[1]*cut(3)],b=[n[0]-u[0]*cut(12),n[1]-u[1]*cut(12)],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],v=S.lk[i];
+ return`<path d="M${a}L${b}" stroke="#17251f" stroke-width="4"/><path transform="translate(${b}) rotate(${Math.atan2(dy,dx)*180/Math.PI})" d="M-2-8L10 0-2 8z" fill="#17251f"/><rect x="${m[0]-12}" y="${m[1]-12}" width="24" height="24" fill="${v?'#17251f':'#fff'}" stroke="#17251f" stroke-width="2"/><text x="${m[0]}" y="${m[1]+7}" text-anchor="middle" font-size="20" font-weight="700" fill="${v?'#fffbe9':'#17251f'}">${v?v>0?'+':'−':'?'}</text>`}).join('')}${p.map((q,i)=>{const w=D.nodes[i].split(i===3?' im ':'-');const t=i===3?['Nährstoffe','im Boden']:[w[0]+'-',w[1]];return`<rect x="${q[0]-54}" y="${q[1]-24}" width="108" height="48" fill="#eef0dd" stroke="#17251f" stroke-width="3"/><text text-anchor="middle" font-size="15" font-weight="600" fill="#17251f"><tspan x="${q[0]}" y="${q[1]-3}">${t[0]}</tspan><tspan x="${q[0]}" y="${q[1]+15}">${t[1]}</tspan></text>`}).join('')}</svg>`}
+/* Bericht */
+function report(){const T=[['lage','Lage'],['cmp','Vergleich der Durchgänge'],['arrow','Ein Pfeil im Wirkungsgefüge'],['kette','Eingriff durch Agroforst'],['zwei','Zwei Blicke auf den Raum'],['urteil','Urteil'],['rueck','Rückblick']];
+ return`<div class="noprint"><h2>Bericht</h2><div class="row"><button class="pri" data-act="print">Drucken oder als PDF speichern</button><a class="btn" href="#6">Zurück</a></div></div>${card('',`<h2>Unter dem Kronendach: Landnutzung in Tomé-Açu</h2><p>Name: ______________________________ Datum: ______________</p>
+ <section><h3>Vermutung am Anfang</h3><p>${S.a.pre!=null?D.pre.o[S.a.pre]:'(nicht festgelegt)'}</p><p>Schätzung zum Phosphor: ${S.slOk?`${S.sl} kg in den Pflanzen, ${44-S.sl} kg im Boden (gemessen: 41 und 3)`:'(offen)'}</p></section>
+ ${S.runs.length?`<h3>Durchgänge</h3><div class="shelf" role="list">${S.runs.map((r,i)=>`<figure role="listitem" style="flex:1 1 240px"><img class="px" data-img="${i}" alt="Endzustand von Durchgang ${i+1}"><figcaption>${i+1}: ${esc(r.name)}, Zustand nach 15 Jahren</figcaption></figure>`).join('')}</div>${compare()}`:''}
+ ${T.map(([k,n])=>`<section><h3>${n}</h3>${k==='urteil'&&S.cr.length?`<p>Kriterien: ${S.cr.map(i=>D.crit[i]).join('; ')}</p>`:''}<p class="pre">${esc(S.t[k])||'(noch leer)'}</p></section>`).join('')}
+ <p class="mut">Die Durchgänge stammen aus einem vereinfachten Modell mit gesetzten Punktwerten.</p>`,'rep')}`}
+/* Zeichnen */
+function put(el,c){el.width=c.width;el.height=c.height;el.getContext('2d').drawImage(c,0,0)}
+const portrait=i=>{const{c,R}=ART.mk(32,32),C=ART.C;R(0,0,32,32,C.sky1);
+ if(i===0){R(0,16,32,16,C.so3);R(0,13,32,3,C.so1);R(14,4,5,24,C.white);for(let y=6;y<28;y+=3)R(14,y,y%2?3:5,1,C.ink)}
+ if(i===1){R(4,14,24,14,C.tr2);R(4,18,24,1,C.tr);R(4,23,24,1,C.tr);[[7,9],[13,8],[19,9],[24,10]].forEach((p,k)=>{R(p[0]-2,p[1],6,6,k%2?C.nut:C.cocoa);R(p[0]-1,p[1]+1,1,2,C.white)});R(0,28,32,4,C.g2)}
+ if(i===2){R(0,0,32,14,C.g2);R(0,14,32,5,C.g1);R(0,19,32,13,C.wa3);for(let k=0;k<7;k++)R(k*5%27,21+k*3%10,5,1,'#c99a55');for(let k=0;k<4;k++)ART.tile((x,y,w,h,f)=>y<13&&R(x,y,w,Math.min(h,13-y),f),k*8,0,'w',30,9,k+2)}
+ if(i===3){R(0,10,32,22,C.g1);R(13,10,6,22,C.so3);R(4,4,24,11,C.white);R(6,6,20,2,C.ink);R(6,10,14,2,C.ink);R(8,15,2,8,C.tr);R(22,15,2,8,C.tr)}return c};
+function paint(){$$('[data-cv]').forEach(e=>{const k=e.dataset.cv,A=ART;let c;
+ if(k==='world')c=A.world();else if(k==='find')c=A.region(4,S.cell,S.cellOk);else if(k==='res')c=A.region([1,4,10,20][S.res],0,1);
+ else if(k==='est')c=A.profile('tipp',S.slOk?41:S.sl);else if(k==='prof')c=A.profile(S.prof);
+ else if(k==='plot'){const st=S.sim,l=S.log[st.r-1];c=A.plot(st.c.map((x,i)=>{const u=M.target(x,S.plan[i]);return u!==x.u?{...x,u,t:1}:x}),S.view,st.sick,l?l.ero:0)}
+ else if(k.startsWith('ic-'))c=A.icon(k.slice(3));else if(k[0]==='v')c=portrait(+k[1]);if(c)put(e,c)});
+ $$('[data-img]').forEach(e=>{const r=S.runs[+e.dataset.img];e.src=ART.plot(r.st.c,'use',r.st.sick,r.log[4].ero).toDataURL()})}
+let page=0,last=-1,hk='';
+function chrome(){const st=[0,1,2,3,4,5].map(state),h=$('.hero'),k=st.join();h.classList.toggle('small',page>0);if(k!==hk){put($('#hero'),ART.heroProg(st));hk=k}
+ $('#hero').setAttribute('aria-label',`Pixelbild: Fluss, Regenwald, Felder, Weide, Haus und Agroforst. ${st.filter(x=>x===2).length} von 6 Abschnitten sind scharf.`);$('.hero h1').hidden=page>0;
+ $('nav').innerHTML=['Start',...D.names].map((n,i)=>`<a href="#${i}" ${page===i?'aria-current="page"':''}><i class="${i?['','half','full'][st[i-1]]:S.a.pre!=null?'full':''}"></i>${n}${i?`<span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">${[', offen',', begonnen',', geschafft'][st[i-1]]}</span>`:''}</a>`).join('');
+ const z=$('#stz');if(z&&page){const r=REQ[page-1]();z.textContent=`${r.filter(Boolean).length} von ${r.length} Teilen dieser Station geschafft`}}
+function render(){const id=document.activeElement?.id;page=Math.max(0,Math.min(7,parseInt(location.hash.slice(1))||0));$('#app').innerHTML=P[page]();$$('[data-act]').forEach(b=>b.id=b.id||'act-'+b.dataset.act);chrome();paint();if(page!==last){if(last>=0){scrollTo(0,0);const h=$('#app h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}last=page}else if(id)document.getElementById(id)?.focus({preventScroll:true});save()}
+addEventListener('hashchange',render);
+const move=(dx,dy)=>{const c=S.cell||[-60,1];S.cell=S.cell?[Math.max(-80,Math.min(-31,c[0]+dx)),Math.max(-24,Math.min(15,c[1]+dy))]:c;S.cellTry=0;S.cellOk=0;render()};
+document.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d&&document.activeElement?.id==='map'){e.preventDefault();move(...d)}});
+document.addEventListener('click',e=>{const m=e.target.closest('#map canvas');if(m){const b=m.getBoundingClientRect();S.cell=[Math.min(-31,Math.floor((e.clientX-b.left)/b.width*50)-80),Math.max(-24,15-Math.floor((e.clientY-b.top)/b.height*40))];S.cellTry=0;S.cellOk=0;return render()}
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.mc)S.a[d.mc]=+d.i;else if(d.st){const t=$('#t-'+d.st);t.value=(t.value.trimEnd()+(t.value.trim()?'\n':'')+b.textContent.replace(/…$/,'')).slice(0,4000);S.t[d.st]=t.value;t.focus();chrome();return save()}
+ else if(d.res){S.res=+d.res;if(!S.resSeen.includes(S.res))S.resSeen.push(S.res)}
+ else if(d.mv){const[i,k]=d.mv.split(',').map(Number);[S.ord[i],S.ord[i+k]]=[S.ord[i+k],S.ord[i]];S.ordTry=0;S.ordOk=0;render();const f=$('#'+(k<0?'up':'dn')+(i+k));(f&&!f.disabled?f:$('#'+(k<0?'dn':'up')+(i+k)))?.focus({preventScroll:true});return}
+ else if(d.prof)S.prof=d.prof;else if(d.view)S.view=d.view;else if(d.tool)S.tool=d.tool;
+ else if(d.cell!=null){const i=+d.cell,c=S.sim.c[i];if(M.target(c,S.tool)===c.u||S.plan[i]===S.tool)delete S.plan[i];else S.plan[i]=S.tool}
+ else if(d.lk!=null){const i=+d.lk;S.lk[i]=S.lk[i]===1?-1:1;S.lkc=0}
+ else if(d.cr!=null){const i=+d.cr;S.cr=S.cr.includes(i)?S.cr.filter(x=>x!==i):[...S.cr,i].sort()}
+ else if(d.mu!=null){const i=+d.mu;S.mu=S.mu.includes(i)?S.mu.filter(x=>x!==i):[...S.mu,i];S.muc=0}
+ else switch(d.act){
+  case'cell':if(!S.cell)return;S.cellTry=1;S.cellOk=S.cell[0]===GOAL[0]&&S.cell[1]===GOAL[1]?1:0;break;
+  case'sl':S.slOk=1;break;case'ord':S.ordTry=1;S.ordOk=S.ord.every((v,i)=>v===i)?1:0;break;
+  case'lk':S.lkc=1;break;case'vo':S.voc=1;break;case'mu':S.muc=1;break;case'undo':S.plan={};break;
+  case'step':{const x=M.step(S.sim,S.plan);x.rep.plan=S.plan;S.sim=x.st;S.log.push(x.rep);S.plan={};S.view='use';break}
+  case'keep':{const n=$('#rn').value.trim()||'ohne Namen';if(S.runs.length>=4)S.runs.splice(2,1);S.runs.push({name:n,log:S.log,st:S.sim});S.sim=null;break}
+  case'print':return print();
+  case'save':{const u=URL.createObjectURL(new Blob([JSON.stringify({id:D.id,...S})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='kronendach-stand.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+  case'load':return $('#file').click();
+  case'wipe':if(b.dataset.sure){S=fresh();sessionStorage.removeItem(KEY);b.dataset.sure='';b.textContent='Neu beginnen';location.hash='#0';hk='';break}b.dataset.sure=1;b.textContent='Wirklich alles löschen?';setTimeout(()=>{b.dataset.sure='';b.textContent='Neu beginnen'},4000);return;
+  default:return}
+ render()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.t){S.t[t.dataset.t]=t.value;if(t.dataset.t==='urteil')$('#wc').textContent=words(t.value);chrome();save()}
+ else if(t.id==='sl'){S.sl=+t.value;$('#slp').textContent=S.sl;$('#slb').textContent=44-S.sl;put($('[data-cv=est]'),ART.profile('tipp',S.sl));save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.vo!=null){S.vo[+t.dataset.vo]=+t.value;S.voc=0;render()}
+ if(t.id==='file'&&t.files[0]){const f=t.files[0];t.value='';const msg=x=>$('#msg').textContent=x;if(f.size>200000)return msg('Diese Datei passt nicht zu diesem Lernprodukt.');f.text().then(x=>{const o=JSON.parse(x);if(o.id!==D.id)throw 0;S=clean(o);hk='';msg('Stand geladen.');render()}).catch(()=>msg('Diese Datei passt nicht zu diesem Lernprodukt.'))}});
+$('#src').innerHTML=D.src.map(s=>`<li><b>${s[0]}:</b> ${s[1]}</li>`).join('');
+put($('#ttl'),ART.title());render();
+window.__KD={get S(){return S},set(o){S=clean(o);hk='';render()},state,clean};
+})();
+</script>
+</body></html>
