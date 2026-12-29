@@ -272,15 +272,17 @@ var FS=[
 " c=clamp(c,0.,1.);float q=22.;c=floor(c*q+d)/q;if(lu>.5){float g=dot(c,vec3(.3,.55,.15));c=mix(vec3(g),c,1.15);c=mix(c,Ne>.5?vec3(.07,.02,.18):vec3(.05,.09,.17),.50);c=mix(c,Ne>.5?vec3(.36,.90,1.):vec3(1.),lr*.85);}gl_FragColor=vec4(clamp(c,0.,1.),1.);}"].join("\n");
 
 var gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,powerPreference:"low-power"}); if(!gl){ cv.hidden=true; return; }
-function sh(t,s){ var o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+function sh(t,s){ var o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); return o; }
 var U={},pg;
-function init(){ pg=gl.createProgram(); gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pg); gl.useProgram(pg);
+function baue(){ pg=gl.createProgram(); gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pg); }
+function init(){ gl.useProgram(pg);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); var a=gl.getAttribLocation(pg,"a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   [["tA",A],["tM",M],["tB",TB],["tF",TF]].forEach(function(t,i){ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,t[1].d); [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST); }); [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE); }); gl.uniform1i(gl.getUniformLocation(pg,t[0]),i); });
   ["R","C","P","T","L","S","N","Su","Rx","Ne","At","s0","s1","s2","Am","Sc","F0","F1","F2","F3","F4","F5"].forEach(function(n){ U[n]=gl.getUniformLocation(pg,n); }); U.Q=gl.getUniformLocation(pg,"Q[0]"); U.Z4=gl.getUniformLocation(pg,"Z4[0]"); figTex(); }
 
 function figTex(){ if(!atlas) return; gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,atlas.w,atlas.h,0,gl.RGBA,gl.UNSIGNED_BYTE,atlas.d); [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST); }); [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE); }); gl.uniform1i(gl.getUniformLocation(pg,"tP"),4); gl.uniform2f(U.At,atlas.w,atlas.h); }
-var atlas=null; init();
+var atlas=null,kx; baue(); kx=gl.getExtension("KHR_parallel_shader_compile"); while(kx&&!gl.isContextLost()&&!gl.getProgramParameter(pg,kx.COMPLETION_STATUS_KHR)) yield 20;
+if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){ cv.hidden=true; return; } init();
 
 /* ---------- Figuren ---------- */
 yield;
@@ -342,7 +344,7 @@ function schwenk(d){ cxd+=d; if(!handy) cxd=0; else cxd=Math.max(150+cw/2-cx0,Ma
 function lupen(){ var o=new Float32Array(24),i=0; document.querySelectorAll(handy?".lupe,.subject-card":".lupe").forEach(function(e){ var b=e.getBoundingClientRect(); if(i<6&&b.width&&b.bottom>0) o.set([Math.round(b.left/ps),Math.round(b.top/ps),Math.round(b.width/ps),Math.round(b.height/ps)],4*i++); }); gl.uniform4fv(U.Z4,o); }
 function bild(){ lupen(); gl.uniform1f(U.T,T); gl.uniform1f(U.Rx,1); gl.uniform2f(U.P,st.px,0); figuren(); gl.drawArrays(gl.TRIANGLES,0,3); if(titel&&(tz++%2===0||dirty)) titel(T,st.v); }
 function draw(ts){ requestAnimationFrame(draw); if(document.hidden||ts-last<31) return; var dt=Math.min(.1,(ts-last)/1000),mv=st.run&&!RM.matches; last=ts; if(!mv&&!dirty) return; if(mv) T+=dt; st.px+=(st.tx-st.px)*.08; if(handy&&Math.abs(cxv)>.05){ schwenk(cxv); cxv*=.9; } bild(); dirty=false; }
-cv.addEventListener("webglcontextlost",function(e){ e.preventDefault(); }); cv.addEventListener("webglcontextrestored",function(){ init(); light(); size(); });
+cv.addEventListener("webglcontextlost",function(e){ e.preventDefault(); }); cv.addEventListener("webglcontextrestored",function(){ baue(); init(); light(); size(); });
 light(); size(); window.addEventListener("resize",size); requestAnimationFrame(draw); setTimeout(size,300);
 window.addEventListener("scroll",function(){ dirty=true; },{passive:true});
 window.addEventListener("pointermove",function(e){ st.tx=e.clientX/window.innerWidth; });
@@ -354,4 +356,6 @@ pb.onclick=function(){ st.run=!st.run; namen(); dirty=true; };
 window.__halle={st:st,neu:light,zeit:function(t){ T=t; dirty=true; },wuerfeln:function(){ st.h=wuerfeln(); merk(); light(); },mass:size,frame:function(t){ T=t; bild(); return cv.toDataURL("image/png"); },cam:function(x,y,w,h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); gl.uniform2f(U.R,w,h); gl.uniform2f(U.C,x,y); }};
 }
 /* erst die Seite zeigen, dann das Bild in kleinen Schritten aufbauen: Links bleiben jederzeit bedienbar */
-addEventListener("load",function(){ requestAnimationFrame(function(){ setTimeout(function weiter(b){ if(!b.next().done) setTimeout(weiter,0,b); },0,halle()); }); });
+(function(){ var an=0; function los(){ if(an++) return; setTimeout(function weiter(b){ var r=b.next(); if(!r.done) setTimeout(weiter,r.value||0,b); },0,halle()); }
+try{ new PerformanceObserver(function(l){ if(l.getEntriesByName("first-contentful-paint").length) los(); }).observe({type:"paint",buffered:true}); }catch(e){}
+addEventListener("load",function(){ setTimeout(los,600); }); })();
