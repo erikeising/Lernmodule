@@ -1,4 +1,20 @@
 /* Gemeinsamer Hintergrund der Übersichtsseiten: Pixelbild als Textur, Licht, Spiegelung, Wind und Wetter im Shader. Keine Bilder. */
+/* Zustand (Tageszeit, Neon) sofort festlegen und ein kleines Standbild derselben Szene zeigen.
+   Das Übersetzen des Shaders dauert je nach Grafikkarte bis zu zwei Sekunden; so lange steht das Bild schon da.
+   Maße wie in size(); Standbilder: assets/stand/<Jahreszeit>-<Tageszeit>.webp, Weltausschnitt ab x 16, y -200, 680 x 460. */
+var VOR=(function(){ var P=[7,9,12.5,16,18.4,19.7,22.5],alt={},innen=false,h,w=document.documentElement,m=new Date().getMonth()+1,S=m===12||m<=2?3:m<=5?0:m<=8?1:2;
+  try{ alt=JSON.parse(sessionStorage.getItem("glashalle"))||{}; }catch(e){}
+  try{ innen=!!document.referrer&&new URL(document.referrer).origin===location.origin&&(performance.getEntriesByType("navigation")[0]||{}).type!=="reload"; }catch(e){}
+  if(innen&&alt.h!=null) h=alt.h; else do h=P[Math.floor(Math.random()*P.length)]; while(h===alt.h);
+  w.classList.toggle("neon",!!alt.neon);
+  var src=(document.currentScript||{}).src||"",b=document.createElement("div"),z=b.style;
+  function lage(){ var vw=w.clientWidth,vh=window.innerHeight,start=document.body.classList.contains("home"),hd=start&&vw<=600,o=window.scrollY||0,el=document.getElementById("horizont"),pk=document.querySelector(".pagehead");
+    var ps=hd?el.getBoundingClientRect().bottom>=400?3:2:vw<700?2:Math.max(3,Math.ceil(Math.max(vw/600,vh/420))),cw=Math.ceil(vw/ps);
+    var y=el?el.getBoundingClientRect().bottom+o:vw<1000&&pk?pk.getBoundingClientRect().bottom+o+vh*.235:vh*.66,fx=hd?322:start?vw<700?338:vw<1100?372:392:vw<1000?330:330-(vw*.76-vw/2)/ps;
+    var cx=Math.round((hd?Math.max(150+cw/2,Math.min(612-cw/2,fx)):fx)-cw/2),cy=176-Math.round((hd?Math.min(y-37*ps,vh*.86):Math.min(y,vh*.86))/ps);
+    z.backgroundSize=680*ps+"px "+460*ps+"px"; z.backgroundPosition=(16-cx)*ps+"px "+(-200-cy)*ps+"px"; }
+  b.id="standbild"; b.setAttribute("aria-hidden","true"); z.backgroundColor=alt.neon?"#140b33":S===3?"#5c6070":"#4d5346"; z.backgroundImage='url("'+src.replace(/[^\/]*$/,"")+"stand/"+S+"-"+(alt.neon?"n":h)+'.webp")'; lage(); document.body.insertBefore(b,document.body.firstChild); window.addEventListener("resize",lage);
+  return {h:h,neon:!!alt.neon,weg:function(){ window.removeEventListener("resize",lage); b.remove(); }}; })();
 function* halle(){
 "use strict";
 /* Figuren: Seitenansicht mit Laufzyklus, Sitzende, Tiere. Zelle 20 × 26, sechs Bilder je Figur. */
@@ -124,7 +140,7 @@ function Titel(cv){
       d[(y*W+a)*4]=Math.round(c[0]/9)*9; d[(y*W+a)*4+1]=Math.round(c[1]/9)*9; d[(y*W+a)*4+2]=Math.round(c[2]/9)*9; d[(y*W+a)*4+3]=Math.round(al*255); }
     x.putImageData(im,0,0); };
 }
-var cv=document.createElement("canvas"); cv.id="szene"; cv.setAttribute("aria-hidden","true"); document.body.insertBefore(cv,document.body.firstChild);
+var cv=document.createElement("canvas"); cv.id="szene"; cv.style.visibility="hidden"; cv.setAttribute("aria-hidden","true"); document.body.insertBefore(cv,document.body.firstChild);
 var W=640,H=256,G=176;
 var RM=matchMedia("(prefers-reduced-motion: reduce)");
 function hash(a,b){ var v=Math.sin(a*127.1+b*311.7)*43758.5453; return v-Math.floor(v); }
@@ -265,8 +281,8 @@ var FS=[
 /* Sonnenstrahlen durch die Kronen */
 " float ry=p.x*.55+p.y;float rn=ns(vec2(ry*.045,T*.06*Rx))*.7+ns(vec2(ry*.11,3.))*.3;float ra=smoothstep(.55,.85,rn)*Su*(1.-N)*smoothstep(260.,20.,p.y);c+=Sc*floor(ra*5.+d)/5.*.17;",
 /* Blätter, Schnee, Blütenstaub */
-" for(int i=0;i<3;i++){float fi=float(i),z=26.-fi*6.;vec2 v=S>2.5?vec2(-5.-fi*3.,16.+fi*7.):S>1.5?vec2(-9.-fi*4.,11.+fi*4.):vec2(-4.-fi,2.5);vec2 q=p-v*T*Rx+vec2(sin(T*.8*Rx+fi*2.+p.y*.03)*5.,fi*31.);vec2 ce=floor(q/z);float r=h(ce+fi*17.);vec2 o=floor(vec2(h(ce+2.),h(ce+5.))*(z-4.))+1.;vec2 l=floor(q-ce*z)-o;",
-"  if(S>2.5){if(r>.45&&l.x>=0.&&l.y>=0.&&l.x<1.+step(1.5,fi)&&l.y<1.+step(1.5,fi))c=mix(c,vec3(.97,.98,1.)*mix(vec3(1.),Am,.5),.9);}",
+" for(int i=0;i<3;i++){float fi=float(i),z=26.-fi*6.;vec2 v=S>2.5?vec2(-2.-fi,6.+fi*3.):S>1.5?vec2(-9.-fi*4.,11.+fi*4.):vec2(-4.-fi,2.5);vec2 q=p-v*T*Rx+vec2(sin(T*.8*Rx+fi*2.+p.y*.03)*5.,fi*31.);vec2 ce=floor(q/z);float r=h(ce+fi*17.);vec2 o=floor(vec2(h(ce+2.),h(ce+5.))*(z-4.))+1.;vec2 l=floor(q-ce*z)-o;",
+"  if(S>2.5){if(r>.82&&l.x>=0.&&l.y>=0.&&l.x<1.+step(1.5,fi)&&l.y<1.+step(1.5,fi))c=mix(c,vec3(.97,.98,1.)*mix(vec3(1.),Am,.5),.9);}",
 "  else if(S>1.5){float ph=step(.5,fract(T*1.4*Rx+r*7.));if(r>.86&&l.x>=0.&&l.y>=0.&&l.x<2.+ph&&l.y<2.-ph+.01)c=mix(F3,F5,h(ce+9.))*mix(vec3(1.),Am,.8);}",
 "  else if(r>.88&&l.x==0.&&l.y==0.)c=mix(c,S<.5?vec3(1.,.90,.94):vec3(1.,.97,.75),(.35+.5*Su)*(.5+.5*sin(T*2.+r*50.)));}",
 " c=clamp(c,0.,1.);float q=22.;c=floor(c*q+d)/q;if(lu>.5){float g=dot(c,vec3(.3,.55,.15));c=mix(vec3(g),c,1.15);c=mix(c,Ne>.5?vec3(.07,.02,.18):vec3(.05,.09,.17),.50);c=mix(c,Ne>.5?vec3(.36,.90,1.):vec3(1.),lr*.85);}gl_FragColor=vec4(clamp(c,0.,1.),1.);}"].join("\n");
@@ -281,8 +297,7 @@ function init(){ gl.useProgram(pg);
   ["R","C","P","T","L","S","N","Su","Rx","Ne","At","s0","s1","s2","Am","Sc","F0","F1","F2","F3","F4","F5"].forEach(function(n){ U[n]=gl.getUniformLocation(pg,n); }); U.Q=gl.getUniformLocation(pg,"Q[0]"); U.Z4=gl.getUniformLocation(pg,"Z4[0]"); figTex(); }
 
 function figTex(){ if(!atlas) return; gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,atlas.w,atlas.h,0,gl.RGBA,gl.UNSIGNED_BYTE,atlas.d); [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST); }); [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE); }); gl.uniform1i(gl.getUniformLocation(pg,"tP"),4); gl.uniform2f(U.At,atlas.w,atlas.h); }
-var atlas=null,kx; baue(); kx=gl.getExtension("KHR_parallel_shader_compile"); while(kx&&!gl.isContextLost()&&!gl.getProgramParameter(pg,kx.COMPLETION_STATUS_KHR)) yield 20;
-if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){ cv.hidden=true; return; } init();
+var atlas=null,kx; baue(); kx=gl.getExtension("KHR_parallel_shader_compile");
 
 /* ---------- Figuren ---------- */
 yield;
@@ -322,17 +337,16 @@ var LAUB=[["#1f3a22","#2f5a2c","#4a7d36","#6fa044","#9cc25a","#d3e28e"],["#16301
 var NEON=["#06031c","#1d0a4a","#6a1674","#6f62b4"],NLAUB=["#070a22","#0d1738","#132a56","#1a4672","#2a7490","#56c8c6"];
 function V3(n,c){ gl.uniform3f(U[n],c[0],c[1],c[2]); }
 function f3(h){ return hx(h).map(function(v){ return v/255; }); }
-function lies(){ try{ return JSON.parse(sessionStorage.getItem("glashalle"))||{}; }catch(e){ return {}; } }
 function merk(){ try{ sessionStorage.setItem("glashalle",JSON.stringify({h:st.h,neon:st.neon})); }catch(e){} }
 /* Beim Betreten eine zufällige Phase; auf dem Weg durch die Untermenüs bleibt sie */
 var PHASEN=[7,9,12.5,16,18.4,19.7,22.5];
 function wuerfeln(){ var i; do i=Math.floor(Math.random()*PHASEN.length); while(PHASEN[i]===st.h); return PHASEN[i]; }
-var alt=lies(),innen=false; try{ innen=!!document.referrer&&new URL(document.referrer).origin===location.origin&&(performance.getEntriesByType("navigation")[0]||{}).type!=="reload"; }catch(e){}
-var st={h:innen&&alt.h!=null?alt.h:null,m:null,neon:!!alt.neon,run:true,px:.5,tx:.5,zufall:Math.random(),gast:[Math.random()<SELTEN,Math.random()<SELTEN],N:0,S:0}; if(st.h==null) st.h=wuerfeln(); merk();
+var st={h:VOR.h,m:null,neon:VOR.neon,run:true,px:.5,tx:.5,zufall:Math.random(),gast:[Math.random()<SELTEN,Math.random()<SELTEN],N:0,S:0}; merk();
 var ps=3,cw,ch,T=40,last=0,dirty=true;
-function light(){ var m=st.m||new Date().getMonth()+1,s=m===12||m<=2?3:m<=5?0:m<=8?1:2,i=0,h=st.h,v; while(i<TAG.length-2&&TAG[i+1][0]<=h) i++; var a=TAG[i],b=TAG[i+1],t=(h-a[0])/(b[0]-a[0]);
+function werte(){ var m=st.m||new Date().getMonth()+1,s=m===12||m<=2?3:m<=5?0:m<=8?1:2,i=0,h=st.h,v; while(i<TAG.length-2&&TAG[i+1][0]<=h) i++; var a=TAG[i],b=TAG[i+1],t=(h-a[0])/(b[0]-a[0]);
   function c(k){ var x=f3(a[k]),y=f3(b[k]); return x.map(function(q,j){ return q+(y[j]-q)*t; }); } function f(k){ return a[k]+(b[k]-a[k])*t; }
-  v=st.neon?{s0:f3(NEON[0]),s1:f3(NEON[1]),s2:f3(NEON[2]),am:f3(NEON[3]),sc:[0,0,0],L:1,N:1,Su:0}:{s0:c(1),s1:c(2),s2:c(3),am:c(4),sc:c(5),L:f(6),N:f(7),Su:f(8)*(s===3?.6:1)}; v.S=s; v.std=st.neon?22:h; v.neon=st.neon; v.laub=(st.neon?NLAUB:LAUB[s]).map(hx); st.v=v; st.N=v.N; st.S=s;
+  v=st.neon?{s0:f3(NEON[0]),s1:f3(NEON[1]),s2:f3(NEON[2]),am:f3(NEON[3]),sc:[0,0,0],L:1,N:1,Su:0}:{s0:c(1),s1:c(2),s2:c(3),am:c(4),sc:c(5),L:f(6),N:f(7),Su:f(8)*(s===3?.6:1)}; v.S=s; v.std=st.neon?22:h; v.neon=st.neon; v.laub=(st.neon?NLAUB:LAUB[s]).map(hx); st.v=v; st.N=v.N; st.S=s; return v; }
+function light(){ var v=werte(),s=v.S;
   V3("s0",v.s0); V3("s1",v.s1); V3("s2",v.s2); V3("Am",v.am); V3("Sc",v.sc); gl.uniform1f(U.L,v.L); gl.uniform1f(U.N,v.N); gl.uniform1f(U.Su,v.Su); gl.uniform1f(U.S,s); gl.uniform1f(U.Ne,st.neon?1:0); (st.neon?NLAUB:LAUB[s]).forEach(function(q,j){ V3("F"+j,f3(q)); });
   st.leute=besetzung(); atlas=figurenAtlas(st.leute,s===3); figTex(); document.documentElement.classList.toggle("neon",st.neon); dirty=true; }
 var tcv=document.getElementById("titel"),titel=tcv?Titel(tcv):null,tz=0;
@@ -345,7 +359,11 @@ function lupen(){ var o=new Float32Array(28),i=0; document.querySelectorAll(hand
 function bild(){ lupen(); gl.uniform1f(U.T,T); gl.uniform1f(U.Rx,1); gl.uniform2f(U.P,st.px,0); figuren(); gl.drawArrays(gl.TRIANGLES,0,3); if(titel&&(tz++%2===0||dirty)) titel(T,st.v); }
 function draw(ts){ requestAnimationFrame(draw); if(document.hidden||ts-last<31) return; var dt=Math.min(.1,(ts-last)/1000),mv=st.run&&!RM.matches; last=ts; if(!mv&&!dirty) return; if(mv) T+=dt; st.px+=(st.tx-st.px)*.08; if(handy&&Math.abs(cxv)>.05){ schwenk(cxv); cxv*=.9; } bild(); dirty=false; }
 cv.addEventListener("webglcontextlost",function(e){ e.preventDefault(); }); cv.addEventListener("webglcontextrestored",function(){ baue(); init(); light(); size(); });
-light(); size(); window.addEventListener("resize",size); requestAnimationFrame(draw); setTimeout(size,300);
+/* Titel schon zeichnen, während die Grafikkarte noch übersetzt */
+if(titel) titel(T,werte());
+while(kx&&!gl.isContextLost()&&!gl.getProgramParameter(pg,kx.COMPLETION_STATUS_KHR)) yield 20;
+if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){ cv.hidden=true; return; } init();
+light(); size(); bild(); cv.style.visibility=""; VOR.weg(); window.addEventListener("resize",size); requestAnimationFrame(draw); setTimeout(size,300);
 window.addEventListener("scroll",function(){ dirty=true; },{passive:true});
 window.addEventListener("pointermove",function(e){ st.tx=e.clientX/window.innerWidth; });
 (function(){ var x0=null,t0=0,weit=0; window.addEventListener("touchstart",function(e){ x0=handy&&e.touches.length===1?e.touches[0].clientX:null; weit=0; cxv=0; },{passive:true}); window.addEventListener("touchmove",function(e){ if(x0==null) return; var x=e.touches[0].clientX,d=(x0-x)/ps; weit+=Math.abs(d); x0=x; cxv=RM.matches?0:d; schwenk(d); dirty=true; },{passive:true}); window.addEventListener("touchend",function(){ x0=null; }); window.addEventListener("click",function(e){ if(weit>6){ e.preventDefault(); e.stopPropagation(); } weit=0; },true); })();
