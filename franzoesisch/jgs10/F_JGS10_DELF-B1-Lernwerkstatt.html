@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/JkWS1qkRAnnlhq7qyh5oAWnUF9Z1ZM4Qorkmqi0LxA=' 'sha256-3++GqYz7e65ikIuaSygbUkSBF/JV/wQ0CIHNYafTrOU=' 'sha256-I0Ca8a4suDpmGtCZACVpWlnXRMW5ZKMirwlDBdlMWqg=' 'sha256-VK5KLEcTeDeg2XYwJT4HoXuXr0ysuD60vHZCBFGE6V8=' 'sha256-Wc317GLv5PWRNXaTq+XRpqKzN2O0WW08uu6OMLYfFR4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-npR9WgJxR9jfgIkV4hX1yyD1K7Ss8xUDe+8Oor5ksLs=' 'sha256-oHwema2jjZq1jvGX62r+57FcDYK/y55niNgxxI9hKcU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">window.__lwSan=function s(v){if(typeof v==='string')return v.replace(/</g,'‹').replace(/>/g,'›');if(Array.isArray(v))return v.map(s);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')o[s(k)]=s(v[k]);return o}return v};window.__csvSafe=function(v){const t=String(v==null?'':v);return/^[=+\-@\t\r]/.test(t)&&!/^[-+]?\d+([.,]\d+)?%?$/.test(t)?"'"+t:t};</script><meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/JkWS1qkRAnnlhq7qyh5oAWnUF9Z1ZM4Qorkmqi0LxA=' 'sha256-3++GqYz7e65ikIuaSygbUkSBF/JV/wQ0CIHNYafTrOU=' 'sha256-9us+kXKyyLlUo3t+1krE+IkdPsk1djIHL8OAq2skLDI=' 'sha256-VK5KLEcTeDeg2XYwJT4HoXuXr0ysuD60vHZCBFGE6V8=' 'sha256-bvqQNXzmppsogokxa38QVy3MjEu7Q939Tg+yxB51Qo4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-jHwG7it5dzO5TxdkQdWTOU1elb1ASqc17UYaxfSegIg=' 'sha256-l2XSAspZZf1Ez8EA/uBt921Qbi/RN7l1CViNUYRJDms=' 'sha256-npR9WgJxR9jfgIkV4hX1yyD1K7Ss8xUDe+8Oor5ksLs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script id="lm-guard">window.__lwSan=function s(v){if(typeof v==='string')return v.replace(/</g,'‹').replace(/>/g,'›');if(Array.isArray(v))return v.map(s);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')o[s(k)]=s(v[k]);return o}return v};window.__csvSafe=function(v){const t=String(v==null?'':v);return/^[=+\-@\t\r]/.test(t)&&!/^[-+]?\d+([.,]\d+)?%?$/.test(t)?"'"+t:t};</script><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dossier DELF B1 · Lernwerkstatt Französisch Kl. 10</title>
 <style>
@@ -353,7 +353,7 @@ function norm(s){
     .replace(/\s*\/\s*/g,"/")
     .replace(/\s+[-–—]\s+/g," ")
     .replace(/[.!?¡¿;:,…]/g," ")   // ¡ ¿ (ES) wie andere Satzzeichen
-    .replace(/\s+/g," ").trim();
+    .replace(/\s+/g," ").trim().replace(/œ/g,"oe").replace(/ç/g,"c");
 }
 
 // Platzhalter, die in einer SuS-Antwort fehlen dürfen (FR/ES/EN/DE)
@@ -1371,7 +1371,7 @@ if(LANG==="en"){
   put("colour=color,colours=colors,coloured=colored,colourful=colorful,favourite=favorite,favourites=favorites,neighbour=neighbor,neighbours=neighbors,neighbourhood=neighborhood,neighbourhoods=neighborhoods,behaviour=behavior,honour=honor,labour=labor,harbour=harbor,humour=humor,flavour=flavor,flavours=flavors,rumour=rumor,rumours=rumors,centre=center,centres=centers,theatre=theater,theatres=theaters,metre=meter,metres=meters,kilometre=kilometer,kilometres=kilometers,litre=liter,litres=liters,programme=program,programmes=programs,travelled=traveled,travelling=traveling,traveller=traveler,travellers=travelers,cancelled=canceled,cancelling=canceling,grey=gray,mom=mum,moms=mums,mommy=mummy,tyre=tire,tyres=tires,defence=defense,licence=license,practise=practice,practises=practices,practised=practiced,practising=practicing,learnt=learned,dreamt=dreamed,burnt=burned,spelt=spelled,catalogue=catalog,dialogue=dialog,jewellery=jewelry,aeroplane=airplane,cosy=cozy,maths=math,okay=ok,till=until,everybody=everyone,somebody=someone,nobody=noone,anybody=anyone,percent=percent,tv=television,organisation=organization,organisations=organizations,cannot=cannot,judgement=judgment,ageing=aging,storey=story,movie=film,movies=films,whether=if,grey=gray,towards=toward,whilst=while,amongst=among,cafés=cafes,café=cafe,dr=doctor,mister=mr");
   "organ,real,recogn,apolog,critic,memor,special,summar,emphas,final,minim,maxim,modern,personal,symbol,natural,civil,coloni,colon,terror,ideal,priorit,standard,vandal,advert,social,general,popular,item,energ,fertil,western,author".split(",").forEach(function(r){ ["ise","ises","ised","ising","iser","isers","isation"].forEach(function(e){ if(r==="advert") return; MAP[r+e]=r+e.replace("is","iz"); }); });
 } else {
-  put("cœur=coeur,sœur=soeur,sœurs=soeurs,œuvre=oeuvre,œuf=oeuf,œufs=oeufs,vœux=voeux,nœud=noeud,connaître=connaitre,connaît=connait,reconnaître=reconnaitre,reconnaît=reconnait,paraître=paraitre,paraît=parait,apparaît=apparait,disparaître=disparaitre,disparaît=disparait,naître=naitre,naît=nait,plaît=plait,déplaît=deplait,boîte=boite,boîtes=boites,île=ile,îles=iles,dîner=diner,dîne=dine,dîners=diners,maître=maitre,maîtres=maitres,maîtresse=maitresse,entraîner=entrainer,entraîne=entraine,entraînes=entraines,entraînent=entrainent,entraînement=entrainement,entraînements=entrainements,entraîneur=entraineur,entraîneuse=entraineuse,traîner=trainer,traîne=traine,chaîne=chaine,chaînes=chaines,fraîche=fraiche,fraîches=fraiches,croûte=croute,goût=gout,goûts=gouts,goûter=gouter,goûte=goute,goûté=gouté,dégoûtant=dégoutant,août=aout,brûler=bruler,brûle=brule,brûlé=brulé,coûter=couter,coûte=coute,coûtent=coutent,coût=cout,coûts=couts,sûreté=sureté,sûrement=surement,huître=huitre,abîmer=abimer,abîmé=abimé,voûte=voute,évènement=événement,évènements=événements,week-end=weekend,week-ends=weekends,ognon=oignon,cela=ça,mme=madame,mlle=mademoiselle,télévision=télé,cinéma=ciné,professeur=prof,professeurs=profs,professeure=prof,professeures=profs,adolescent=ado,adolescents=ados,adolescente=ado,adolescentes=ados,photographie=photo,photographies=photos,restaurant=resto,restaurants=restos,appartement=appart,appartements=apparts,football=foot,basket-ball=basket,basketball=basket,hand-ball=hand,handball=hand,volley-ball=volley,volleyball=volley,vingt-et-un=vingt-et-un,quatre-vingt=quatre-vingts");
+  put("cœur=coeur,sœur=soeur,sœurs=soeurs,œuvre=oeuvre,œuf=oeuf,œufs=oeufs,vœux=voeux,nœud=noeud,connaître=connaitre,connaît=connait,reconnaître=reconnaitre,reconnaît=reconnait,paraître=paraitre,paraît=parait,apparaît=apparait,disparaître=disparaitre,disparaît=disparait,naître=naitre,naît=nait,plaît=plait,déplaît=deplait,boîte=boite,boîtes=boites,île=ile,îles=iles,dîner=diner,dîne=dine,dîners=diners,maître=maitre,maîtres=maitres,maîtresse=maitresse,entraîner=entrainer,entraîne=entraine,entraînes=entraines,entraînent=entrainent,entraînement=entrainement,entraînements=entrainements,entraîneur=entraineur,entraîneuse=entraineuse,traîner=trainer,traîne=traine,chaîne=chaine,chaînes=chaines,fraîche=fraiche,fraîches=fraiches,croûte=croute,goût=gout,goûts=gouts,goûter=gouter,goûte=goute,goûté=gouté,dégoûtant=dégoutant,août=aout,brûler=bruler,brûle=brule,brûlé=brulé,coûter=couter,coûte=coute,coûtent=coutent,coût=cout,coûts=couts,sûreté=sureté,sûrement=surement,huître=huitre,abîmer=abimer,abîmé=abimé,voûte=voute,évènement=événement,évènements=événements,week-end=weekend,week-ends=weekends,ognon=oignon,cela=ca,mme=madame,mlle=mademoiselle,télévision=télé,cinéma=ciné,professeur=prof,professeurs=profs,professeure=prof,professeures=profs,adolescent=ado,adolescents=ados,adolescente=ado,adolescentes=ados,photographie=photo,photographies=photos,restaurant=resto,restaurants=restos,appartement=appart,appartements=apparts,football=foot,basket-ball=basket,basketball=basket,hand-ball=hand,handball=hand,volley-ball=volley,volleyball=volley,vingt-et-un=vingt-et-un,quatre-vingt=quatre-vingts");
 }
 var N_EN="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "), T_EN=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
 var N_FR="zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt".split(" "), T_FR=["","","vingt","trente","quarante","cinquante","soixante"];
@@ -1514,11 +1514,38 @@ if(!own && typeof document!=="undefined" && document.addEventListener){
 /* ---------- Ausweis im Lehrkraftbereich ---------- */
 if(typeof document!=="undefined" && document.addEventListener){
   var note=function(){ setTimeout(function(){ if(document.querySelector(".ab5-note")) return; var i=document.querySelector("input[type=file]"); if(!i || !(/teacher|lehr/i.test(location.hash) || i.offsetParent || i.multiple)) return; var c=i.closest(".card,.card0,section")||i.parentNode, n=document.createElement("div"); n.className="ab5-note"; n.lang="de"; n.style.cssText="margin:12px 0;padding:10px 12px;border-left:4px solid #0b57a4;background:#eef4fb;color:#0b3d6e;font-size:.92em;line-height:1.45";
-    n.textContent="Wertung (Stand 27.12.2026): Gleichwertige Lösungen zählen als richtig – "+(LANG==="en"?"Kurz- und Langformen, britische und amerikanische Schreibung, Ziffern und Zahlwörter, Nebensatz oder Zeitangabe vorn oder hinten, „that“ nach say/tell/think":"Schreibung vor und nach der Reform von 1990, Ziffern und Zahlwörter (außer beim Ausschreiben von Zahlen), Nebensatz oder Zeitangabe vorn oder hinten, gängige Kurzwörter (télé, prof, ciné)")+". Tippfehler (Nachbartaste QWERTZ, ab 4 Buchstaben) zählen voll, mit Hinweis; nicht, wenn ein anderes Wort oder eine andere Form entsteht. In Verständnisfragen zählen auch Alltagssynonyme."; c.parentNode.insertBefore(n,c.nextSibling); },80); };
+    n.textContent="Wertung (Stand 27.12.2026): Gleichwertige Lösungen zählen als richtig – "+(LANG==="en"?"Kurz- und Langformen, britische und amerikanische Schreibung, Ziffern und Zahlwörter, Nebensatz oder Zeitangabe vorn oder hinten, „that“ nach say/tell/think":"Schreibung vor und nach der Reform von 1990, Ziffern und Zahlwörter (außer beim Ausschreiben von Zahlen), Nebensatz oder Zeitangabe vorn oder hinten, gängige Kurzwörter (télé, prof, ciné)")+". Tippfehler (Nachbartaste QWERTZ, ab 4 Buchstaben) zählen voll, mit Hinweis; nicht, wenn ein anderes Wort oder eine andere Form entsteht. In Verständnisfragen zählen auch Alltagssynonyme. Ausnahme für Französisch: „oe“ statt „œ“ und „c“ statt „ç“ zählen überall als richtig, mit Hinweis auf die Schreibung. Streng bleiben Aufgaben, die genau dieses Zeichen üben (Vorlage ohne Cedille)."; c.parentNode.insertBefore(n,c.nextSibling); },80); };
   window.addEventListener("hashchange",note); document.addEventListener("click",note); note();
 }
 })(typeof window!=="undefined"?window:globalThis);
 </script>
+<script>/*OEC*//* oe = œ und c = ç zählen als richtig (Entscheidung der Lehrkraft, 30.12.2026), mit Hinweis auf die Schreibung.
+   Ausnahme: Aufgaben, deren Vorlage das Wort ohne œ/ç zeigt („le garcon → ___“), üben genau dieses Zeichen und bleiben streng. */
+(function(root){
+"use strict";
+if(typeof root.accepts!=="function") return;
+var A=root.accepts, HITS=[], STRICT=null;
+function fold(x){ return x.replace(/œ/g,"oe").replace(/ç/g,"c"); }
+function words(x){ return String(x==null?"":x).normalize("NFC").split(/[^A-Za-zÀ-ÿœŒ]+/).filter(Boolean); }
+function lig(v,list){ var H={}, out=[]; list.forEach(function(a){ if(typeof a==="string"&&a.indexOf("_:")!==0) words(a).forEach(function(w){ if(/[œç]/i.test(w)) H[fold(w.toLowerCase())]=w; }); });
+  words(v).forEach(function(w){ w=w.toLowerCase(); if(!/[œç]/.test(w)&&H[w]&&out.indexOf(H[w])<0) out.push(H[w]); }); return out.join(", "); }
+function flat(a){ return Array.isArray(a)?[].concat.apply([],a.map(flat)):[a]; }
+function strict(){ if(STRICT) return STRICT; STRICT=new Set(); var d=null, seen=new Set(); try{ d=DATA; }catch(e){ d=root.DATA; }
+  (function walk(o){ if(!o||typeof o!=="object"||seen.has(o)) return; seen.add(o);
+    if(o.a&&(o.q||o.s)&&lig(String(o.q||"")+" "+String(o.s||""),flat(o.a))) [o.a].concat(o.a).forEach(function(x){ if(Array.isArray(x)) STRICT.add(x); });
+    Object.keys(o).forEach(function(k){ walk(o[k]); }); })(d); return STRICT; }
+root.accepts=function(v,ans,opt){ var ok=A(v,ans,opt); if(!ok||(opt&&opt.de)) return ok;
+  var w=lig(v,flat(ans)); if(!w) return ok; if(strict().has(ans)) return false; HITS.push({v:String(v).trim(),w:w}); return ok; };
+root.__OEC={lig:lig,strict:strict};
+if(typeof document==="undefined"||!document.addEventListener) return;
+var st=document.createElement("style"); st.textContent=".oec-note{margin:6px 0 0;font-size:.92em;color:#0b3d6e;font-weight:600}"; document.head.appendChild(st);
+function show(){ HITS.length=0; Array.from(document.querySelectorAll(".oec-note")).forEach(function(x){ x.remove(); });
+  setTimeout(function(){ if(!HITS.length) return; var H=HITS.splice(0); Array.from(document.querySelectorAll(".item input:not([type=checkbox]):not([type=radio])")).forEach(function(x){
+    if(!/(^| )(good|ok|ok-mark)( |$)/.test(x.className)) return; var h=H.find(function(y){ return y.v===x.value.trim(); }); if(!h) return;
+    var n=document.createElement("div"); n.className="oec-note"; n.textContent="C'est juste. On l'écrit ainsi : "+h.w; x.closest(".item").appendChild(n); }); },30); }
+document.addEventListener("click",show,true);
+document.addEventListener("keydown",function(e){ if(e.key==="Enter") show(); },true);
+})(window);</script>
 <script>
 /* ===== Lernwerkstatt-MFS · Engine v2.2-DELF =====
    Basis: LW-Engine v2.2 (Projekt „Eis - E JGS10“, claude/LW_Engine_v2.js), unverändert in Fortschrittscode,
@@ -2161,7 +2188,7 @@ IT.match = {
   given:function(el,it,k){ var s=$$("select",el)[k]; return s && s.value!=="" ? strip(it.pairs[k][0]).slice(0,16)+" → "+s.options[s.selectedIndex].text : ""; }
 };
 IT.guided = IT.gap;
-function lowText(t){ return " "+String(t||"").normalize("NFC").toLowerCase().replace(/[’‘´`]/g,"'").replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/\n/g," \n ")+" "; }
+function lowText(t){ return " "+String(t||"").normalize("NFC").toLowerCase().replace(/[’‘´`]/g,"'").replace(/oeu/g,"œu").replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/\n/g," \n ")+" "; }
 function autoOk(c, t){ try{ return new RegExp(c.re,"i").test(lowText(t)); }catch(e){ return false; } }
 IT.write = {
   html:function(it,i,st,l0){ var ls=lvS(st.id,l0), t=(ls.text&&ls.text[i]) || it.starter || "";
