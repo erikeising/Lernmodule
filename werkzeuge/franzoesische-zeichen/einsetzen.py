@@ -17,7 +17,7 @@ def eins(s, muster, ersatz, name):
     if n != 1: raise SystemExit(f"  ABBRUCH: Muster „{name}“ {n}-mal gefunden, erwartet 1")
     return s
 
-NORM = r'(\.replace\(/\[\.!\?(?:¡¿)?;:,…\]/g," "\)[ \t]*(?://[^\n]*)?\s*\.replace\(/\\s\+/g," "\)\.trim\(\))(;?\s*\})'
+NORM = r'(\.replace\(/\[\.!\?(?:¡¿)?;:,…\]/g," "\)[ \t]*(?://[^\n]*)?\s*\.replace\(/\\s\+/g," "\)\.trim\(\))(?:\.replace\(/œ/g,"oe"\)\.replace\(/ç/g,"c"\))?(;?\s*\})'
 
 def quest(s):
     lig = ('function OEC(v,L){const f=x=>x.replace(/œ/g,"oe").replace(/ç/g,"c"),W=x=>String(null==x?"":x).normalize("NFC").split(/[^A-Za-zÀ-ÿœŒ]+/).filter(Boolean),H={},o=[];'
@@ -60,7 +60,8 @@ def selbstlern(s):
 
 for f in sys.argv[1:]:
     p = pathlib.Path(f); s = p.read_bytes().decode("utf-8")
-    if 'g,"oe").replace(/ç/' in s or ('.replace(/œ/g,"oe")' in s and "Devoirs" in p.name): print("schon eingesetzt:", p.name); continue
+    fertig = "function OEC(" in s or "/*OEC*/" in s or (FOLD in s and not re.search(r"/\*AB5\*/|accentNoLoss", s)) or ('.replace(/œ/g,"oe")' in s and "Devoirs" in p.name)
+    if fertig: print("schon eingesetzt:", p.name); continue
     if "/*AB5*/" in s: art, neu = "Lernwerkstatt", werkstatt
     elif "accentNoLoss" in s: art, neu = "Quest", quest
     elif re.search(NORM, s): art, neu = "Selbstlernmodul", selbstlern
